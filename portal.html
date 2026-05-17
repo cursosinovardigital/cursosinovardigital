@@ -262,10 +262,13 @@ border-right:
 1px solid rgba(255,102,0,.08);
 
 box-shadow:
-10px 0 40px rgba(0,0,0,.08);
+0 10px 35px rgba(15,23,42,.08),
+0 2px 8px rgba(15,23,42,.04);
+
+border:
+1px solid rgba(255,255,255,.55);
 
 }
-
          nav:hover{
 
 width:260px;
@@ -825,12 +828,22 @@ body.sidebar-collapsed nav:hover{
 width:260px;
 
 }
-    
-    body.sidebar-collapsed .nav-item{
+         
+    body.sidebar-collapsed .nav-scroll{
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+    }
 
-padding:16px 0;
+         .nav-item{
 
-color:#2D3748;
+padding:14px 16px;
+
+margin:6px 10px;
+
+border-radius:18px;
+
+color:#334155;
 
 cursor:pointer;
 
@@ -840,34 +853,39 @@ align-items:center;
 
 justify-content:center;
 
-font-size:14px;
+font-size:15px;
 
-border-left:4px solid transparent;
+font-weight:600;
+
+transition:all .22s ease;
 
 text-decoration:none;
-
-transition:.25s ease;
 
 overflow:hidden;
 
 white-space:nowrap;
 
-}
+backdrop-filter:blur(16px);
 
-         
-           nav:hover .nav-item{
-
-justify-content:flex-start;
-
-padding:12px 25px;
+-webkit-backdrop-filter:blur(16px);
 
 }
-    body.sidebar-collapsed .nav-scroll{
-        display:flex;
-        flex-direction:column;
-        align-items:center;
-    }
-    
+
+.nav-item:hover{
+
+background:
+rgba(255,255,255,.72);
+
+transform:
+translateX(4px);
+
+box-shadow:
+0 8px 22px rgba(255,102,0,.12);
+
+color:#FF6600;
+
+}
+
 .nav-item span{
 
 opacity:0;
@@ -878,12 +896,12 @@ overflow:hidden;
 
 white-space:nowrap;
 
+margin-left:0;
+
 transition:
 opacity .20s ease,
 width .25s ease,
 margin .25s ease;
-
-margin-left:0;
 
 }
 
@@ -891,7 +909,7 @@ nav:hover .nav-item{
 
 justify-content:flex-start;
 
-padding:12px 25px;
+padding:14px 22px;
 
 }
 
@@ -904,22 +922,6 @@ width:160px;
 margin-left:14px;
 
 }
-    
-    body.sidebar-collapsed nav:hover .nav-item i{
-    
-        margin-right:15px;
-    
-        font-size:18px;
-    
-    }
-    
-    body.sidebar-collapsed .nav-item i{
-    
-        margin-right:0;
-    
-        font-size:22px;
-    
-    }
     
     .mobile-overlay{
     
