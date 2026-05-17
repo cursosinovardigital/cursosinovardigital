@@ -4797,6 +4797,36 @@ document.addEventListener('click', function(e){
     alert("Configuração do app: " + app);
 
 }
+
+      <script>
+
+function toggleProdMenu(el){
+
+    const submenu =
+    el.parentElement.querySelector('.nav-submenu');
+
+    submenu.style.display =
+    submenu.style.display === 'block'
+    ? 'none'
+    : 'block';
+
+}
+
+function openProdTab(tab){
+
+    nav('prod');
+
+    document
+    .querySelectorAll('.prod-subtab')
+    .forEach(el => el.style.display='none');
+
+    document.getElementById(
+        'prod-' + tab
+    ).style.display='block';
+
+}
+
+</script>
      
 </script>
  
