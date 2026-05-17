@@ -1599,32 +1599,28 @@ body{
 
     position:fixed;
 
-    right:30px;
+    right:24px;
+    bottom:24px;
 
-    bottom:30px;
+    width:58px;
+    height:58px;
 
-    z-index:9999;
-
-    display:flex;
-
-    align-items:center;
-
-    gap:14px;
+    border-radius:50%;
 
     background:#FF6600;
 
     color:#FFF;
 
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
     text-decoration:none;
 
-    padding:18px 24px;
-
-    border-radius:999px;
-
-    font-weight:700;
+    z-index:9999;
 
     box-shadow:
-    0 20px 50px rgba(255,102,0,.35);
+    0 15px 40px rgba(255,102,0,.30);
 
     transition:.3s;
 
@@ -1636,32 +1632,18 @@ body{
 
 }
 
-.help-float:hover{
-
-    transform:translateY(-5px) scale(1.03);
-
-    box-shadow:
-    0 30px 70px rgba(255,102,0,.45);
-
-}
-
-@media(max-width:700px){
-
-.help-float{
-
-    right:18px;
-
-    bottom:18px;
-
-    padding:16px 20px;
-
-}
-
 .help-float span{
 
     display:none;
 
 }
+
+.help-float:hover{
+
+    transform:translateY(-4px) scale(1.06);
+
+    box-shadow:
+    0 25px 60px rgba(255,102,0,.40);
 
 }
 
