@@ -1,299 +1,530 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inovar Digital | Onde o seu negócio digital acontece</title>
-    
-    <meta name="description" content="Cursos gratuitos com certificado, notícias do mercado digital e ferramentas de IA. Tudo o que você precisa para lucrar no digital em um só lugar.">
-    <meta name="keywords" content="curso gratuito, fundação bradesco, marketing digital, inteligência artificial, inovar digital, ganhar dinheiro online">
-    <meta property="og:title" content="Inovar Digital | Hub de Negócios e IA">
-    <meta property="og:description" content="Acesse capacitação gratuita de elite e ferramentas de IA para escalar seu negócio.">
-    <meta property="og:image" content="https://cursosinovardigital.github.io/cursosinovardigital/produto1.jpg">
-    <meta property="og:url" content="https://cursosinovardigital.github.io/cursosinovardigital/">
-    <meta name="twitter:card" content="summary_large_image">
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --hot-orange: #ff4000;
-            --hot-bg: #f5f3ef;
-            --text-dark: #053d4e;
-            --white: #ffffff;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        body { 
-            font-family: 'Inter', sans-serif; 
-            background-color: var(--white); 
-            color: var(--text-dark); 
-            margin: 0; 
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-        }
+<title>Inovar Digital - Plataforma Completa Para Negócios Digitais</title>
 
-        /* HEADER */
-        header {
-            background: var(--white);
-            padding: 15px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            border-bottom: 1px solid #e5e7eb;
-        }
+<meta name="description"
+content="Venda cursos, escale campanhas, gerencie afiliados e automatize processos em uma única plataforma.">
 
-        .logo { font-weight: 900; font-size: 1.6rem; color: #000; letter-spacing: -1px; }
-        .logo span { color: var(--hot-orange); }
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-        nav.top-menu { display: flex; gap: 30px; align-items: center; }
-        nav.top-menu a { text-decoration: none; color: var(--text-dark); font-weight: 500; font-size: 0.95rem; transition: 0.2s; }
-        nav.top-menu a:hover { color: var(--hot-orange); }
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-        .auth-buttons { display: flex; gap: 20px; align-items: center; } 
-        
-        #logged-out-group { display: flex; gap: 15px; align-items: center; }
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
 
-        .btn-login-nav { color: var(--text-dark); text-decoration: none; font-weight: 600; padding: 10px 25px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.9rem; transition: 0.2s; }
-        .btn-login-nav:hover { background: var(--hot-bg); }
-        
-        .btn-signup { background: var(--hot-orange); color: var(--white); text-decoration: none; font-weight: 700; padding: 12px 28px; border-radius: 8px; font-size: 0.9rem; transition: all 0.3s ease; }
-        .btn-signup:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(255, 64, 0, 0.3); }
+<style>
 
-        /* PERFIL DROPDOWN */
-        .profile-container { position: relative; display: none; align-items: center; gap: 10px; cursor: pointer; }
-        .avatar { width: 40px; height: 40px; background: var(--hot-orange); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; border: 2px solid white; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-        .dropdown-menu { display: none; position: absolute; top: 50px; right: 0; width: 200px; background: white; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: 1px solid #eee; padding: 10px 0; z-index: 5000; }
-        .dropdown-menu a { display: block; padding: 10px 20px; text-decoration: none; color: #444; font-size: 0.9rem; transition: 0.2s; }
-        .dropdown-menu a:hover { background: var(--hot-bg); color: var(--hot-orange); }
-        .dropdown-menu hr { border: 0; border-top: 1px solid #eee; margin: 10px 0; }
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
 
-        /* HERO */
-        .hero { padding: 40px 8% 60px; display: flex; align-items: center; background: var(--white); gap: 60px; }
-        .hero-text { flex: 1.2; text-align: left; }
-        .hero-text h1 { font-size: 3.8rem; font-weight: 900; line-height: 1.0; margin: 0 0 20px 0; color: #000; letter-spacing: -3px; }
-        .hero-text h1 span { color: var(--hot-orange); }
-        .hero-text p { font-size: 1.2rem; color: #4b5563; margin-bottom: 30px; line-height: 1.4; max-width: 480px; }
-        .hero-image { flex: 0.8; display: flex; justify-content: flex-end; }
-        .hero-image img { width: 100%; max-width: 420px; height: 420px; border-radius: 35px; box-shadow: 0 15px 50px rgba(0,0,0,0.08); object-fit: cover; }
+body{
+    font-family:'Inter',sans-serif;
+    background:#FFF;
+    overflow-x:hidden;
+}
 
-        /* STATS */
-        .stats-section { background: var(--text-dark); color: var(--white); padding: 60px 8%; display: flex; justify-content: space-between; align-items: center; gap: 40px; }
-        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 60px; flex: 1; }
-        .stat-item h3 { font-size: 2.8rem; font-weight: 900; margin: 0; color: var(--hot-orange); }
-        .stat-item p { font-size: 1.1rem; opacity: 0.8; margin-top: 5px; }
+/* HERO */
 
-        /* CONTENT */
-        .content-section { padding: 80px 8%; background-color: var(--hot-bg); border-top: 1px solid #eee; }
-        .section-header { margin-bottom: 40px; }
-        .section-header h2 { font-size: 2.5rem; font-weight: 900; letter-spacing: -1px; margin: 0; }
-        .section-header h2 span { color: var(--hot-orange); }
-        .articles-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 35px; }
-        .card { background: var(--white); border-radius: 24px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.04); transition: 0.3s ease; text-decoration: none; color: inherit; display: flex; flex-direction: column; }
-        .card:hover { transform: translateY(-8px); border: 1px solid var(--hot-orange); box-shadow: 0 10px 30px rgba(0,0,0,0.06); }
-        .card-img { width: 100%; height: 200px; background: #eee; position: relative; }
-        .card-img img { width: 100%; height: 100%; object-fit: cover; }
-        .card-tag { position: absolute; top: 20px; left: 20px; background: #ffcc00; color: #000; padding: 6px 14px; border-radius: 8px; font-size: 0.75rem; font-weight: 900; }
-        .card-body { padding: 30px; flex-grow: 1; display: flex; flex-direction: column; }
-        .card-body h3 { font-size: 1.3rem; margin: 0 0 15px; font-weight: 800; line-height: 1.3; color: #000; }
-        .card-body p { color: #6b7280; font-size: 1rem; line-height: 1.5; margin-bottom: 25px; }
-        .card-btn { background: var(--hot-orange); color: var(--white); text-align: center; padding: 12px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; transition: 0.2s ease; margin-top: auto; display: block; }
+.hero-home{
+    min-height:100vh;
+    background:#0B0B0B;
+    color:#FFF;
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:60px;
+    align-items:center;
+    padding:100px 7%;
+    position:relative;
+    overflow:hidden;
+}
 
-        /* FORMATS */
-        .formats-section { padding: 80px 8%; text-align: center; background: var(--white); }
-        .formats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 25px; margin-top: 50px; }
-        .format-card { padding: 40px 20px; border-radius: 24px; background: #fdfdfd; border: 1.5px solid #f0f0f0; transition: 0.3s; }
-        .format-card:hover { border-color: var(--hot-orange); transform: translateY(-10px); }
-        .format-icon { margin-bottom: 20px; display: inline-block; color: var(--hot-orange); }
+.hero-home::before{
+    content:'';
+    position:absolute;
+    width:700px;
+    height:700px;
+    background:rgba(255,102,0,.15);
+    filter:blur(120px);
+    border-radius:50%;
+    right:-250px;
+    top:-150px;
+}
 
-        /* COOKIE BAR */
-        .cookie-bar { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); width: 90%; max-width: 1100px; background: #ffffff; padding: 15px 25px; display: flex; justify-content: space-between; align-items: center; border-radius: 12px; z-index: 3000; box-shadow: 0 4px 25px rgba(0,0,0,0.12); border: 1px solid #e5e7eb; }
-        .cookie-text { font-size: 0.9rem; color: #6b7280; margin: 0; line-height: 1.5; padding-right: 20px; }
-        .cookie-text a { color: #5882e5; text-decoration: underline; }
-        .btn-cookie-ok { background: #5882e5; color: #ffffff; border: none; padding: 12px 45px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 0.9rem; transition: 0.2s; text-transform: uppercase; }
+.hero-left{
+    position:relative;
+    z-index:2;
+}
 
-        /* FOOTER */
-        footer { padding: 60px 8%; background: var(--text-dark); color: #fff; text-align: left; }
-        .footer-logo { font-size: 2rem; font-weight: 900; margin-bottom: 10px; color: var(--hot-orange); }
+.hero-badge{
+    background:rgba(255,102,0,.12);
+    border:1px solid rgba(255,102,0,.3);
+    color:#FF6600;
+    padding:12px 20px;
+    border-radius:999px;
+    font-size:13px;
+    font-weight:700;
+    display:inline-block;
+    margin-bottom:25px;
+}
 
-        @media (max-width: 1024px) {
-            .hero { flex-direction: column; text-align: center; align-items: center; }
-            .hero-text h1 { font-size: 3rem; }
-            .stats-section { flex-direction: column; text-align: center; }
-            .stats-grid { grid-template-columns: 1fr; gap: 30px; }
-            nav.top-menu { display: none; }
-            .cookie-bar { flex-direction: column; text-align: center; width: 95%; }
-            #logged-out-group { flex-direction: column; width: 100%; gap: 10px; }
-        }
-    </style>
+.hero-left h1{
+    font-size:78px;
+    line-height:1.02;
+    font-weight:900;
+    margin-bottom:25px;
+    max-width:750px;
+}
+
+.hero-left h1 span{
+    color:#FF6600;
+}
+
+.hero-left p{
+    font-size:20px;
+    line-height:1.8;
+    color:#B8B8B8;
+    max-width:650px;
+    margin-bottom:40px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:18px;
+    margin-bottom:50px;
+}
+
+.btn-primary{
+    background:#FF6600;
+    color:#FFF;
+    padding:18px 34px;
+    border-radius:18px;
+    font-weight:800;
+    text-decoration:none;
+    transition:.3s;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.btn-primary:hover{
+    transform:translateY(-4px);
+    box-shadow:0 25px 50px rgba(255,102,0,.25);
+}
+
+.btn-secondary{
+    border:1px solid rgba(255,255,255,.12);
+    background:rgba(255,255,255,.05);
+    color:#FFF;
+    padding:18px 34px;
+    border-radius:18px;
+    font-weight:700;
+    text-decoration:none;
+    backdrop-filter:blur(10px);
+}
+
+.hero-stats{
+    display:flex;
+    gap:50px;
+}
+
+.hero-stats strong{
+    display:block;
+    font-size:32px;
+    font-weight:900;
+}
+
+.hero-stats span{
+    color:#A8A8A8;
+    font-size:15px;
+}
+
+.hero-right{
+    display:flex;
+    justify-content:center;
+    position:relative;
+    z-index:2;
+}
+
+.hero-login-card{
+    width:100%;
+    max-width:430px;
+    background:#FFF;
+    border-radius:34px;
+    padding:42px;
+    box-shadow:
+    0 30px 60px rgba(0,0,0,.35);
+}
+
+.login-card-title{
+    font-size:34px;
+    color:#111;
+    font-weight:900;
+    margin-bottom:25px;
+}
+
+.hero-login-card input{
+    width:100%;
+    height:64px;
+    border:none;
+    background:#F5F5F5;
+    border-radius:18px;
+    padding:0 18px;
+    margin-bottom:16px;
+    font-size:16px;
+    outline:none;
+}
+
+.hero-login-card button{
+    width:100%;
+    height:64px;
+    background:#FF6600;
+    border:none;
+    border-radius:18px;
+    color:#FFF;
+    font-size:18px;
+    font-weight:800;
+    cursor:pointer;
+    margin-top:10px;
+    transition:.3s;
+}
+
+.hero-login-card button:hover{
+    opacity:.92;
+}
+
+.login-small-text{
+    text-align:center;
+    margin-top:20px;
+    color:#888;
+    font-size:13px;
+    line-height:1.6;
+}
+
+.login-divider{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:22px 0;
+    color:#AAA;
+    font-size:13px;
+}
+
+.login-divider::before,
+.login-divider::after{
+    content:'';
+    flex:1;
+    height:1px;
+    background:#E5E5E5;
+}
+
+.login-social{
+    display:flex;
+    gap:12px;
+}
+
+.login-social button{
+    flex:1;
+    height:56px;
+    border-radius:16px;
+    border:1px solid #E5E5E5;
+    background:#FFF;
+    cursor:pointer;
+    font-size:18px;
+    color:#333;
+}
+
+/* SECTION BLACK */
+
+.black-section{
+    background:#050505;
+    color:#FFF;
+    padding:120px 7%;
+}
+
+.section-title span{
+    color:#FF6600;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:2px;
+}
+
+.section-title h2{
+    font-size:58px;
+    max-width:850px;
+    line-height:1.1;
+    margin-top:20px;
+    margin-bottom:70px;
+}
+
+.features-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+}
+
+.feature-card{
+    background:#111;
+    border:1px solid rgba(255,255,255,.05);
+    padding:40px;
+    border-radius:30px;
+    transition:.3s;
+}
+
+.feature-card:hover{
+    transform:translateY(-6px);
+    border-color:rgba(255,102,0,.25);
+}
+
+.feature-icon{
+    width:70px;
+    height:70px;
+    border-radius:22px;
+    background:rgba(255,102,0,.1);
+    color:#FF6600;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:26px;
+    margin-bottom:25px;
+}
+
+.feature-card h3{
+    font-size:28px;
+    margin-bottom:18px;
+}
+
+.feature-card p{
+    color:#B5B5B5;
+    line-height:1.8;
+    font-size:16px;
+}
+
+/* RESPONSIVO */
+
+@media(max-width:1100px){
+
+.hero-home{
+    grid-template-columns:1fr;
+    padding-top:140px;
+}
+
+.hero-left h1{
+    font-size:58px;
+}
+
+.hero-stats{
+    flex-wrap:wrap;
+}
+
+.features-grid{
+    grid-template-columns:1fr;
+}
+
+.section-title h2{
+    font-size:42px;
+}
+
+}
+
+@media(max-width:700px){
+
+.hero-left h1{
+    font-size:42px;
+}
+
+.hero-left p{
+    font-size:17px;
+}
+
+.hero-buttons{
+    flex-direction:column;
+}
+
+.hero-stats{
+    gap:25px;
+}
+
+.hero-login-card{
+    padding:30px;
+}
+
+}
+
+</style>
+
 </head>
+
 <body>
 
-    <header>
-        <div class="logo">inovar<span>digital</span></div>
-        <nav class="top-menu">
-            <a href="#">Cursos</a>
-            <a href="#">Notícias</a>
-            <a href="#">Serviços</a>
-            <a href="#">Produtos</a>
-        </nav>
-        <div class="auth-buttons">
-            <div id="logged-out-group">
-                <a href="login.html" id="btn-entrar" class="btn-login-nav">Entrar</a>
-                <a href="login.html" id="btn-login" class="btn-signup">Comece gratuitamente</a>
-            </div>
-            
-            <div id="btn-perfil" class="profile-container" onclick="toggleDropdown()">
-                <div class="avatar" id="user-avatar">V</div>
-                <div id="profile-dropdown" class="dropdown-menu">
-                    <a href="portal.html">Meus Cursos</a>
-                    <a href="perfil.html">Configurações</a>
-                    <hr>
-                    <a href="#" onclick="logout()">Sair</a>
-                </div>
-            </div>
-        </div>
-    </header>
+<section class="hero-home">
 
-    <section class="hero">
-        <div class="hero-text">
-            <h1>Cresça ao lado <span>dos melhores.</span></h1>
-            <p>Acesse o hub completo de notícias, cursos gratuitos e as melhores ferramentas de IA do mercado com a <strong>Inovar Digital</strong>.</p>
-            <a href="login.html" class="btn-signup" style="padding: 16px 45px; font-size: 1.1rem; display: inline-block;">Quero começar agora</a>
-        </div>
-        <div class="hero-image">
-            <img src="https://hotmart.com/static/app-hotmart-next/images/monks-home/yoga.webp" alt="Alinhamento Inovar Digital">
-        </div>
-    </section>
+    <div class="hero-left">
 
-    <section class="stats-section">
-        <div style="max-width: 400px;">
-            <h2 style="font-size: 2rem; line-height: 1.1;">Lidere o mercado com <span>estratégia.</span></h2>
-        </div>
-        <div class="stats-grid">
-            <div class="stat-item">
-                <h3>+100</h3>
-                <p>Matérias Semanais</p>
-            </div>
-            <div class="stat-item">
-                <h3>50h</h3>
-                <p>Cursos Gratuitos</p>
-            </div>
-            <div class="stat-item">
-                <h3>24/7</h3>
-                <p>Suporte Digital</p>
-            </div>
-        </div>
-    </section>
+        <span class="hero-badge">
+            Plataforma completa para produtores e afiliados
+        </span>
 
-    <section class="content-section">
-        <div class="section-header">
-            <h2>Explore nossas <span>Matérias & Oportunidades</span></h2>
-        </div>
-        <div class="articles-grid">
-            <div class="card">
-                <div class="card-img"><span class="card-tag">Estratégia</span><img src="produto1.jpg" alt="Vendas"></div>
-                <div class="card-body">
-                    <h3>Como vender infoprodutos todos os dias no automático</h3>
-                    <p>Entenda a estrutura de funil que permite escalar vendas sem precisar de audiência.</p>
-                    <a href="https://cursosinovardigital.github.io/lowticketlucrativo/blog" class="card-btn">Ler Matéria Completa</a>
-                </div>
-            </div>
-            <div class="card">
-                <div class="card-img"><span class="card-tag">IA</span><img src="https://hotmart.com/static/app-hotmart-next/images/monks-home/boost-sales/1-desk.webp" alt="IA"></div>
-                <div class="card-body">
-                    <h3>5 IAs que estão mudando o jogo em 2026</h3>
-                    <p>Ferramentas essenciais para automatizar seu atendimento e criação de conteúdo.</p>
-                    <a href="5ias2026.html" class="card-btn">Conhecer as IAs</a>
-                </div>
-            </div>
-            <div class="card">
-                <div class="card-img"><span class="card-tag">Capacitação</span><img src="fundacao.bradesco.jpg" alt="Fundação Bradesco"></div>
-                <div class="card-body">
-                    <h3>Cursos Gratuitos Fundação Bradesco</h3>
-                    <p>Acesse certificações gratuitas em tecnologia, negócios e design com o padrão de excelência da Escola Virtual.</p>
-                    <a href="https://www.ev.org.br/areas-de-interesse" target="_blank" class="card-btn">Ver Cursos Grátis</a>
-                </div>
-            </div>
-        </div>
-    </section>
+        <h1>
+            Aqui o seu negócio digital
+            <span>cresce de verdade.</span>
+        </h1>
 
-    <section class="formats-section">
-        <h2 style="font-size: 2.2rem; font-weight: 900;">Tudo que você precisa <span>em um só lugar.</span></h2>
-        <div class="formats-grid">
-            <div class="format-card">
-                <div class="format-icon"><svg width="40" height="40" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3zM3.89 9L12 5.11 20.11 9 12 12.89 3.89 9zM12 15l-9-4.91V14l9 5 9-5v-3.91L12 15z"/></svg></div>
-                <h4>Cursos Gratuitos</h4>
-            </div>
-            <div class="format-card">
-                <div class="format-icon"><svg width="40" height="40" fill="currentColor" viewBox="0 0 24 24"><path d="M19 8l-1.41 1.41L16.17 8H4v2h12.17l-1.58 1.59L16 13l4-4-1-1zm-2 9H7v-2h10v2zm0-14H7v2h10V3zM5 16H3V7h2v9z"/></svg></div>
-                <h4>IAs Integradas</h4>
-            </div>
-            <div class="format-card">
-                <div class="format-icon"><svg width="40" height="40" fill="currentColor" viewBox="0 0 24 24"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-8 0h-4V4h4v2z"/></svg></div>
-                <h4>Serviços</h4>
-            </div>
-            <div class="format-card">
-                <div class="format-icon"><svg width="40" height="40" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm-1 14H5V6h14v12zM7 8h10v2H7V8zm0 4h10v2H7v-2z"/></svg></div>
-                <h4>Notícias</h4>
-            </div>
-        </div>
-    </section>
+        <p>
+            Venda cursos, escale campanhas, gerencie afiliados,
+            automatize processos e acompanhe métricas em uma
+            única plataforma moderna.
+        </p>
 
-    <div class="cookie-bar" id="cookieBar">
-        <p class="cookie-text">Em nosso <a href="#">Aviso de Cookies</a>, você encontra mais informações sobre o que são cookies, quais utilizamos na Inovar Digital, para que servem e como gerenciá-los.</p>
-        <button onclick="document.getElementById('cookieBar').style.display='none'" class="btn-cookie-ok">OK</button>
+        <div class="hero-buttons">
+
+            <a href="login.html" class="btn-primary">
+                <i class="fas fa-rocket"></i>
+                Começar gratuitamente
+            </a>
+
+            <a href="portal.html" class="btn-secondary">
+                Ver plataforma
+            </a>
+
+        </div>
+
+        <div class="hero-stats">
+
+            <div>
+                <strong>+12 mil</strong>
+                <span>usuários ativos</span>
+            </div>
+
+            <div>
+                <strong>R$ 5M+</strong>
+                <span>processados</span>
+            </div>
+
+            <div>
+                <strong>98%</strong>
+                <span>satisfação</span>
+            </div>
+
+        </div>
+
     </div>
 
-    <footer>
-        <div style="max-width: 1100px; margin: 0 auto;">
-            <div class="footer-logo">inovar<span style="color:#fff;">digital</span></div>
-            <p style="color: #888; font-size: 1rem; margin-bottom: 40px; max-width: 500px;">Seu portal de notícias, serviços e capacitação digital avançada para o mercado de 2026.</p>
-            <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px; color: #aaa; font-size: 0.85rem;">
-                Inovar Digital © 2026 - Víctor Trivinho | Guarulhos, SP
+    <div class="hero-right">
+
+        <div class="hero-login-card">
+
+            <div class="login-card-title">
+                Entrar na plataforma
             </div>
+
+            <input type="email" placeholder="Digite seu e-mail">
+
+            <input type="password" placeholder="Digite sua senha">
+
+            <button>
+                Entrar agora
+            </button>
+
+            <div class="login-divider">
+                ou continue com
+            </div>
+
+            <div class="login-social">
+
+                <button>
+                    <i class="fab fa-google"></i>
+                </button>
+
+                <button>
+                    <i class="fab fa-apple"></i>
+                </button>
+
+            </div>
+
+            <div class="login-small-text">
+                Ambiente seguro • SSL • Dados protegidos
+            </div>
+
         </div>
-    </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script>
-        const SUPABASE_URL = 'https://onsbuazkqfehkudhladt.supabase.co';
-        const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9uc2J1YXprcWZlaGt1ZGhsYWR0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgzNTI5OTgsImV4cCI6MjA5MzkyODk5OH0.ZypL6LHbPC_z971EDCTh6pVoA7g4qM6hWSWfWVO9a-M';
-        const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    </div>
 
-        function toggleDropdown() {
-            const dropdown = document.getElementById('profile-dropdown');
-            dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
-        }
+</section>
 
-        window.onclick = function(event) {
-            if (!event.target.closest('.profile-container')) {
-                document.getElementById('profile-dropdown').style.display = 'none';
-            }
-        }
+<section class="black-section">
 
-        async function logout() {
-            await _supabase.auth.signOut();
-            window.location.reload();
-        }
+    <div class="section-title">
 
-        async function checkUser() {
-            const { data: { session } } = await _supabase.auth.getSession();
-            const loggedOutGroup = document.getElementById('logged-out-group');
-            const btnPerfil = document.getElementById('btn-perfil');
-            const avatar = document.getElementById('user-avatar');
+        <span>Plataforma completa</span>
 
-            if (session) {
-                loggedOutGroup.style.display = 'none';
-                btnPerfil.style.display = 'flex';
-                avatar.innerText = session.user.email.charAt(0).toUpperCase();
-            } else {
-                loggedOutGroup.style.display = 'flex';
-                btnPerfil.style.display = 'none';
-            }
-        }
-        checkUser();
-    </script>
+        <h2>
+            Tudo que você precisa
+            para vender mais online.
+        </h2>
+
+    </div>
+
+    <div class="features-grid">
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                <i class="fas fa-play-circle"></i>
+            </div>
+
+            <h3>Área de membros</h3>
+
+            <p>
+                Hospede cursos, aulas e conteúdos premium
+                com uma experiência moderna para alunos.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                <i class="fas fa-store"></i>
+            </div>
+
+            <h3>Marketplace</h3>
+
+            <p>
+                Produtos prontos para afiliados divulgarem
+                e escalarem vendas automaticamente.
+            </p>
+
+        </div>
+
+        <div class="feature-card">
+
+            <div class="feature-icon">
+                <i class="fas fa-robot"></i>
+            </div>
+
+            <h3>Automação IA</h3>
+
+            <p>
+                Crie campanhas, copies e estratégias com
+                inteligência artificial integrada.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
 </body>
+
 </html>
