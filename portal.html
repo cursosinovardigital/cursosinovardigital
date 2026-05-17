@@ -36,47 +36,67 @@
         display: flex; 
         justify-content: space-between; 
         align-items: center; 
-        padding: 0 30px; 
+        padding:0; 
         z-index: 1000;
     }
             
     .logo-top { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 900; color: var(--side-black) !important; text-decoration: none; }
     .logo-top span { color: var(--orange) !important; }
     
-        .top-left{
-        display:flex;
-        align-items:center;
-        gap:18px;
-    }
+
+.top-left{
+
+display:flex;
+
+align-items:center;
+
+gap:22px;
+
+width:320px;
+
+padding-left:0;
+
+}
     
-    .menu-toggle{
-        width:44px;
-        height:44px;
-    
-        border:none;
-    
-        border-radius:12px;
-    
-        background:#F8FAFC;
-    
-        color:var(--side-black);
-    
-        cursor:pointer;
-    
-        font-size:18px;
-    
-        display:flex;
-        align-items:flex-start;
-        justify-content:center;
-    
-        transition:.25s;
-    }
-    
-    .menu-toggle:hover{
-        background:#EEF2FF;
-        color:var(--purple-kiwi);
-        transform:scale(1.05);
-    }
+.menu-toggle{
+
+width:92px;
+
+height:82px;
+
+border:none;
+
+border-radius:0;
+
+background:var(--side-black);
+
+color:#FFF;
+
+cursor:pointer;
+
+font-size:24px;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+transition:.25s ease;
+
+flex-shrink:0;
+
+
+}
+
+.menu-toggle:hover{
+
+
+background:#1E2228;
+
+
+}
+
     
             .top-right { display: flex; align-items: center; gap: 30px; }
     .goals-container {
