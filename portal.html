@@ -321,11 +321,25 @@ pointer-events:none;
 
 .nav-submenu{
 
-    display:none;
+   max-height:0;
+
+overflow:hidden;
+
+opacity:0;
+
+transition:.25s ease;
 
     padding-left:52px;
 
     margin-top:6px;
+
+}
+
+         .nav-group:hover .nav-submenu{
+
+    max-height:120px;
+
+    opacity:1;
 
 }
 
