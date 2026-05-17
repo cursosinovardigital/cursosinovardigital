@@ -183,7 +183,7 @@
         if (isLogin) {
             const { error } = await _supabase.auth.signInWithPassword({ email, password });
             if (error) alert('Erro no login: ' + error.message);
-            else window.location.href = 'index.html';
+            else window.location.href = 'portal.html';
         } else {
             const { error } = await _supabase.auth.signUp({ email, password });
             if (error) alert('Erro no cadastro: ' + error.message);
