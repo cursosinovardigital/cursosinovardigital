@@ -303,6 +303,7 @@ body{
 .hero-left h1{
     font-size:78px;
     line-height:1.02;
+    letter-spacing:-4px;
     font-weight:900;
     margin-bottom:25px;
     max-width:750px;
@@ -381,10 +382,10 @@ body{
 
 .hero-login-card{
     width:100%;
-    max-width:430px;
+    max-width:390px;
     background:#FFF;
     border-radius:34px;
-    padding:42px;
+    padding:34px;
     box-shadow:
     0 30px 60px rgba(0,0,0,.35);
 }
@@ -1677,6 +1678,44 @@ body{
 
 }
 
+.google-btn{
+
+    background:#FFFFFF !important;
+    color:#111 !important;
+
+    border:1px solid #DDD !important;
+
+    font-weight:700;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+
+}
+
+.google-btn i{
+
+    color:#4285F4;
+
+}
+
+.apple-btn{
+
+    background:#000 !important;
+    color:#FFF !important;
+
+    border:none !important;
+
+    font-weight:700;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+
+}
+
 </style>
 
 </head>
@@ -1806,25 +1845,27 @@ body{
 
             <input type="password" placeholder="Digite sua senha">
 
-            <button>
-                Entrar agora
-            </button>
+<button onclick="window.location.href='portal.html'">
+    Entrar agora
+</button>
 
             <div class="login-divider">
                 ou continue com
             </div>
 
-            <div class="login-social">
+<div class="login-social">
 
-                <button>
-                    <i class="fab fa-google"></i>
-                </button>
+    <button class="google-btn">
+        <i class="fab fa-google"></i>
+        Google
+    </button>
 
-                <button>
-                    <i class="fab fa-apple"></i>
-                </button>
+    <button class="apple-btn">
+        <i class="fab fa-apple"></i>
+        Apple
+    </button>
 
-            </div>
+</div>
 
             <div class="login-small-text">
                 Ambiente seguro • SSL • Dados protegidos
