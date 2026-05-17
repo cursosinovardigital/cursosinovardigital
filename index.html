@@ -834,6 +834,241 @@ body{
 
 }
 
+/* VIDEO SHOWCASE */
+
+.video-showcase{
+
+    background:#050505;
+
+    padding:140px 7%;
+
+    color:#FFF;
+
+    text-align:center;
+
+}
+
+.video-top span{
+
+    color:#FF6600;
+
+    text-transform:uppercase;
+
+    letter-spacing:2px;
+
+    font-size:13px;
+
+    font-weight:800;
+
+}
+
+.video-top h2{
+
+    font-size:58px;
+
+    line-height:1.1;
+
+    max-width:950px;
+
+    margin:25px auto;
+
+    font-weight:900;
+
+}
+
+.video-top h2 strong{
+
+    color:#FF6600;
+
+}
+
+.video-top p{
+
+    max-width:760px;
+
+    margin:0 auto 70px;
+
+    color:#B8B8B8;
+
+    font-size:20px;
+
+    line-height:1.8;
+
+}
+
+.video-box{
+
+    position:relative;
+
+    max-width:1200px;
+
+    height:620px;
+
+    margin:0 auto;
+
+    border-radius:40px;
+
+    overflow:hidden;
+
+    background:
+    linear-gradient(
+    135deg,
+    #1A1A1A,
+    #0B0B0B
+    );
+
+    border:1px solid rgba(255,255,255,.06);
+
+    display:flex;
+
+    align-items:flex-end;
+
+    justify-content:flex-start;
+
+    padding:50px;
+
+    box-shadow:
+    0 40px 80px rgba(0,0,0,.45),
+    0 0 120px rgba(255,102,0,.12);
+
+}
+
+.video-overlay{
+
+    position:absolute;
+
+    inset:0;
+
+    background:
+    radial-gradient(
+    circle at center,
+    rgba(255,102,0,.25),
+    transparent 60%
+    );
+
+}
+
+.play-button{
+
+    position:absolute;
+
+    top:50%;
+
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    width:120px;
+
+    height:120px;
+
+    border-radius:50%;
+
+    background:#FF6600;
+
+    color:#FFF;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:42px;
+
+    z-index:3;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    box-shadow:
+    0 20px 60px rgba(255,102,0,.45);
+
+}
+
+.play-button:hover{
+
+    transform:translate(-50%,-50%) scale(1.08);
+
+}
+
+.video-content{
+
+    position:relative;
+
+    z-index:2;
+
+    max-width:620px;
+
+    text-align:left;
+
+}
+
+.video-mini{
+
+    display:inline-block;
+
+    margin-bottom:20px;
+
+    background:rgba(255,102,0,.12);
+
+    border:1px solid rgba(255,102,0,.25);
+
+    color:#FF6600;
+
+    padding:10px 18px;
+
+    border-radius:999px;
+
+    font-size:12px;
+
+    font-weight:700;
+
+}
+
+.video-content h3{
+
+    font-size:52px;
+
+    line-height:1.1;
+
+    font-weight:900;
+
+}
+
+@media(max-width:900px){
+
+.video-top h2{
+
+    font-size:42px;
+
+}
+
+.video-content h3{
+
+    font-size:36px;
+
+}
+
+.video-box{
+
+    height:460px;
+
+    padding:30px;
+
+}
+
+.play-button{
+
+    width:90px;
+    height:90px;
+    font-size:32px;
+
+}
+
+}
+
 </style>
 
 </head>
@@ -1116,6 +1351,54 @@ body{
                 <img src="assets/img/mobile.jpg">
 
             </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+    <!-- VIDEO SHOWCASE -->
+
+<section class="video-showcase">
+
+    <div class="video-top">
+
+        <span>
+            Plataforma inteligente
+        </span>
+
+        <h2>
+            A primeira plataforma brasileira
+            integrada com <strong>IA para negócios digitais.</strong>
+        </h2>
+
+        <p>
+            Crie campanhas, acompanhe vendas,
+            automatize processos e escale seu negócio
+            em uma experiência moderna e profissional.
+        </p>
+
+    </div>
+
+    <div class="video-box">
+
+        <div class="video-overlay"></div>
+
+        <div class="play-button">
+            <i class="fas fa-play"></i>
+        </div>
+
+        <div class="video-content">
+
+            <span class="video-mini">
+                DEMONSTRAÇÃO DA PLATAFORMA
+            </span>
+
+            <h3>
+                Veja como funciona o ecossistema
+                completo da Inovar Digital.
+            </h3>
 
         </div>
 
