@@ -29,6 +29,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
 
 body{
     font-family:'Inter',sans-serif;
+    scroll-behavior:smooth;
     background:#FFF;
     overflow-x:hidden;
 }
@@ -321,6 +322,7 @@ body{
 
 .hero-buttons{
     display:flex;
+    transition:.3s;
     gap:18px;
     margin-bottom:50px;
 }
@@ -1591,6 +1593,136 @@ body{
 
 }
 
+/* HELP FLOAT */
+
+.help-float{
+
+    position:fixed;
+
+    right:30px;
+
+    bottom:30px;
+
+    z-index:9999;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:14px;
+
+    background:#FF6600;
+
+    color:#FFF;
+
+    text-decoration:none;
+
+    padding:18px 24px;
+
+    border-radius:999px;
+
+    font-weight:700;
+
+    box-shadow:
+    0 20px 50px rgba(255,102,0,.35);
+
+    transition:.3s;
+
+}
+
+.help-float i{
+
+    font-size:20px;
+
+}
+
+.help-float:hover{
+
+    transform:translateY(-5px) scale(1.03);
+
+    box-shadow:
+    0 30px 70px rgba(255,102,0,.45);
+
+}
+
+@media(max-width:700px){
+
+.help-float{
+
+    right:18px;
+
+    bottom:18px;
+
+    padding:16px 20px;
+
+}
+
+.help-float span{
+
+    display:none;
+
+}
+
+}
+
+/* PREMIUM HOVER */
+
+.feature-card,
+.result-card,
+.growth-card,
+.video-box,
+.login-card{
+
+    transition:.4s;
+
+}
+
+.feature-card:hover,
+.result-card:hover,
+.growth-card:hover{
+
+    transform:
+    translateY(-10px);
+
+    box-shadow:
+    0 30px 60px rgba(255,102,0,.10);
+
+}
+
+.video-box:hover{
+
+    transform:scale(1.01);
+
+}/* PREMIUM HOVER */
+
+.feature-card,
+.result-card,
+.growth-card,
+.video-box,
+.login-card{
+
+    transition:.4s;
+
+}
+
+.feature-card:hover,
+.result-card:hover,
+.growth-card:hover{
+
+    transform:
+    translateY(-10px);
+
+    box-shadow:
+    0 30px 60px rgba(255,102,0,.10);
+
+}
+
+.video-box:hover{
+
+    transform:scale(1.01);
+
+}
+
 </style>
 
 </head>
@@ -2200,6 +2332,17 @@ body{
 
 </footer>
 
+<!-- HELP BUTTON -->
+
+<a href="ajuda.html" class="help-float">
+
+    <i class="fas fa-comment-dots"></i>
+
+    <span>
+        Ajuda
+    </span>
+
+</a>
 </body>
 
 </html>
