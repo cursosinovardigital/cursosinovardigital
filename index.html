@@ -31,7 +31,7 @@ body{
     font-family:'Inter',sans-serif;
     scroll-behavior:smooth;
     background:#FFF;
-    overflow-x:hidden;
+    overflow-x:hidden;    
 }
 
 /* NAVBAR */
@@ -551,6 +551,7 @@ body{
     border:1px solid rgba(255,255,255,.05);
     padding:40px;
     border-radius:30px;
+    cursor:pointer;
     transition:.3s;
 }
 
@@ -1730,25 +1731,24 @@ body{
 
     <nav class="nav-center">
 
-        <a href="#">
-            Produtos
-        </a>
+<a href="portal.html">
+    Produtos
+</a>
 
-        <a href="#">
-            Serviços
-        </a>
+<a href="#growth">
+    Serviços
+</a>
+<a href="portal.html">
+    Marketplace
+</a>
 
-        <a href="#">
-            Marketplace
-        </a>
+<a href="portal.html">
+    Afiliados
+</a>
 
-        <a href="#">
-            Afiliados
-        </a>
-
-        <a href="#">
-            Ajuda
-        </a>
+<a href="#faq">
+    Ajuda
+</a>    
 
     </nav>
 
@@ -1875,7 +1875,9 @@ body{
 
     <div class="features-grid">
 
-        <div class="feature-card">
+        <div class="feature-card"
+onclick="window.location.href='portal.html'"
+style="cursor:pointer;">
 
             <div class="feature-icon">
                 <i class="fas fa-play-circle"></i>
@@ -1890,7 +1892,9 @@ body{
 
         </div>
 
-        <div class="feature-card">
+        <div class="feature-card"
+onclick="window.location.href='portal.html'"
+style="cursor:pointer;">
 
             <div class="feature-icon">
                 <i class="fas fa-store"></i>
@@ -1905,7 +1909,9 @@ body{
 
         </div>
 
-        <div class="feature-card">
+        <div class="feature-card"
+onclick="window.location.href='portal.html'"
+style="cursor:pointer;">
 
             <div class="feature-icon">
                 <i class="fas fa-robot"></i>
@@ -1924,7 +1930,7 @@ body{
 
 </section>
 
-    <section class="growth-section">
+   <section class="growth-section" id="growth">
 
     <div class="growth-left">
 
@@ -2117,7 +2123,7 @@ body{
 
     <!-- FAQ SECTION -->
 
-<section class="faq-section">
+<section class="faq-section" id="faq">
 
     <div class="faq-top">
 
