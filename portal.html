@@ -232,12 +232,12 @@ width:260px;
 position:relative;
 
 background:
-    linear-gradient(
-        180deg,
-        #151923 0%,
-        #1B2230 45%,
-        #202938 100%
-    );
+linear-gradient(
+180deg,
+#FFFFFF 0%,
+#F8F9FB 45%,
+#EEF1F5 100%
+);
 
 display:flex;
 
@@ -252,7 +252,7 @@ transition:
 overflow:hidden;
 
 border-right:
-    1px solid rgba(255,255,255,.04);
+1px solid rgba(255,102,0,.08);
 
 box-shadow:
     10px 0 40px rgba(0,0,0,.18);
@@ -274,7 +274,7 @@ height:260px;
 
 background:
     radial-gradient(
-        rgba(123,92,255,.18),
+        rgba(255,102,0,.10)
         transparent 70%
     );
 
@@ -297,7 +297,7 @@ height:260px;
 
 background:
     radial-gradient(
-        rgba(255,102,0,.10),
+        rgba(255,140,0,.16)
         transparent 70%
     );
 
@@ -305,7 +305,7 @@ pointer-events:none;
 
 }
             .nav-scroll { flex: 1; overflow-y: auto; padding: 10px 0; }
-            .nav-item { padding: 12px 25px; color: #A0AEC0; cursor: pointer; display: flex; align-items: center; font-size: 14px; border-left: 4px solid transparent; text-decoration: none;transition:.25s ease; }
+            .nav-item { padding: 12px 25px; color: #2D3748; cursor: pointer; display: flex; align-items: center; font-size: 14px; border-left: 4px solid transparent; text-decoration: none;transition:.25s ease; }
 
          .nav-group{
 
@@ -351,7 +351,7 @@ transition:.25s ease;
 
     font-weight:600;
 
-    color:#AEB7C7;
+    color:#374151;
 
     cursor:pointer;
 
@@ -365,11 +365,11 @@ transition:.25s ease;
 
 .nav-subitem:hover{
 
-    background:rgba(255,255,255,.05);
+background:
+rgba(255,102,0,.10);
 
-    color:#FFF;
-
-}
+color:#111827;
+ 
             .nav-item i {
     
         margin-right:15px;
@@ -381,7 +381,14 @@ transition:.25s ease;
         font-size:18px;
     
     }
-            .nav-item:hover, .nav-item.active { background: #1E2228; color: #FFF; border-left-color: var(--orange); }
+            .nav-item:hover, .nav-item.active { background:
+linear-gradient(
+90deg,
+rgba(255,102,0,.12),
+rgba(255,255,255,.7)
+);
+
+color:#111827; border-left-color: var(--orange); }
     
             main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
             main > header { height: 70px; background: var(--white); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; padding: 0 40px; }
