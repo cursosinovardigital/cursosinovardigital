@@ -33,6 +33,224 @@ body{
     overflow-x:hidden;
 }
 
+/* NAVBAR */
+
+.top-navbar{
+
+    position:fixed;
+    top:20px;
+    left:50%;
+    transform:translateX(-50%);
+
+    width:92%;
+    max-width:1450px;
+
+    height:88px;
+
+    background:rgba(255,255,255,.06);
+
+    backdrop-filter:blur(18px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    border-radius:28px;
+
+    padding:0 28px;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    z-index:9999;
+
+    box-shadow:
+    0 10px 40px rgba(0,0,0,.25);
+
+}
+
+.logo-area{
+
+    display:flex;
+    align-items:center;
+    gap:14px;
+
+    text-decoration:none;
+
+}
+
+.logo-icon{
+
+    width:52px;
+    height:52px;
+
+    border-radius:18px;
+
+    background:#FF6600;
+
+    color:#FFF;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    font-size:22px;
+
+    box-shadow:
+    0 10px 30px rgba(255,102,0,.35);
+
+}
+
+.logo-text{
+
+    color:#FFF;
+
+    font-size:32px;
+    font-weight:900;
+
+}
+
+.logo-text span{
+    color:#FF6600;
+}
+
+.nav-center{
+
+    display:flex;
+    align-items:center;
+    gap:34px;
+
+}
+
+.nav-center a{
+
+    color:#EAEAEA;
+
+    text-decoration:none;
+
+    font-weight:600;
+
+    transition:.3s;
+
+    position:relative;
+
+}
+
+.nav-center a:hover{
+
+    color:#FF6600;
+
+}
+
+.nav-right{
+
+    display:flex;
+    align-items:center;
+    gap:14px;
+
+}
+
+.nav-login{
+
+    color:#FFF;
+
+    text-decoration:none;
+
+    font-weight:700;
+
+    padding:14px 20px;
+
+    border-radius:14px;
+
+    transition:.3s;
+
+}
+
+.nav-login:hover{
+
+    background:rgba(255,255,255,.06);
+
+}
+
+.nav-cta{
+
+    background:#FF6600;
+
+    color:#FFF;
+
+    text-decoration:none;
+
+    font-weight:800;
+
+    padding:16px 24px;
+
+    border-radius:16px;
+
+    transition:.3s;
+
+    box-shadow:
+    0 10px 30px rgba(255,102,0,.25);
+
+}
+
+.nav-cta:hover{
+
+    transform:translateY(-3px);
+
+}
+
+/* RESPONSIVO NAVBAR */
+
+@media(max-width:1100px){
+
+.nav-center{
+    display:none;
+}
+
+.top-navbar{
+
+    width:94%;
+
+    padding:0 18px;
+
+}
+
+.logo-text{
+
+    font-size:24px;
+
+}
+
+}
+
+@media(max-width:700px){
+
+.nav-login{
+    display:none;
+}
+
+.logo-text{
+
+    font-size:20px;
+
+}
+
+.top-navbar{
+
+    height:78px;
+
+    top:14px;
+
+}
+
+.logo-icon{
+
+    width:46px;
+    height:46px;
+
+}
+
+}
+
 /* HERO */
 
 .hero-home{
@@ -526,5 +744,62 @@ body{
 </section>
 
 </body>
+    <!-- HEADER PREMIUM -->
+
+<header class="top-navbar">
+
+    <div class="nav-left">
+
+        <a href="index.html" class="logo-area">
+
+            <div class="logo-icon">
+                <i class="fas fa-rocket"></i>
+            </div>
+
+            <div class="logo-text">
+                Inovar <span>Digital</span>
+            </div>
+
+        </a>
+
+    </div>
+
+    <nav class="nav-center">
+
+        <a href="#">
+            Produtos
+        </a>
+
+        <a href="#">
+            Serviços
+        </a>
+
+        <a href="#">
+            Marketplace
+        </a>
+
+        <a href="#">
+            Afiliados
+        </a>
+
+        <a href="#">
+            Ajuda
+        </a>
+
+    </nav>
+
+    <div class="nav-right">
+
+        <a href="login.html" class="nav-login">
+            Entrar
+        </a>
+
+        <a href="portal.html" class="nav-cta">
+            Começar grátis
+        </a>
+
+    </div>
+
+</header>
 
 </html>
