@@ -5212,7 +5212,7 @@ function openProdTab(tab){
     const {
         data,
         error
-    } = await supabase
+    } = await _supabase
         .from('produtos')
         .select('*')
         .eq('status', 'Ativo');
