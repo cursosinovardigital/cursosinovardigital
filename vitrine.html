@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inovar Digital | Vitrine</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Inter',sans-serif;
+}
+
+body{
+background:#F5F7FB;
+color:#0F172A;
+}
+
+header{
+width:100%;
+height:82px;
+background:#fff;
+border-bottom:1px solid #E2E8F0;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 50px;
+position:sticky;
+top:0;
+z-index:999;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:12px;
+font-size:34px;
+font-weight:900;
+}
+
+.logo span{
+color:#FF6600;
+}
+
+.header-buttons{
+display:flex;
+gap:14px;
+}
+
+.btn-header{
+height:44px;
+padding:0 20px;
+border:none;
+border-radius:14px;
+font-weight:700;
+cursor:pointer;
+transition:.2s;
+}
+
+.btn-login{
+background:#EEF2FF;
+color:#5D5FEF;
+}
+
+.btn-criar{
+background:linear-gradient(135deg,#5D5FEF,#7C4DFF);
+color:#fff;
+}
+
+.hero{
+padding:90px 50px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:40px;
+}
+
+.hero-left{
+max-width:650px;
+}
+
+.hero-badge{
+display:inline-flex;
+align-items:center;
+gap:10px;
+padding:10px 16px;
+background:#EEF2FF;
+color:#5D5FEF;
+border-radius:999px;
+font-size:14px;
+font-weight:700;
+margin-bottom:24px;
+}
+
+.hero h1{
+font-size:72px;
+line-height:1;
+letter-spacing:-4px;
+margin-bottom:22px;
+}
+
+.hero p{
+font-size:18px;
+line-height:1.8;
+color:#64748B;
+margin-bottom:32px;
+}
+
+.hero-buttons{
+display:flex;
+gap:18px;
+flex-wrap:wrap;
+}
+
+.btn-primary{
+height:56px;
+padding:0 28px;
+border:none;
+border-radius:18px;
+font-size:16px;
+font-weight:800;
+background:linear-gradient(135deg,#5D5FEF,#7C4DFF);
+color:#fff;
+cursor:pointer;
+box-shadow:0 14px 40px rgba(93,95,239,.25);
+}
+
+.btn-secondary{
+height:56px;
+padding:0 28px;
+border:none;
+border-radius:18px;
+font-size:16px;
+font-weight:800;
+background:#fff;
+color:#0F172A;
+cursor:pointer;
+border:1px solid #E2E8F0;
+}
+
+.hero-right{
+flex:1;
+display:flex;
+justify-content:center;
+}
+
+.hero-card{
+width:100%;
+max-width:420px;
+background:linear-gradient(135deg,#5D5FEF,#7C4DFF);
+border-radius:36px;
+padding:38px;
+color:#fff;
+box-shadow:0 30px 80px rgba(93,95,239,.3);
+}
+
+.hero-card h3{
+font-size:34px;
+line-height:1.1;
+margin-bottom:16px;
+}
+
+.hero-card p{
+line-height:1.8;
+opacity:.9;
+}
+
+.section{
+padding:0 50px 70px;
+}
+
+.section-header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin-bottom:34px;
+flex-wrap:wrap;
+gap:20px;
+}
+
+.section-title{
+font-size:44px;
+font-weight:900;
+letter-spacing:-2px;
+}
+
+.section-sub{
+font-size:15px;
+color:#64748B;
+margin-top:8px;
+}
+
+.market-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:24px;
+}
+
+.market-card{
+background:#fff;
+border-radius:28px;
+overflow:hidden;
+box-shadow:0 10px 40px rgba(15,23,42,.06);
+transition:.25s;
+cursor:pointer;
+border:1px solid #EEF2F7;
+}
+
+.market-card:hover{
+transform:translateY(-6px);
+box-shadow:0 20px 60px rgba(15,23,42,.12);
+}
+
+.market-thumb{
+height:220px;
+background:#111827;
+}
+
+.market-thumb img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.market-info{
+padding:24px;
+}
+
+.market-category{
+font-size:12px;
+font-weight:800;
+color:#5D5FEF;
+margin-bottom:12px;
+text-transform:uppercase;
+}
+
+.market-title{
+font-size:24px;
+font-weight:800;
+line-height:1.2;
+margin-bottom:14px;
+}
+
+.market-desc{
+font-size:14px;
+line-height:1.7;
+color:#64748B;
+margin-bottom:20px;
+}
+
+.market-footer{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+}
+
+.market-price{
+font-size:30px;
+font-weight:900;
+color:#FF6600;
+}
+
+.market-btn{
+height:48px;
+padding:0 18px;
+border:none;
+border-radius:16px;
+background:#0F172A;
+color:#fff;
+font-weight:700;
+cursor:pointer;
+}
+
+footer{
+margin-top:70px;
+padding:50px;
+background:#0F172A;
+color:#fff;
+}
+
+.footer-content{
+display:flex;
+align-items:center;
+justify-content:space-between;
+flex-wrap:wrap;
+gap:20px;
+}
+
+.footer-logo{
+font-size:30px;
+font-weight:900;
+}
+
+.footer-logo span{
+color:#FF6600;
+}
+
+.footer-text{
+color:#CBD5E1;
+font-size:14px;
+}
+
+@media(max-width:900px){
+
+header{
+padding:0 20px;
+}
+
+.hero{
+padding:60px 20px;
+flex-direction:column;
+align-items:flex-start;
+}
+
+.hero h1{
+font-size:52px;
+}
+
+.section{
+padding:0 20px 60px;
+}
+
+.section-title{
+font-size:36px;
+}
+
+footer{
+padding:40px 20px;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<header>
+
+<div class="logo">
+🚀 Inovar <span>Digital</span>
+</div>
+
+<div class="header-buttons">
+<button class="btn-header btn-login">
+Entrar
+</button>
+
+<button class="btn-header btn-criar">
+Criar conta
+</button>
+</div>
+
+</header>
+
+<section class="hero">
+
+<div class="hero-left">
+
+<div class="hero-badge">
+<i class="fas fa-fire"></i>
+ Plataforma Premium de Cursos
+</div>
+
+<h1>
+Aprenda com especialistas digitais.
+</h1>
+
+<p>
+Descubra cursos, mentorias e treinamentos digitais criados por especialistas reais. Evolua suas habilidades e transforme conhecimento em resultados.
+</p>
+
+<div class="hero-buttons">
+<button class="btn-primary">
+Explorar produtos
+</button>
+
+<button class="btn-secondary">
+Tornar-se produtor
+</button>
+</div>
+
+</div>
+
+<div class="hero-right">
+
+<div class="hero-card">
+<h3>
++10 mil alunos impactados
+</h3>
+
+<p>
+Uma plataforma moderna para produtores digitais venderem seus produtos com experiência premium.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<div class="section-header">
+
+<div>
+<div class="section-title">
+Mais vendidos
+</div>
+
+<div class="section-sub">
+Produtos em destaque na plataforma
+</div>
+</div>
+
+</div>
+
+<div
+id="market-grid"
+class="market-grid"
+>
+</div>
+
+</section>
+
+<footer>
+
+<div class="footer-content">
+
+<div>
+<div class="footer-logo">
+Inovar <span>Digital</span>
+</div>
+
+<div class="footer-text">
+A nova geração da venda de produtos digitais.
+</div>
+</div>
+
+<div class="footer-text">
+© 2026 Inovar Digital — Todos os direitos reservados.
+</div>
+
+</div>
+
+</footer>
+
+<script>
+
+const SUPABASE_URL = 'COLE_SUA_URL';
+const SUPABASE_KEY = 'COLE_SUA_KEY';
+
+const _supabase = supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+async function carregarProdutos(){
+
+const grid = document.getElementById('market-grid');
+
+grid.innerHTML = `
+<div style="padding:20px;font-weight:700;">
+Carregando produtos...
+</div>
+`;
+
+const { data, error } = await _supabase
+.from('produtos')
+.select('*')
+.eq('status', 'Ativo');
+
+if(error){
+
+console.log(error);
+
+grid.innerHTML = `
+<div style="padding:20px;color:red;">
+Erro ao carregar produtos.
+</div>
+`;
+
+return;
+
+}
+
+if(!data || data.length === 0){
+
+grid.innerHTML = `
+<div style="padding:20px;">
+Nenhum produto encontrado.
+</div>
+`;
+
+return;
+
+}
+
+grid.innerHTML = '';
+
+data.forEach(prod => {
+
+grid.innerHTML += `
+
+<div
+class="market-card"
+onclick="abrirProduto(${prod.id})"
+>
+
+<div class="market-thumb">
+<img src="${prod.capa_url || 'https://placehold.co/600x400'}">
+</div>
+
+<div class="market-info">
+
+<div class="market-category">
+${prod.categoria || 'MARKETING DIGITAL'}
+</div>
+
+<div class="market-title">
+${prod.nome || 'Produto'}
+</div>
+
+<div class="market-desc">
+${(prod.descricao_vitrine || 'Descrição do produto').slice(0,120)}...
+</div>
+
+<div class="market-footer">
+
+<div class="market-price">
+R$ ${prod.preco || 0}
+</div>
+
+<button class="market-btn">
+Comprar
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+}
+
+function abrirProduto(id){
+
+window.location.href = `produto.html?id=${id}`;
+
+}
+
+carregarProdutos();
+
+</script>
+
+</body>
+</html>
