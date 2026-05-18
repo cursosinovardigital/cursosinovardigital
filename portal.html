@@ -3739,9 +3739,16 @@ margin-bottom:8px;
 
         }
      
-    document
-        .getElementById('edit-prod-capa-file')
-        .addEventListener('change', function(e) {
+const capaInput =
+    document.getElementById(
+        'edit-prod-capa-file'
+    );
+
+if(capaInput){
+
+    capaInput.addEventListener(
+        'change',
+        function(e) {
     
         const file = e.target.files[0];
     
@@ -3761,6 +3768,7 @@ margin-bottom:8px;
     
         reader.readAsDataURL(file);
     });
+ }
     
     const categoriasPorTipo = {
     
