@@ -7458,6 +7458,67 @@ async function carregarFinanceiro(){
 
         }
 
+              // HISTÓRICO DE SAQUES
+
+        const saquesBody =
+            document.getElementById(
+                'financeiro-saques-body'
+            );
+
+        if(saquesBody){
+
+            if(!saques || saques.length === 0){
+
+                saquesBody.innerHTML = `
+                    <tr>
+                        <td colspan="4"
+                        style="
+                            padding:24px;
+                            text-align:center;
+                            color:#94A3B8;
+                        ">
+                            Nenhum saque encontrado.
+                        </td>
+                    </tr>
+                `;
+
+            }else{
+
+                saquesBody.innerHTML =
+                    saques
+                    .slice(0, 10)
+                    .map(s => `
+
+                        <tr>
+
+                            <td style="padding:14px;">
+                                R$ ${Number(
+                                    s.valor || 0
+                                ).toFixed(2).replace('.', ',')}
+                            </td>
+
+                            <td style="padding:14px;">
+                                ${s.chave_pix || '-'}
+                            </td>
+
+                            <td style="padding:14px;">
+                                ${s.status || 'Pendente'}
+                            </td>
+
+                            <td style="padding:14px;">
+                                ${new Date(
+                                    s.created_at
+                                ).toLocaleDateString('pt-BR')}
+                            </td>
+
+                        </tr>
+
+                    `).join('');
+
+            }
+
+        }
+
     }catch(e){
 
         console.log(
