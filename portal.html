@@ -7453,35 +7453,88 @@ async function carregarFinanceiro(){
         }
     }
 
-    async function solicitarSaque() {
-        const saldoDisponivelStr = document.getElementById('fin-disponivel').innerText;
-        const saldoAtual = parseFloat(saldoDisponivelStr.replace('R$ ', '').split('.').join('').replace(',', '.'));
+async function solicitarSaque(){
 
-        if (saldoAtual <= 0) {
-            return alert("Você não possui saldo disponível para saque!");
+    try{
+
+        const valor =
+            prompt(
+                'Digite o valor do saque:'
+            );
+
+        if(!valor) return;
+
+        const {
+            data: { session }
+        } = await _supabase.auth.getSession();
+
+        const user =
+            session?.user;
+
+        if(!user){
+
+            alert('Usuário não encontrado.');
+
+            return;
+
         }
 
-        const valorSaque = prompt(`Saldo disponível: R$ ${saldoAtual.toFixed(2)}\nDigite o valor que deseja sacar:`, saldoAtual.toFixed(2));
-        if (!valorSaque || parseFloat(valorSaque) <= 0) return;
+        const { data: banco } =
+            await _supabase
+                .from('dados_bancarios')
+                .select('*')
+                .eq('user_id', user.id)
+                .single();
 
-        const valorNumerico = parseFloat(valorSaque);
-        if (valorNumerico > saldoAtual) {
-            return alert("Valor solicitado é maior que o saldo disponível!");
+        const chavePix =
+            banco?.chave_pix || '';
+
+        const { error } =
+            await _supabase
+                .from('saques')
+                .insert([{
+
+                    user_id:
+                        user.id,
+
+                    valor:
+                        Number(valor),
+
+                    chave_pix:
+                        chavePix,
+
+                    status:
+                        'Pendente'
+
+                }]);
+
+        if(error){
+
+            console.log(error);
+
+            alert(
+                'Erro ao solicitar saque.'
+            );
+
+            return;
+
         }
 
-        const { error } = await _supabase.from('saques').insert([{
-            valor: valorNumerico,
-            status: 'Pendente',
-            chave_pix: 'inovardigital91@gmail.com'
-        }]);
+        alert(
+            'Solicitação enviada com sucesso!'
+        );
 
-        if (!error) {
-            alert("Solicitação de saque enviada com sucesso! O valor será processado em até 24h.");
-            carregarDadosDashboard();
-        } else {
-            alert("Erro ao processar saque. Verifique a tabela 'saques' no seu banco.");
-        }
+    }catch(e){
+
+        console.log(e);
+
+        alert(
+            'Erro ao solicitar saque.'
+        );
+
     }
+
+}
 
     async function editProduct(id) {
         const { data: p, error } = await _supabase.from('produtos').select('*').eq('id', id).single();
@@ -8329,6 +8382,7 @@ window.onload = async function () {
     await carregarProdutos();
 
     await carregarDadosDashboard();
+ await atualizarRelatoriosRapidos();
 
     await carregarMarketplaceReal();
  await carregarVitrinePublica();
