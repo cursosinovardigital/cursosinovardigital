@@ -2361,129 +2361,456 @@ Descubra produtos premium para promover e escalar suas comissões
 
 </section>
     
-                <section id="aba-afiliados" class="aba-section">
-                    <h2>Meus Afiliados</h2>
-                    <div class="sub-nav">
-                        <div class="sub-nav-item active">Meus afiliados</div>
-                        <div class="sub-nav-item">Solicitações</div>
-                    </div>
-                    <div style="display: flex; gap: 15px; margin-bottom: 20px;">
-                        <div style="flex: 1; position: relative;">
-                            <i class="fas fa-search" style="position: absolute; left: 15px; top: 15px; color: #A0AEC0;"></i>
-                            <input type="text" class="search-input" placeholder="Filtrar por nome ou e-mail...">
-                        </div>
-                        <button class="btn-primary" onclick="alert('Link de convite: inovar.digital/cadastro-afiliado')">Convidar Afiliado</button>
-                    </div>
-                    <div class="table-container">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>NOME / USERNAME</th>
-                                    <th>VENDAS</th>
-                                    <th>TOTAL GERADO</th>
-                                    <th>COMISSÃO DEVIDA</th>
-                                    <th style="text-align:right">AÇÕES</th>
-                                </tr>
-                            </thead>
-                            <tbody id="lista-afiliados-body">
-                                <tr><td colspan="5" style="text-align:center; padding:40px; color:#A0AEC0;">Carregando inteligência de afiliados...</td></tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </section>
-    
-                <section id="aba-assin" class="aba-section">
-                    <h2>Assinaturas</h2>
-                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px; margin-bottom:30px;">
-                        <div class="card-stat">
-                            <div style="color:#718096; font-size:12px; font-weight:700;">ASSINATURAS ATIVAS</div>
-                            <div style="font-size:32px; font-weight:800; margin-top:10px;">0</div>
-                        </div>
-                        <div class="card-stat">
-                            <div style="color:#718096; font-size:12px; font-weight:700;">FATURAMENTO RECORRENTE MENSAL</div>
-                            <div style="font-size:32px; font-weight:800; margin-top:10px;">R$ 0,00</div>
-                        </div>
-                    </div>
-                    <div class="sub-nav"><div class="sub-nav-item active">Ativas</div><div class="sub-nav-item">Canceladas</div><div class="sub-nav-item">Todas</div></div>
-                    <div class="table-container"><table style="text-align:center;"><tbody><tr><td style="padding:40px; color:#A0AEC0;">Exibindo 1 de 0 páginas</td></tr></tbody></table></div>
-                </section>
-    
-                <section id="aba-finan" class="aba-section">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:30px;"><h2 style="margin:0">Financeiro</h2><select class="select-currency"><option>BRL</option></select></div>
-                    <div style="background: var(--side-black); color: white; padding: 25px; border-radius: 12px; margin-bottom: 25px; display: flex; justify-content: space-between; align-items: center;">
-                        <div>
-                            <h3 style="margin:0">Inteligência Financeira Maestro</h3>
-                            <p style="font-size:12px; opacity: 0.7; margin-top: 5px;">Acesse relatórios de conversão, gráficos de lucro líquido e fluxo de caixa.</p>
-                        </div>
-                        <button class="btn-primary" onclick="window.location.href='financeiro.html'" style="background: var(--orange)">Abrir Dashboard Pro</button>
-                    </div>
-                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:25px; margin-bottom:30px;">
-                        <div class="fin-card disponivel"><span class="fin-label">Saldo disponível</span><span class="fin-value" id="fin-disponivel">R$ 0,00</span></div>
-                        <div class="fin-card pendente"><span class="fin-label">Saldo pendente <i class="far fa-question-circle" style="font-size:14px; color:#CBD5E0"></i></span><span class="fin-value">R$ 0,00</span></div>
-                    </div>
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:25px;">
-                        <a href="#" style="color:var(--purple-kiwi); font-weight:600; text-decoration:none; font-size:14px;">Alterar minha conta para CNPJ</a>
-                        <button class="btn-primary" onclick="solicitarSaque()">Efetuar saque</button>
-                    </div>
-                    <div class="sub-nav" id="financeiroNav">
-                        <div class="sub-nav-item active" onclick="switchFinTab('saques', this)">Saques</div>
-                        <div class="sub-nav-item" onclick="switchFinTab('banco', this)">Dados bancários</div>
-                    </div>
-    
-                    <div id="fin-saques" class="fin-tab-content">
-                        <div class="table-container">
-                            <table>
-                                <thead><tr><th>DATA</th><th>VALOR</th><th>STATUS</th></tr></thead>
-                                <tbody id="lista-saques-body">
-                                    <tr><td colspan="3" style="text-align:center; padding:50px; color:#A0AEC0;">Exibindo 0 de 0 páginas</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-    
-                    <div id="fin-banco" class="fin-tab-content" style="display:none;">
-                        <div style="background:#FFF; border:1px solid var(--border); border-radius:12px; padding:30px;">
-                            <h4 style="margin-top:0">Configurações de Recebimento</h4>
-                            <div style="margin-bottom:20px;">
-                                <label style="display:block; font-size:12px; font-weight:700; color:#718096; margin-bottom:10px;">TIPO DE RECEBIMENTO</label>
-                                <select id="tipo_recebimento" class="search-input" style="padding:10px; width: 100%;" onchange="toggleCamposBanco()">
-                                    <option value="pix">Chave Pix</option>
-                                    <option value="conta">Conta Bancária (TED/DOC)</option>
-                                </select>
-                            </div>
-                            <div id="campos-pix">
-                                <label style="display:block; font-size:12px; font-weight:700; color:#718096; margin-bottom:5px;">CHAVE PIX</label>
-                                <input type="text" id="chave_pix_input" class="search-input" style="padding:10px; margin-bottom:15px;" placeholder="CPF, E-mail ou Celular">
-                            </div>
-                            <div id="campos-conta" style="display:none;">
-                                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px; margin-bottom:15px;">
-                                    <div>
-                                        <label style="display:block; font-size:12px; font-weight:700; color:#718096;">BANCO</label>
-                                        <input type="text" id="banco_nome" class="search-input" style="padding:10px;" placeholder="Ex: Itaú">
-                                    </div>
-                                    <div>
-                                        <label style="display:block; font-size:12px; font-weight:700; color:#718096;">TIPO DE CONTA</label>
-                                        <select id="tipo_conta" class="search-input" style="padding:10px;">
-                                            <option value="corrente">Conta Corrente</option>
-                                            <option value="poupanca">Conta Poupança</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px; margin-bottom:15px;">
-                                    <div>
-                                        <label style="display:block; font-size:12px; font-weight:700; color:#718096;">AGÊNCIA</label>
-                                        <input type="text" id="agencia_num" class="search-input" style="padding:10px;">
-                                    </div>
-                                    <div>
-                                        <label style="display:block; font-size:12px; font-weight:700; color:#718096;">CONTA (COM DÍGITO)</label>
-                                        <input type="text" id="conta_num" class="search-input" style="padding:10px;">
-                                    </div>
-                                </div>
-                            </div>
-                            <button class="btn-primary" style="width: 100%; margin-top: 10px;" onclick="salvarDadosBancarios()">Salvar Dados Bancários</button>
-                        </div>
-                    </div>
-                </section>
+               <section id="aba-afiliados" class="aba-section">
+
+<div
+style="
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:20px;
+margin-bottom:30px;
+flex-wrap:wrap;
+"
+>
+
+<div>
+
+<h1
+style="
+font-size:40px;
+font-weight:900;
+letter-spacing:-2px;
+margin:0;
+color:#0F172A;
+"
+>
+Programa de Afiliados
+</h1>
+
+<div
+style="
+margin-top:8px;
+font-size:15px;
+color:#64748B;
+font-weight:500;
+"
+>
+Gerencie afiliados, comissões e pagamentos da sua operação.
+</div>
+
+</div>
+
+<div
+style="
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+"
+>
+
+<button
+class="btn-primary btn-light"
+onclick="navigator.clipboard.writeText('https://inovardigital.com/afiliado')"
+>
+<i class="fas fa-link"></i>
+Copiar link
+</button>
+
+<button
+class="btn-primary"
+onclick="alert('Link de convite: inovar.digital/cadastro-afiliado')"
+>
+<i class="fas fa-user-plus"></i>
+Convidar afiliado
+</button>
+
+</div>
+
+</div>
+
+<!-- HERO -->
+
+<div
+style="
+background:
+linear-gradient(
+135deg,
+#5B5FF7,
+#7C4DFF
+);
+
+border-radius:28px;
+
+padding:34px;
+
+position:relative;
+
+overflow:hidden;
+
+margin-bottom:26px;
+
+color:white;
+"
+>
+
+<div
+style="
+position:absolute;
+right:-80px;
+top:-80px;
+
+width:260px;
+height:260px;
+
+background:
+radial-gradient(
+rgba(255,255,255,.18),
+transparent 70%
+);
+"
+></div>
+
+<div
+style="
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:20px;
+flex-wrap:wrap;
+position:relative;
+z-index:2;
+"
+>
+
+<div>
+
+<div
+style="
+font-size:13px;
+font-weight:700;
+opacity:.8;
+margin-bottom:10px;
+"
+>
+AFILIADOS MAESTRO
+</div>
+
+<div
+style="
+font-size:34px;
+font-weight:900;
+line-height:1.1;
+margin-bottom:14px;
+max-width:620px;
+"
+>
+Transforme clientes e parceiros em vendedores do seu produto.
+</div>
+
+<div
+style="
+font-size:15px;
+opacity:.9;
+max-width:620px;
+line-height:1.7;
+"
+>
+Controle pagamentos, acompanhe métricas e escale sua operação de afiliados com inteligência.
+</div>
+
+</div>
+
+<div
+style="
+display:flex;
+gap:14px;
+flex-wrap:wrap;
+"
+>
+
+<div
+style="
+background:rgba(255,255,255,.14);
+backdrop-filter:blur(10px);
+padding:18px 22px;
+border-radius:20px;
+min-width:160px;
+"
+>
+
+<div
+style="
+font-size:12px;
+opacity:.8;
+margin-bottom:6px;
+"
+>
+COMISSÃO PADRÃO
+</div>
+
+<div
+style="
+font-size:28px;
+font-weight:900;
+"
+>
+50%
+</div>
+
+</div>
+
+<div
+style="
+background:rgba(255,255,255,.14);
+backdrop-filter:blur(10px);
+padding:18px 22px;
+border-radius:20px;
+min-width:160px;
+"
+>
+
+<div
+style="
+font-size:12px;
+opacity:.8;
+margin-bottom:6px;
+"
+>
+AFILIADOS ATIVOS
+</div>
+
+<div
+style="
+font-size:28px;
+font-weight:900;
+"
+id="afiliados-ativos-total"
+>
+0
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- KPIS -->
+
+<div
+style="
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:18px;
+margin-bottom:28px;
+"
+>
+
+<div class="glass-card"
+style="padding:22px;">
+
+<div
+style="
+font-size:12px;
+font-weight:700;
+color:#718096;
+margin-bottom:10px;
+"
+>
+AFILIADOS
+</div>
+
+<div
+style="
+font-size:28px;
+font-weight:900;
+"
+id="kpi-afiliados-total"
+>
+0
+</div>
+
+</div>
+
+<div class="glass-card"
+style="padding:22px;">
+
+<div
+style="
+font-size:12px;
+font-weight:700;
+color:#718096;
+margin-bottom:10px;
+"
+>
+VENDAS AFILIADAS
+</div>
+
+<div
+style="
+font-size:28px;
+font-weight:900;
+"
+id="kpi-afiliados-vendas"
+>
+0
+</div>
+
+</div>
+
+<div class="glass-card"
+style="padding:22px;">
+
+<div
+style="
+font-size:12px;
+font-weight:700;
+color:#718096;
+margin-bottom:10px;
+"
+>
+COMISSÃO PENDENTE
+</div>
+
+<div
+style="
+font-size:28px;
+font-weight:900;
+color:var(--orange);
+"
+id="kpi-afiliados-comissao"
+>
+R$ 0,00
+</div>
+
+</div>
+
+<div class="glass-card"
+style="padding:22px;">
+
+<div
+style="
+font-size:12px;
+font-weight:700;
+color:#718096;
+margin-bottom:10px;
+"
+>
+PAYOUT MÉDIO
+</div>
+
+<div
+style="
+font-size:28px;
+font-weight:900;
+"
+id="kpi-afiliados-ticket"
+>
+R$ 0,00
+</div>
+
+</div>
+
+</div>
+
+<!-- BUSCA -->
+
+<div
+style="
+display:flex;
+gap:15px;
+margin-bottom:20px;
+flex-wrap:wrap;
+"
+>
+
+<div
+style="
+flex:1;
+position:relative;
+min-width:260px;
+"
+>
+
+<i
+class="fas fa-search"
+style="
+position:absolute;
+left:15px;
+top:15px;
+color:#A0AEC0;
+"
+></i>
+
+<input
+type="text"
+class="search-input"
+placeholder="Buscar afiliado..."
+style="
+padding-left:45px;
+height:54px;
+border-radius:16px;
+"
+/>
+
+</div>
+
+</div>
+
+<!-- TABELA -->
+
+<div
+class="table-container"
+style="
+border-radius:24px;
+overflow:hidden;
+"
+>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>AFILIADO</th>
+<th>VENDAS</th>
+<th>TOTAL GERADO</th>
+<th>COMISSÃO</th>
+<th>STATUS</th>
+<th style="text-align:right;">AÇÕES</th>
+
+</tr>
+
+</thead>
+
+<tbody id="lista-afiliados-body">
+
+<tr>
+
+<td
+colspan="6"
+style="
+text-align:center;
+padding:60px;
+color:#A0AEC0;
+"
+>
+Carregando afiliados...
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</section>
     
                 <section id="aba-relat" class="aba-section">
                     <div id="relat-main-list">
