@@ -4002,12 +4002,22 @@ console.log('AVATAR FINAL:', avatar);
 
 setProfilePhoto(avatar);
 
-            let queryVendas =
+let queryVendas =
     _supabase
         .from('vendas')
         .select('*')
-        .gte('created_at', dataISO)
         .order('created_at', { ascending:false });
+
+// FILTRO DATA
+if(filtroData && filtroData !== ''){
+
+    queryVendas =
+        queryVendas.gte(
+            'created_at',
+            dataISO
+        );
+
+}
 if(filtroProduto){
 
 
