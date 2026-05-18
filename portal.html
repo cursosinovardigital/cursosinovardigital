@@ -5109,47 +5109,15 @@ function toggleProdMenu(el){
 
 }
 
-      function openProdTab(tipo){
+function openProdTab(tab){
+
+    nav('prod');
 
     document
-        .querySelectorAll('.aba-section')
-        .forEach(sec => {
-
-            sec.classList.remove('active');
-
+        .querySelectorAll('.prod-subtab')
+        .forEach(el => {
+            el.style.display = 'none';
         });
-
-    // MEUS PRODUTOS
-    if(tipo === 'meusprodutos'){
-
-        document
-            .getElementById('aba-prod')
-            .classList.add('active');
-
-        document
-            .getElementById('header-path')
-            .innerHTML =
-            '<strong>Maestro Console</strong> / Produtos';
-
-    }
-
-    // VITRINE
-    if(tipo === 'vitrinepublica'){
-
-        document
-            .getElementById('aba-vitrine')
-            .classList.add('active');
-
-        document
-            .getElementById('header-path')
-            .innerHTML =
-            '<strong>Maestro Console</strong> / Vitrine Pública';
-
-        carregarVitrineProdutos();
-
-    }
-
-}
 
     const target =
         document.getElementById('prod-' + tab);
