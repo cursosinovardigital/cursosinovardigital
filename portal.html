@@ -386,18 +386,7 @@ rgba(255,102,0,.10);
 color:#111827;
 
  }
- 
-            .nav-item i {
-    
-        margin-right:15px;
-    
-        width:22px;
-     
-        text-align:center;
-    
-        font-size:18px;
-    
-    }
+
 
 .nav-arrow{
 
@@ -480,6 +469,34 @@ rgba(255,255,255,.78)
 color:#FF6600;
 
 } 
+.nav-item i{
+
+font-size:20px;
+
+min-width:22px;
+
+display:flex;
+
+align-items:center;
+
+justify-content:center;
+
+color:#475569;
+
+transition:.22s ease;
+
+}
+
+.nav-item:hover i,
+
+.nav-item.active i{
+
+color:#FF6600;
+
+transform:scale(1.08);
+
+}
+         
  
             main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
             main > header { height: 70px; background: var(--white); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; padding: 0 40px; }
