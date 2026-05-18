@@ -8526,12 +8526,11 @@ window.onload = async function () {
     inicializarGrafico();
 
     await carregarProdutos();
-
     await carregarDadosDashboard();
- await atualizarRelatoriosRapidos();
-
+    await atualizarRelatoriosRapidos();
+    await carregarFinanceiro();
     await carregarMarketplaceReal();
- await carregarVitrinePublica();
+    await carregarVitrinePublica();
 
 }
 
