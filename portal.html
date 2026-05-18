@@ -2896,7 +2896,7 @@ Descubra produtos premium para promover e escalar suas comissões
 
     document
         .getElementById('modal-vitrine')
-        .classList.add('active');
+        .style.display = 'flex';
 
     document
         .getElementById('modal-vitrine-img')
@@ -2935,8 +2935,13 @@ Descubra produtos premium para promover e escalar suas comissões
         };
 
 }
+         function fecharModalVitrine(){
 
-     </script>
+    document.getElementById(
+        'modal-vitrine'
+    ).style.display = 'none';
+
+}
 
          <div
 id="marketplaceModal"
