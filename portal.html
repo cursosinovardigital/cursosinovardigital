@@ -4149,12 +4149,6 @@ let totalGeral = 0;
 
 }
 
-            // Cards financeiro
-            const cardFinDisponivel = document.getElementById('fin-disponivel');
-            const cardFinPendente = document.querySelector('.fin-card.pendente .fin-value');
-            if (cardFinDisponivel) cardFinDisponivel.innerText = `R$ ${lucroRealDono.toFixed(2).replace('.', ',')}`;
-            if (cardFinPendente) cardFinPendente.innerText = `R$ ${totalPendente.toFixed(2).replace('.', ',')}`;
-
             // Tabela de vendas
             const tbodyVendas = document.getElementById('sales-list-body');
             if (tbodyVendas) {
@@ -4222,6 +4216,95 @@ if(vendasParaGrafico.length === 0){
             console.error("Erro no dashboard:", e);
         }
     }
+      async function carregarFinanceiro(){
+
+    try{
+
+        // TODAS vendas pagas
+        const { data: vendas } = await _supabase
+            .from('vendas')
+            .select('*')
+            .in('status', ['Paga', 'paga', 'approved']);
+
+        // TODOS saques
+        const { data: saques } = await _supabase
+            .from('saques')
+            .select('*');
+
+        let totalLiquido = 0;
+        let totalPendente = 0;
+        let totalSacado = 0;
+
+        (vendas || []).forEach(v => {
+
+            totalLiquido +=
+                Number(v.valor_liquido || 0);
+
+        });
+
+        (saques || []).forEach(s => {
+
+            const valor =
+                Number(s.valor || 0);
+
+            if(
+                String(s.status).toLowerCase()
+                === 'pendente'
+            ){
+
+                totalPendente += valor;
+
+            }else{
+
+                totalSacado += valor;
+
+            }
+
+        });
+
+        const saldoDisponivel =
+            totalLiquido - totalSacado - totalPendente;
+
+        // DISPONÍVEL
+        const finDisponivel =
+            document.getElementById(
+                'fin-disponivel'
+            );
+
+        if(finDisponivel){
+
+            finDisponivel.innerText =
+                `R$ ${saldoDisponivel
+                    .toFixed(2)
+                    .replace('.', ',')}`;
+
+        }
+
+        // PENDENTE
+        const finPendente =
+            document.querySelector(
+                '.fin-card.pendente .fin-value'
+            );
+
+        if(finPendente){
+
+            finPendente.innerText =
+                `R$ ${totalPendente
+                    .toFixed(2)
+                    .replace('.', ',')}`;
+
+        }
+
+    }catch(e){
+
+        console.log(
+            'Erro financeiro:',
+            e
+        );
+
+    }
+
+}
 
     async function simularVenda(prodId, preco) {
         const comissao = (preco * TAXA_PERCENTUAL) + TAXA_FIXA;
