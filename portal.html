@@ -8121,7 +8121,162 @@ async function fazerLogout() {
     function closeColabModal() { document.getElementById('modalColab').classList.remove('active'); }
     function openRelat(titulo) { document.getElementById('relat-main-list').style.display = 'none'; document.getElementById('relat-detail').classList.add('active'); document.getElementById('relat-title-display').innerText = titulo; }
     function closeRelat() { document.getElementById('relat-main-list').style.display = 'block'; document.getElementById('relat-detail').classList.remove('active'); }
+async function atualizarRelatoriosRapidos(){
 
+    try{
+
+        const { data: vendas } =
+            await _supabase
+                .from('vendas')
+                .select('*');
+
+        const { data: produtos } =
+            await _supabase
+                .from('produtos')
+                .select('*');
+
+        let receitaTotal = 0;
+
+        let vendasPendentes = 0;
+
+        (vendas || []).forEach(v => {
+
+            receitaTotal +=
+                Number(v.valor_total || 0);
+
+            const status =
+                String(v.status || '')
+                .toLowerCase();
+
+            if(status === 'pendente'){
+
+                vendasPendentes++;
+
+            }
+
+        });
+
+        // HERO
+
+        const receitaEl =
+            document.getElementById(
+                'relat-receita-total'
+            );
+
+        if(receitaEl){
+
+            receitaEl.innerText =
+                `R$ ${receitaTotal
+                    .toFixed(2)
+                    .replace('.', ',')}`;
+
+        }
+
+        const pendentesEl =
+            document.getElementById(
+                'relat-vendas-pendentes'
+            );
+
+        if(pendentesEl){
+
+            pendentesEl.innerText =
+                `${vendasPendentes}`;
+
+        }
+
+        // TOP PRODUTOS
+
+        const topBody =
+            document.getElementById(
+                'relatorios-top-produtos'
+            );
+
+        if(topBody){
+
+            const resumo = {};
+
+            (vendas || []).forEach(v => {
+
+                const prod =
+                    (produtos || [])
+                    .find(p =>
+                        String(p.id) ===
+                        String(v.produto_id)
+                    );
+
+                const nome =
+                    prod?.nome || 'Produto';
+
+                if(!resumo[nome]){
+
+                    resumo[nome] = {
+                        vendas:0,
+                        receita:0
+                    };
+
+                }
+
+                resumo[nome].vendas++;
+
+                resumo[nome].receita +=
+                    Number(v.valor_total || 0);
+
+            });
+
+            topBody.innerHTML =
+                Object.entries(resumo)
+
+                .sort((a,b) =>
+                    b[1].receita - a[1].receita
+                )
+
+                .slice(0,5)
+
+                .map(([nome,dados]) => `
+
+                    <tr>
+
+                        <td style="padding:18px;">
+                            ${nome}
+                        </td>
+
+                        <td style="padding:18px;">
+                            ${dados.vendas}
+                        </td>
+
+                        <td style="padding:18px;">
+                            --
+                        </td>
+
+                        <td
+                        style="
+                            padding:18px;
+                            text-align:right;
+                            font-weight:800;
+                            color:#22C55E;
+                        "
+                        >
+                            R$ ${dados.receita
+                                .toFixed(2)
+                                .replace('.', ',')}
+                        </td>
+
+                    </tr>
+
+                `).join('');
+
+        }
+
+    }catch(e){
+
+        console.log(
+            'Erro relatórios:',
+            e
+        );
+
+    }
+
+}
     
 window.onload = async function () {
 
