@@ -4760,6 +4760,11 @@ function nav(id, el){
     document.getElementById('header-path').innerHTML =
         `<strong>Maestro Console</strong> / ${el.innerText.trim()}`;
 
+    if(id === 'vitrine'){
+
+    carregarVitrineProdutos();
+
+}
     if(id === 'afiliados') carregarAfiliados();
     if(id === 'membros') carregarAreasMembros();
     if(id === 'relat') atualizarRelatoriosRapidos();
