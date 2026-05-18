@@ -5171,6 +5171,99 @@ function openProdTab(tab){
     }
 
 }
+      async function carregarVitrineProdutos(){
+
+    const grid =
+        document.getElementById(
+            'market-vitrine-grid'
+        );
+
+    if(!grid) return;
+
+    grid.innerHTML =
+        '<p style="padding:20px;">Carregando produtos...</p>';
+
+    const {
+        data,
+        error
+    } = await supabase
+        .from('produtos')
+        .select('*')
+        .eq('status', 'Ativo');
+
+    if(error){
+
+        console.log(error);
+
+        grid.innerHTML =
+            'Erro ao carregar produtos';
+
+        return;
+
+    }
+
+    if(!data || data.length === 0){
+
+        grid.innerHTML =
+            '<p>Nenhum produto encontrado.</p>';
+
+        return;
+
+    }
+
+    grid.innerHTML = '';
+
+    data.forEach(prod => {
+
+        grid.innerHTML += `
+
+        <div
+        class="market-card"
+        onclick='abrirModalVitrine(${JSON.stringify(prod)})'
+        >
+
+            <div class="market-thumb">
+
+                <img src="${prod.capa_url || 'https://placehold.co/600x400'}">
+
+            </div>
+
+            <div class="market-info">
+
+                <div class="market-title">
+                    ${prod.nome}
+                </div>
+
+                <div class="market-commission">
+
+                    <div class="commission-label">
+                        Investimento
+                    </div>
+
+                    <div class="commission-value">
+                        R$ ${prod.preco || 0}
+                    </div>
+
+                </div>
+
+                <div
+                class="commission-max"
+                style="margin-top:10px;"
+                >
+
+                    ${(prod.descricao_vitrine || '').slice(0,120)}...
+
+                </div>
+
+            </div>
+
+        </div>
+
+        `;
+
+    });
+
+}
 
 </script>
      
