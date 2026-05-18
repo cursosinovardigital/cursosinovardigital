@@ -5154,6 +5154,53 @@ async function carregarAreasMembros() {
                 </tr>`;
         }).join('');
 
+      document.getElementById('kpi-afiliados-total').innerText = perfis.length;
+
+document.getElementById('afiliados-ativos-total').innerText = perfis.length;
+
+const totalVendasAfiliadas = (vendas || []).filter(v =>
+    v.afiliado_id &&
+    String(v.status).toLowerCase() === 'paga'
+).length;
+
+document.getElementById('kpi-afiliados-vendas').innerText =
+    totalVendasAfiliadas;
+
+const totalComissaoPendente = perfis.reduce((total, af) => {
+
+    const vendasDoAfiliado = (vendas || []).filter(v =>
+        String(v.afiliado_id || '').trim().toLowerCase() ===
+        String(af.afiliado_id || '').trim().toLowerCase() &&
+        String(v.status).toLowerCase() === 'paga' &&
+        v.comissao_paga === false
+    );
+
+    const totalAf = vendasDoAfiliado.reduce((sum, v) => {
+
+        const prod = (produtos || []).find(p => p.id === v.produto_id);
+
+        const perc = prod
+            ? (Number(prod.comissao_afiliado) || 0)
+            : 0;
+
+        return sum + ((Number(v.valor_total) || 0) * perc / 100);
+
+    }, 0);
+
+    return total + totalAf;
+
+}, 0);
+
+document.getElementById('kpi-afiliados-comissao').innerText =
+    'R$ ' + totalComissaoPendente.toFixed(2).replace('.', ',');
+
+const payoutMedio = totalVendasAfiliadas > 0
+    ? totalComissaoPendente / totalVendasAfiliadas
+    : 0;
+
+document.getElementById('kpi-afiliados-ticket').innerText =
+    'R$ ' + payoutMedio.toFixed(2).replace('.', ',');
+
         tbody.innerHTML = html || `<tr><td colspan="5" style="text-align:center; padding:30px; color:#A0AEC0;">Nenhum pagamento pendente no momento.</td></tr>`;
     }
 
