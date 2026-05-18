@@ -2136,6 +2136,8 @@ Ver análise
               </div>      
 </div>
 
+                 </section>
+
                 <section id="aba-membros" class="aba-section">
 
            
@@ -4983,12 +4985,17 @@ function openProdTab(tab){
     nav('prod');
 
     document
-    .querySelectorAll('.prod-subtab')
-    .forEach(el => el.style.display='none');
+        .querySelectorAll('.prod-subtab')
+        .forEach(el => {
+            el.style.display = 'none';
+        });
 
-    document.getElementById(
-        'prod-' + tab
-    ).style.display='block';
+    const target =
+        document.getElementById('prod-' + tab);
+
+    if(target){
+        target.style.display = 'block';
+    }
 
 }
 
