@@ -7193,17 +7193,15 @@ if(vendasParaGrafico.length === 0){
             console.error("Erro no dashboard:", e);
         }
     }
-      async function carregarFinanceiro(){
+async function carregarFinanceiro(){
 
     try{
 
-        // TODAS vendas pagas
         const { data: vendas } = await _supabase
             .from('vendas')
             .select('*')
             .in('status', ['Paga', 'paga', 'approved']);
 
-        // TODOS saques
         const { data: saques } = await _supabase
             .from('saques')
             .select('*');
@@ -7215,7 +7213,7 @@ if(vendasParaGrafico.length === 0){
         (vendas || []).forEach(v => {
 
             totalLiquido +=
-                Number(v.valor_liquido || 0);
+                Number(v.valor_liquido || v.valor_total || 0);
 
         });
 
@@ -7225,7 +7223,8 @@ if(vendasParaGrafico.length === 0){
                 Number(s.valor || 0);
 
             if(
-                String(s.status).toLowerCase()
+                String(s.status || '')
+                .toLowerCase()
                 === 'pendente'
             ){
 
@@ -7242,33 +7241,130 @@ if(vendasParaGrafico.length === 0){
         const saldoDisponivel =
             totalLiquido - totalSacado - totalPendente;
 
-        // DISPONÍVEL
-        const finDisponivel =
-            document.getElementById(
-                'fin-disponivel'
-            );
+        // SALDO
 
-        if(finDisponivel){
+        const saldoEl =
+            document.getElementById('finan-saldo');
 
-            finDisponivel.innerText =
+        if(saldoEl){
+
+            saldoEl.innerText =
                 `R$ ${saldoDisponivel
                     .toFixed(2)
                     .replace('.', ',')}`;
 
         }
 
+        // VENDAS
+
+        const vendasEl =
+            document.getElementById('finan-vendas');
+
+        if(vendasEl){
+
+            vendasEl.innerText =
+                vendas?.length || 0;
+
+        }
+
+        // SAQUES
+
+        const saquesEl =
+            document.getElementById('finan-saques');
+
+        if(saquesEl){
+
+            saquesEl.innerText =
+                `R$ ${totalSacado
+                    .toFixed(2)
+                    .replace('.', ',')}`;
+
+        }
+
         // PENDENTE
-        const finPendente =
-            document.querySelector(
-                '.fin-card.pendente .fin-value'
-            );
 
-        if(finPendente){
+        const pendenteEl =
+            document.getElementById('finan-pendente');
 
-            finPendente.innerText =
+        if(pendenteEl){
+
+            pendenteEl.innerText =
                 `R$ ${totalPendente
                     .toFixed(2)
                     .replace('.', ',')}`;
+
+        }
+
+        // RECEITA TOTAL
+
+        const totalEl =
+            document.getElementById('finan-total');
+
+        if(totalEl){
+
+            totalEl.innerText =
+                `R$ ${totalLiquido
+                    .toFixed(2)
+                    .replace('.', ',')}`;
+
+        }
+
+        // EXTRATO
+
+        const extratoBody =
+            document.getElementById(
+                'financeiro-extrato-body'
+            );
+
+        if(extratoBody){
+
+            extratoBody.innerHTML =
+                (vendas || [])
+                .slice(0, 10)
+                .map(v => `
+
+                    <tr>
+
+                        <td style="padding:18px;">
+                            Venda
+                        </td>
+
+                        <td style="padding:18px;">
+                            Venda aprovada
+                        </td>
+
+                        <td style="padding:18px;">
+
+                            <span
+                            class="badge badge-success"
+                            >
+                                ${v.status}
+                            </span>
+
+                        </td>
+
+                        <td style="padding:18px;">
+                            ${new Date(
+                                v.created_at
+                            ).toLocaleDateString('pt-BR')}
+                        </td>
+
+                        <td
+                        style="
+                            padding:18px;
+                            text-align:right;
+                            font-weight:800;
+                            color:#22C55E;
+                        "
+                        >
+                            R$ ${Number(
+                                v.valor_total || 0
+                            ).toFixed(2).replace('.', ',')}
+                        </td>
+
+                    </tr>
+
+                `).join('');
 
         }
 
