@@ -8497,6 +8497,22 @@ async function atualizarRelatoriosRapidos(){
     );
 
 }
+
+function abrirRelatoriosFinanceiro(){
+
+    nav(
+        'relat',
+        document.querySelector(
+            '[onclick*="relat"]'
+        )
+    );
+
+    window.scrollTo({
+        top:0,
+        behavior:'smooth'
+    });
+
+}
     
 window.onload = async function () {
 
