@@ -2228,6 +2228,38 @@ Ver análise
                 </section>
     <section id="aba-vitrine" class="aba-section">
 
+    <div class="feed-header">
+
+        <div class="feed-title">
+            Vitrine de Produtos
+        </div>
+
+    </div>
+
+    <div
+    id="market-vitrine-grid"
+    class="market-grid"
+    >
+    </div>
+
+</section>
+
+    <div class="feed-header">
+
+        <div class="feed-title">
+            Vitrine de Produtos
+        </div>
+
+    </div>
+
+    <div
+    id="market-vitrine-grid"
+    class="market-grid"
+    >
+    </div>
+
+</section>
+
 <div
 style="
 display:flex;
@@ -5290,7 +5322,65 @@ function openProdTab(tab){
 
 }
 
-</script>
+function abrirModalVitrine(prod){
+
+    const modal =
+        document.getElementById('modal-vitrine');
+
+    modal.classList.add('active');
+
+    modal.style.display = 'flex';
+
+    document.getElementById(
+        'modal-vitrine-img'
+    ).src =
+        prod.capa_url ||
+        'https://placehold.co/600x400';
+
+    document.getElementById(
+        'modal-vitrine-title'
+    ).innerText =
+        prod.nome || 'Produto';
+
+    document.getElementById(
+        'modal-vitrine-desc'
+    ).innerText =
+        prod.descricao_vitrine ||
+        prod.descricao ||
+        'Sem descrição';
+
+    document.getElementById(
+        'modal-vitrine-price'
+    ).innerText =
+        'R$ ' + (prod.preco || 0);
+
+    document.getElementById(
+        'modal-vitrine-categoria'
+    ).innerText =
+        prod.categoria || 'MARKETING';
+
+    document.getElementById(
+        'modal-vitrine-btn'
+    ).onclick = function(){
+
+        if(prod.url_checkout){
+
+            window.open(
+                prod.url_checkout,
+                '_blank'
+            );
+
+        }else{
+
+            alert(
+                'Checkout não configurado.'
+            );
+
+        }
+
+    };
+
+}
      
 </script>
 
@@ -5452,7 +5542,7 @@ Comprar agora
 onclick="
 document
 .getElementById('modal-vitrine')
-.classList.remove('active')
+.style.display='none'
 "
 style="
 margin-top:14px;
