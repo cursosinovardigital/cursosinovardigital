@@ -336,56 +336,76 @@ pointer-events:none;
 
 .nav-submenu{
 
-   max-height:0;
+max-height:0;
 
 overflow:hidden;
 
 opacity:0;
 
-transition:.25s ease;
+padding-left:62px;
 
-    padding-left:52px;
+margin-top:2px;
 
-    margin-top:6px;
+transition:
+max-height .28s ease,
+opacity .22s ease,
+margin .22s ease;
 
 }
 
-         .nav-group:hover .nav-submenu{
+.nav-group:hover .nav-submenu{
 
-    max-height:120px;
+max-height:180px;
 
-    opacity:1;
+opacity:1;
+
+margin-top:6px;
 
 }
 
 .nav-subitem{
 
-    padding:12px 10px;
+padding:10px 14px;
 
-    font-size:14px;
+margin-bottom:6px;
 
-    font-weight:600;
+border-radius:14px;
 
-    color:#374151;
+font-size:13px;
 
-    cursor:pointer;
+font-weight:600;
 
-    transition:.2s ease;
+letter-spacing:.2px;
 
-    border-radius:10px;
+color:#64748B;
 
-    margin-bottom:4px;
+cursor:pointer;
+
+transition:.22s ease;
+
+display:flex;
+
+align-items:center;
+
+gap:10px;
 
 }
 
 .nav-subitem:hover{
 
 background:
-rgba(255,102,0,.10);
+rgba(255,255,255,.72);
 
-color:#111827;
+backdrop-filter:blur(10px);
 
- }
+color:#FF6600;
+
+transform:translateX(3px);
+
+box-shadow:
+0 6px 16px rgba(255,102,0,.08);
+
+}
 
 
 .nav-arrow{
