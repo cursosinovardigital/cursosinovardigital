@@ -5258,9 +5258,17 @@ function nav(id, el){
     if(id === 'relat') atualizarRelatoriosRapidos();
     if(id === 'prod') carregarProdutos();
     if(id === 'market') carregarMarketplaceReal();
-    if(id === 'vendas' || id === 'dash' || id === 'finan'){
-        carregarDadosDashboard();
-    }
+if(id === 'vendas' || id === 'dash'){
+    carregarDadosDashboard();
+}
+
+if(id === 'finan'){
+    carregarFinanceiro();
+}
+
+if(id === 'assinaturas'){
+    carregarAssinaturas();
+}
 
     if(window.innerWidth <= 768){
         closeMobileSidebar();
