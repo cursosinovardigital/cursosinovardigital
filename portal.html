@@ -4,8 +4,8 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Inovar Digital | Console Maestro</title>
-        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js">>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js">>
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
      <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
         <style>
@@ -2892,6 +2892,50 @@ Descubra produtos premium para promover e escalar suas comissões
         }
          );
 
+         function abrirModalVitrine(prod){
+
+    document
+        .getElementById('modal-vitrine')
+        .classList.add('active');
+
+    document
+        .getElementById('modal-vitrine-img')
+        .src =
+        prod.capa_url || '';
+
+    document
+        .getElementById('modal-vitrine-title')
+        .innerText =
+        prod.nome || '';
+
+    document
+        .getElementById('modal-vitrine-desc')
+        .innerText =
+        prod.descricao_vitrine ||
+        prod.descricao ||
+        '';
+
+    document
+        .getElementById('modal-vitrine-price')
+        .innerText =
+        'R$ ' + (prod.preco || 0);
+
+    document
+        .getElementById('modal-vitrine-categoria')
+        .innerText =
+        prod.categoria || 'PRODUTO';
+
+    document
+        .getElementById('modal-vitrine-btn')
+        .onclick = () => {
+
+            window.location.href =
+                'checkout.html?id=' + prod.id;
+
+        };
+
+}
+
      </script>
 
          <div
@@ -5131,6 +5175,176 @@ function openProdTab(tab){
 </script>
      
 </script>
- 
+
+             
+ <div
+id="modal-vitrine"
+class="modal-overlay"
+>
+
+<div
+class="modal-content"
+style="
+max-width:900px;
+height:auto;
+border-radius:28px;
+overflow:hidden;
+padding:0;
+"
+>
+
+<div
+style="
+display:grid;
+grid-template-columns:1fr 1fr;
+min-height:520px;
+"
+>
+
+<!-- IMAGEM -->
+
+<div
+style="
+background:#111827;
+position:relative;
+"
+>
+
+<img
+id="modal-vitrine-img"
+src=""
+style="
+width:100%;
+height:100%;
+object-fit:cover;
+"
+/>
+
+</div>
+
+<!-- CONTEÚDO -->
+
+<div
+style="
+padding:38px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+"
+>
+
+<div
+id="modal-vitrine-categoria"
+style="
+font-size:11px;
+font-weight:900;
+color:#5D5FEF;
+margin-bottom:14px;
+"
+>
+MARKETING DIGITAL
+</div>
+
+<h2
+id="modal-vitrine-title"
+style="
+font-size:36px;
+font-weight:900;
+line-height:1.1;
+letter-spacing:-2px;
+margin:0 0 18px 0;
+"
+>
+Nome Produto
+</h2>
+
+<div
+id="modal-vitrine-desc"
+style="
+font-size:15px;
+line-height:1.8;
+color:#64748B;
+margin-bottom:26px;
+"
+>
+Descrição aqui
+</div>
+
+<div
+style="
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin-bottom:28px;
+"
+>
+
+<div>
+
+<div
+style="
+font-size:13px;
+color:#64748B;
+margin-bottom:4px;
+"
+>
+Investimento
+</div>
+
+<div
+id="modal-vitrine-price"
+style="
+font-size:42px;
+font-weight:900;
+color:#FF6600;
+line-height:1;
+"
+>
+R$ 0,00
+</div>
+
+</div>
+
+</div>
+
+<button
+class="btn-primary"
+id="modal-vitrine-btn"
+style="
+width:100%;
+height:60px;
+font-size:18px;
+font-weight:800;
+border-radius:18px;
+"
+>
+Comprar agora
+</button>
+
+<button
+onclick="
+document
+.getElementById('modal-vitrine')
+.classList.remove('active')
+"
+style="
+margin-top:14px;
+background:none;
+border:none;
+font-weight:700;
+cursor:pointer;
+color:#64748B;
+"
+>
+Fechar
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
 </body>
  </html>
