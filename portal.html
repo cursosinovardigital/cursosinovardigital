@@ -4785,7 +4785,7 @@ async function carregarAreasMembros() {
 
         const html = perfis.map(af => {
             const vendasDoAfiliado = (vendas || []).filter(v =>
-                String(v.afiliado_id || '').trim().toLowerCase() === String(af.afiliado_id || '').trim().toLowerCase() &&
+                String(v.afiliado_id || '').trim().toLowerCase() === String(af.username || '').trim().toLowerCase() &&
                 String(v.status).toLowerCase() === 'paga' &&
                 v.comissao_paga === false
             );
