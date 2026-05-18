@@ -270,7 +270,18 @@ box-shadow:
 border:
 1px solid rgba(255,255,255,.55);
 
-}
+z-index:20;
+
+background:
+linear-gradient(
+180deg,
+rgba(255,255,255,.88) 0%,
+rgba(248,249,251,.82) 45%,
+rgba(238,241,245,.76) 100%
+);
+
+ }
+         
 nav:hover{
 
 width:270px;
@@ -352,20 +363,27 @@ padding-left:62px;
 
 margin-top:2px;
 
+transform:translateY(-6px);
+
 transition:
 max-height .28s ease,
 opacity .22s ease,
-margin .22s ease;
+margin .22s ease,
+transform .25s ease;
 
 }
 
 .nav-group:hover .nav-submenu{
 
-max-height:180px;
+max-height:220px;
 
 opacity:1;
 
-margin-top:6px;
+margin-top:8px;
+
+padding-top:4px;
+
+transform:translateY(0);
 
 }
 
