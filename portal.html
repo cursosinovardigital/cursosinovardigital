@@ -9468,47 +9468,105 @@ Salvar plano
 
 </div>
 
-             <div
+<div
 id="modal-afiliado"
 class="modal-overlay"
 >
-<div class="modal-box">
 
-<h2>Novo afiliado</h2>
+    <div class="modal-content">
 
-<input
-type="text"
-id="afiliado-nome"
-placeholder="Nome"
-/>
+        <div
+        style="
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        margin-bottom:25px;
+        "
+        >
 
-<input
-type="email"
-id="afiliado-email"
-placeholder="Email"
-/>
+            <h2
+            style="
+            font-size:28px;
+            font-weight:800;
+            margin:0;
+            "
+            >
+                Novo afiliado
+            </h2>
 
-<select id="afiliado-produto">
-<option value="">
-Selecione o produto
-</option>
-</select>
+            <button
+            onclick="fecharModalAfiliado()"
+            style="
+            border:none;
+            background:none;
+            font-size:28px;
+            cursor:pointer;
+            "
+            >
+                ×
+            </button>
 
-<button onclick="salvarAfiliado()">
-Salvar afiliado
-</button>
+        </div>
 
-<button
-onclick="
-document
-.getElementById('modal-afiliado')
-.classList.remove('active')
-"
->
-Fechar
-</button>
+        <div
+        style="
+        display:flex;
+        flex-direction:column;
+        gap:16px;
+        "
+        >
 
-</div>
+            <input
+            type="text"
+            id="afiliado-nome"
+            placeholder="Nome do afiliado"
+            class="form-input"
+            >
+
+            <input
+            type="email"
+            id="afiliado-email"
+            placeholder="Email do afiliado"
+            class="form-input"
+            >
+
+            <select
+            id="afiliado-produto"
+            class="form-input"
+            >
+                <option value="">
+                    Selecione um produto
+                </option>
+            </select>
+
+        </div>
+
+        <div
+        style="
+        display:flex;
+        justify-content:flex-end;
+        gap:12px;
+        margin-top:25px;
+        "
+        >
+
+            <button
+            class="btn-light"
+            onclick="fecharModalAfiliado()"
+            >
+                Cancelar
+            </button>
+
+            <button
+            class="btn-primary"
+            onclick="salvarAfiliado()"
+            >
+                Criar afiliado
+            </button>
+
+        </div>
+
+    </div>
 
 </div>
              
