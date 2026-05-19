@@ -2745,158 +2745,189 @@ Nova área de membros
 <div
 style="
 display:flex;
-flex-direction:column;
-gap:28px;
-"
->
-
-<div
-style="
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
-gap:24px;
-"
->
-
-<!-- CARD CURSO -->
-
-<div
-class="glass-card"
-style="
-overflow:hidden;
-border-radius:28px;
+align-items:stretch;
 background:white;
-display:flex;
-flex-direction:column;
-transition:.25s;
-cursor:pointer;
-"
-onmouseover="
-this.style.transform='translateY(-6px)';
-this.style.boxShadow='0 25px 60px rgba(15,23,42,.12)';
-"
-onmouseout="
-this.style.transform='translateY(0px)';
-this.style.boxShadow='none';
+border-radius:32px;
+overflow:hidden;
+box-shadow:0 10px 40px rgba(15,23,42,.06);
+margin-top:30px;
 "
 >
 
+<!-- IMAGEM -->
+
 <div
 style="
+width:420px;
+min-width:420px;
 position:relative;
-height:220px;
-overflow:hidden;
 "
 >
 
 <img
-src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1400&auto=format&fit=crop"
+src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop"
 style="
 width:100%;
 height:100%;
 object-fit:cover;
+display:block;
 "
 />
 
 <div
 style="
 position:absolute;
-top:18px;
-left:18px;
+top:20px;
+left:20px;
 background:white;
-padding:8px 14px;
+padding:10px 18px;
 border-radius:999px;
-font-size:11px;
+font-size:13px;
 font-weight:800;
-box-shadow:0 10px 30px rgba(0,0,0,.12);
+display:flex;
+align-items:center;
+gap:8px;
+box-shadow:0 6px 18px rgba(0,0,0,.12);
 "
 >
 🔥 EM ANDAMENTO
 </div>
 
-</div>
-
 <div
 style="
-padding:24px;
-display:flex;
-flex-direction:column;
-gap:18px;
+position:absolute;
+bottom:20px;
+left:20px;
+right:20px;
+background:rgba(15,23,42,.75);
+backdrop-filter:blur(10px);
+padding:18px;
+border-radius:24px;
 "
 >
-
-<div>
-
-<h3
-style="
-font-size:28px;
-font-weight:900;
-margin-bottom:10px;
-line-height:1.1;
-color:#0F172A;
-"
->
-Marketing Digital Completo
-</h3>
-
-<div
-style="
-font-size:14px;
-line-height:1.7;
-color:#64748B;
-"
->
-Aprenda tráfego pago, vendas, copy, funis e automação digital.
-</div>
-
-</div>
-
-<!-- PROGRESSO -->
-
-<div>
 
 <div
 style="
 display:flex;
 justify-content:space-between;
+align-items:center;
 margin-bottom:10px;
+"
+>
+
+<div
+style="
 font-size:13px;
 font-weight:700;
-color:#475569;
+color:white;
+opacity:.8;
 "
 >
-<span>Progresso</span>
-<span>68%</span>
+SEU PROGRESSO
 </div>
-
-<div class="progress-bar">
-
-<div
-class="progress-fill"
-style="width:68%;"
-></div>
-
-</div>
-
-</div>
-
-<!-- INFO -->
 
 <div
 style="
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:12px;
+font-size:18px;
+font-weight:800;
+color:white;
 "
 >
+68%
+</div>
 
-<div class="feed-card">
+</div>
 
 <div
 style="
-font-size:11px;
+height:10px;
+background:rgba(255,255,255,.2);
+border-radius:999px;
+overflow:hidden;
+"
+>
+
+<div
+style="
+width:68%;
+height:100%;
+background:linear-gradient(
+90deg,
+#635BFF,
+#8B5CF6
+);
+border-radius:999px;
+"
+>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- DIREITA -->
+
+<div
+style="
+flex:1;
+padding:42px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+gap:22px;
+"
+>
+
+<div>
+
+<div
+style="
+font-size:52px;
+font-weight:900;
+line-height:1;
+color:#0F172A;
+margin-bottom:18px;
+"
+>
+Marketing Digital Completo
+</div>
+
+<div
+style="
+font-size:18px;
+line-height:1.7;
 color:#64748B;
+max-width:760px;
+"
+>
+Aprenda tráfego pago, vendas, copywriting, funis,
+automação, posicionamento digital e estratégias
+avançadas para criar negócios escaláveis na internet.
+Acesse aulas premium, materiais exclusivos e suporte.
+</div>
+
+</div>
+
+<!-- MÉTRICAS -->
+
+<div
+style="
+display:flex;
+gap:42px;
+margin-top:10px;
+flex-wrap:wrap;
+"
+>
+
+<div>
+
+<div
+style="
+font-size:13px;
 font-weight:700;
+color:#94A3B8;
 margin-bottom:6px;
 "
 >
@@ -2905,8 +2936,9 @@ AULAS
 
 <div
 style="
-font-size:22px;
+font-size:38px;
 font-weight:900;
+color:#0F172A;
 "
 >
 48
@@ -2914,13 +2946,13 @@ font-weight:900;
 
 </div>
 
-<div class="feed-card">
+<div>
 
 <div
 style="
-font-size:11px;
-color:#64748B;
+font-size:13px;
 font-weight:700;
+color:#94A3B8;
 margin-bottom:6px;
 "
 >
@@ -2929,8 +2961,9 @@ MÓDULOS
 
 <div
 style="
-font-size:22px;
+font-size:38px;
 font-weight:900;
+color:#0F172A;
 "
 >
 12
@@ -2938,28 +2971,53 @@ font-weight:900;
 
 </div>
 
-<div class="feed-card">
+<div>
 
 <div
 style="
-font-size:11px;
-color:#64748B;
+font-size:13px;
 font-weight:700;
+color:#94A3B8;
 margin-bottom:6px;
 "
 >
-CERT.
+CERTIFICADO
 </div>
 
 <div
 style="
-font-size:14px;
+font-size:20px;
 font-weight:900;
 color:#22C55E;
-margin-top:4px;
+margin-top:10px;
 "
 >
-OK
+DISPONÍVEL
+</div>
+
+</div>
+
+<div>
+
+<div
+style="
+font-size:13px;
+font-weight:700;
+color:#94A3B8;
+margin-bottom:6px;
+"
+>
+PROGRESSO
+</div>
+
+<div
+style="
+font-size:38px;
+font-weight:900;
+color:#635BFF;
+"
+>
+68%
 </div>
 
 </div>
@@ -2971,23 +3029,45 @@ OK
 <div
 style="
 display:flex;
-gap:12px;
+gap:16px;
+margin-top:12px;
+flex-wrap:wrap;
 "
 >
 
 <button
-class="btn-primary"
-style="flex:1;"
-onclick="window.location.href='members.html'"
+style="
+background:linear-gradient(
+135deg,
+#635BFF,
+#8B5CF6
+);
+color:white;
+border:none;
+padding:18px 34px;
+border-radius:18px;
+font-size:16px;
+font-weight:800;
+cursor:pointer;
+box-shadow:0 10px 30px rgba(99,91,255,.25);
+"
 >
-Continuar
+▶ Continuar curso
 </button>
 
 <button
-class="btn-primary btn-light"
-style="flex:1;"
+style="
+background:#F8FAFC;
+border:1px solid #E2E8F0;
+padding:18px 34px;
+border-radius:18px;
+font-size:16px;
+font-weight:800;
+cursor:pointer;
+color:#0F172A;
+"
 >
-Módulos
+📚 Área do aluno
 </button>
 
 </div>
@@ -2995,9 +3075,7 @@ Módulos
 </div>
 
 </div>
-
-</div>
-
+ 
 </section>
 
     
