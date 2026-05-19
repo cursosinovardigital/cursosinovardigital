@@ -8053,13 +8053,61 @@ document.getElementById('kpi-afiliados-ticket').innerText =
         }
     }
 
-     function abrirModalAfiliado(){
+function abrirModalAfiliado(){
 
     document
     .getElementById('modal-afiliado')
     .classList.add('active');
 
-} 
+    carregarProdutosAfiliado();
+
+}
+      function fecharModalAfiliado(){
+
+    document
+    .getElementById('modal-afiliado')
+    .classList.remove('active');
+
+}
+
+      async function carregarProdutosAfiliado(){
+
+    const select =
+    document.getElementById(
+        'afiliado-produto'
+    );
+
+    if(!select) return;
+
+    select.innerHTML = `
+        <option value="">
+            Selecione um produto
+        </option>
+    `;
+
+    const { data, error } =
+    await _supabase
+    .from('produtos')
+    .select('id, nome');
+
+    if(error){
+
+        console.log(error);
+        return;
+
+    }
+
+    data.forEach(prod => {
+
+        select.innerHTML += `
+            <option value="${prod.id}">
+                ${prod.nome}
+            </option>
+        `;
+
+    });
+
+}
       async function salvarAfiliado(){
 
     try{
@@ -8084,7 +8132,7 @@ document.getElementById('kpi-afiliados-ticket').innerText =
             !email ||
             !produtoId
         ){
-            alert('Preencha todos os campos');
+            console.log('Campos obrigatórios');
             return;
         }
 
