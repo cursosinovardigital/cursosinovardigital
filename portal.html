@@ -9141,5 +9141,86 @@ Fechar
 </div>
 
 </div>
+
+             <div
+id="modalCriarPlano"
+class="modal-overlay"
+>
+
+<div
+class="modal-box"
+style="
+max-width:520px;
+padding:28px;
+"
+>
+
+<h2
+style="
+font-size:28px;
+font-weight:900;
+margin-bottom:20px;
+"
+>
+Novo plano
+</h2>
+
+<input
+id="plano-nome"
+type="text"
+placeholder="Nome do plano"
+class="input"
+/>
+
+<input
+id="plano-valor"
+type="number"
+placeholder="Valor mensal"
+class="input"
+style="margin-top:14px;"
+/>
+
+<select
+id="plano-recorrencia"
+class="input"
+style="margin-top:14px;"
+>
+<option value="mensal">
+Mensal
+</option>
+
+<option value="anual">
+Anual
+</option>
+</select>
+
+<div
+style="
+display:flex;
+justify-content:flex-end;
+gap:12px;
+margin-top:24px;
+"
+>
+
+<button
+class="btn-secondary"
+onclick="fecharModalPlano()"
+>
+Cancelar
+</button>
+
+<button
+class="btn-primary"
+onclick="salvarPlanoAssinatura()"
+>
+Salvar plano
+</button>
+
+</div>
+
+</div>
+
+</div>
 </body>
  </html>
