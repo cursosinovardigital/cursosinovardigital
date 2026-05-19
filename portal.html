@@ -7912,11 +7912,10 @@ await _supabase
     const produtosIds = assinaturas.map(a => a.produto_id);
 
     // Busca SOMENTE cursos
-    const { data: produtos } = await _supabase
-        .from('produtos')
-        .select('*')
-        .in('id', produtosIds)
-        .eq('tipo_produto', 'curso');
+const { data: todosProdutos } =
+await _supabase
+.from('produtos')
+.select('*');
 
     if (!produtos || produtos.length === 0) {
 
@@ -7934,12 +7933,13 @@ await _supabase
     }
 
     tbody.innerHTML = produtos.map(p => {
+     
     const totalModulos =
-modulos.filter(
+    modulos.filter(
     m =>
     String(m.curso_id) ===
     String(p.id)
-).length;
+     ).length;
 
 const totalAulas =
 aulas.filter(
