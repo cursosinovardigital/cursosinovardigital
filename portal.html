@@ -7863,6 +7863,21 @@ return `
 }
 async function carregarAreasMembros() {
 
+      const { data: produtos } =
+await _supabase
+.from('produtos')
+.select('*');
+
+const { data: modulos } =
+await _supabase
+.from('modulos')
+.select('*');
+
+const { data: aulas } =
+await _supabase
+.from('aulas')
+.select('*');
+
     const { data: userData } = await _supabase.auth.getUser();
 
     if (!userData?.user) return;
@@ -7918,7 +7933,22 @@ async function carregarAreasMembros() {
         return;
     }
 
-    tbody.innerHTML = produtos.map(p => `
+    tbody.innerHTML = produtos.map(p => {
+    const totalModulos =
+modulos.filter(
+    m =>
+    String(m.curso_id) ===
+    String(p.id)
+).length;
+
+const totalAulas =
+aulas.filter(
+    a =>
+    String(a.produto_id) ===
+    String(p.id)
+).length;
+
+return `
         <tr>
 
             <td style="
@@ -7954,7 +7984,10 @@ async function carregarAreasMembros() {
             </td>
 
         </tr>
-    `).join('');
+return `
+...
+`;
+}).join('');
 }
 
     async function carregarAfiliados() {
