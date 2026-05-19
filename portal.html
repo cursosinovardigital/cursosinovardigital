@@ -8318,10 +8318,10 @@ function nav(id, el){
     if(id === 'afiliados') 
     if(id === 'membros') carregarAreasMembros();
     if(id === 'relat') atualizarRelatoriosRapidos();
-    if(id === 'prod'){
+if(id === 'prod'){
 
-    carregarVendas();
-    carregarProdutos();
+    await carregarVendas();
+    await carregarProdutos();
 
 }
     if(id === 'market') carregarMarketplaceReal();
