@@ -6464,6 +6464,37 @@ color:#475569;
         async function carregarProdutos() {
             const { data, error } = await _supabase.from('produtos').select('*').order('created_at', { ascending: false });
             if (error) return;
+
+      const totalProdutos =
+    data.length;
+
+const totalVendas =
+    (window.todasVendas || []).length;
+
+const faturamentoTotal =
+    (window.todasVendas || [])
+    .reduce(
+        (sum, v) =>
+            sum + Number(v.valor || 0),
+        0
+    );
+
+document.getElementById(
+    'kpi-produtos-total'
+).innerText = totalProdutos;
+
+document.getElementById(
+    'kpi-produtos-vendas'
+).innerText = totalVendas;
+
+document.getElementById(
+    'kpi-produtos-faturamento'
+).innerText =
+    'R$ ' +
+    faturamentoTotal
+    .toFixed(2)
+    .replace('.', ',');
+         
 document.getElementById('product-list-body').innerHTML =
 data.map(p => {
 
