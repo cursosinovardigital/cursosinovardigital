@@ -7559,9 +7559,10 @@ await _supabase
         .eq('afiliado_id', userData.user.id)
         .eq('status', 'ativa');
 
-    const tbody = document.getElementById('member-list-body');
-
-    if (!tbody) return;
+const tbody =
+document.getElementById(
+'member-list-body'
+);
 
     if (!assinaturas || assinaturas.length === 0) {
 
