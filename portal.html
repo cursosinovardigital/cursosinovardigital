@@ -6475,7 +6475,7 @@ const faturamentoTotal =
     (window.todasVendas || [])
     .reduce(
         (sum, v) =>
-            sum + Number(v.valor || 0),
+            sum + Number(v.valor_total || 0),
         0
     );
 
@@ -6508,7 +6508,7 @@ data.map(p => {
 
     const faturamento = vendasProduto.reduce(
         (sum, v) =>
-            sum + Number(v.valor || 0),
+            sum + Number(v.valor_total || 0),
         0
     );
 
