@@ -2765,7 +2765,7 @@ position:relative;
 >
 
 <img
-src="${p.capa_url}"
+src="${p?.capa_url || 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200'}"
 style="
 width:100%;
 height:100%;
@@ -2891,7 +2891,7 @@ color:#0F172A;
 margin-bottom:18px;
 "
 >
-${p.nome}
+${p?.nome || 'Curso'}
 </div>
 
 <div
@@ -2902,7 +2902,7 @@ color:#64748B;
 max-width:760px;
 "
 >
-${p.descricao || ''}
+${p?.descricao || ''}
 </div>
 
 </div>
@@ -2938,7 +2938,7 @@ font-weight:900;
 color:#0F172A;
 "
 >
-${totalAulas}
+${totalAulas || 0}
 </div>
 
 </div>
@@ -2963,7 +2963,7 @@ font-weight:900;
 color:#0F172A;
 "
 >
-${totalModulos}
+${totalModulos || 0}
 </div>
 
 </div>
