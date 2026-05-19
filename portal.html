@@ -9356,6 +9356,48 @@ Salvar plano
 </div>
 
 </div>
+
+             <div id="modal-afiliado" class="modal">
+
+<div class="modal-box">
+
+<h2>Novo afiliado</h2>
+
+<input
+type="text"
+id="afiliado-nome"
+placeholder="Nome"
+/>
+
+<input
+type="email"
+id="afiliado-email"
+placeholder="Email"
+/>
+
+<select id="afiliado-produto">
+<option value="">
+Selecione o produto
+</option>
+</select>
+
+<button onclick="salvarAfiliado()">
+Salvar afiliado
+</button>
+
+<button
+onclick="
+document
+.getElementById('modal-afiliado')
+.classList.remove('active')
+"
+>
+Fechar
+</button>
+
+</div>
+
+</div>
              
 </body>
  </html>
