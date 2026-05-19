@@ -7915,7 +7915,7 @@ await _supabase
 .from('produtos')
 .select('*');
 
-    if (!produtos || produtos.length === 0) {
+    if (!todosProdutos || todosProdutos.length === 0) {
  
         tbody.innerHTML = `
         <tr>
@@ -7930,8 +7930,8 @@ await _supabase
         return;
     }
 
-      const cursosComprados =
-    produtos.filter(
+     const cursosComprados =
+    todosProdutos.filter(
         p => produtosIds.includes(p.id)
     );
 
