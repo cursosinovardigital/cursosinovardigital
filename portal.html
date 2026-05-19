@@ -248,7 +248,7 @@ z-index:1;
 nav{
 
 width:92px;
-
+ 
 position:relative;
 
 background:
@@ -3307,7 +3307,7 @@ Copiar link
 
 <button
 class="btn-primary"
-onclick="alert('Link de convite: inovar.digital/cadastro-afiliado')"
+onclick="abrirModalAfiliado()"
 >
 <i class="fas fa-user-plus"></i>
 Convidar afiliado
@@ -8052,6 +8052,14 @@ document.getElementById('kpi-afiliados-ticket').innerText =
             alert("Erro ao registrar no banco: " + (error.message || "Erro desconhecido"));
         }
     }
+
+     function abrirModalAfiliado(){
+
+    document
+    .getElementById('modal-afiliado')
+    .classList.add('active');
+
+} 
 
 function nav(id, el){
 
