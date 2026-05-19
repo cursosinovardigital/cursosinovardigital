@@ -2765,7 +2765,7 @@ position:relative;
 >
 
 <img
-src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop"
+src="${p.capa_url}"
 style="
 width:100%;
 height:100%;
@@ -2891,7 +2891,7 @@ color:#0F172A;
 margin-bottom:18px;
 "
 >
-Marketing Digital Completo
+${p.nome}
 </div>
 
 <div
@@ -2902,10 +2902,7 @@ color:#64748B;
 max-width:760px;
 "
 >
-Aprenda tráfego pago, vendas, copywriting, funis,
-automação, posicionamento digital e estratégias
-avançadas para criar negócios escaláveis na internet.
-Acesse aulas premium, materiais exclusivos e suporte.
+${p.descricao || ''}
 </div>
 
 </div>
@@ -2941,7 +2938,7 @@ font-weight:900;
 color:#0F172A;
 "
 >
-48
+${totalAulas}
 </div>
 
 </div>
@@ -2966,7 +2963,7 @@ font-weight:900;
 color:#0F172A;
 "
 >
-12
+${totalModulos}
 </div>
 
 </div>
