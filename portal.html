@@ -7550,7 +7550,7 @@ async function carregarFinanceiro(){
 
         alert("Simulação de venda COM AFILIADO concluída!");
         carregarDadosDashboard();
-        if (document.getElementById('aba-afiliados').classList.contains('active')) 
+        if (document.getElementById('aba-afiliados').classList.contains('active')) carregarAfiliados();
     }
 
     async function filtrarVendas() {
@@ -8162,7 +8162,7 @@ document.getElementById('kpi-afiliados-ticket').innerText =
             if (error) throw error;
 
             alert("Baixa de pagamento registrada! O saldo do afiliado foi zerado.");
-            await 
+            await carregarAfiliados();
             if (typeof carregarDadosDashboard === "function") await carregarDadosDashboard();
         } catch (error) {
             console.error("Erro ao processar baixa:", error);
@@ -8279,7 +8279,7 @@ const linkAfiliado =
 
         fecharModalAfiliado();
 
-        
+        carregarAfiliados();
 
     }catch(error){
 
@@ -8315,15 +8315,10 @@ function nav(id, el){
     carregarVitrineProdutos();
 
 }
-    if(id === 'afiliados') 
+    if(id === 'afiliados') carregarAfiliados();
     if(id === 'membros') carregarAreasMembros();
     if(id === 'relat') atualizarRelatoriosRapidos();
-if(id === 'prod'){
-
-    await carregarVendas();
-    await carregarProdutos();
-
-}
+    if(id === 'prod') carregarProdutos();
     if(id === 'market') carregarMarketplaceReal();
     if(id === 'vendas' || id === 'dash'){
     carregarDadosDashboard();
