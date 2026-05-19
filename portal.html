@@ -6462,6 +6462,12 @@ color:#475569;
     }
     
         async function carregarProdutos() {
+         const { data: vendas } =
+await _supabase
+.from('vendas')
+.select('*');
+
+const todasVendas = vendas || [];
             const { data, error } = await _supabase.from('produtos').select('*').order('created_at', { ascending: false });
             if (error) return;
 
@@ -6469,10 +6475,10 @@ color:#475569;
     data.length;
 
 const totalVendas =
-    (window.todasVendas || []).length;
+    (todasVendas || []).length;
 
 const faturamentoTotal =
-    (window.todasVendas || [])
+    (todasVendas || [])
     .reduce(
         (sum, v) =>
             sum + Number(v.valor_total || 0),
@@ -6499,7 +6505,7 @@ document.getElementById('product-list-body').innerHTML =
 data.map(p => {
 
     const vendasProduto =
-        (window.todasVendas || [])
+        (todasVendas || [])
         .filter(v =>
             String(v.produto_id) === String(p.id)
         );
