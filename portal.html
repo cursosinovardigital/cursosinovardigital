@@ -8060,6 +8060,71 @@ document.getElementById('kpi-afiliados-ticket').innerText =
     .classList.add('active');
 
 } 
+      async function salvarAfiliado(){
+
+    try{
+
+        const nome =
+        document
+        .getElementById('afiliado-nome')
+        .value;
+
+        const email =
+        document
+        .getElementById('afiliado-email')
+        .value;
+
+        const produtoId =
+        document
+        .getElementById('afiliado-produto')
+        .value;
+
+        if(
+            !nome ||
+            !email ||
+            !produtoId
+        ){
+            alert('Preencha todos os campos');
+            return;
+        }
+
+        const linkAfiliado =
+        `${window.location.origin}/produto.html?ref=${email}`;
+
+        const { error } =
+        await _supabase
+        .from('afiliados')
+        .insert([
+            {
+                nome,
+                email,
+                produto_id: produtoId,
+                link_afiliado: linkAfiliado
+            }
+        ]);
+
+        if(error){
+
+            alert(error.message);
+            return;
+
+        }
+
+        alert('Afiliado criado!');
+
+        document
+        .getElementById('modal-afiliado')
+        .classList.remove('active');
+
+        carregarAfiliados();
+
+    }catch(error){
+
+        console.error(error);
+
+    }
+
+}
 
 function nav(id, el){
 
