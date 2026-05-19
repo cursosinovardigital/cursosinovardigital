@@ -8222,8 +8222,8 @@ function abrirModalAfiliado(){
             return;
         }
 
-        const linkAfiliado =
-        `${window.location.origin}/produto.html?ref=${email}`;
+const linkAfiliado =
+`${window.location.origin}/produto.html?id=${produtoId}&af=${nome}`;
 
         const { error } =
         await _supabase
