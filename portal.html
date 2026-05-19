@@ -8083,7 +8083,7 @@ function nav(id, el){
     if(id === 'relat') atualizarRelatoriosRapidos();
     if(id === 'prod') carregarProdutos();
     if(id === 'market') carregarMarketplaceReal();
-if(id === 'vendas' || id === 'dash'){
+    if(id === 'vendas' || id === 'dash'){
     carregarDadosDashboard();
 }
 
@@ -8394,7 +8394,7 @@ function abrirRelatoriosFinanceiro(){
             '[onclick*="relat"]'
         )
     );
-
+       
     window.scrollTo({
         top:0,
         behavior:'smooth'
@@ -8494,6 +8494,7 @@ function abrirRelatoriosFinanceiro(){
 
     }
 
+}
 
 async function carregarPlanosAssinatura(){
 
