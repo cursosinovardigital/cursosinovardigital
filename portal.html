@@ -6812,7 +6812,7 @@ tipoProduto.addEventListener('change', function() {
             .upload(fileName, file);
     
         if (error) {
-            alert(error.message);
+            console.log(error.message);
              console.error(error);
             return;
         }
@@ -8153,16 +8153,14 @@ function abrirModalAfiliado(){
 
         if(error){
 
-            alert(error.message);
+            console.log(error.message);
             return;
 
         }
 
-        alert('Afiliado criado!');
+        console.log('Afiliado criado');
 
-        document
-        .getElementById('modal-afiliado')
-        .classList.remove('active');
+        fecharModalAfiliado();
 
         carregarAfiliados();
 
