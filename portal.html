@@ -8318,7 +8318,17 @@ function nav(id, el){
     if(id === 'afiliados') carregarAfiliados();
     if(id === 'membros') carregarAreasMembros();
     if(id === 'relat') atualizarRelatoriosRapidos();
-    if(id === 'prod') carregarProdutos();
+    if(id === 'prod'){
+
+    carregarVendas();
+
+    setTimeout(() => {
+
+        carregarProdutos();
+
+    }, 300);
+
+}
     if(id === 'market') carregarMarketplaceReal();
     if(id === 'vendas' || id === 'dash'){
     carregarDadosDashboard();
