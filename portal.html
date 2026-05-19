@@ -8494,7 +8494,154 @@ function abrirRelatoriosFinanceiro(){
 
     }
 
+
+async function carregarPlanosAssinatura(){
+
+    try{
+
+        const {
+            data: planos
+        } = await _supabase
+            .from('produtos')
+            .select('*')
+            .eq(
+                'tipo_produto',
+                'assinatura'
+            );
+
+        const lista =
+            document.getElementById(
+                'lista-planos-assinatura'
+            );
+
+        if(!lista) return;
+
+        if(
+            !planos ||
+            planos.length === 0
+        ){
+
+            lista.innerHTML = `
+
+                <div
+                class="glass-card"
+                style="
+                    padding:30px;
+                    border-radius:24px;
+                    text-align:center;
+                    color:#94A3B8;
+                "
+                >
+                    Nenhum plano criado ainda.
+                </div>
+
+            `;
+
+            return;
+
+        }
+
+        lista.innerHTML =
+            planos.map(p => `
+
+                <div
+                class="glass-card"
+                style="
+                    padding:24px;
+                    border-radius:26px;
+                    display:flex;
+                    justify-content:space-between;
+                    align-items:center;
+                    gap:20px;
+                    flex-wrap:wrap;
+                    margin-bottom:18px;
+                "
+                >
+
+                    <div>
+
+                        <div
+                        style="
+                            font-size:26px;
+                            font-weight:900;
+                            margin-bottom:10px;
+                        "
+                        >
+                            ${p.nome}
+                        </div>
+
+                        <div
+                        style="
+                            color:#64748B;
+                            font-size:14px;
+                        "
+                        >
+                            ${p.descricao || ''}
+                        </div>
+
+                    </div>
+
+                    <div
+                    style="
+                        display:flex;
+                        gap:16px;
+                        align-items:center;
+                        flex-wrap:wrap;
+                    "
+                    >
+
+                        <div class="feed-card">
+
+                            <div
+                            style="
+                                font-size:11px;
+                                font-weight:700;
+                                color:#718096;
+                                margin-bottom:6px;
+                            "
+                            >
+                                VALOR
+                            </div>
+
+                            <div
+                            style="
+                                font-size:22px;
+                                font-weight:900;
+                            "
+                            >
+                                R$ ${Number(
+                                    p.preco || 0
+                                ).toFixed(2).replace('.', ',')}
+                            </div>
+
+                        </div>
+
+                        <button
+                        class="btn-primary"
+                        onclick="
+                            gerenciarPlanoAssinatura()
+                        "
+                        >
+                            Gerenciar
+                        </button>
+
+                    </div>
+
+                </div>
+
+            `).join('');
+
+    }catch(e){
+
+        console.log(
+            'Erro planos:',
+            e
+        );
+
+    }
+
 }
+      
     
 window.onload = async function () {
 
