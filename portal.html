@@ -7950,6 +7950,11 @@ document.getElementById(
 ).innerText =
     modulos.length;
 
+ document.getElementById(
+    'membros-total-aulas'
+).innerText =
+    aulas.length;
+
     tbody.innerHTML = cursosComprados
 .filter(p => produtosIds.includes(p.id))
 .map(p => {
