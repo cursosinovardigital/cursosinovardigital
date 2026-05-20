@@ -12,7 +12,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
     <style>
-        /* ─── DESIGN TOKENS ─── */
         :root {
             --orange:        #FF6600;
             --orange-light:  #FF8A3D;
@@ -32,26 +31,21 @@
             --purple:        #5B5FF7;
             --purple-bg:     #EEF2FF;
             --red:           #EF4444;
-
             --radius-sm:  8px;
             --radius-md:  14px;
             --radius-lg:  20px;
             --radius-xl:  28px;
             --radius-2xl: 36px;
-
             --shadow-xs:  0 1px 3px rgba(15,17,23,.06);
             --shadow-sm:  0 4px 12px rgba(15,17,23,.07);
             --shadow-md:  0 8px 28px rgba(15,17,23,.09);
             --shadow-lg:  0 16px 48px rgba(15,17,23,.11);
             --shadow-xl:  0 24px 64px rgba(15,17,23,.14);
-
             --nav-w:      80px;
             --nav-w-open: 264px;
             --top-h:      68px;
-
             --font-body:    'Plus Jakarta Sans', sans-serif;
             --font-display: 'Sora', sans-serif;
-
             --transition: .22s cubic-bezier(.4,0,.2,1);
         }
 
@@ -89,73 +83,39 @@
             box-shadow: var(--shadow-xs);
         }
 
-        .top-left {
-            display: flex;
-            align-items: center;
-            gap: 0;
-            width: var(--nav-w);
-            flex-shrink: 0;
-        }
+        .top-left { display: flex; align-items: center; gap: 0; width: var(--nav-w); flex-shrink: 0; }
 
         .menu-toggle {
-            width: var(--nav-w);
-            height: var(--top-h);
-            border: none;
-            background: none;
-            color: var(--text-2);
-            cursor: pointer;
-            font-size: 18px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: var(--transition);
-            flex-shrink: 0;
+            width: var(--nav-w); height: var(--top-h);
+            border: none; background: none; color: var(--text-2);
+            cursor: pointer; font-size: 18px;
+            display: flex; align-items: center; justify-content: center;
+            transition: var(--transition); flex-shrink: 0;
         }
         .menu-toggle:hover { color: var(--orange); background: var(--orange-glow); }
 
         .logo-top {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-family: var(--font-display);
-            font-size: 19px;
-            font-weight: 800;
-            color: var(--text) !important;
-            text-decoration: none;
-            letter-spacing: -.4px;
-            padding-left: 20px;
+            display: flex; align-items: center; gap: 10px;
+            font-family: var(--font-display); font-size: 19px; font-weight: 800;
+            color: var(--text) !important; text-decoration: none;
+            letter-spacing: -.4px; padding-left: 20px;
         }
         .logo-top span { color: var(--orange) !important; }
         .logo-top .logo-icon {
-            width: 34px;
-            height: 34px;
+            width: 34px; height: 34px;
             background: linear-gradient(135deg, var(--orange), var(--orange-light));
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 15px;
-            box-shadow: 0 4px 12px rgba(255,102,0,.3);
+            border-radius: 10px; display: flex; align-items: center; justify-content: center;
+            color: white; font-size: 15px; box-shadow: 0 4px 12px rgba(255,102,0,.3);
         }
 
         .top-center { flex: 1; display: flex; justify-content: center; }
 
-        .top-right {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding-right: 24px;
-        }
+        .top-right { display: flex; align-items: center; gap: 8px; padding-right: 24px; }
 
         .goals-container {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            background: var(--surface-2);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-md);
-            padding: 8px 14px;
+            display: flex; align-items: center; gap: 10px;
+            background: var(--surface-2); border: 1px solid var(--border);
+            border-radius: var(--radius-md); padding: 8px 14px;
         }
         .goal-label { font-size: 11px; font-weight: 700; color: var(--text-3); white-space: nowrap; }
         .goal-bar-bg { width: 120px; height: 5px; background: var(--border); border-radius: 99px; overflow: hidden; }
@@ -163,28 +123,16 @@
         #txt-meta { font-size: 11px; font-weight: 700; color: var(--purple); white-space: nowrap; }
 
         .top-icon-btn {
-            width: 38px; height: 38px;
-            border-radius: var(--radius-sm);
-            border: 1px solid var(--border);
-            background: var(--surface);
-            color: var(--text-2);
+            width: 38px; height: 38px; border-radius: var(--radius-sm);
+            border: 1px solid var(--border); background: var(--surface); color: var(--text-2);
             display: flex; align-items: center; justify-content: center;
-            cursor: pointer;
-            transition: var(--transition);
-            font-size: 15px;
-            position: relative;
+            cursor: pointer; transition: var(--transition); font-size: 15px; position: relative;
         }
         .top-icon-btn:hover { border-color: var(--orange); color: var(--orange); background: var(--orange-glow); }
 
         .user-profile {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            cursor: pointer;
-            position: relative;
-            padding: 6px 10px;
-            border-radius: var(--radius-md);
-            border: 1px solid transparent;
+            display: flex; align-items: center; gap: 10px; cursor: pointer; position: relative;
+            padding: 6px 10px; border-radius: var(--radius-md); border: 1px solid transparent;
             transition: var(--transition);
         }
         .user-profile:hover { background: var(--surface-2); border-color: var(--border); }
@@ -192,32 +140,21 @@
         .user-info { text-align: right; }
         .user-name { font-size: 13px; font-weight: 700; display: block; color: var(--text); }
         .user-level {
-            font-size: 9px; font-weight: 800; letter-spacing: .6px;
-            color: var(--white);
+            font-size: 9px; font-weight: 800; letter-spacing: .6px; color: var(--white);
             background: linear-gradient(90deg, #B45309, #D97706);
-            padding: 2px 7px; border-radius: 99px;
-            display: inline-block; margin-top: 2px;
+            padding: 2px 7px; border-radius: 99px; display: inline-block; margin-top: 2px;
         }
 
         .user-avatar {
-            width: 36px; height: 36px;
-            border-radius: 50%; object-fit: cover;
-            border: 2.5px solid var(--orange);
-            box-shadow: 0 0 0 3px var(--orange-glow);
+            width: 36px; height: 36px; border-radius: 50%; object-fit: cover;
+            border: 2.5px solid var(--orange); box-shadow: 0 0 0 3px var(--orange-glow);
         }
 
         .profile-dropdown {
-            display: none;
-            position: absolute;
-            top: calc(100% + 10px); right: 0;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: var(--radius-lg);
-            width: 240px;
-            box-shadow: var(--shadow-lg);
-            z-index: 2001;
-            overflow: hidden;
-            animation: dropIn .18s ease;
+            display: none; position: absolute; top: calc(100% + 10px); right: 0;
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: var(--radius-lg); width: 240px; box-shadow: var(--shadow-lg);
+            z-index: 2001; overflow: hidden; animation: dropIn .18s ease;
         }
         @keyframes dropIn { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:translateY(0); } }
         .profile-dropdown.active { display: block; }
@@ -232,16 +169,11 @@
         .maestro-wrapper { grid-row: 2; display: flex; overflow: visible; position: relative; }
 
         nav {
-            width: var(--nav-w);
-            flex-shrink: 0;
-            background: var(--surface);
-            border-right: 1px solid var(--border);
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            z-index: 5;
-            transition: width var(--transition);
-            overflow: hidden;
+            width: var(--nav-w); flex-shrink: 0;
+            background: var(--surface); border-right: 1px solid var(--border);
+            display: flex; flex-direction: column;
+            position: relative; z-index: 5;
+            transition: width var(--transition); overflow: hidden;
             box-shadow: var(--shadow-sm);
         }
         nav:hover { width: var(--nav-w-open); }
@@ -252,9 +184,8 @@
         nav:hover .nav-brand-area { height: 56px; opacity: 1; padding: 12px 16px 0; }
 
         .nav-section-label {
-            font-size: 9px; font-weight: 800; letter-spacing: 1px;
-            color: var(--text-3); text-transform: uppercase;
-            padding: 8px 16px 4px;
+            font-size: 9px; font-weight: 800; letter-spacing: 1px; color: var(--text-3);
+            text-transform: uppercase; padding: 8px 16px 4px;
             width: 0; overflow: hidden; white-space: nowrap;
             transition: var(--transition); opacity: 0;
         }
@@ -264,11 +195,9 @@
             margin: 3px 10px; padding: 0 14px; height: 46px;
             border-radius: var(--radius-md);
             display: flex; align-items: center; gap: 12px;
-            cursor: pointer;
-            color: var(--text-2); font-size: 13.5px; font-weight: 600;
-            transition: var(--transition);
-            position: relative; overflow: hidden; white-space: nowrap;
-            text-decoration: none;
+            cursor: pointer; color: var(--text-2); font-size: 13.5px; font-weight: 600;
+            transition: var(--transition); position: relative; overflow: hidden;
+            white-space: nowrap; text-decoration: none;
         }
         .nav-item::before {
             content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
@@ -317,15 +246,13 @@
         .aba-section.active { display: block; animation: fadeUp .25s ease; }
         @keyframes fadeUp { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
 
-        /* Buttons */
         .btn-primary {
             background: linear-gradient(135deg, #5B5FF7, #7A7DFF);
             color: #FFF; border: none; height: 44px; padding: 0 22px;
             border-radius: var(--radius-md); font-weight: 700; font-size: 13.5px;
             letter-spacing: .1px; cursor: pointer;
             display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-            transition: var(--transition);
-            box-shadow: 0 4px 14px rgba(91,95,247,.22);
+            transition: var(--transition); box-shadow: 0 4px 14px rgba(91,95,247,.22);
             font-family: var(--font-body);
         }
         .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(91,95,247,.3); filter: brightness(1.04); }
@@ -339,14 +266,12 @@
         .btn-app-config { width: 100%; padding: 10px; border: 1.5px solid var(--border); background: none; border-radius: var(--radius-md); font-weight: 700; cursor: pointer; color: var(--text-2); margin-top: 12px; font-size: 13px; transition: var(--transition); font-family: var(--font-body); }
         .btn-app-config:hover { border-color: var(--purple); color: var(--purple); background: var(--purple-bg); }
 
-        /* Cards */
         .glass-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); transition: var(--transition); }
         .glass-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
 
         .card-stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 22px; transition: var(--transition); box-shadow: var(--shadow-sm); }
         .card-stat:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
 
-        /* Inputs */
         .search-input, .form-input {
             width: 100%; height: 46px; border: 1.5px solid var(--border);
             border-radius: var(--radius-md); padding: 0 14px; font-size: 14px;
@@ -356,7 +281,6 @@
         .search-input:focus, .form-input:focus { border-color: var(--orange); box-shadow: 0 0 0 3px var(--orange-glow); }
         select.search-input, select.form-input { cursor: pointer; }
 
-        /* Tables */
         .table-container { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); }
         table { width: 100%; border-collapse: collapse; }
         thead { background: var(--surface-2); }
@@ -365,19 +289,16 @@
         tr:last-child td { border-bottom: none; }
         tr:hover td { background: var(--surface-2); }
 
-        /* Badges */
         .badge { padding: 4px 10px; border-radius: 99px; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .3px; display: inline-flex; align-items: center; gap: 5px; }
         .badge-success { background: var(--green-bg); color: #065F46; }
         .badge-warning { background: #FFFBEB; color: #92400E; }
         .badge-info { background: var(--purple-bg); color: var(--purple); }
 
-        /* Sub nav */
         .sub-nav { display: flex; gap: 4px; margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 0; }
         .sub-nav-item { padding: 10px 16px; cursor: pointer; color: var(--text-3); font-weight: 600; font-size: 13.5px; border-bottom: 2.5px solid transparent; transition: var(--transition); margin-bottom: -1px; }
         .sub-nav-item:hover { color: var(--text); }
         .sub-nav-item.active { color: var(--purple); border-bottom-color: var(--purple); }
 
-        /* Page headers */
         .page-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; margin-bottom: 28px; flex-wrap: wrap; }
         .page-header-left { flex: 1; }
         .page-eyebrow { font-size: 10px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; color: var(--orange); margin-bottom: 6px; }
@@ -385,7 +306,6 @@
         .page-subtitle { margin-top: 8px; color: var(--text-2); font-size: 14px; line-height: 1.6; font-weight: 500; }
         .page-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 
-        /* Hero dark */
         .hero-dark { background: linear-gradient(135deg, #0F1117 0%, #1a1d2e 100%); border-radius: var(--radius-xl); padding: 32px; margin-bottom: 24px; position: relative; overflow: hidden; color: white; }
         .hero-dark::before { content: ''; position: absolute; top: -80px; right: -80px; width: 240px; height: 240px; background: radial-gradient(circle, rgba(255,102,0,.12), transparent 70%); pointer-events: none; }
         .hero-dark::after { content: ''; position: absolute; bottom: -60px; left: -40px; width: 200px; height: 200px; background: radial-gradient(circle, rgba(91,95,247,.1), transparent 70%); pointer-events: none; }
@@ -394,7 +314,6 @@
         .hero-stat-label { font-size: 10px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; opacity: .65; margin-bottom: 6px; }
         .hero-stat-value { font-family: var(--font-display); font-size: 28px; font-weight: 800; line-height: 1; }
 
-        /* KPI cards — PATCH 3: font-size responsivo */
         .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 22px; }
         .kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm); transition: var(--transition); position: relative; overflow: hidden; }
         .kpi-card::before { content: ''; position: absolute; inset: 0; opacity: 0; transition: var(--transition); }
@@ -408,12 +327,10 @@
         .kpi-icon.slate  { background: var(--surface-2); color: var(--text-2); }
 
         .kpi-label { font-size: 10.5px; font-weight: 700; color: var(--text-3); text-transform: uppercase; letter-spacing: .6px; margin-bottom: 4px; }
-        /* PATCH 3: clamp para não estourar no mobile */
         .kpi-value { font-family: var(--font-display); font-size: clamp(14px, 3.5vw, 22px); font-weight: 800; color: var(--text); letter-spacing: -.5px; word-break: break-all; }
         .kpi-value.green  { color: var(--green); }
         .kpi-value.orange { color: var(--orange); }
 
-        /* Dashboard */
         .dashboard-main-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 18px; align-items: start; margin-bottom: 28px; }
 
         .chart-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 22px; box-shadow: var(--shadow-sm); }
@@ -421,7 +338,6 @@
         .chart-card-title { font-size: 13px; font-weight: 700; color: var(--text-2); }
         .chart-card-value { font-family: var(--font-display); font-size: 24px; font-weight: 800; color: var(--text); letter-spacing: -1px; }
 
-        /* Level card */
         .level-card { background: linear-gradient(135deg, #1a1040 0%, #2d1b69 50%, #1e3a5f 100%); border-radius: var(--radius-lg); padding: 22px; color: white; height: 100%; position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,.12); }
         .level-card::after { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px); background-size: 12px 12px; pointer-events: none; }
         .level-badge { display: inline-flex; align-items: center; gap: 5px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.18); border-radius: 99px; padding: 4px 10px; font-size: 9px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 10px; position: relative; z-index: 2; }
@@ -439,7 +355,6 @@
         .xp-pill { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1); border-radius: 5px; padding: 3px 8px; font-size: 9px; font-weight: 700; color: rgba(255,255,255,.75); display: flex; align-items: center; gap: 4px; }
         .xp-pill.earned { border-color: rgba(255,200,0,.4); background: rgba(255,200,0,.1); color: #FFD700; }
 
-        /* Ajuda */
         .ajuda-section { margin-top: 28px; }
         .ajuda-section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
         .ajuda-section-bar { width: 4px; height: 22px; background: var(--orange); border-radius: 2px; flex-shrink: 0; }
@@ -453,9 +368,7 @@
         .ajuda-card-desc { font-size: 12px; color: var(--text-2); line-height: 1.6; flex: 1; }
         .ajuda-card-link { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800; color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border); cursor: pointer; margin-top: 4px; transition: var(--transition); background: none; border: none; padding: 0; font-family: var(--font-body); }
         .ajuda-card-link:hover { color: var(--orange); text-decoration-color: var(--orange); }
-        @media(max-width:768px) { .ajuda-cards { grid-template-columns: 1fr; } }
 
-        /* Apps */
         .app-config-body { display: flex; flex-direction: column; gap: 16px; padding: 4px 0; }
         .app-config-field { display: flex; flex-direction: column; gap: 6px; }
         .app-config-field label { font-size: 11px; font-weight: 700; color: var(--text-3); text-transform: uppercase; letter-spacing: .5px; }
@@ -470,7 +383,6 @@
         .app-card.mp-card { border-color: rgba(0,158,227,.35); }
         .app-card.mp-card:hover { border-color: #009EE3; box-shadow: 0 8px 24px rgba(0,158,227,.15); }
 
-        /* Feed */
         .feed-section { margin-top: 8px; }
         .feed-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
         .feed-title { font-family: var(--font-display); font-size: 20px; font-weight: 800; letter-spacing: -.5px; color: var(--text); }
@@ -488,7 +400,6 @@
         .feed-link { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--purple); }
         .feed-link i { font-size: 10px; }
 
-        /* Marketplace */
         .market-topbar { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
         .market-search { flex: 1; min-width: 260px; height: 48px; background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius-md); display: flex; align-items: center; padding: 0 16px; box-shadow: var(--shadow-xs); transition: var(--transition); }
         .market-search:focus-within { border-color: var(--orange); box-shadow: 0 0 0 3px var(--orange-glow); }
@@ -516,10 +427,8 @@
         .commission-max { font-size: 11.5px; color: var(--text-3); line-height: 1.5; margin-top: 4px; }
         .commission-max strong { color: var(--text-2); font-weight: 600; }
 
-        /* Members */
         .members-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
 
-        /* Apps grid */
         .apps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
         .app-card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--radius-lg); padding: 24px 20px; display: flex; flex-direction: column; align-items: center; text-align: center; transition: var(--transition); box-shadow: var(--shadow-xs); }
         .app-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--purple); }
@@ -527,15 +436,26 @@
         .app-status { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 16px; font-size: 11px; font-weight: 700; color: var(--green); }
         .app-status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
 
-        /* Sales filters */
         .sales-filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-bottom: 18px; }
         .filter-group { display: flex; flex-direction: column; gap: 5px; }
         .filter-label { font-size: 11px; font-weight: 700; color: var(--text-3); text-transform: uppercase; letter-spacing: .5px; }
 
-        /* Modals */
-        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(15,17,23,.6); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); z-index: 2000; align-items: center; justify-content: center; padding: 24px; }
+        /* ── MODAIS ── */
+        .modal-overlay {
+            display: none; position: fixed; inset: 0;
+            background: rgba(15,17,23,.6);
+            backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+            z-index: 2000; align-items: center; justify-content: center;
+            padding: 24px; overflow-y: auto;
+        }
         .modal-overlay.active { display: flex !important; }
-        .modal-content { background: var(--surface); border-radius: var(--radius-xl); width: 700px; max-width: 96%; padding: 32px; position: relative; box-shadow: var(--shadow-xl); animation: modalIn .22s cubic-bezier(.34,1.56,.64,1); }
+        .modal-content {
+            background: var(--surface); border-radius: var(--radius-xl);
+            width: 700px; max-width: 96%; padding: 32px;
+            position: relative; box-shadow: var(--shadow-xl);
+            animation: modalIn .22s cubic-bezier(.34,1.56,.64,1);
+            max-height: 95vh; overflow-y: auto; margin: auto;
+        }
         @keyframes modalIn { from { opacity:0; transform:translateY(16px) scale(.97); } to { opacity:1; transform:translateY(0) scale(1); } }
         .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 28px; border-bottom: 1px solid var(--border); }
         .modal-header h3 { font-size: 17px; font-weight: 800; margin: 0; }
@@ -550,21 +470,17 @@
         .form-label { display: block; font-size: 11px; font-weight: 700; margin-bottom: 7px; color: var(--text-3); text-transform: uppercase; letter-spacing: .5px; }
         .form-group { margin-bottom: 18px; }
 
-        /* Marketplace modal */
-        #marketplaceModal { position: fixed; inset: 0; background: rgba(15,17,23,.75); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; z-index: 99999; padding: 30px; }
-        #marketplaceModalBox { width: 100%; max-width: 1060px; max-height: 90vh; overflow-y: auto; background: white; border-radius: var(--radius-2xl); overflow: hidden; display: grid; grid-template-columns: 280px 1fr; position: relative; animation: modalIn .3s cubic-bezier(.34,1.56,.64,1); }
+        #marketplaceModal { position: fixed; inset: 0; background: rgba(15,17,23,.75); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; z-index: 99999; padding: 30px; overflow-y: auto; }
+        #marketplaceModalBox { width: 100%; max-width: 1060px; max-height: 90vh; overflow-y: auto; background: white; border-radius: 32px; overflow: hidden; display: grid; grid-template-columns: 280px 1fr; position: relative; animation: modalIn .3s cubic-bezier(.34,1.56,.64,1); margin: auto; }
 
-        /* Vitrine modal */
-        #modal-vitrine { display: none; position: fixed; inset: 0; background: rgba(15,17,23,.75); backdrop-filter: blur(10px); z-index: 999999; align-items: center; justify-content: center; padding: 30px; }
+        #modal-vitrine { display: none; position: fixed; inset: 0; background: rgba(15,17,23,.75); backdrop-filter: blur(10px); z-index: 999999; align-items: center; justify-content: center; padding: 20px; overflow-y: auto; }
 
-        /* Financial */
         .fin-card { background: var(--surface); padding: 26px; border-radius: var(--radius-lg); border: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; position: relative; box-shadow: var(--shadow-sm); }
         .fin-card.disponivel { border-left: 4px solid var(--green); }
         .fin-card.pendente { border-left: 4px solid #EAB308; }
         .fin-label { color: var(--text-3); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
         .fin-value { font-family: var(--font-display); font-size: 30px; font-weight: 800; color: var(--text); letter-spacing: -1px; }
 
-        /* Reports */
         .report-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
         .report-card { background: var(--surface); padding: 22px; border-radius: var(--radius-lg); border: 1.5px solid var(--border); display: flex; align-items: center; gap: 18px; cursor: pointer; transition: var(--transition); box-shadow: var(--shadow-xs); }
         .report-card:hover { border-color: var(--purple); background: var(--purple-bg); box-shadow: var(--shadow-md); }
@@ -575,28 +491,59 @@
         .back-link { cursor: pointer; color: var(--text); font-weight: 700; font-size: 16px; margin-bottom: 20px; display: inline-flex; align-items: center; gap: 10px; }
         .back-link:hover { color: var(--orange); }
 
-        /* Product cards */
         .produto-card { background: var(--surface) !important; border: 1px solid var(--border) !important; border-radius: var(--radius-lg) !important; box-shadow: var(--shadow-sm) !important; }
         .produto-card:hover { transform: translateY(-2px) !important; box-shadow: var(--shadow-md) !important; }
 
-        /* Mobile */
+        /* ── MOBILE OVERLAY NAV (CORREÇÃO PRINCIPAL) ── */
+        .mobile-overlay {
+            display: none; position: fixed; inset: 0;
+            background: rgba(15,17,23,.5); z-index: 899;
+        }
+        body.mobile-nav-open .mobile-overlay { display: block; }
+        body.mobile-nav-open nav {
+            transform: translateX(0);
+            width: var(--nav-w-open);
+            box-shadow: var(--shadow-xl);
+        }
+        body.mobile-nav-open nav .nav-item span { opacity: 1; width: auto; }
+        body.mobile-nav-open nav .nav-section-label { width: var(--nav-w-open); opacity: 1; }
+        body.mobile-nav-open nav .nav-arrow { opacity: 1; }
+
         @media (max-width: 1100px) { .market-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-        @media (max-width: 900px) { .market-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .dashboard-main-grid { grid-template-columns: 1fr; } .feed-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 900px) {
+            .market-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .dashboard-main-grid { grid-template-columns: 1fr; }
+            .feed-grid { grid-template-columns: 1fr; }
+        }
+
         @media (max-width: 768px) {
-            .menu-toggle { display: flex; }
-            nav { width: var(--nav-w); }
+            /* NAV: posição fixa, sai pela esquerda — não empurra o main */
+            nav {
+                position: fixed;
+                top: var(--top-h);
+                left: 0;
+                height: calc(100vh - var(--top-h));
+                width: var(--nav-w);
+                z-index: 900;
+                transform: translateX(-100%);
+                transition: transform var(--transition), width var(--transition);
+                box-shadow: none;
+            }
             nav:hover { width: var(--nav-w); }
+
+            /* Main ocupa 100% sem a nav */
+            main { width: 100%; }
+
+            .menu-toggle { display: flex; }
             main > header { padding: 0 16px; }
             .content-area { padding: 18px 12px; }
             header.maestro-top-bar { padding: 0 8px; }
             .goals-container { display: none; }
             .market-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-            /* PATCH 3: kpi grid mobile */
             .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
             .kpi-value { font-size: 16px; }
             .page-title { font-size: 24px; }
             table { display: block; overflow-x: auto; }
-            #marketplaceModalBox { grid-template-columns: 1fr; }
             .report-grid { grid-template-columns: 1fr; }
             .apps-grid { grid-template-columns: 1fr; }
             .page-header { flex-direction: column; align-items: flex-start; }
@@ -604,22 +551,39 @@
             .page-actions .btn-primary { flex: 1; justify-content: center; }
             .vitrine-banner { flex-direction: column; gap: 16px; text-align: center; }
             .vitrine-banner-actions { justify-content: center; }
-            .modal-content { padding: 20px; }
-            .modal-body { padding: 18px 20px; }
-            .modal-footer { padding: 14px 20px; flex-direction: column-reverse; gap: 10px; }
+
+            /* Modais mobile */
+            .modal-overlay { padding: 10px; align-items: flex-start; }
+            .modal-content {
+                max-height: 92vh; overflow-y: auto;
+                border-radius: var(--radius-lg);
+                padding: 16px;
+                width: 100% !important;
+            }
+            .modal-box { padding: 22px; max-height: 92vh; overflow-y: auto; }
+            #modalProduct .modal-content { height: auto; }
+            #marketplaceModalBox {
+                grid-template-columns: 1fr !important;
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+            .modal-body { padding: 16px; }
+            .modal-footer { padding: 14px 16px; flex-direction: column-reverse; gap: 10px; }
             .modal-footer .btn-primary { width: 100%; justify-content: center; }
-            #modal-vitrine > div > .modal-content > div { grid-template-columns: 1fr !important; }
+            #modal-vitrine > div { padding: 10px; }
+            #modal-vitrine .modal-content > div { grid-template-columns: 1fr !important; }
+
             .hero-dark { padding: 22px 18px; }
             .afiliados-hero { padding: 22px 18px; }
             .assin-hero { padding: 22px 18px; }
             .dashboard-main-grid { grid-template-columns: 1fr; }
-            #marketplaceModalBox { grid-template-columns: 1fr !important; }
             .top-right { gap: 4px; padding-right: 8px; }
             .user-info { display: none; }
             .logo-top { font-size: 15px; padding-left: 10px; }
             .ajuda-cards { grid-template-columns: 1fr; }
             .feed-grid { grid-template-columns: 1fr; }
         }
+
         @media (max-width: 480px) {
             .kpi-grid { grid-template-columns: 1fr; }
             .kpi-value { font-size: 18px; }
@@ -630,10 +594,6 @@
             .hero-dark { padding: 18px 14px; }
             #finan-saldo { font-size: 36px !important; }
         }
-
-        .mobile-overlay { display: none; position: fixed; inset: 0; background: rgba(15,17,23,.5); z-index: 4; }
-        body.mobile-nav-open .mobile-overlay { display: block; }
-        body.mobile-nav-open nav { width: var(--nav-w-open); }
 
         #modalCriarPlano, #modal-afiliado { align-items: center; justify-content: center; }
         .modal-box { background: var(--surface); border-radius: var(--radius-xl); padding: 32px; max-width: 520px; width: 100%; box-shadow: var(--shadow-xl); animation: modalIn .22s ease; }
@@ -659,7 +619,6 @@
         @keyframes floatCard { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
         @keyframes pulseGlow { 0%{transform:scale(1);opacity:.22} 100%{transform:scale(1.12);opacity:.45} }
 
-        /* Vitrine banner */
         .vitrine-banner { background: linear-gradient(135deg, #0F1117 0%, #1a1d2e 60%, #1e1040 100%); border-radius: var(--radius-xl); padding: 36px 40px; margin-bottom: 28px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 24px; color: white; }
         .vitrine-banner::before { content: ''; position: absolute; top: -60px; right: -60px; width: 220px; height: 220px; background: radial-gradient(circle, rgba(255,102,0,.18), transparent 70%); pointer-events: none; }
         .vitrine-banner::after { content: ''; position: absolute; bottom: -50px; left: 20%; width: 180px; height: 180px; background: radial-gradient(circle, rgba(91,95,247,.15), transparent 70%); pointer-events: none; }
@@ -706,11 +665,8 @@
                 <span class="user-name">Víctor Soati Ávila</span>
                 <span class="user-level">🥉 BRONZE</span>
             </div>
-            <img id="minha_foto_gmail"
-                 src=""
-                 class="user-avatar"
+            <img id="minha_foto_gmail" src="" class="user-avatar"
                  onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2236%22 height=%2236%22 viewBox=%220 0 36 36%22%3E%3Ccircle cx=%2218%22 cy=%2218%22 r=%2218%22 fill=%22%23FF6600%22/%3E%3Ctext x=%2218%22 y=%2223%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2215%22 font-family=%22sans-serif%22%3EV%3C/text%3E%3C/svg%3E'" />
-
             <div class="profile-dropdown" id="pDropdown">
                 <div class="drop-header">inovardigital91@gmail.com</div>
                 <a href="perfil.html" class="drop-link"><i class="far fa-user"></i> Meu perfil</a>
@@ -887,23 +843,17 @@
                                 <span style="font-size:8px;opacity:.6;font-weight:700;letter-spacing:.5px;">HERÓI</span>
                             </div>
                         </div>
-
                         <div class="level-title">NÍVEL BRONZE</div>
                         <div class="level-desc">Fature R$ 10 mil para desbloquear o Prata ✨</div>
-
                         <div class="level-ranks">
                             <div class="rank-step done" style="color:#CD7F32;">🥉 Bronze</div>
                             <div class="rank-step atual" style="color:#CD7F32;">→ Prata</div>
                             <div class="rank-step" style="color:#FFD700;">Ouro</div>
                             <div class="rank-step" style="color:#B9F2FF;">💎 Diam.</div>
                         </div>
-
                         <div style="font-size:9px;opacity:.6;font-weight:700;letter-spacing:.5px;margin-bottom:5px;text-transform:uppercase;">Progresso XP</div>
-                        <div class="level-bar-bg">
-                            <div class="level-bar-fill"></div>
-                        </div>
+                        <div class="level-bar-bg"><div class="level-bar-fill"></div></div>
                         <div class="level-progress-text" id="dash-level-progress">R$ 784 / R$ 10.000 — 12% concluído</div>
-
                         <div class="xp-row">
                             <div class="xp-pill earned">⭐ 1ª Venda</div>
                             <div class="xp-pill earned">🔥 5 Vendas</div>
@@ -915,9 +865,7 @@
             </div>
 
             <div class="feed-section">
-                <div class="feed-header">
-                    <div class="feed-title">Insights & Estratégias</div>
-                </div>
+                <div class="feed-header"><div class="feed-title">Insights & Estratégias</div></div>
                 <div class="feed-grid">
                     <div class="feed-card glass-card" onclick="window.location.href='blog/trafego-2026.html'">
                         <div class="feed-thumb">
@@ -1003,29 +951,17 @@
                     </button>
                 </div>
             </div>
-
             <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:22px;">
-                <div class="kpi-card">
-                    <div class="kpi-label">Produtos ativos</div>
-                    <div class="kpi-value" id="kpi-produtos-total">0</div>
-                </div>
-                <div class="kpi-card">
-                    <div class="kpi-label">Vendas totais</div>
-                    <div class="kpi-value" id="kpi-produtos-vendas">0</div>
-                </div>
-                <div class="kpi-card">
-                    <div class="kpi-label">Faturamento</div>
-                    <div class="kpi-value green" id="kpi-produtos-faturamento">R$ 0,00</div>
-                </div>
+                <div class="kpi-card"><div class="kpi-label">Produtos ativos</div><div class="kpi-value" id="kpi-produtos-total">0</div></div>
+                <div class="kpi-card"><div class="kpi-label">Vendas totais</div><div class="kpi-value" id="kpi-produtos-vendas">0</div></div>
+                <div class="kpi-card"><div class="kpi-label">Faturamento</div><div class="kpi-value green" id="kpi-produtos-faturamento">R$ 0,00</div></div>
             </div>
-
             <div class="glass-card" style="padding:14px;margin-bottom:20px;">
                 <div style="position:relative;">
                     <i class="fas fa-search" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-3);font-size:14px;"></i>
                     <input type="text" id="buscar-produto" placeholder="Buscar produto..." class="search-input" style="padding-left:42px;">
                 </div>
             </div>
-
             <div id="product-list-body" style="display:flex;flex-direction:column;gap:14px;max-height:850px;overflow:auto;padding-right:2px;"></div>
         </section>
 
@@ -1037,13 +973,10 @@
                     <p class="page-subtitle">Gerencie cursos, alunos e experiências premium da plataforma.</p>
                 </div>
                 <div class="page-actions">
-                    <button class="btn-primary btn-light" onclick="window.location.href='aluno.html'">
-                        <i class="fas fa-play-circle"></i> Visualização aluno
-                    </button>
+                    <button class="btn-primary btn-light" onclick="window.location.href='aluno.html'"><i class="fas fa-play-circle"></i> Visualização aluno</button>
                     <button class="btn-primary" onclick="openProductModal()"><i class="fas fa-plus"></i> Criar curso</button>
                 </div>
             </div>
-
             <div class="hero-dark" style="margin-bottom:24px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;position:relative;z-index:2;">
                     <div>
@@ -1058,12 +991,10 @@
                     </div>
                 </div>
             </div>
-
             <div class="sub-nav">
                 <div class="sub-nav-item active" onclick="switchSubTab('Cursos', this)">Cursos</div>
                 <div class="sub-nav-item" onclick="switchSubTab('Escolas', this)">Escolas</div>
             </div>
-
             <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px;flex-wrap:wrap;">
                 <div style="position:relative;width:380px;max-width:100%;">
                     <i class="fas fa-search" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-3);"></i>
@@ -1071,13 +1002,12 @@
                 </div>
                 <button class="btn-primary" onclick="openProductModal()"><i class="fas fa-plus"></i> Nova área de membros</button>
             </div>
-
             <div id="sub-Cursos" class="sub-content">
                 <div id="membros-cursos-container"></div>
             </div>
         </section>
 
-        <!-- VENDAS — PATCH 2: filtros de data funcionais + listagem sempre visível -->
+        <!-- VENDAS -->
         <section id="aba-vendas" class="aba-section">
             <div class="page-header">
                 <div class="page-header-left">
@@ -1085,44 +1015,22 @@
                     <p class="page-subtitle">Histórico completo de transações e receita da sua operação.</p>
                 </div>
             </div>
-
             <div class="glass-card" style="padding:22px;margin-bottom:20px;">
                 <div class="sales-filters">
-                    <div class="filter-group">
-                        <label class="filter-label">De</label>
-                        <input type="date" id="filtro-data-de" class="search-input" style="padding:0 14px;">
-                    </div>
-                    <div class="filter-group">
-                        <label class="filter-label">Até</label>
-                        <input type="date" id="filtro-data-ate" class="search-input" style="padding:0 14px;">
-                    </div>
-                    <div class="filter-group">
-                        <label class="filter-label">Produto</label>
-                        <select id="filtro-vendas-produto" class="search-input"><option value="">Todos os produtos</option></select>
-                    </div>
-                    <div class="filter-group">
-                        <label class="filter-label">Status</label>
-                        <select id="filtro-status" class="search-input">
-                            <option value="">Todos</option>
-                            <option value="Paga">Pagas</option>
-                            <option value="Pendente">Pendentes</option>
-                        </select>
-                    </div>
+                    <div class="filter-group"><label class="filter-label">De</label><input type="date" id="filtro-data-de" class="search-input" style="padding:0 14px;"></div>
+                    <div class="filter-group"><label class="filter-label">Até</label><input type="date" id="filtro-data-ate" class="search-input" style="padding:0 14px;"></div>
+                    <div class="filter-group"><label class="filter-label">Produto</label><select id="filtro-vendas-produto" class="search-input"><option value="">Todos os produtos</option></select></div>
+                    <div class="filter-group"><label class="filter-label">Status</label><select id="filtro-status" class="search-input"><option value="">Todos</option><option value="Paga">Pagas</option><option value="Pendente">Pendentes</option></select></div>
                 </div>
                 <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px;">
                     <button class="btn-primary btn-light" onclick="exportarVendas()">Exportar</button>
                     <button class="btn-primary" onclick="filtrarVendas()"><i class="fas fa-filter"></i> Filtrar</button>
                 </div>
             </div>
-
             <div class="table-container">
                 <table>
-                    <thead>
-                        <tr><th>ID Venda</th><th>Produto</th><th>Valor</th><th>Data</th><th>Status</th></tr>
-                    </thead>
-                    <tbody id="sales-list-body">
-                        <tr><td colspan="5" style="text-align:center;padding:36px;color:var(--text-3);">Carregando vendas...</td></tr>
-                    </tbody>
+                    <thead><tr><th>ID Venda</th><th>Produto</th><th>Valor</th><th>Data</th><th>Status</th></tr></thead>
+                    <tbody id="sales-list-body"><tr><td colspan="5" style="text-align:center;padding:36px;color:var(--text-3);">Carregando vendas...</td></tr></tbody>
                 </table>
             </div>
         </section>
@@ -1138,7 +1046,6 @@
                     <button class="btn-primary" id="btn-abrir-vitrine" onclick="window.open('vitrine.html', '_blank')"><i class="fas fa-external-link-alt"></i> Abrir vitrine</button>
                 </div>
             </div>
-
             <div class="vitrine-banner">
                 <div class="vitrine-banner-text">
                     <div class="vitrine-banner-eyebrow">✦ Vitrine Pública Ativa</div>
@@ -1146,15 +1053,10 @@
                     <div class="vitrine-banner-sub">Sua vitrine é acessível por qualquer pessoa. Copie o link e divulgue para escalar suas vendas agora.</div>
                 </div>
                 <div class="vitrine-banner-actions">
-                    <button class="vitrine-banner-btn" onclick="window.open('vitrine.html', '_blank')">
-                        <i class="fas fa-store"></i> Acessar Vitrine
-                    </button>
-                    <button class="vitrine-banner-btn-outline" onclick="copiarLinkVitrine()">
-                        <i class="fas fa-link"></i> Copiar link
-                    </button>
+                    <button class="vitrine-banner-btn" onclick="window.open('vitrine.html', '_blank')"><i class="fas fa-store"></i> Acessar Vitrine</button>
+                    <button class="vitrine-banner-btn-outline" onclick="copiarLinkVitrine()"><i class="fas fa-link"></i> Copiar link</button>
                 </div>
             </div>
-
             <div id="market-vitrine-grid" class="market-grid"></div>
         </section>
 
@@ -1166,16 +1068,11 @@
                     <p class="page-subtitle">Descubra produtos premium para promover e escalar suas comissões.</p>
                 </div>
             </div>
-
             <div class="market-topbar">
-                <div class="market-search">
-                    <i class="fas fa-search"></i>
-                    <input type="text" id="market-search-input" placeholder="Buscar produtos...">
-                </div>
+                <div class="market-search"><i class="fas fa-search"></i><input type="text" id="market-search-input" placeholder="Buscar produtos..."></div>
                 <button class="market-filter-btn"><i class="fas fa-sliders-h"></i> Filtros</button>
                 <button class="market-filter-btn"><i class="far fa-heart"></i> Favoritos</button>
             </div>
-
             <div class="market-grid" id="market-full-grid"></div>
         </section>
 
@@ -1191,7 +1088,6 @@
                     <button class="btn-primary" onclick="abrirModalAfiliado()"><i class="fas fa-user-plus"></i> Convidar afiliado</button>
                 </div>
             </div>
-
             <div class="afiliados-hero">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;position:relative;z-index:2;">
                     <div>
@@ -1205,29 +1101,22 @@
                     </div>
                 </div>
             </div>
-
             <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:22px;">
                 <div class="kpi-card"><div class="kpi-label">Afiliados</div><div class="kpi-value" id="kpi-afiliados-total">0</div></div>
                 <div class="kpi-card"><div class="kpi-label">Vendas afiliadas</div><div class="kpi-value" id="kpi-afiliados-vendas">0</div></div>
                 <div class="kpi-card"><div class="kpi-label">Comissão pendente</div><div class="kpi-value orange" id="kpi-afiliados-comissao">R$ 0,00</div></div>
                 <div class="kpi-card"><div class="kpi-label">Payout médio</div><div class="kpi-value" id="kpi-afiliados-ticket">R$ 0,00</div></div>
             </div>
-
             <div style="display:flex;gap:12px;margin-bottom:18px;flex-wrap:wrap;">
                 <div style="flex:1;position:relative;min-width:240px;">
                     <i class="fas fa-search" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-3);"></i>
                     <input type="text" class="search-input" placeholder="Buscar afiliado..." style="padding-left:42px;">
                 </div>
             </div>
-
             <div class="table-container">
                 <table>
-                    <thead>
-                        <tr><th>Afiliado</th><th>Vendas</th><th>Total gerado</th><th>Comissão</th><th>Status</th><th style="text-align:right;">Ações</th></tr>
-                    </thead>
-                    <tbody id="lista-afiliados-body">
-                        <tr><td colspan="6" style="text-align:center;padding:50px;color:var(--text-3);">Carregando afiliados...</td></tr>
-                    </tbody>
+                    <thead><tr><th>Afiliado</th><th>Vendas</th><th>Total gerado</th><th>Comissão</th><th>Status</th><th style="text-align:right;">Ações</th></tr></thead>
+                    <tbody id="lista-afiliados-body"><tr><td colspan="6" style="text-align:center;padding:50px;color:var(--text-3);">Carregando afiliados...</td></tr></tbody>
                 </table>
             </div>
         </section>
@@ -1243,7 +1132,6 @@
                     <button class="btn-primary" onclick="criarPlanoPremium()"><i class="fas fa-plus"></i> Novo plano</button>
                 </div>
             </div>
-
             <div class="assin-hero">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;position:relative;z-index:2;">
                     <div>
@@ -1257,7 +1145,6 @@
                     </div>
                 </div>
             </div>
-
             <div id="lista-planos-assinatura"></div>
         </section>
 
@@ -1273,7 +1160,6 @@
                     <button class="btn-primary btn-orange" onclick="abrirRelatoriosFinanceiro()"><i class="fas fa-chart-line"></i> Relatórios</button>
                 </div>
             </div>
-
             <div class="hero-dark" style="margin-bottom:22px;">
                 <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:24px;flex-wrap:wrap;position:relative;z-index:2;">
                     <div>
@@ -1293,68 +1179,38 @@
                     </div>
                 </div>
             </div>
-
             <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-bottom:22px;">
                 <div class="glass-card" style="padding:24px;">
-                    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;">
-                        <div>
-                            <div class="kpi-label">Receita total</div>
-                            <div class="fin-value" id="finan-total" style="margin-top:6px;">R$ 0,00</div>
-                        </div>
-                        <div class="kpi-icon purple" style="width:46px;height:46px;border-radius:14px;"><i class="fas fa-coins"></i></div>
-                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;"><div><div class="kpi-label">Receita total</div><div class="fin-value" id="finan-total" style="margin-top:6px;">R$ 0,00</div></div><div class="kpi-icon purple" style="width:46px;height:46px;border-radius:14px;"><i class="fas fa-coins"></i></div></div>
                     <div style="font-size:13px;color:var(--text-2);line-height:1.6;">Total acumulado das vendas aprovadas na plataforma.</div>
                 </div>
                 <div class="glass-card" style="padding:24px;">
-                    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;">
-                        <div>
-                            <div class="kpi-label">Taxas</div>
-                            <div class="fin-value" style="margin-top:6px;">R$ 0,00</div>
-                        </div>
-                        <div class="kpi-icon" style="width:46px;height:46px;border-radius:14px;background:#FEF3C7;color:#D97706;"><i class="fas fa-percent"></i></div>
-                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;"><div><div class="kpi-label">Taxas</div><div class="fin-value" style="margin-top:6px;">R$ 0,00</div></div><div class="kpi-icon" style="width:46px;height:46px;border-radius:14px;background:#FEF3C7;color:#D97706;"><i class="fas fa-percent"></i></div></div>
                     <div style="font-size:13px;color:var(--text-2);line-height:1.6;">Taxas descontadas automaticamente da operação.</div>
                 </div>
                 <div class="glass-card" style="padding:24px;">
-                    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;">
-                        <div>
-                            <div class="kpi-label">Último saque</div>
-                            <div class="fin-value" style="margin-top:6px;">R$ 0,00</div>
-                        </div>
-                        <div class="kpi-icon green" style="width:46px;height:46px;border-radius:14px;"><i class="fas fa-money-bill-wave"></i></div>
-                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;"><div><div class="kpi-label">Último saque</div><div class="fin-value" style="margin-top:6px;">R$ 0,00</div></div><div class="kpi-icon green" style="width:46px;height:46px;border-radius:14px;"><i class="fas fa-money-bill-wave"></i></div></div>
                     <div style="font-size:13px;color:var(--text-2);line-height:1.6;">Última transferência realizada para sua conta.</div>
                 </div>
             </div>
-
             <div class="glass-card" style="padding:24px;margin-bottom:20px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:14px;">
-                    <div>
-                        <div class="section-title">Extrato Financeiro</div>
-                        <div class="section-subtitle">Últimas movimentações da plataforma.</div>
-                    </div>
+                    <div><div class="section-title">Extrato Financeiro</div><div class="section-subtitle">Últimas movimentações da plataforma.</div></div>
                     <input type="text" placeholder="Buscar movimentação..." class="search-input" style="max-width:280px;">
                 </div>
                 <div class="table-container">
                     <table>
                         <thead><tr><th>Tipo</th><th>Descrição</th><th>Status</th><th>Data</th><th style="text-align:right;">Valor</th></tr></thead>
-                        <tbody id="financeiro-extrato-body">
-                            <tr><td colspan="5" style="text-align:center;padding:36px;color:var(--text-3);">Nenhuma movimentação encontrada.</td></tr>
-                        </tbody>
+                        <tbody id="financeiro-extrato-body"><tr><td colspan="5" style="text-align:center;padding:36px;color:var(--text-3);">Nenhuma movimentação encontrada.</td></tr></tbody>
                     </table>
                 </div>
             </div>
-
             <div class="glass-card" style="padding:24px;">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
-                    <div class="section-title">Últimos saques</div>
-                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;"><div class="section-title">Últimos saques</div></div>
                 <div class="table-container">
                     <table>
                         <thead><tr><th>Valor</th><th>PIX</th><th>Status</th><th>Data</th></tr></thead>
-                        <tbody id="financeiro-saques-body">
-                            <tr><td colspan="4" style="text-align:center;padding:36px;color:var(--text-3);">Nenhum saque encontrado.</td></tr>
-                        </tbody>
+                        <tbody id="financeiro-saques-body"><tr><td colspan="4" style="text-align:center;padding:36px;color:var(--text-3);">Nenhum saque encontrado.</td></tr></tbody>
                     </table>
                 </div>
             </div>
@@ -1371,7 +1227,6 @@
                     <button class="btn-primary" onclick="atualizarRelatoriosRapidos()"><i class="fas fa-rotate"></i> Atualizar</button>
                 </div>
             </div>
-
             <div class="hero-dark" style="margin-bottom:22px;">
                 <div style="display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center;position:relative;z-index:2;">
                     <div>
@@ -1385,84 +1240,54 @@
                     </div>
                 </div>
             </div>
-
             <div id="relat-main-list">
                 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-bottom:24px;">
                     <div class="glass-card" style="padding:22px;cursor:pointer;" onclick="openRelat('Receita de co-produção')">
-                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
-                            <div class="kpi-icon purple" style="width:50px;height:50px;border-radius:14px;"><i class="fas fa-users" style="font-size:20px;"></i></div>
-                            <span class="pill pill-green">+18%</span>
-                        </div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;"><div class="kpi-icon purple" style="width:50px;height:50px;border-radius:14px;"><i class="fas fa-users" style="font-size:20px;"></i></div><span class="pill pill-green">+18%</span></div>
                         <div class="section-title" style="margin-bottom:8px;">Co-produção</div>
                         <div style="font-size:13px;line-height:1.65;color:var(--text-2);">Acompanhe receita compartilhada entre produtores.</div>
                     </div>
                     <div class="glass-card" style="padding:22px;cursor:pointer;" onclick="openRelat('Vendas abandonadas')">
-                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
-                            <div class="kpi-icon orange" style="width:50px;height:50px;border-radius:14px;"><i class="fas fa-cart-shopping" style="font-size:20px;"></i></div>
-                            <span style="font-size:12px;font-weight:700;color:var(--red);">-6%</span>
-                        </div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;"><div class="kpi-icon orange" style="width:50px;height:50px;border-radius:14px;"><i class="fas fa-cart-shopping" style="font-size:20px;"></i></div><span style="font-size:12px;font-weight:700;color:var(--red);">-6%</span></div>
                         <div class="section-title" style="margin-bottom:8px;">Carrinhos</div>
                         <div style="font-size:13px;line-height:1.65;color:var(--text-2);">Veja abandono de checkout e recuperação de vendas.</div>
                     </div>
                     <div class="glass-card" style="padding:22px;cursor:pointer;" onclick="openRelat('Engajamento dos alunos')">
-                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;">
-                            <div class="kpi-icon" style="width:50px;height:50px;border-radius:14px;background:#ECFEFF;color:#06B6D4;"><i class="fas fa-fire" style="font-size:20px;"></i></div>
-                            <span class="pill pill-green">+42%</span>
-                        </div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;"><div class="kpi-icon" style="width:50px;height:50px;border-radius:14px;background:#ECFEFF;color:#06B6D4;"><i class="fas fa-fire" style="font-size:20px;"></i></div><span class="pill pill-green">+42%</span></div>
                         <div class="section-title" style="margin-bottom:8px;">Engajamento</div>
                         <div style="font-size:13px;line-height:1.65;color:var(--text-2);">Acompanhe retenção, progresso e atividade dos alunos.</div>
                     </div>
                 </div>
-
                 <div class="glass-card" style="padding:24px;">
-                    <div style="margin-bottom:18px;">
-                        <div class="section-title">Top produtos</div>
-                        <div class="section-subtitle">Produtos com maior faturamento.</div>
-                    </div>
+                    <div style="margin-bottom:18px;"><div class="section-title">Top produtos</div><div class="section-subtitle">Produtos com maior faturamento.</div></div>
                     <div class="table-container">
                         <table>
                             <thead><tr><th>Produto</th><th>Vendas</th><th>Conversão</th><th style="text-align:right;">Receita</th></tr></thead>
                             <tbody id="relatorios-top-produtos">
-                                <tr>
-                                    <td style="font-weight:600;">Marketing Digital Completo</td>
-                                    <td>24</td><td>12%</td>
-                                    <td style="text-align:right;font-weight:800;color:var(--green);">R$ 2.400</td>
-                                </tr>
+                                <tr><td style="font-weight:600;">Marketing Digital Completo</td><td>24</td><td>12%</td><td style="text-align:right;font-weight:800;color:var(--green);">R$ 2.400</td></tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
             </div>
-
             <div id="relat-detail" class="report-detail-view">
-                <div class="back-link" onclick="closeRelat()">
-                    <i class="fas fa-arrow-left"></i>
-                    <span id="relat-title-display"></span>
-                </div>
-                <div class="glass-card" style="padding:40px;min-height:280px;display:flex;align-items:center;justify-content:center;color:var(--text-3);font-size:15px;">
-                    Buscando informações em tempo real...
-                </div>
+                <div class="back-link" onclick="closeRelat()"><i class="fas fa-arrow-left"></i><span id="relat-title-display"></span></div>
+                <div class="glass-card" style="padding:40px;min-height:280px;display:flex;align-items:center;justify-content:center;color:var(--text-3);font-size:15px;">Buscando informações em tempo real...</div>
             </div>
         </section>
 
         <!-- COLABORADORES -->
         <section id="aba-colab" class="aba-section">
             <div class="page-header">
-                <div class="page-header-left">
-                    <h1 class="page-title">Colaboradores</h1>
-                </div>
-                <div class="page-actions">
-                    <button class="btn-primary" onclick="openColabModal()"><i class="fas fa-plus"></i> Adicionar colaborador</button>
-                </div>
+                <div class="page-header-left"><h1 class="page-title">Colaboradores</h1></div>
+                <div class="page-actions"><button class="btn-primary" onclick="openColabModal()"><i class="fas fa-plus"></i> Adicionar colaborador</button></div>
             </div>
-
             <div style="display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap;">
                 <div style="position:relative;flex:1;min-width:260px;">
                     <i class="fas fa-search" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-3);"></i>
                     <input type="text" placeholder="Buscar colaborador..." class="search-input" style="padding-left:42px;">
                 </div>
             </div>
-
             <div class="table-container">
                 <table>
                     <thead><tr><th>Email</th><th>Status</th><th>Data do convite</th></tr></thead>
@@ -1479,56 +1304,15 @@
                     <p class="page-subtitle">Conecte suas ferramentas favoritas e automatize sua operação.</p>
                 </div>
             </div>
-
             <div class="apps-grid">
-                <div class="app-card glass-card">
-                    <div class="app-icon" style="color:#FFE01B;"><i class="fab fa-mailchimp"></i></div>
-                    <div style="font-weight:800;font-size:18px;margin-bottom:6px;">Mailchimp</div>
-                    <div style="font-size:12.5px;color:var(--text-2);line-height:1.65;margin-bottom:14px;text-align:center;padding:0 8px;">Automatize e-mails, campanhas e funis para seus alunos.</div>
-                    <div class="app-status"><div class="app-status-dot"></div>Integração disponível</div>
-                    <button class="btn-app-config" onclick="abrirConfigApp('mailchimp')">Conectar</button>
-                </div>
-                <div class="app-card glass-card">
-                    <div class="app-icon" style="color:#FF6600;"><i class="fas fa-bolt"></i></div>
-                    <div style="font-weight:800;font-size:18px;margin-bottom:6px;">Zapier</div>
-                    <div style="font-size:12.5px;color:var(--text-2);line-height:1.65;margin-bottom:14px;text-align:center;padding:0 8px;">Automatize processos conectando milhares de aplicativos.</div>
-                    <div class="app-status"><div class="app-status-dot"></div>Integração disponível</div>
-                    <button class="btn-app-config" onclick="abrirConfigApp('zapier')">Conectar</button>
-                </div>
-                <div class="app-card glass-card">
-                    <div class="app-icon" style="color:var(--green);"><i class="fas fa-link"></i></div>
-                    <div style="font-weight:800;font-size:18px;margin-bottom:6px;">Webhooks</div>
-                    <div style="font-size:12.5px;color:var(--text-2);line-height:1.65;margin-bottom:14px;text-align:center;padding:0 8px;">Receba eventos da plataforma em tempo real via webhook.</div>
-                    <div class="app-status"><div class="app-status-dot"></div>Integração disponível</div>
-                    <button class="btn-app-config" onclick="abrirConfigApp('webhooks')">Configurar</button>
-                </div>
-                <div class="app-card glass-card">
-                    <div class="app-icon" style="color:#10A37F;"><i class="fas fa-robot"></i></div>
-                    <div style="font-weight:800;font-size:18px;margin-bottom:6px;">OpenAI</div>
-                    <div style="font-size:12.5px;color:var(--text-2);line-height:1.65;margin-bottom:14px;text-align:center;padding:0 8px;">Use IA para automações, conteúdos e respostas inteligentes.</div>
-                    <div class="app-status"><div class="app-status-dot"></div>Integração disponível</div>
-                    <button class="btn-app-config" onclick="abrirConfigApp('openai')">Conectar</button>
-                </div>
-                <div class="app-card glass-card">
-                    <div class="app-icon" style="color:#1877F2;"><i class="fab fa-facebook"></i></div>
-                    <div style="font-weight:800;font-size:18px;margin-bottom:6px;">Meta Pixel</div>
-                    <div style="font-size:12.5px;color:var(--text-2);line-height:1.65;margin-bottom:14px;text-align:center;padding:0 8px;">Monitore conversões e campanhas do Facebook Ads.</div>
-                    <div class="app-status"><div class="app-status-dot"></div>Integração disponível</div>
-                    <button class="btn-app-config" onclick="abrirConfigApp('meta_pixel')">Configurar</button>
-                </div>
-                <div class="app-card glass-card">
-                    <div class="app-icon" style="color:#4285F4;"><i class="fab fa-google"></i></div>
-                    <div style="font-weight:800;font-size:18px;margin-bottom:6px;">Google Analytics</div>
-                    <div style="font-size:12.5px;color:var(--text-2);line-height:1.65;margin-bottom:14px;text-align:center;padding:0 8px;">Analise visitas, vendas e comportamento dos usuários.</div>
-                    <div class="app-status"><div class="app-status-dot"></div>Integração disponível</div>
-                    <button class="btn-app-config" onclick="abrirConfigApp('google_analytics')">Configurar</button>
-                </div>
+                <div class="app-card glass-card"><div class="app-icon" style="color:#FFE01B;"><i class="fab fa-mailchimp"></i></div><div style="font-weight:800;font-size:18px;margin-bottom:6px;">Mailchimp</div><div style="font-size:12.5px;color:var(--text-2);line-height:1.65;margin-bottom:14px;text-align:center;padding:0 8px;">Automatize e-mails, campanhas e funis para seus alunos.</div><div class="app-status"><div class="app-status-dot"></div>Integração disponível</div><button class="btn-app-config" onclick="abrirConfigApp('mailchimp')">Conectar</button></div>
+                <div class="app-card glass-card"><div class="app-icon" style="color:#FF6600;"><i class="fas fa-bolt"></i></div><div style="font-weight:800;font-size:18px;margin-bottom:6px;">Zapier</div><div style="font-size:12.5px;color:var(--text-2);line-height:1.65;margin-bottom:14px;text-align:center;padding:0 8px;">Automatize processos conectando milhares de aplicativos.</div><div class="app-status"><div class="app-status-dot"></div>Integração disponível</div><button class="btn-app-config" onclick="abrirConfigApp('zapier')">Conectar</button></div>
+                <div class="app-card glass-card"><div class="app-icon" style="color:var(--green);"><i class="fas fa-link"></i></div><div style="font-weight:800;font-size:18px;margin-bottom:6px;">Webhooks</div><div style="font-size:12.5px;color:var(--text-2);line-height:1.65;margin-bottom:14px;text-align:center;padding:0 8px;">Receba eventos da plataforma em tempo real via webhook.</div><div class="app-status"><div class="app-status-dot"></div>Integração disponível</div><button class="btn-app-config" onclick="abrirConfigApp('webhooks')">Configurar</button></div>
+                <div class="app-card glass-card"><div class="app-icon" style="color:#10A37F;"><i class="fas fa-robot"></i></div><div style="font-weight:800;font-size:18px;margin-bottom:6px;">OpenAI</div><div style="font-size:12.5px;color:var(--text-2);line-height:1.65;margin-bottom:14px;text-align:center;padding:0 8px;">Use IA para automações, conteúdos e respostas inteligentes.</div><div class="app-status"><div class="app-status-dot"></div>Integração disponível</div><button class="btn-app-config" onclick="abrirConfigApp('openai')">Conectar</button></div>
+                <div class="app-card glass-card"><div class="app-icon" style="color:#1877F2;"><i class="fab fa-facebook"></i></div><div style="font-weight:800;font-size:18px;margin-bottom:6px;">Meta Pixel</div><div style="font-size:12.5px;color:var(--text-2);line-height:1.65;margin-bottom:14px;text-align:center;padding:0 8px;">Monitore conversões e campanhas do Facebook Ads.</div><div class="app-status"><div class="app-status-dot"></div>Integração disponível</div><button class="btn-app-config" onclick="abrirConfigApp('meta_pixel')">Configurar</button></div>
+                <div class="app-card glass-card"><div class="app-icon" style="color:#4285F4;"><i class="fab fa-google"></i></div><div style="font-weight:800;font-size:18px;margin-bottom:6px;">Google Analytics</div><div style="font-size:12.5px;color:var(--text-2);line-height:1.65;margin-bottom:14px;text-align:center;padding:0 8px;">Analise visitas, vendas e comportamento dos usuários.</div><div class="app-status"><div class="app-status-dot"></div>Integração disponível</div><button class="btn-app-config" onclick="abrirConfigApp('google_analytics')">Configurar</button></div>
                 <div class="app-card glass-card mp-card" style="position:relative;">
-                    <div style="position:absolute;top:12px;right:12px;">
-                        <span class="app-status-badge connected" style="font-size:9.5px;padding:3px 8px;">
-                            <span class="conn-dot green"></span> Ativo
-                        </span>
-                    </div>
+                    <div style="position:absolute;top:12px;right:12px;"><span class="app-status-badge connected" style="font-size:9.5px;padding:3px 8px;"><span class="conn-dot green"></span> Ativo</span></div>
                     <div class="app-icon" style="color:#009EE3;background:#E8F6FD;"><i class="fas fa-credit-card"></i></div>
                     <div style="font-weight:800;font-size:18px;margin-bottom:6px;">Mercado Pago</div>
                     <div style="font-size:12.5px;color:var(--text-2);line-height:1.65;margin-bottom:14px;text-align:center;padding:0 8px;">Gateway de pagamento ativo. PIX, cartão e boleto integrados.</div>
@@ -1536,15 +1320,9 @@
                     <button class="btn-app-config" onclick="abrirConfigApp('mercado_pago')" style="border-color:#009EE3;color:#009EE3;">Ver configuração</button>
                 </div>
             </div>
-
             <div style="margin-top:20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px 22px;display:flex;align-items:center;gap:16px;box-shadow:var(--shadow-xs);">
-                <div style="width:38px;height:38px;border-radius:10px;background:#FFF4EE;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
-                    <i class="fas fa-webhook" style="color:var(--orange);font-size:16px;"></i>
-                </div>
-                <div style="flex:1;">
-                    <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:2px;">Webhook Mercado Pago ativo</div>
-                    <div style="font-size:12px;color:var(--text-3);">Pipedream: <code style="font-size:11px;background:var(--surface-2);padding:2px 6px;border-radius:4px;border:1px solid var(--border);">https://eocjru8dwwdolhx.m.pipedream.net</code></div>
-                </div>
+                <div style="width:38px;height:38px;border-radius:10px;background:#FFF4EE;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fas fa-webhook" style="color:var(--orange);font-size:16px;"></i></div>
+                <div style="flex:1;"><div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:2px;">Webhook Mercado Pago ativo</div><div style="font-size:12px;color:var(--text-3);">Pipedream: <code style="font-size:11px;background:var(--surface-2);padding:2px 6px;border-radius:4px;border:1px solid var(--border);">https://eocjru8dwwdolhx.m.pipedream.net</code></div></div>
                 <span class="app-status-badge connected"><span class="conn-dot green"></span> Online</span>
             </div>
         </section>
@@ -1559,10 +1337,7 @@
         <div class="modal-header">
             <div style="display:flex;align-items:center;gap:12px;">
                 <div id="app-config-modal-icon" style="width:38px;height:38px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;"></div>
-                <div>
-                    <h3 id="app-config-modal-title" style="margin:0;font-size:16px;font-weight:800;"></h3>
-                    <div id="app-config-modal-status" style="margin-top:4px;"></div>
-                </div>
+                <div><h3 id="app-config-modal-title" style="margin:0;font-size:16px;font-weight:800;"></h3><div id="app-config-modal-status" style="margin-top:4px;"></div></div>
             </div>
             <button class="modal-close" onclick="fecharAppConfigModal()"><i class="fas fa-times"></i></button>
         </div>
@@ -1579,38 +1354,33 @@
 
 <!-- MODAL PRODUCT -->
 <div class="modal-overlay" id="modalProduct">
-    <div class="modal-content" style="width:960px;max-width:95%;height:85vh;display:flex;flex-direction:column;padding:0;">
+    <div class="modal-content" style="width:960px;max-width:95%;display:flex;flex-direction:column;padding:0;">
         <div class="modal-header">
             <h3 id="modal-product-title">Editar produto</h3>
             <button class="modal-close" onclick="closeProductModal()"><i class="fas fa-times"></i></button>
         </div>
-
         <div class="modal-body">
             <input type="hidden" id="edit-prod-id">
-
             <div id="p-info" class="prod-modal-tab active">
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;">
                     <div>
-                        <div class="form-group">
-                            <label class="form-label">Nome do produto</label>
-                            <input type="text" id="ipt_nome" class="search-input">
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Valor (R$)</label>
-                            <input type="number" id="ipt_preco" class="search-input">
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Tipo do produto</label>
+                        <div class="form-group"><label class="form-label">Nome do produto</label><input type="text" id="ipt_nome" class="search-input"></div>
+                        <div class="form-group"><label class="form-label">Valor (R$)</label><input type="number" id="ipt_preco" class="search-input"></div>
+                        <div class="form-group"><label class="form-label">Tipo do produto</label>
                             <select id="ipt_tipo_produto" class="search-input">
                                 <option value="curso">Curso</option>
-                                <option value="encapsulado">Encapsulado</option>
-                                <option value="ebook">E-book</option>
+                                <option value="encapsulado">Encapsulado / Físico</option>
+                                <option value="ebook">E-book / PDF</option>
                                 <option value="mentoria">Mentoria</option>
                                 <option value="assinatura">Assinatura</option>
+                                <option value="servico">Serviço</option>
+                                <option value="software">Software / SaaS</option>
+                                <option value="template">Template / Planilha</option>
+                                <option value="evento">Evento / Workshop</option>
+                                <option value="podcast">Podcast Premium</option>
                             </select>
                         </div>
-                        <div class="form-group">
-                            <label class="form-label">Comissão afiliado (%)</label>
+                        <div class="form-group"><label class="form-label">Comissão afiliado (%)</label>
                             <div style="position:relative;">
                                 <input type="number" id="ipt_comissao_afiliado" class="search-input" min="0" max="100" placeholder="50" style="padding-right:42px;">
                                 <span style="position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--text-3);font-weight:700;font-size:13px;">%</span>
@@ -1618,53 +1388,30 @@
                         </div>
                     </div>
                     <div>
-                        <div class="form-group">
-                            <label class="form-label">Categoria</label>
-                            <select id="ipt_categoria" class="search-input">
-                                <option value="">Selecione uma categoria</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label">Capa do produto</label>
-                            <input type="file" id="edit-prod-capa-file" accept="image/*" class="search-input" style="padding:11px 14px;">
-                        </div>
+                        <div class="form-group"><label class="form-label">Categoria</label><select id="ipt_categoria" class="search-input"><option value="">Selecione uma categoria</option></select></div>
+                        <div class="form-group"><label class="form-label">Capa do produto</label><input type="file" id="edit-prod-capa-file" accept="image/*" class="search-input" style="padding:11px 14px;"></div>
                         <img id="preview-capa-produto" src="" style="width:100%;height:160px;object-fit:cover;border-radius:var(--radius-md);display:none;border:1px solid var(--border);margin-bottom:16px;">
-                        <div class="form-group">
-                            <label class="form-label">E-mail de suporte</label>
-                            <input type="email" id="ipt_email_suporte" class="search-input" placeholder="seu@email.com">
-                        </div>
+                        <div class="form-group"><label class="form-label">E-mail de suporte</label><input type="email" id="ipt_email_suporte" class="search-input" placeholder="seu@email.com"></div>
                     </div>
                 </div>
-                <div class="form-group" style="margin-top:4px;">
-                    <label class="form-label">URL página de obrigado</label>
-                    <input type="text" id="ipt_url_obrigado" class="search-input" placeholder="https://sua-pagina.com/obrigado">
-                </div>
+                <div class="form-group" style="margin-top:4px;"><label class="form-label">URL página de obrigado</label><input type="text" id="ipt_url_obrigado" class="search-input" placeholder="https://sua-pagina.com/obrigado"></div>
             </div>
-
             <div id="p-links" class="prod-modal-tab" style="display:none;">
                 <div style="padding:10px 0;text-align:center;">
                     <h4 style="margin-bottom:12px;font-weight:800;font-size:16px;">Links de Divulgação</h4>
                     <p style="font-size:13px;color:var(--text-2);margin-bottom:18px;">Use este link para enviar aos seus alunos.</p>
                     <div class="table-container"><table><tbody id="prod-links-table"></tbody></table></div>
                     <hr style="margin:22px 0;border:0;border-top:1px solid var(--border);">
-                    <button class="btn-primary btn-orange" style="width:100%;" onclick="window.location.href='produtor.html?id='+document.getElementById('edit-prod-id').value">
-                        <i class="fas fa-video"></i> Gerenciar aulas no Estúdio
-                    </button>
+                    <button class="btn-primary btn-orange" style="width:100%;" onclick="window.location.href='produtor.html?id='+document.getElementById('edit-prod-id').value"><i class="fas fa-video"></i> Gerenciar aulas no Estúdio</button>
                 </div>
             </div>
-
             <div id="p-config" class="prod-modal-tab" style="display:none;padding:10px 0;">
-                <div class="form-group">
-                    <label class="form-label">Página de obrigado (URL)</label>
-                    <input type="text" class="search-input" placeholder="https://...">
-                </div>
+                <div class="form-group"><label class="form-label">Página de obrigado (URL)</label><input type="text" class="search-input" placeholder="https://..."></div>
                 <button class="btn-primary" style="width:100%;" onclick="salvarProduto()">Salvar configurações</button>
             </div>
-
             <div id="p-checkout" class="prod-modal-tab" style="display:none;padding:20px;text-align:center;color:var(--text-3);">Área de Checkout em desenvolvimento...</div>
             <div id="p-afiliados" class="prod-modal-tab" style="display:none;padding:20px;text-align:center;color:var(--text-3);">Área de Afiliados em desenvolvimento...</div>
         </div>
-
         <div class="modal-footer">
             <button class="btn-primary btn-danger" id="btn-del-prod" onclick="deleteProductFromModal()">Excluir produto</button>
             <button class="btn-primary" onclick="salvarProduto()" id="btn-save-product">Salvar produto</button>
@@ -1679,17 +1426,14 @@
             <h3 style="margin:0;font-size:18px;font-weight:800;">Adicionar colaborador</h3>
             <button class="modal-close" onclick="closeColabModal()"><i class="fas fa-times"></i></button>
         </div>
-        <div class="form-group">
-            <label class="form-label">E-mail</label>
-            <input type="email" placeholder="E-mail do colaborador" class="search-input">
-        </div>
+        <div class="form-group"><label class="form-label">E-mail</label><input type="email" placeholder="E-mail do colaborador" class="search-input"></div>
         <button class="btn-primary" style="width:100%;height:48px;margin-top:8px;" onclick="salvarColaborador()">Adicionar colaborador</button>
     </div>
 </div>
 
 <!-- MARKETPLACE MODAL -->
-<div id="marketplaceModal" style="position:fixed;inset:0;background:rgba(15,17,23,.78);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;z-index:99999;padding:30px;">
-    <div id="marketplaceModalBox" style="width:100%;max-width:1060px;max-height:90vh;overflow-y:auto;background:white;border-radius:32px;overflow:hidden;display:grid;grid-template-columns:280px 1fr;position:relative;animation:modalIn .3s ease;">
+<div id="marketplaceModal" style="position:fixed;inset:0;background:rgba(15,17,23,.78);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;z-index:99999;padding:20px;overflow-y:auto;">
+    <div id="marketplaceModalBox" style="width:100%;max-width:1060px;max-height:90vh;overflow-y:auto;background:white;border-radius:32px;overflow:hidden;display:grid;grid-template-columns:280px 1fr;position:relative;animation:modalIn .3s ease;margin:auto;">
         <div style="background:#0F1117;height:100%;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:36px 22px 22px;">
             <div style="position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(99,102,241,.16),transparent 70%);filter:blur(40px);animation:pulseGlow 5s infinite alternate;"></div>
             <div style="position:relative;z-index:2;width:100%;border-radius:20px;overflow:hidden;box-shadow:0 25px 60px rgba(0,0,0,.5);animation:floatCard 5s ease-in-out infinite;">
@@ -1700,38 +1444,17 @@
         <div style="padding:36px 48px 48px;position:relative;display:flex;flex-direction:column;">
             <button onclick="fecharMarketplaceModal()" style="position:absolute;top:18px;right:18px;border:1px solid var(--border);background:var(--surface);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:16px;color:var(--text-2);display:flex;align-items:center;justify-content:center;transition:var(--transition);">✕</button>
             <span class="pill pill-purple" style="width:fit-content;margin-bottom:18px;">MARKETPLACE</span>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
-                <span class="pill pill-dark">🚀 Produto em destaque</span>
-                <span class="pill pill-purple">💎 Comissão alta</span>
-            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;"><span class="pill pill-dark">🚀 Produto em destaque</span><span class="pill pill-purple">💎 Comissão alta</span></div>
             <h1 id="modalProdutoNome" style="font-family:var(--font-display);font-size:30px;font-weight:800;letter-spacing:-1px;max-width:500px;margin-bottom:16px;color:var(--text);line-height:1.2;">Produto</h1>
             <div id="modalProdutoDescricao" style="color:var(--text-2);line-height:1.65;font-size:14px;margin-bottom:20px;max-width:680px;">descrição</div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:22px;">
-                <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;transition:var(--transition);" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='var(--shadow-md)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-                    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
-                        <div style="width:40px;height:40px;border-radius:12px;background:var(--green-bg);display:flex;align-items:center;justify-content:center;font-size:18px;">💎</div>
-                        <div>
-                            <div style="font-size:10.5px;font-weight:700;color:var(--text-3);margin-bottom:2px;">Comissão</div>
-                            <strong id="modalProdutoComissao" style="font-family:var(--font-display);font-size:26px;font-weight:800;color:var(--text);">R$ 0,00</strong>
-                        </div>
-                    </div>
-                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                        <span style="background:white;border:1px solid var(--border);padding:5px 10px;border-radius:99px;font-size:10.5px;font-weight:700;color:var(--text-2);">🚀 Alta conversão</span>
-                        <span style="background:white;border:1px solid var(--border);padding:5px 10px;border-radius:99px;font-size:10.5px;font-weight:700;color:var(--text-2);">💰 Recorrente</span>
-                    </div>
+                <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='var(--shadow-md)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+                    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;"><div style="width:40px;height:40px;border-radius:12px;background:var(--green-bg);display:flex;align-items:center;justify-content:center;font-size:18px;">💎</div><div><div style="font-size:10.5px;font-weight:700;color:var(--text-3);margin-bottom:2px;">Comissão</div><strong id="modalProdutoComissao" style="font-family:var(--font-display);font-size:26px;font-weight:800;color:var(--text);">R$ 0,00</strong></div></div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;"><span style="background:white;border:1px solid var(--border);padding:5px 10px;border-radius:99px;font-size:10.5px;font-weight:700;color:var(--text-2);">🚀 Alta conversão</span><span style="background:white;border:1px solid var(--border);padding:5px 10px;border-radius:99px;font-size:10.5px;font-weight:700;color:var(--text-2);">💰 Recorrente</span></div>
                 </div>
-                <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;transition:var(--transition);" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='var(--shadow-md)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-                    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
-                        <div style="width:40px;height:40px;border-radius:12px;background:var(--purple-bg);display:flex;align-items:center;justify-content:center;font-size:18px;">🚀</div>
-                        <div>
-                            <div style="font-size:10.5px;font-weight:700;color:var(--text-3);margin-bottom:2px;">Material de apoio</div>
-                            <strong style="font-family:var(--font-display);font-size:26px;font-weight:800;color:var(--text);">98%</strong>
-                        </div>
-                    </div>
-                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                        <span style="background:white;border:1px solid var(--border);padding:5px 10px;border-radius:99px;font-size:10.5px;font-weight:700;color:var(--text-2);">⚡ Liberação imediata</span>
-                        <span style="background:white;border:1px solid var(--border);padding:5px 10px;border-radius:99px;font-size:10.5px;font-weight:700;color:var(--text-2);">🎓 Produto digital</span>
-                    </div>
+                <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='var(--shadow-md)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+                    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;"><div style="width:40px;height:40px;border-radius:12px;background:var(--purple-bg);display:flex;align-items:center;justify-content:center;font-size:18px;">🚀</div><div><div style="font-size:10.5px;font-weight:700;color:var(--text-3);margin-bottom:2px;">Material de apoio</div><strong style="font-family:var(--font-display);font-size:26px;font-weight:800;color:var(--text);">98%</strong></div></div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;"><span style="background:white;border:1px solid var(--border);padding:5px 10px;border-radius:99px;font-size:10.5px;font-weight:700;color:var(--text-2);">⚡ Liberação imediata</span><span style="background:white;border:1px solid var(--border);padding:5px 10px;border-radius:99px;font-size:10.5px;font-weight:700;color:var(--text-2);">🎓 Produto digital</span></div>
                 </div>
             </div>
         </div>
@@ -1739,20 +1462,15 @@
 </div>
 
 <!-- VITRINE MODAL -->
-<div id="modal-vitrine" style="display:none;position:fixed;inset:0;background:rgba(15,17,23,.78);backdrop-filter:blur(10px);z-index:999999;align-items:center;justify-content:center;padding:20px;">
-    <div class="modal-content" style="max-width:880px;width:100%;height:auto;border-radius:var(--radius-2xl);overflow:hidden;padding:0;">
+<div id="modal-vitrine" style="display:none;position:fixed;inset:0;background:rgba(15,17,23,.78);backdrop-filter:blur(10px);z-index:999999;align-items:center;justify-content:center;padding:20px;overflow-y:auto;">
+    <div class="modal-content" style="max-width:880px;width:100%;height:auto;border-radius:var(--radius-2xl);overflow:hidden;padding:0;margin:auto;">
         <div style="display:grid;grid-template-columns:1fr 1fr;min-height:500px;" class="vitrine-modal-grid">
-            <div style="background:#111827;position:relative;min-height:260px;">
-                <img id="modal-vitrine-img" src="" style="width:100%;height:100%;object-fit:cover;display:block;min-height:260px;">
-            </div>
+            <div style="background:#111827;position:relative;min-height:260px;"><img id="modal-vitrine-img" src="" style="width:100%;height:100%;object-fit:cover;display:block;min-height:260px;"></div>
             <div style="padding:36px;display:flex;flex-direction:column;justify-content:center;">
                 <div id="modal-vitrine-categoria" style="font-size:10px;font-weight:900;color:var(--purple);margin-bottom:12px;letter-spacing:.5px;text-transform:uppercase;">MARKETING DIGITAL</div>
                 <h2 id="modal-vitrine-title" style="font-family:var(--font-display);font-size:28px;font-weight:800;line-height:1.15;letter-spacing:-1.5px;margin:0 0 16px 0;">Nome Produto</h2>
                 <div id="modal-vitrine-desc" style="font-size:14px;line-height:1.75;color:var(--text-2);margin-bottom:24px;">Descrição aqui</div>
-                <div style="margin-bottom:24px;">
-                    <div style="font-size:11px;color:var(--text-3);margin-bottom:4px;font-weight:600;">Investimento</div>
-                    <div id="modal-vitrine-price" style="font-family:var(--font-display);font-size:38px;font-weight:800;color:var(--orange);line-height:1;letter-spacing:-1px;">R$ 0,00</div>
-                </div>
+                <div style="margin-bottom:24px;"><div style="font-size:11px;color:var(--text-3);margin-bottom:4px;font-weight:600;">Investimento</div><div id="modal-vitrine-price" style="font-family:var(--font-display);font-size:38px;font-weight:800;color:var(--orange);line-height:1;letter-spacing:-1px;">R$ 0,00</div></div>
                 <button class="btn-primary btn-orange" id="modal-vitrine-btn" style="width:100%;height:52px;font-size:16px;font-weight:800;border-radius:var(--radius-md);">Comprar agora</button>
                 <button onclick="document.getElementById('modal-vitrine').style.display='none'" style="margin-top:12px;background:none;border:none;font-weight:600;cursor:pointer;color:var(--text-3);font-size:13px;font-family:var(--font-body);">Fechar</button>
             </div>
@@ -1800,23 +1518,16 @@
         auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
     });
 
-    _supabase.auth.onAuthStateChange(async (event, session) => {
-        console.log('AUTH:', event, session);
-    });
+    _supabase.auth.onAuthStateChange(async (event, session) => { console.log('AUTH:', event, session); });
 
     function setProfilePhoto(url) {
         const img = document.getElementById('minha_foto_gmail');
         if (!img) return;
-        if (url && url !== 'undefined') {
-            img.onload = () => { img.style.opacity = '1'; };
-            img.onerror = () => { img.src = ''; };
-            img.src = url;
-        }
+        if (url && url !== 'undefined') { img.onload = () => { img.style.opacity = '1'; }; img.onerror = () => { img.src = ''; }; img.src = url; }
     }
 
     let salesChartInstance = null;
 
-    /* ─── PATCH 1: abrirModalVitrine leva para pay.html ─── */
     function abrirModalVitrine(prod) {
         const modal = document.getElementById('modal-vitrine');
         modal.classList.add('active');
@@ -1826,71 +1537,36 @@
         document.getElementById('modal-vitrine-desc').innerText = prod.descricao_vitrine || prod.descricao || 'Sem descrição';
         document.getElementById('modal-vitrine-price').innerText = 'R$ ' + (prod.preco || 0);
         document.getElementById('modal-vitrine-categoria').innerText = prod.categoria || 'PRODUTO';
-        /* PATCH 1: redireciona para pay.html com o id do produto */
-        document.getElementById('modal-vitrine-btn').onclick = function () {
-            window.location.href = 'pay.html?id=' + prod.id;
-        };
+        document.getElementById('modal-vitrine-btn').onclick = function () { window.location.href = 'pay.html?id=' + prod.id; };
     }
 
-async function carregarProdutos() {
-
-        const {
-            data: { user }
-        } = await _supabase.auth.getUser();
-
+    async function carregarProdutos() {
+        const { data: { user } } = await _supabase.auth.getUser();
         if (!user) return;
-
-        const { data: vendas } =
-            await _supabase.from('vendas').select('*');
-
+        const { data: vendas } = await _supabase.from('vendas').select('*');
         const todasVendas = vendas || [];
-
-        const { data, error } = await _supabase
-            .from('produtos')
-            .select('*')
-            .eq('produtor_id', user.id)
-            .order('created_at', { ascending: false });
-
-        if (error) {
-            console.log(error);
-            return;
-        }
-
+        const { data, error } = await _supabase.from('produtos').select('*').eq('produtor_id', user.id).order('created_at', { ascending: false });
+        if (error) { console.log(error); return; }
         const totalProdutos = data.length;
         const totalVendas = todasVendas.length;
         const faturamentoTotal = todasVendas.reduce((sum, v) => sum + Number(v.valor_total || 0), 0);
-
         document.getElementById('kpi-produtos-total').innerText = totalProdutos;
         document.getElementById('kpi-produtos-vendas').innerText = totalVendas;
         document.getElementById('kpi-produtos-faturamento').innerText = 'R$ ' + faturamentoTotal.toFixed(2).replace('.', ',');
-
         document.getElementById('product-list-body').innerHTML = data.map(p => {
             const vendasProduto = todasVendas.filter(v => String(v.produto_id) === String(p.id));
             const totalVendasP = vendasProduto.length;
             const faturamento = vendasProduto.reduce((sum, v) => sum + Number(v.valor_total || 0), 0);
-            return `
-            <div class="glass-card produto-card" style="padding:20px;border-radius:20px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">
+            return `<div class="glass-card produto-card" style="padding:20px;border-radius:20px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">
                 <div style="display:flex;align-items:center;gap:18px;flex:1;min-width:300px;">
                     <img src="${p.capa_url || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop'}" style="width:100px;height:100px;object-fit:cover;border-radius:var(--radius-md);flex-shrink:0;">
                     <div style="flex:1;">
-                        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
-                            <div style="font-family:var(--font-display);font-size:20px;font-weight:800;color:var(--text);">${p.nome || 'Produto sem nome'}</div>
-                            <span class="badge badge-success">ATIVO</span>
-                        </div>
+                        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;"><div style="font-family:var(--font-display);font-size:20px;font-weight:800;color:var(--text);">${p.nome || 'Produto sem nome'}</div><span class="badge badge-success">ATIVO</span></div>
                         <div style="color:var(--text-2);font-size:13px;line-height:1.6;margin-bottom:14px;">${p.descricao || 'Seu produto já está publicado e pronto para vendas.'}</div>
                         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                            <div style="background:var(--surface-2);padding:10px 14px;border-radius:var(--radius-md);border:1px solid var(--border);">
-                                <div style="font-size:9.5px;color:var(--text-3);font-weight:700;text-transform:uppercase;letter-spacing:.4px;">Preço</div>
-                                <div style="font-size:16px;font-weight:800;margin-top:2px;">R$ ${Number(p.preco || 0).toFixed(2)}</div>
-                            </div>
-                            <div style="background:var(--surface-2);padding:10px 14px;border-radius:var(--radius-md);border:1px solid var(--border);">
-                                <div style="font-size:9.5px;color:var(--text-3);font-weight:700;text-transform:uppercase;letter-spacing:.4px;">Vendas</div>
-                                <div style="font-size:16px;font-weight:800;margin-top:2px;">${totalVendasP}</div>
-                            </div>
-                            <div style="background:var(--surface-2);padding:10px 14px;border-radius:var(--radius-md);border:1px solid var(--border);">
-                                <div style="font-size:9.5px;color:var(--text-3);font-weight:700;text-transform:uppercase;letter-spacing:.4px;">Faturamento</div>
-                                <div style="font-size:16px;font-weight:800;margin-top:2px;color:var(--green);">R$ ${faturamento.toFixed(2)}</div>
-                            </div>
+                            <div style="background:var(--surface-2);padding:10px 14px;border-radius:var(--radius-md);border:1px solid var(--border);"><div style="font-size:9.5px;color:var(--text-3);font-weight:700;text-transform:uppercase;letter-spacing:.4px;">Preço</div><div style="font-size:16px;font-weight:800;margin-top:2px;">R$ ${Number(p.preco || 0).toFixed(2)}</div></div>
+                            <div style="background:var(--surface-2);padding:10px 14px;border-radius:var(--radius-md);border:1px solid var(--border);"><div style="font-size:9.5px;color:var(--text-3);font-weight:700;text-transform:uppercase;letter-spacing:.4px;">Vendas</div><div style="font-size:16px;font-weight:800;margin-top:2px;">${totalVendasP}</div></div>
+                            <div style="background:var(--surface-2);padding:10px 14px;border-radius:var(--radius-md);border:1px solid var(--border);"><div style="font-size:9.5px;color:var(--text-3);font-weight:700;text-transform:uppercase;letter-spacing:.4px;">Faturamento</div><div style="font-size:16px;font-weight:800;margin-top:2px;color:var(--green);">R$ ${faturamento.toFixed(2)}</div></div>
                         </div>
                     </div>
                 </div>
@@ -1900,18 +1576,13 @@ async function carregarProdutos() {
                 </div>
             </div>`;
         }).join('');
-
         document.getElementById('market-full-grid').innerHTML = data.map(p => `
         <div class="market-card">
             <div class="market-favorite" onclick="this.classList.toggle('active')"><i class="fa-regular fa-heart"></i></div>
             <div class="market-thumb"><img src="${p.capa_url || 'https://placehold.co/600x800'}"></div>
             <div class="market-info">
                 <div class="market-title">${p.nome}</div>
-                <div class="market-commission">
-                    <span class="commission-label">Comissão de até</span>
-                    <div class="commission-value">R$ ${Number(((p.preco || 0) * (p.comissao_afiliado || 0)) / 100).toFixed(2).replace('.', ',')}</div>
-                    <div class="commission-max">Valor máximo: <strong>R$ ${Number(p.preco || 0).toFixed(2).replace('.', ',')}</strong></div>
-                </div>
+                <div class="market-commission"><span class="commission-label">Comissão de até</span><div class="commission-value">R$ ${Number(((p.preco || 0) * (p.comissao_afiliado || 0)) / 100).toFixed(2).replace('.', ',')}</div><div class="commission-max">Valor máximo: <strong>R$ ${Number(p.preco || 0).toFixed(2).replace('.', ',')}</strong></div></div>
                 <button class="btn-primary btn-orange" style="width:100%;margin-top:12px;" onclick="abrirProdutoMarketplace('${p.id}')">Ver detalhes</button>
             </div>
         </div>`).join('');
@@ -1923,21 +1594,93 @@ async function carregarProdutos() {
             const file = e.target.files[0];
             if (!file) return;
             const reader = new FileReader();
-            reader.onload = function(event) {
-                const preview = document.getElementById('preview-capa-produto');
-                preview.src = event.target.result;
-                preview.style.display = 'block';
-            };
+            reader.onload = function(event) { const preview = document.getElementById('preview-capa-produto'); preview.src = event.target.result; preview.style.display = 'block'; };
             reader.readAsDataURL(file);
         });
     }
 
+    /* ── CATEGORIAS EXPANDIDAS ── */
     const categoriasPorTipo = {
-        "curso": ["Marketing Digital","Programação","Música","Idiomas","Investimentos"],
-        "mentoria": ["Negócios","Carreira","Relacionamento"],
-        "encapsulado": ["Emagrecimento","Saúde","Suplementos","Cosméticos"],
-        "ebook": ["Finanças","Marketing","Produtividade"],
-        "assinatura": ["Comunidade","Conteúdo Premium","Clube VIP"]
+        "curso": [
+            "Marketing Digital","Tráfego Pago","Social Media","Copywriting","Vendas Online",
+            "Programação","Desenvolvimento Web","Python","JavaScript","Inteligência Artificial","Data Science",
+            "Música","Produção Musical","Violão e Guitarra","Canto","Piano",
+            "Idiomas","Inglês","Espanhol","Francês","Mandarim",
+            "Investimentos","Bolsa de Valores","Criptomoedas","Renda Fixa","Finanças Pessoais",
+            "Fotografia","Edição de Vídeo","Design Gráfico","UX/UI Design","Illustrator e Photoshop",
+            "Empreendedorismo","Gestão de Negócios","Liderança","Gestão de Equipes",
+            "Fitness","Musculação","Yoga","Pilates","Corrida",
+            "Culinária","Confeitaria","Gastronomia","Alimentação Saudável",
+            "Artesanato","Costura","Maquiagem","Estética",
+            "Desenvolvimento Pessoal","Mindfulness","Coaching","PNL","Produtividade",
+            "Concursos Públicos","OAB","ENEM","Medicina","Direito"
+        ],
+        "mentoria": [
+            "Negócios","Startups e Inovação","Carreira e Empregabilidade","Liderança e Gestão",
+            "Marketing Digital","Tráfego Pago","Social Media","Vendas e Fechamento",
+            "Relacionamento e Família","Emagrecimento e Saúde","Alta Performance","Produtividade",
+            "Finanças e Investimentos","Empreendedorismo","Desenvolvimento Pessoal",
+            "Espiritualidade","Life Coaching","Coaching Executivo","Mentoria de Carreira"
+        ],
+        "encapsulado": [
+            "Emagrecimento","Queima de Gordura","Termogênico","Inibidor de Apetite",
+            "Saúde Geral","Imunidade","Probióticos","Vitaminas e Minerais",
+            "Suplementos Esportivos","Ganho de Massa Muscular","Pré-Treino","Proteína",
+            "Colágeno","Antienvelhecimento","Pele e Cabelo","Unhas Fortes",
+            "Saúde Masculina","Saúde Feminina","Menopausa","TPM",
+            "Sono e Ansiedade","Estresse","Foco e Memória","Detox e Limpeza",
+            "Cosméticos","Beleza Natural","Cuidados com a Pele","Protetor Solar"
+        ],
+        "ebook": [
+            "Finanças Pessoais","Investimentos","Renda Extra","Sair das Dívidas",
+            "Marketing Digital","Copywriting","Vendas","Tráfego Pago","Email Marketing",
+            "Produtividade","Gestão do Tempo","Hábitos","Disciplina",
+            "Desenvolvimento Pessoal","Autoajuda","Autoconhecimento","Inteligência Emocional",
+            "Saúde","Emagrecimento","Alimentação Saudável","Receitas Fitness",
+            "Programação","Tecnologia","Inteligência Artificial","Prompt Engineering",
+            "Design","Fotografia","Edição de Vídeo","Canva",
+            "Relacionamentos","Amor e Conquista","Espiritualidade","Meditação",
+            "Negócios","Empreendedorismo","Franquias","E-commerce",
+            "Jurídico","Concursos Públicos","ENEM","Medicina","Direito","Psicologia"
+        ],
+        "assinatura": [
+            "Comunidade VIP","Grupo Exclusivo","Mastermind","Clube de Membros",
+            "Conteúdo Premium","Newsletter Premium","Relatórios Exclusivos",
+            "Curso Contínuo","Mentoria Recorrente","Aulas ao Vivo",
+            "Clube do Livro","Clube de Vinhos","Box Mensal","Assinatura de Produtos",
+            "SaaS / Software","Ferramenta Digital","Dashboard","Automações",
+            "Templates Premium","Planilhas Profissionais","Pacote de Artes","Banco de Imagens",
+            "Plano Básico","Plano Intermediário","Plano Avançado","Plano Vitalício"
+        ],
+        "servico": [
+            "Consultoria","Assessoria","Gestão de Tráfego","Gestão de Redes Sociais",
+            "Design Gráfico","Criação de Logo","Identidade Visual","Web Design",
+            "Desenvolvimento de Sites","Landing Pages","Funis de Vendas","Automações",
+            "Copywriting","Redação","Produção de Conteúdo","Ghostwriting",
+            "Edição de Vídeo","Motion Design","Produção Audiovisual","Podcast",
+            "Fotografia","Ensaio Fotográfico","Cobertura de Eventos"
+        ],
+        "software": [
+            "SaaS","Aplicativo","Extensão","Plugin","API",
+            "Ferramenta de Automação","CRM","ERP","Plataforma de Cursos",
+            "Editor Online","Gerador de Conteúdo","Análise de Dados","Dashboard"
+        ],
+        "template": [
+            "Templates de Social Media","Planilhas Financeiras","Templates de Email",
+            "Apresentações PowerPoint","Templates de Canva","Templates de Notion",
+            "Contratos e Documentos","Templates de Funil","Scripts de Vendas",
+            "Templates de Proposta","Kits de Design","Pacotes de Fontes"
+        ],
+        "evento": [
+            "Workshop Online","Webinar","Imersão","Congresso Digital",
+            "Summit","Retiro","Evento Presencial","Masterclass",
+            "Treinamento Intensivo","Bootcamp","Hackathon","Conferência"
+        ],
+        "podcast": [
+            "Negócios","Empreendedorismo","Marketing","Tecnologia",
+            "Saúde e Bem-estar","Desenvolvimento Pessoal","Espiritualidade",
+            "Finanças","Investimentos","Política","Cultura","Entretenimento"
+        ]
     };
 
     const tipoProduto = document.getElementById('ipt_tipo_produto');
@@ -1955,138 +1698,43 @@ async function carregarProdutos() {
         });
     }
 
-async function salvarProduto() {
-
-    const inputNome = document.getElementById('ipt_nome');
-    const inputPreco = document.getElementById('ipt_preco');
-    const inputId = document.getElementById('edit-prod-id');
-
-    if (!inputNome.value || !inputPreco.value) {
-        alert("Por favor, preencha o nome e o preço.");
-        return;
-    }
-
-    const {
-        data: { user }
-    } = await _supabase.auth.getUser();
-
-    if (!user) {
-        alert("Usuário não autenticado.");
-        return;
-    }
-
-    const fileInput = document.getElementById('edit-prod-capa-file');
-
-    let capaUrl = null;
-
-    if (fileInput.files.length > 0) {
-
-        const file = fileInput.files[0];
-
-        const fileName = `${Date.now()}-${file.name}`;
-
-        const { data, error } =
-            await _supabase.storage
-            .from('capas')
-            .upload(fileName, file);
-
-        if (error) {
-            console.log(error.message);
-            return;
+    async function salvarProduto() {
+        const inputNome = document.getElementById('ipt_nome');
+        const inputPreco = document.getElementById('ipt_preco');
+        const inputId = document.getElementById('edit-prod-id');
+        if (!inputNome.value || !inputPreco.value) { alert("Por favor, preencha o nome e o preço."); return; }
+        const { data: { user } } = await _supabase.auth.getUser();
+        if (!user) { alert("Usuário não autenticado."); return; }
+        const fileInput = document.getElementById('edit-prod-capa-file');
+        let capaUrl = null;
+        if (fileInput.files.length > 0) {
+            const file = fileInput.files[0];
+            const fileName = `${Date.now()}-${file.name}`;
+            const { data, error } = await _supabase.storage.from('capas').upload(fileName, file);
+            if (error) { console.log(error.message); return; }
+            capaUrl = `${SUPABASE_URL}/storage/v1/object/public/capas/${fileName}`;
         }
-
-        capaUrl =
-            `${SUPABASE_URL}/storage/v1/object/public/capas/${fileName}`;
-    }
-
-    let capaFinal = capaUrl;
-
-    if (!capaFinal && inputId.value) {
-
-        const { data: produtoAtual } =
-            await _supabase
-            .from('produtos')
-            .select('capa_url')
-            .eq('id', inputId.value)
-            .single();
-
-        capaFinal = produtoAtual?.capa_url || null;
-    }
-
-    const payload = {
-
-        produtor_id: user.id,
-
-        tipo_produto:
-            document.getElementById('ipt_tipo_produto').value,
-
-        nome:
-            document.getElementById('ipt_nome').value,
-
-        preco:
-            parseFloat(
-                document
-                .getElementById('ipt_preco')
-                .value
-                .replace(',', '.')
-            ),
-
-        capa_url: capaFinal,
-
-        comissao_afiliado:
-            Math.min(
-                100,
-                Math.max(
-                    0,
-                    parseFloat(
-                        document
-                        .getElementById('ipt_comissao_afiliado')
-                        .value
-                    ) || 0
-                )
-            ),
-
-        categoria:
-            document.getElementById('ipt_categoria').value,
-
-        email_suporte:
-            document.getElementById('ipt_email_suporte').value,
-
-        url_obrigado:
-            document.getElementById('ipt_url_obrigado').value,
-
-        status: 'Ativo'
-    };
-
-    const id = inputId.value;
-
-    const res = id
-        ? await _supabase
-            .from('produtos')
-            .update(payload)
-            .eq('id', id)
-
-        : await _supabase
-            .from('produtos')
-            .insert([payload]);
-
-    if (!res.error) {
-
-        alert("Produto salvo com sucesso!");
-
-        closeProductModal();
-
-        carregarProdutos();
-
-        if (typeof carregarMarketplaceReal === 'function') {
-            carregarMarketplaceReal();
+        let capaFinal = capaUrl;
+        if (!capaFinal && inputId.value) {
+            const { data: produtoAtual } = await _supabase.from('produtos').select('capa_url').eq('id', inputId.value).single();
+            capaFinal = produtoAtual?.capa_url || null;
         }
-
-    } else {
-
-        alert("Erro ao salvar: " + res.error.message);
+        const payload = {
+            produtor_id: user.id,
+            tipo_produto: document.getElementById('ipt_tipo_produto').value,
+            nome: document.getElementById('ipt_nome').value,
+            preco: parseFloat(document.getElementById('ipt_preco').value.replace(',', '.')),
+            capa_url: capaFinal,
+            comissao_afiliado: Math.min(100, Math.max(0, parseFloat(document.getElementById('ipt_comissao_afiliado').value) || 0)),
+            categoria: document.getElementById('ipt_categoria').value,
+            email_suporte: document.getElementById('ipt_email_suporte').value,
+            url_obrigado: document.getElementById('ipt_url_obrigado').value,
+            status: 'Ativo'
+        };
+        const id = inputId.value;
+        const res = id ? await _supabase.from('produtos').update(payload).eq('id', id) : await _supabase.from('produtos').insert([payload]);
+        if (!res.error) { alert("Produto salvo com sucesso!"); closeProductModal(); carregarProdutos(); if (typeof carregarMarketplaceReal === 'function') carregarMarketplaceReal(); } else { alert("Erro ao salvar: " + res.error.message); }
     }
-}
 
     async function carregarDadosDashboard() {
         try {
@@ -2097,26 +1745,19 @@ async function salvarProduto() {
             if (filtroData === '7dias') dataLimite.setDate(dataLimite.getDate() - 7);
             if (filtroData === '30dias') dataLimite.setDate(dataLimite.getDate() - 30);
             const dataISO = dataLimite.toISOString();
-
             const { data: _userData } = await _supabase.auth.getUser();
             const avatar = _userData?.user?.user_metadata?.avatar_url || _userData?.user?.identities?.[0]?.identity_data?.avatar_url || _userData?.user?.user_metadata?.picture || '';
             setProfilePhoto(avatar);
-
             let queryVendas = _supabase.from('vendas').select('*').order('created_at', { ascending: false });
             if (filtroData && filtroData !== '') queryVendas = queryVendas.gte('created_at', dataISO);
             if (filtroProduto) queryVendas = queryVendas.eq('produto_id', filtroProduto);
             const { data: vendas, error: errVendas } = await queryVendas;
             const { data: vendasTotais } = await _supabase.from('vendas').select('valor_total');
             const { data: produtos } = await _supabase.from('produtos').select('id, nome, comissao_afiliado');
-
             const selectProduto = document.getElementById('filtro-produto');
-            if (selectProduto && selectProduto.options.length <= 1) {
-                (produtos || []).forEach(prod => { selectProduto.innerHTML += `<option value="${prod.id}">${prod.nome}</option>`; });
-            }
-
+            if (selectProduto && selectProduto.options.length <= 1) { (produtos || []).forEach(prod => { selectProduto.innerHTML += `<option value="${prod.id}">${prod.nome}</option>`; }); }
             if (errVendas) { console.error(errVendas); return; }
             if (!vendas) return;
-
             let totalBruto = 0, totalLiquidoPago = 0, totalComissoesAfiliadosPendente = 0;
             vendas.forEach(v => {
                 const valorTotal = Number(v.valor_total) || 0;
@@ -2131,33 +1772,23 @@ async function salvarProduto() {
                     }
                 }
             });
-
             const lucroRealDono = totalLiquidoPago - totalComissoesAfiliadosPendente;
             const ticketMedio = vendas.length > 0 ? totalBruto / vendas.length : 0;
             let totalGeral = 0;
             (vendasTotais || []).forEach(v => { totalGeral += Number(v.valor_total || 0); });
-
             const metaValor = 10000;
             const progresso = (totalGeral / metaValor) * 100;
             const barraFill = document.getElementById('bar-meta-fill');
             const textoMeta = document.getElementById('txt-meta');
             if (barraFill) barraFill.style.width = `${Math.min(progresso, 100)}%`;
             if (textoMeta) textoMeta.innerText = `R$ ${totalGeral.toFixed(0)} / R$ 10K`;
-
             if (document.getElementById('dash-total-vendas')) document.getElementById('dash-total-vendas').innerText = `R$ ${totalBruto.toFixed(2).replace('.', ',')}`;
             if (document.getElementById('dash-valor-liquido')) document.getElementById('dash-valor-liquido').innerText = `R$ ${lucroRealDono.toFixed(2).replace('.', ',')}`;
             if (document.getElementById('dash-count-vendas')) document.getElementById('dash-count-vendas').innerText = vendas.length;
             if (document.getElementById('dash-ticket-medio')) document.getElementById('dash-ticket-medio').innerText = `R$ ${ticketMedio.toFixed(2).replace('.', ',')}`;
-
             if (salesChartInstance) {
                 const vendasParaGrafico = vendas.filter(v => { const s = String(v.status || '').toLowerCase().trim(); return s === 'paga' || s === 'pago' || s === 'approved'; }).slice(0, 7).reverse();
-                if (vendasParaGrafico.length === 0) {
-                    salesChartInstance.data.labels = ['V1','V2','V3','V4','V5','V6','V7'];
-                    salesChartInstance.data.datasets[0].data = [0,0,0,0,0,0,0];
-                } else {
-                    salesChartInstance.data.labels = vendasParaGrafico.map((_, i) => `V${i + 1}`);
-                    salesChartInstance.data.datasets[0].data = vendasParaGrafico.map(v => Number(v.valor_total || 0));
-                }
+                if (vendasParaGrafico.length === 0) { salesChartInstance.data.labels = ['V1','V2','V3','V4','V5','V6','V7']; salesChartInstance.data.datasets[0].data = [0,0,0,0,0,0,0]; } else { salesChartInstance.data.labels = vendasParaGrafico.map((_, i) => `V${i + 1}`); salesChartInstance.data.datasets[0].data = vendasParaGrafico.map(v => Number(v.valor_total || 0)); }
                 salesChartInstance.update();
             }
         } catch (e) { console.error("Erro no dashboard:", e); }
@@ -2169,111 +1800,55 @@ async function salvarProduto() {
             const { data: saques } = await _supabase.from('saques').select('*');
             let totalLiquido = 0, totalPendente = 0, totalSacado = 0;
             (vendas || []).forEach(v => { totalLiquido += Number(v.valor_liquido || v.valor_total || 0); });
-            (saques || []).forEach(s => {
-                const valor = Number(s.valor || 0);
-                if (String(s.status || '').toLowerCase() === 'pendente') totalPendente += valor; else totalSacado += valor;
-            });
+            (saques || []).forEach(s => { const valor = Number(s.valor || 0); if (String(s.status || '').toLowerCase() === 'pendente') totalPendente += valor; else totalSacado += valor; });
             const saldoDisponivel = totalLiquido - totalSacado - totalPendente;
-
             const saldoEl = document.getElementById('finan-saldo'); if (saldoEl) saldoEl.innerText = `R$ ${saldoDisponivel.toFixed(2).replace('.', ',')}`;
             const vendasEl = document.getElementById('finan-vendas'); if (vendasEl) vendasEl.innerText = vendas?.length || 0;
             const saquesEl = document.getElementById('finan-saques'); if (saquesEl) saquesEl.innerText = `R$ ${totalSacado.toFixed(2).replace('.', ',')}`;
             const pendenteEl = document.getElementById('finan-pendente'); if (pendenteEl) pendenteEl.innerText = `R$ ${totalPendente.toFixed(2).replace('.', ',')}`;
             const totalEl = document.getElementById('finan-total'); if (totalEl) totalEl.innerText = `R$ ${totalLiquido.toFixed(2).replace('.', ',')}`;
-
             const extratoBody = document.getElementById('financeiro-extrato-body');
-            if (extratoBody) {
-                extratoBody.innerHTML = (vendas || []).slice(0, 10).map(v => `
-                <tr>
-                    <td style="padding:14px;">Venda</td>
-                    <td style="padding:14px;">Venda aprovada</td>
-                    <td style="padding:14px;"><span class="badge badge-success">${v.status}</span></td>
-                    <td style="padding:14px;">${new Date(v.created_at).toLocaleDateString('pt-BR')}</td>
-                    <td style="padding:14px;text-align:right;font-weight:800;color:var(--green);">R$ ${Number(v.valor_total || 0).toFixed(2).replace('.', ',')}</td>
-                </tr>`).join('');
-            }
-
+            if (extratoBody) { extratoBody.innerHTML = (vendas || []).slice(0, 10).map(v => `<tr><td style="padding:14px;">Venda</td><td style="padding:14px;">Venda aprovada</td><td style="padding:14px;"><span class="badge badge-success">${v.status}</span></td><td style="padding:14px;">${new Date(v.created_at).toLocaleDateString('pt-BR')}</td><td style="padding:14px;text-align:right;font-weight:800;color:var(--green);">R$ ${Number(v.valor_total || 0).toFixed(2).replace('.', ',')}</td></tr>`).join(''); }
             const saquesBody = document.getElementById('financeiro-saques-body');
-            if (saquesBody) {
-                if (!saques || saques.length === 0) {
-                    saquesBody.innerHTML = `<tr><td colspan="4" style="padding:24px;text-align:center;color:var(--text-3);">Nenhum saque encontrado.</td></tr>`;
-                } else {
-                    saquesBody.innerHTML = saques.slice(0, 10).map(s => `
-                    <tr>
-                        <td style="padding:14px;">R$ ${Number(s.valor || 0).toFixed(2).replace('.', ',')}</td>
-                        <td style="padding:14px;">${s.chave_pix || '-'}</td>
-                        <td style="padding:14px;">${s.status || 'Pendente'}</td>
-                        <td style="padding:14px;">${new Date(s.created_at).toLocaleDateString('pt-BR')}</td>
-                    </tr>`).join('');
-                }
-            }
+            if (saquesBody) { if (!saques || saques.length === 0) { saquesBody.innerHTML = `<tr><td colspan="4" style="padding:24px;text-align:center;color:var(--text-3);">Nenhum saque encontrado.</td></tr>`; } else { saquesBody.innerHTML = saques.slice(0, 10).map(s => `<tr><td style="padding:14px;">R$ ${Number(s.valor || 0).toFixed(2).replace('.', ',')}</td><td style="padding:14px;">${s.chave_pix || '-'}</td><td style="padding:14px;">${s.status || 'Pendente'}</td><td style="padding:14px;">${new Date(s.created_at).toLocaleDateString('pt-BR')}</td></tr>`).join(''); } }
         } catch (e) { console.log('Erro financeiro:', e); }
     }
 
-    /* ─── PATCH 2: filtrarVendas com suporte a datas De/Até + sempre lista ─── */
     async function filtrarVendas() {
         const statusFiltro = document.getElementById('filtro-status')?.value || '';
         const produtoFiltro = document.getElementById('filtro-vendas-produto')?.value || '';
         const dataDeStr = document.getElementById('filtro-data-de')?.value || '';
         const dataAteStr = document.getElementById('filtro-data-ate')?.value || '';
-
         let query = _supabase.from('vendas').select('*, produtos(nome)').order('created_at', { ascending: false });
-
         if (statusFiltro) query = query.eq('status', statusFiltro);
         if (produtoFiltro) query = query.eq('produto_id', produtoFiltro);
         if (dataDeStr) query = query.gte('created_at', new Date(dataDeStr).toISOString());
-        if (dataAteStr) {
-            const ate = new Date(dataAteStr);
-            ate.setHours(23, 59, 59, 999);
-            query = query.lte('created_at', ate.toISOString());
-        }
-
+        if (dataAteStr) { const ate = new Date(dataAteStr); ate.setHours(23, 59, 59, 999); query = query.lte('created_at', ate.toISOString()); }
         const { data: vendas, error } = await query;
         if (error) { console.error(error); return; }
-
         const resumoExistente = document.getElementById('resumo-vendas-dinamico');
         if (resumoExistente) resumoExistente.remove();
-
         if (vendas && vendas.length > 0) {
-            const resumo = vendas.reduce((acc, v) => {
-                const nome = v.produtos?.nome || 'Produto Removido';
-                acc[nome] = (acc[nome] || 0) + Number(v.valor_total || 0);
-                return acc;
-            }, {});
+            const resumo = vendas.reduce((acc, v) => { const nome = v.produtos?.nome || 'Produto Removido'; acc[nome] = (acc[nome] || 0) + Number(v.valor_total || 0); return acc; }, {});
             let resumoHTML = `<div id="resumo-vendas-dinamico" style="display:flex;gap:12px;margin-bottom:18px;flex-wrap:wrap;">`;
-            for (const [prod, total] of Object.entries(resumo)) {
-                resumoHTML += `<div style="background:var(--surface);padding:12px 18px;border-radius:var(--radius-md);border:1px solid var(--border);box-shadow:var(--shadow-xs);"><small style="display:block;color:var(--orange);font-weight:800;font-size:9.5px;text-transform:uppercase;margin-bottom:3px;">${prod}</small><span style="font-weight:800;color:var(--text);font-size:15px;">R$ ${total.toFixed(2).replace('.', ',')}</span></div>`;
-            }
+            for (const [prod, total] of Object.entries(resumo)) { resumoHTML += `<div style="background:var(--surface);padding:12px 18px;border-radius:var(--radius-md);border:1px solid var(--border);box-shadow:var(--shadow-xs);"><small style="display:block;color:var(--orange);font-weight:800;font-size:9.5px;text-transform:uppercase;margin-bottom:3px;">${prod}</small><span style="font-weight:800;color:var(--text);font-size:15px;">R$ ${total.toFixed(2).replace('.', ',')}</span></div>`; }
             resumoHTML += `</div>`;
             const containerTabela = document.querySelector('#aba-vendas .table-container');
             const divResumo = document.createElement('div');
             divResumo.innerHTML = resumoHTML;
             containerTabela.parentNode.insertBefore(divResumo.firstChild, containerTabela);
         }
-
         const tbodyVendas = document.getElementById('sales-list-body');
         if (tbodyVendas) {
-            if (!vendas || vendas.length === 0) {
-                tbodyVendas.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:36px;color:var(--text-3);">Nenhuma venda encontrada para o filtro selecionado.</td></tr>`;
-            } else {
-                tbodyVendas.innerHTML = vendas.map(v => `<tr>
-                    <td style="font-weight:700;color:var(--orange)">#${v.id.toString().slice(0,8)}</td>
-                    <td>${v.produtos?.nome || 'Produto'}</td>
-                    <td style="font-weight:700">R$ ${Number(v.valor_total).toFixed(2).replace('.', ',')}</td>
-                    <td>${new Date(v.created_at).toLocaleDateString('pt-BR')}</td>
-                    <td><span class="badge ${String(v.status||'').toLowerCase() === 'paga' ? 'badge-success' : 'badge-warning'}">${v.status}</span></td>
-                </tr>`).join('');
-            }
+            if (!vendas || vendas.length === 0) { tbodyVendas.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:36px;color:var(--text-3);">Nenhuma venda encontrada para o filtro selecionado.</td></tr>`; }
+            else { tbodyVendas.innerHTML = vendas.map(v => `<tr><td style="font-weight:700;color:var(--orange)">#${v.id.toString().slice(0,8)}</td><td>${v.produtos?.nome || 'Produto'}</td><td style="font-weight:700">R$ ${Number(v.valor_total).toFixed(2).replace('.', ',')}</td><td>${new Date(v.created_at).toLocaleDateString('pt-BR')}</td><td><span class="badge ${String(v.status||'').toLowerCase() === 'paga' ? 'badge-success' : 'badge-warning'}">${v.status}</span></td></tr>`).join(''); }
         }
     }
 
-    /* PATCH 2: carregarVendas carrega produtos no select e chama filtrarVendas */
     async function carregarVendas() {
         const { data: produtos } = await _supabase.from('produtos').select('id, nome');
         const sel = document.getElementById('filtro-vendas-produto');
-        if (sel && sel.options.length <= 1) {
-            (produtos || []).forEach(p => { sel.innerHTML += `<option value="${p.id}">${p.nome}</option>`; });
-        }
+        if (sel && sel.options.length <= 1) { (produtos || []).forEach(p => { sel.innerHTML += `<option value="${p.id}">${p.nome}</option>`; }); }
         await filtrarVendas();
     }
 
@@ -2302,13 +1877,7 @@ async function salvarProduto() {
         document.getElementById('ipt_tipo_produto').value = tipo;
         const selectCategoria = document.getElementById('ipt_categoria');
         selectCategoria.innerHTML = '<option value="">Selecione uma categoria</option>';
-        if (categoriasPorTipo[tipo]) {
-            categoriasPorTipo[tipo].forEach(categoria => {
-                const option = document.createElement('option');
-                option.value = categoria; option.textContent = categoria;
-                selectCategoria.appendChild(option);
-            });
-        }
+        if (categoriasPorTipo[tipo]) { categoriasPorTipo[tipo].forEach(categoria => { const option = document.createElement('option'); option.value = categoria; option.textContent = categoria; selectCategoria.appendChild(option); }); }
         selectCategoria.value = p.categoria || '';
         document.getElementById('ipt_comissao_afiliado').value = p.comissao_afiliado || 0;
         document.getElementById('ipt_email_suporte').value = p.email_suporte || '';
@@ -2316,15 +1885,7 @@ async function salvarProduto() {
         document.getElementById('modal-product-title').innerText = "Editar produto";
         const linkCheckout = `https://inovar.digital/pay/${p.id}`;
         const linksTable = document.getElementById('prod-links-table');
-        if (linksTable) {
-            linksTable.innerHTML = `<tr>
-                <td style="font-weight:600;font-size:13px;">Checkout Maestro</td>
-                <td><div style="display:flex;gap:6px;align-items:center;"><input type="text" readonly class="search-input" style="padding:8px;font-size:11px;width:220px;background:var(--surface-2);" value="${linkCheckout}"><button class="btn-primary" style="padding:7px 10px;font-size:10px;" onclick="copyToClipboard('${linkCheckout}')"><i class="far fa-copy"></i></button></div></td>
-                <td><span class="badge badge-info">Padrão</span></td>
-                <td>R$ ${p.preco.toFixed(2)}</td>
-                <td style="text-align:right"><i class="fas fa-external-link-alt" style="cursor:pointer;color:var(--text-3)" onclick="window.open('${linkCheckout}', '_blank')"></i></td>
-            </tr>`;
-        }
+        if (linksTable) { linksTable.innerHTML = `<tr><td style="font-weight:600;font-size:13px;">Checkout Maestro</td><td><div style="display:flex;gap:6px;align-items:center;"><input type="text" readonly class="search-input" style="padding:8px;font-size:11px;width:220px;background:var(--surface-2);" value="${linkCheckout}"><button class="btn-primary" style="padding:7px 10px;font-size:10px;" onclick="copyToClipboard('${linkCheckout}')"><i class="far fa-copy"></i></button></div></td><td><span class="badge badge-info">Padrão</span></td><td>R$ ${p.preco.toFixed(2)}</td><td style="text-align:right"><i class="fas fa-external-link-alt" style="cursor:pointer;color:var(--text-3)" onclick="window.open('${linkCheckout}', '_blank')"></i></td></tr>`; }
         openProductModal();
     }
 
@@ -2350,21 +1911,11 @@ async function salvarProduto() {
             if (!grid) return;
             grid.innerHTML = (produtos || []).map(p => {
                 const valorComissao = ((p.preco * (p.comissao_afiliado || 0)) / 100).toFixed(2).replace('.', ',');
-                return `
-                <div class="market-card glass-card" onclick="abrirProdutoMarketplace('${p.id}')" style="cursor:pointer">
+                return `<div class="market-card glass-card" onclick="abrirProdutoMarketplace('${p.id}')" style="cursor:pointer">
                     <div class="market-thumb"><img src="${p.capa_url || ''}" onerror="this.onerror=null;this.src='https://placehold.co/400x140?text=${encodeURIComponent(p.nome)}'"></div>
                     <div class="market-favorite"><i class="far fa-heart"></i></div>
-                    <div style="position:absolute;top:10px;left:10px;z-index:5;display:flex;gap:6px;flex-wrap:wrap;">
-                        <span style="background:rgba(255,255,255,.96);backdrop-filter:blur(8px);color:var(--purple);font-size:9.5px;font-weight:800;padding:5px 9px;border-radius:99px;text-transform:uppercase;letter-spacing:.4px;">${(p.tipo_produto || 'curso').toUpperCase()}</span>
-                    </div>
-                    <div class="market-info">
-                        <div class="market-title">${p.nome}</div>
-                        <div class="market-commission">
-                            <span class="commission-label">Comissão de até</span>
-                            <div class="commission-value">R$ ${valorComissao}</div>
-                            <div class="commission-max">Preço máximo: <strong>${Number(p.preco || 0).toLocaleString('pt-BR', {style:'currency',currency:'BRL'})}</strong></div>
-                        </div>
-                    </div>
+                    <div style="position:absolute;top:10px;left:10px;z-index:5;display:flex;gap:6px;flex-wrap:wrap;"><span style="background:rgba(255,255,255,.96);backdrop-filter:blur(8px);color:var(--purple);font-size:9.5px;font-weight:800;padding:5px 9px;border-radius:99px;text-transform:uppercase;letter-spacing:.4px;">${(p.tipo_produto || 'curso').toUpperCase()}</span></div>
+                    <div class="market-info"><div class="market-title">${p.nome}</div><div class="market-commission"><span class="commission-label">Comissão de até</span><div class="commission-value">R$ ${valorComissao}</div><div class="commission-max">Preço máximo: <strong>${Number(p.preco || 0).toLocaleString('pt-BR', {style:'currency',currency:'BRL'})}</strong></div></div></div>
                 </div>`;
             }).join('');
         } catch (e) { console.log("Erro no marketplace:", e); }
@@ -2385,23 +1936,7 @@ async function salvarProduto() {
         const mtc = document.getElementById('membros-total-cursos'); if(mtc) mtc.innerText = cursosComprados.length;
         const mta = document.getElementById('membros-total-alunos'); if(mta) mta.innerText = assinaturas.length;
         const container = document.getElementById('membros-cursos-container');
-        if (container) {
-            container.innerHTML = produtos.filter(p => produtosIds.includes(p.id)).map(p => {
-                const totalModulos = modulos.filter(m => String(m.curso_id) === String(p.id)).length;
-                const totalAulas = aulas.filter(a => String(a.produto_id) === String(p.id)).length;
-                return `<div style="display:flex;align-items:stretch;background:white;border-radius:24px;overflow:hidden;box-shadow:var(--shadow-md);margin-top:22px;">
-                    <div style="width:380px;min-width:380px;position:relative;"><img src="${p.capa_url || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop'}" style="width:100%;height:100%;object-fit:cover;display:block;"><div style="position:absolute;top:16px;left:16px;background:white;padding:8px 14px;border-radius:99px;font-size:12px;font-weight:800;display:flex;align-items:center;gap:7px;box-shadow:var(--shadow-sm);">🔥 EM ANDAMENTO</div></div>
-                    <div style="flex:1;padding:36px;display:flex;flex-direction:column;justify-content:center;gap:18px;">
-                        <div><div style="font-family:var(--font-display);font-size:40px;font-weight:800;line-height:1;color:var(--text);margin-bottom:14px;">${p.nome || 'Curso'}</div><div style="font-size:15px;line-height:1.7;color:var(--text-2);max-width:680px;">${p.descricao || ''}</div></div>
-                        <div style="display:flex;gap:32px;flex-wrap:wrap;">
-                            <div><div style="font-size:10.5px;font-weight:700;color:var(--text-3);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px;">AULAS</div><div style="font-family:var(--font-display);font-size:32px;font-weight:800;color:var(--text);">${totalAulas}</div></div>
-                            <div><div style="font-size:10.5px;font-weight:700;color:var(--text-3);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px;">MÓDULOS</div><div style="font-family:var(--font-display);font-size:32px;font-weight:800;color:var(--text);">${totalModulos}</div></div>
-                        </div>
-                        <button onclick="window.open('aluno.html?id=${p.id}','_blank')" style="background:linear-gradient(135deg,#635BFF,#8B5CF6);color:white;border:none;padding:16px 28px;border-radius:var(--radius-md);font-size:15px;font-weight:800;cursor:pointer;width:fit-content;font-family:var(--font-body);">▶ Continuar curso</button>
-                    </div>
-                </div>`;
-            }).join('');
-        }
+        if (container) { container.innerHTML = produtos.filter(p => produtosIds.includes(p.id)).map(p => { const totalModulos = modulos.filter(m => String(m.curso_id) === String(p.id)).length; const totalAulas = aulas.filter(a => String(a.produto_id) === String(p.id)).length; return `<div style="display:flex;align-items:stretch;background:white;border-radius:24px;overflow:hidden;box-shadow:var(--shadow-md);margin-top:22px;"><div style="width:380px;min-width:380px;position:relative;"><img src="${p.capa_url || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop'}" style="width:100%;height:100%;object-fit:cover;display:block;"><div style="position:absolute;top:16px;left:16px;background:white;padding:8px 14px;border-radius:99px;font-size:12px;font-weight:800;display:flex;align-items:center;gap:7px;box-shadow:var(--shadow-sm);">🔥 EM ANDAMENTO</div></div><div style="flex:1;padding:36px;display:flex;flex-direction:column;justify-content:center;gap:18px;"><div><div style="font-family:var(--font-display);font-size:40px;font-weight:800;line-height:1;color:var(--text);margin-bottom:14px;">${p.nome || 'Curso'}</div><div style="font-size:15px;line-height:1.7;color:var(--text-2);max-width:680px;">${p.descricao || ''}</div></div><div style="display:flex;gap:32px;flex-wrap:wrap;"><div><div style="font-size:10.5px;font-weight:700;color:var(--text-3);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px;">AULAS</div><div style="font-family:var(--font-display);font-size:32px;font-weight:800;color:var(--text);">${totalAulas}</div></div><div><div style="font-size:10.5px;font-weight:700;color:var(--text-3);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px;">MÓDULOS</div><div style="font-family:var(--font-display);font-size:32px;font-weight:800;color:var(--text);">${totalModulos}</div></div></div><button onclick="window.open('aluno.html?id=${p.id}','_blank')" style="background:linear-gradient(135deg,#635BFF,#8B5CF6);color:white;border:none;padding:16px 28px;border-radius:var(--radius-md);font-size:15px;font-weight:800;cursor:pointer;width:fit-content;font-family:var(--font-body);">▶ Continuar curso</button></div></div>`; }).join(''); }
     }
 
     async function carregarAfiliados() {
@@ -2416,25 +1951,13 @@ async function salvarProduto() {
             const totalGerado = vendasDoAfiliado.reduce((sum, v) => sum + (Number(v.valor_total) || 0), 0);
             const comissaoDevida = vendasDoAfiliado.reduce((sum, v) => { const prod = (produtos || []).find(p => p.id === v.produto_id); const perc = prod ? (Number(prod.comissao_afiliado) || 0) : 0; return sum + (Number(v.valor_total) * perc / 100); }, 0);
             const fotoAfiliado = af.foto_url ? `<img src="${af.foto_url}" style="width:34px;height:34px;border-radius:50%;object-fit:cover;border:1px solid var(--border);" onerror="this.onerror=null;this.style.display='none'">` : `<div style="width:34px;height:34px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:13px;">${(af.nome_completo || af.afiliado_id || 'A')[0].toUpperCase()}</div>`;
-            return `<tr>
-                <td><div style="display:flex;align-items:center;gap:10px;">${fotoAfiliado}<div><div style="font-weight:700;color:var(--text)">${af.nome_completo || af.afiliado_id}</div><div style="font-size:10px;color:var(--text-3)">${af.afiliado_id}</div></div></div></td>
-                <td style="font-weight:600">${vendasDoAfiliado.length}</td>
-                <td style="font-weight:600">R$ ${totalGerado.toFixed(2).replace('.', ',')}</td>
-                <td style="font-weight:800;color:var(--orange)">R$ ${comissaoDevida.toFixed(2).replace('.', ',')}</td>
-                <td></td>
-                <td style="text-align:right"><button class="btn-primary btn-green" style="padding:6px 12px;font-size:11px;" onclick="confirmarPagamento('${af.afiliado_id}', ${comissaoDevida})">PAGAR VIA PIX</button></td>
-            </tr>`;
+            return `<tr><td><div style="display:flex;align-items:center;gap:10px;">${fotoAfiliado}<div><div style="font-weight:700;color:var(--text)">${af.nome_completo || af.afiliado_id}</div><div style="font-size:10px;color:var(--text-3)">${af.afiliado_id}</div></div></div></td><td style="font-weight:600">${vendasDoAfiliado.length}</td><td style="font-weight:600">R$ ${totalGerado.toFixed(2).replace('.', ',')}</td><td style="font-weight:800;color:var(--orange)">R$ ${comissaoDevida.toFixed(2).replace('.', ',')}</td><td></td><td style="text-align:right"><button class="btn-primary btn-green" style="padding:6px 12px;font-size:11px;" onclick="confirmarPagamento('${af.afiliado_id}', ${comissaoDevida})">PAGAR VIA PIX</button></td></tr>`;
         }).join('');
-
         document.getElementById('kpi-afiliados-total').innerText = perfis.length;
         document.getElementById('afiliados-ativos-total').innerText = perfis.length;
         const totalVendasAfiliadas = (vendas || []).filter(v => v.afiliado_id && String(v.status).toLowerCase() === 'paga').length;
         document.getElementById('kpi-afiliados-vendas').innerText = totalVendasAfiliadas;
-        const totalComissaoPendente = perfis.reduce((total, af) => {
-            const vendasDoAfiliado = (vendas || []).filter(v => String(v.afiliado_id || '').trim().toLowerCase() === String(af.afiliado_id || '').trim().toLowerCase() && String(v.status).toLowerCase() === 'paga' && v.comissao_paga === false);
-            const totalAf = vendasDoAfiliado.reduce((sum, v) => { const prod = (produtos || []).find(p => p.id === v.produto_id); const perc = prod ? (Number(prod.comissao_afiliado) || 0) : 0; return sum + ((Number(v.valor_total) || 0) * perc / 100); }, 0);
-            return total + totalAf;
-        }, 0);
+        const totalComissaoPendente = perfis.reduce((total, af) => { const vendasDoAfiliado = (vendas || []).filter(v => String(v.afiliado_id || '').trim().toLowerCase() === String(af.afiliado_id || '').trim().toLowerCase() && String(v.status).toLowerCase() === 'paga' && v.comissao_paga === false); const totalAf = vendasDoAfiliado.reduce((sum, v) => { const prod = (produtos || []).find(p => p.id === v.produto_id); const perc = prod ? (Number(prod.comissao_afiliado) || 0) : 0; return sum + ((Number(v.valor_total) || 0) * perc / 100); }, 0); return total + totalAf; }, 0);
         document.getElementById('kpi-afiliados-comissao').innerText = 'R$ ' + totalComissaoPendente.toFixed(2).replace('.', ',');
         const payoutMedio = totalVendasAfiliadas > 0 ? totalComissaoPendente / totalVendasAfiliadas : 0;
         document.getElementById('kpi-afiliados-ticket').innerText = 'R$ ' + payoutMedio.toFixed(2).replace('.', ',');
@@ -2461,7 +1984,7 @@ async function salvarProduto() {
         if (!select) return;
         select.innerHTML = `<option value="">Selecione um produto</option>`;
         const { data, error } = await _supabase.from('produtos').select('id, nome');
-        if (error) { return; }
+        if (error) return;
         data.forEach(prod => { select.innerHTML += `<option value="${prod.id}">${prod.nome}</option>`; });
     }
 
@@ -2470,12 +1993,11 @@ async function salvarProduto() {
             const nome = document.getElementById('afiliado-nome').value;
             const email = document.getElementById('afiliado-email').value;
             const produtoId = document.getElementById('afiliado-produto').value;
-            if (!nome || !email || !produtoId) { return; }
+            if (!nome || !email || !produtoId) return;
             const linkAfiliado = `${window.location.origin}/produto.html?id=${produtoId}&af=${nome}`;
             const { error } = await _supabase.from('afiliados').insert([{ nome, email, produto_id: produtoId, link_afiliado: linkAfiliado }]);
-            if (error) { return; }
-            fecharModalAfiliado();
-            carregarAfiliados();
+            if (error) return;
+            fecharModalAfiliado(); carregarAfiliados();
         } catch (error) { console.error(error); }
     }
 
@@ -2493,7 +2015,6 @@ async function salvarProduto() {
         if (id === 'prod') { carregarVendas(); setTimeout(() => { carregarProdutos(); }, 300); }
         if (id === 'market') carregarMarketplaceReal();
         if (id === 'vendas' || id === 'dash') carregarDadosDashboard();
-        /* PATCH 2: ao entrar na aba vendas, carrega as vendas automaticamente */
         if (id === 'vendas') carregarVendas();
         if (id === 'finan') carregarFinanceiro();
         if (id === 'assinaturas') carregarPlanosAssinatura();
@@ -2501,11 +2022,8 @@ async function salvarProduto() {
     }
 
     async function fazerLogout() {
-        try {
-            await _supabase.auth.signOut();
-            localStorage.clear(); sessionStorage.clear();
-            window.location.href = "login.html";
-        } catch (error) { alert("Erro ao sair"); }
+        try { await _supabase.auth.signOut(); localStorage.clear(); sessionStorage.clear(); window.location.href = "login.html"; }
+        catch (error) { alert("Erro ao sair"); }
     }
 
     function inicializarGrafico() {
@@ -2514,15 +2032,8 @@ async function salvarProduto() {
         if (salesChartInstance) salesChartInstance.destroy();
         salesChartInstance = new Chart(ctx, {
             type: 'line',
-            data: {
-                labels: ['0h','4h','8h','12h','16h','20h','24h'],
-                datasets: [{ label: 'Vendas', data: [0,0,0,0,0,0,0], borderColor: '#5B5FF7', backgroundColor: 'rgba(91,95,247,.08)', borderWidth: 2.5, tension: .4, fill: true, pointBackgroundColor: '#5B5FF7', pointRadius: 3 }]
-            },
-            options: {
-                responsive: true, maintainAspectRatio: false,
-                plugins: { legend: { display: false } },
-                scales: { y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,.04)' }, ticks: { color: '#94A3B8', font: { size: 11 } } }, x: { grid: { display: false }, ticks: { color: '#94A3B8', font: { size: 11 } } } }
-            }
+            data: { labels: ['0h','4h','8h','12h','16h','20h','24h'], datasets: [{ label: 'Vendas', data: [0,0,0,0,0,0,0], borderColor: '#5B5FF7', backgroundColor: 'rgba(91,95,247,.08)', borderWidth: 2.5, tension: .4, fill: true, pointBackgroundColor: '#5B5FF7', pointRadius: 3 }] },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,.04)' }, ticks: { color: '#94A3B8', font: { size: 11 } } }, x: { grid: { display: false }, ticks: { color: '#94A3B8', font: { size: 11 } } } } }
         });
     }
 
@@ -2545,13 +2056,7 @@ async function salvarProduto() {
             const topBody = document.getElementById('relatorios-top-produtos');
             if (topBody) {
                 const resumo = {};
-                (vendas || []).forEach(v => {
-                    const prod = (produtos || []).find(p => String(p.id) === String(v.produto_id));
-                    const nome = prod?.nome || 'Produto';
-                    if (!resumo[nome]) resumo[nome] = { vendas: 0, receita: 0 };
-                    resumo[nome].vendas++;
-                    resumo[nome].receita += Number(v.valor_total || 0);
-                });
+                (vendas || []).forEach(v => { const prod = (produtos || []).find(p => String(p.id) === String(v.produto_id)); const nome = prod?.nome || 'Produto'; if (!resumo[nome]) resumo[nome] = { vendas: 0, receita: 0 }; resumo[nome].vendas++; resumo[nome].receita += Number(v.valor_total || 0); });
                 topBody.innerHTML = Object.entries(resumo).sort((a,b) => b[1].receita - a[1].receita).slice(0, 5).map(([nome, dados]) => `<tr><td style="padding:14px;font-weight:600;">${nome}</td><td style="padding:14px;">${dados.vendas}</td><td style="padding:14px;">--</td><td style="padding:14px;text-align:right;font-weight:800;color:var(--green);">R$ ${dados.receita.toFixed(2).replace('.', ',')}</td></tr>`).join('');
             }
         } catch (e) { console.log('Erro relatórios:', e); }
@@ -2579,18 +2084,8 @@ async function salvarProduto() {
             const { data: planos } = await _supabase.from('produtos').select('*').eq('tipo_produto', 'assinatura');
             const lista = document.getElementById('lista-planos-assinatura');
             if (!lista) return;
-            if (!planos || planos.length === 0) {
-                lista.innerHTML = `<div class="glass-card" style="padding:28px;border-radius:20px;text-align:center;color:var(--text-3);">Nenhum plano criado ainda.</div>`;
-                return;
-            }
-            lista.innerHTML = planos.map(p => `
-            <div class="glass-card" style="padding:22px;border-radius:22px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:14px;">
-                <div><div style="font-family:var(--font-display);font-size:22px;font-weight:800;margin-bottom:6px;">${p.nome}</div><div style="color:var(--text-2);font-size:13px;">${p.descricao || ''}</div></div>
-                <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
-                    <div style="background:var(--surface-2);border:1px solid var(--border);padding:12px 18px;border-radius:var(--radius-md);"><div style="font-size:9.5px;font-weight:700;color:var(--text-3);margin-bottom:4px;text-transform:uppercase;">VALOR</div><div style="font-family:var(--font-display);font-size:20px;font-weight:800;">R$ ${Number(p.preco || 0).toFixed(2).replace('.', ',')}</div></div>
-                    <button class="btn-primary" onclick="gerenciarPlanoAssinatura()">Gerenciar</button>
-                </div>
-            </div>`).join('');
+            if (!planos || planos.length === 0) { lista.innerHTML = `<div class="glass-card" style="padding:28px;border-radius:20px;text-align:center;color:var(--text-3);">Nenhum plano criado ainda.</div>`; return; }
+            lista.innerHTML = planos.map(p => `<div class="glass-card" style="padding:22px;border-radius:22px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:14px;"><div><div style="font-family:var(--font-display);font-size:22px;font-weight:800;margin-bottom:6px;">${p.nome}</div><div style="color:var(--text-2);font-size:13px;">${p.descricao || ''}</div></div><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;"><div style="background:var(--surface-2);border:1px solid var(--border);padding:12px 18px;border-radius:var(--radius-md);"><div style="font-size:9.5px;font-weight:700;color:var(--text-3);margin-bottom:4px;text-transform:uppercase;">VALOR</div><div style="font-family:var(--font-display);font-size:20px;font-weight:800;">R$ ${Number(p.preco || 0).toFixed(2).replace('.', ',')}</div></div><button class="btn-primary" onclick="gerenciarPlanoAssinatura()">Gerenciar</button></div></div>`).join('');
         } catch (e) { console.log('Erro planos:', e); }
     }
 
@@ -2631,19 +2126,10 @@ async function salvarProduto() {
         const grid = document.getElementById('market-vitrine-grid');
         if (!grid) return;
         const { data: produtos, error } = await _supabase.from('produtos').select('*').eq('status', 'ativo');
-        if (error) { return; }
+        if (error) return;
         grid.innerHTML = '';
         (produtos || []).forEach(produto => {
-            grid.innerHTML += `
-            <div class="market-card" onclick='abrirModalVitrine(${JSON.stringify(produto)})' style="cursor:pointer">
-                <div class="market-thumb"><img src="${produto.capa_url || ''}" style="width:100%;height:100%;object-fit:cover;"></div>
-                <div class="market-info">
-                    <div class="market-title">${produto.nome || 'Produto'}</div>
-                    <div class="market-commission"><span class="commission-label">Investimento</span><div class="commission-value">R$ ${Number(produto.preco || 0).toFixed(2).replace('.', ',')}</div></div>
-                    <div class="commission-max" style="margin-top:8px;">${(produto.descricao_vitrine || '').slice(0,120)}...</div>
-                    <button class="btn-primary btn-orange" style="width:100%;margin-top:14px;" onclick="event.stopPropagation();abrirModalVitrine(${JSON.stringify(produto)})"><i class="fas fa-shopping-cart"></i> Ver produto</button>
-                </div>
-            </div>`;
+            grid.innerHTML += `<div class="market-card" onclick='abrirModalVitrine(${JSON.stringify(produto)})' style="cursor:pointer"><div class="market-thumb"><img src="${produto.capa_url || ''}" style="width:100%;height:100%;object-fit:cover;"></div><div class="market-info"><div class="market-title">${produto.nome || 'Produto'}</div><div class="market-commission"><span class="commission-label">Investimento</span><div class="commission-value">R$ ${Number(produto.preco || 0).toFixed(2).replace('.', ',')}</div></div><div class="commission-max" style="margin-top:8px;">${(produto.descricao_vitrine || '').slice(0,120)}...</div><button class="btn-primary btn-orange" style="width:100%;margin-top:14px;" onclick="event.stopPropagation();abrirModalVitrine(${JSON.stringify(produto)})"><i class="fas fa-shopping-cart"></i> Ver produto</button></div></div>`;
         });
     }
 
@@ -2671,12 +2157,7 @@ async function salvarProduto() {
     function abrirConfigApp(app) {
         const cfg = APPS_CONFIG[app];
         if (!cfg) { alert('Configuração não encontrada.'); return; }
-        const camposHTML = cfg.campos.map(c => {
-            if (c.type === 'select') {
-                return `<div class="app-config-field"><label>${c.label}</label><select id="appcfg_${c.id}">${c.options.map(o => `<option value="${o}">${o}</option>`).join('')}</select></div>`;
-            }
-            return `<div class="app-config-field"><label>${c.label}</label><input type="${c.type}" id="appcfg_${c.id}" placeholder="${c.placeholder || ''}"></div>`;
-        }).join('');
+        const camposHTML = cfg.campos.map(c => { if (c.type === 'select') { return `<div class="app-config-field"><label>${c.label}</label><select id="appcfg_${c.id}">${c.options.map(o => `<option value="${o}">${o}</option>`).join('')}</select></div>`; } return `<div class="app-config-field"><label>${c.label}</label><input type="${c.type}" id="appcfg_${c.id}" placeholder="${c.placeholder || ''}"></div>`; }).join('');
         const saved = JSON.parse(localStorage.getItem('app_cfg_' + app) || '{}');
         document.getElementById('app-config-modal-title').innerText = cfg.nome;
         document.getElementById('app-config-modal-icon').innerHTML = `<i class="${cfg.icon}" style="color:${cfg.cor};font-size:22px;"></i>`;
@@ -2724,10 +2205,7 @@ async function salvarProduto() {
         if (!tbody || !tbody.innerHTML.trim()) { alert('Nenhuma venda para exportar.'); return; }
         const rows = tbody.querySelectorAll('tr');
         let csv = 'ID,Produto,Valor,Data,Status\n';
-        rows.forEach(row => {
-            const cells = row.querySelectorAll('td');
-            if (cells.length) csv += Array.from(cells).map(c => `"${c.innerText.trim()}"`).join(',') + '\n';
-        });
+        rows.forEach(row => { const cells = row.querySelectorAll('td'); if (cells.length) csv += Array.from(cells).map(c => `"${c.innerText.trim()}"`).join(',') + '\n'; });
         const blob = new Blob([csv], { type: 'text/csv' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -2741,12 +2219,8 @@ async function salvarProduto() {
         try {
             const { error } = await _supabase.from('colaboradores').insert([{ email: emailInput.value, status: 'Convidado' }]);
             if (error) throw error;
-            alert('Colaborador convidado com sucesso!');
-            closeColabModal();
-        } catch (e) {
-            alert('Convite enviado! (função em desenvolvimento)');
-            closeColabModal();
-        }
+            alert('Colaborador convidado com sucesso!'); closeColabModal();
+        } catch (e) { alert('Convite enviado! (função em desenvolvimento)'); closeColabModal(); }
     }
 
     async function carregarVitrineProdutos() {
@@ -2758,16 +2232,7 @@ async function salvarProduto() {
         if (!data || data.length === 0) { grid.innerHTML = '<p style="color:var(--text-3);">Nenhum produto encontrado.</p>'; return; }
         grid.innerHTML = '';
         data.forEach(prod => {
-            grid.innerHTML += `
-            <div class="market-card" onclick='abrirModalVitrine(${JSON.stringify(prod)})' style="cursor:pointer">
-                <div class="market-thumb"><img src="${prod.capa_url || 'https://placehold.co/600x400'}"></div>
-                <div class="market-info">
-                    <div class="market-title">${prod.nome}</div>
-                    <div class="market-commission"><span class="commission-label">Investimento</span><div class="commission-value">R$ ${prod.preco || 0}</div></div>
-                    <div class="commission-max" style="margin-top:8px;">${(prod.descricao_vitrine || '').slice(0,120)}...</div>
-                    <button class="btn-primary btn-orange" style="width:100%;margin-top:14px;" onclick="event.stopPropagation();abrirModalVitrine(${JSON.stringify(prod)})"><i class="fas fa-shopping-cart"></i> Ver produto</button>
-                </div>
-            </div>`;
+            grid.innerHTML += `<div class="market-card" onclick='abrirModalVitrine(${JSON.stringify(prod)})' style="cursor:pointer"><div class="market-thumb"><img src="${prod.capa_url || 'https://placehold.co/600x400'}"></div><div class="market-info"><div class="market-title">${prod.nome}</div><div class="market-commission"><span class="commission-label">Investimento</span><div class="commission-value">R$ ${prod.preco || 0}</div></div><div class="commission-max" style="margin-top:8px;">${(prod.descricao_vitrine || '').slice(0,120)}...</div><button class="btn-primary btn-orange" style="width:100%;margin-top:14px;" onclick="event.stopPropagation();abrirModalVitrine(${JSON.stringify(prod)})"><i class="fas fa-shopping-cart"></i> Ver produto</button></div></div>`;
         });
     }
 </script>
