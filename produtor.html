@@ -1225,13 +1225,34 @@ function atualizarCategorias() {
 
 // ── MÓDULOS ──
 async function carregarModulos() {
-  const { data } = await _supabase.from('modulos').select('*').eq('curso_id', produtoId).order('ordem', { ascending: true });
-  modulosData = data || [];
-  const sel = document.getElementById('ipt-modulo-select');
-  sel.innerHTML = '<option value="">— Sem módulo —</option>';
-  modulosData.forEach(m => { sel.innerHTML += `<option value="${m.id}">${m.titulo}</option>`; });
-}
 
+    const { data } = await _supabase
+        .from('modulos')
+        .select('*')
+        .eq('curso_id', produtoId)
+        .order('ordem', { ascending: true });
+
+    modulosData = data || [];
+
+    const sel =
+        document.getElementById('ipt-modulo-select');
+
+    if (!sel) return;
+
+    sel.innerHTML =
+        '<option value="">Selecione um módulo...</option>';
+
+    modulosData.forEach(modulo => {
+
+        sel.innerHTML += `
+            <option value="${modulo.id}">
+                ${modulo.titulo}
+            </option>
+        `;
+
+    });
+
+}
 async function criarModulo() {
   const titulo = document.getElementById('modulo-nome-input').value;
   const ordem = parseInt(document.getElementById('modulo-ordem-input').value) || (modulosData.length + 1);
