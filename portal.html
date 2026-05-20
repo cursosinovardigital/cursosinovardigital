@@ -3834,10 +3834,7 @@
         document.getElementById('modal-vitrine-price').innerText = 'R$ ' + (prod.preco || 0);
         document.getElementById('modal-vitrine-categoria').innerText = prod.categoria || 'MARKETING';
 document.getElementById('modal-vitrine-btn').onclick = function() {
-    if (prod.url_entrega)
-        window.open(prod.url_entrega, '_blank');
-    else
-        alert('Link não configurado.');
+    window.location.href = `/pay/${prod.id}`;
 };
     }
 </script>
