@@ -875,7 +875,97 @@
         .level-bar-fill { height: 100%; width: 12%; background: white; border-radius: 99px; }
         .level-progress-text { font-size: 11px; opacity: .8; font-weight: 600; }
 
+        
         /* ═══════════════════════════════════════
+           GAMIFICAÇÃO — LEVEL CARD EXPANDED
+        ═══════════════════════════════════════ */
+        .level-card {
+            background: linear-gradient(135deg, #1a1040 0%, #2d1b69 50%, #1e3a5f 100%);
+            border-radius: var(--radius-lg);
+            padding: 22px;
+            color: white;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,.12);
+        }
+        .level-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+            background-size: 12px 12px;
+            pointer-events: none;
+        }
+        .level-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255,255,255,.12);
+            border: 1px solid rgba(255,255,255,.18);
+            border-radius: 99px;
+            padding: 4px 10px;
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 2;
+        }
+        .level-title { font-family: var(--font-display); font-size: 22px; font-weight: 800; margin-bottom: 4px; position: relative; z-index: 2; }
+        .level-desc { font-size: 11.5px; opacity: .8; line-height: 1.55; margin-bottom: 12px; position: relative; z-index: 2; }
+        .level-bar-bg { width: 100%; height: 10px; background: rgba(255,255,255,.12); border-radius: 3px; overflow: hidden; margin-bottom: 6px; position: relative; z-index: 2; }
+        .level-bar-fill { height: 100%; width: 12%; background: linear-gradient(90deg, #FFD700, #FFA500); border-radius: 3px; box-shadow: 0 0 8px rgba(255,200,0,.5); position: relative; }
+        .level-bar-fill::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent, transparent 8px, rgba(0,0,0,.15) 8px, rgba(0,0,0,.15) 9px); }
+        .level-progress-text { font-size: 10px; opacity: .75; font-weight: 700; position: relative; z-index: 2; letter-spacing: .3px; }
+        .level-ranks { display: flex; gap: 5px; position: relative; z-index: 2; margin-bottom: 12px; }
+        .rank-step { flex: 1; height: 24px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 8.5px; font-weight: 800; letter-spacing: .3px; text-transform: uppercase; border: 1px solid rgba(255,255,255,.1); opacity: .4; transition: .2s; }
+        .rank-step.atual { opacity: 1; background: linear-gradient(135deg, rgba(255,215,0,.25), rgba(255,140,0,.15)); border-color: rgba(255,200,0,.5); box-shadow: 0 0 10px rgba(255,200,0,.2); }
+        .rank-step.done { opacity: .6; background: rgba(255,255,255,.06); }
+        .xp-row { display: flex; gap: 5px; flex-wrap: wrap; position: relative; z-index: 2; margin-top: 10px; }
+        .xp-pill { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1); border-radius: 5px; padding: 3px 8px; font-size: 9px; font-weight: 700; color: rgba(255,255,255,.75); display: flex; align-items: center; gap: 4px; }
+        .xp-pill.earned { border-color: rgba(255,200,0,.4); background: rgba(255,200,0,.1); color: #FFD700; }
+
+        /* ═══════════════════════════════════════
+           SEÇÃO PRECISA DE AJUDA
+        ═══════════════════════════════════════ */
+        .ajuda-section { margin-top: 28px; }
+        .ajuda-section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+        .ajuda-section-bar { width: 4px; height: 22px; background: var(--orange); border-radius: 2px; flex-shrink: 0; }
+        .ajuda-section-title { font-family: var(--font-display); font-size: 18px; font-weight: 800; color: var(--text); }
+        .ajuda-section-sub { font-size: 13px; color: var(--text-3); margin-top: 2px; }
+        .ajuda-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+        .ajuda-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 22px; display: flex; flex-direction: column; gap: 8px; transition: var(--transition); box-shadow: var(--shadow-xs); cursor: pointer; }
+        .ajuda-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--orange); }
+        .ajuda-card-icon { width: 38px; height: 38px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--text-2); margin-bottom: 4px; }
+        .ajuda-card-title { font-size: 14px; font-weight: 700; color: var(--text); }
+        .ajuda-card-desc { font-size: 12px; color: var(--text-2); line-height: 1.6; flex: 1; }
+        .ajuda-card-link { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800; color: var(--text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border); cursor: pointer; margin-top: 4px; transition: var(--transition); background: none; border: none; padding: 0; font-family: var(--font-body); }
+        .ajuda-card-link:hover { color: var(--orange); text-decoration-color: var(--orange); }
+        @media(max-width:768px) { .ajuda-cards { grid-template-columns: 1fr; } }
+
+        /* ═══════════════════════════════════════
+           APPS — CONFIG MODAL
+        ═══════════════════════════════════════ */
+        .app-config-body { display: flex; flex-direction: column; gap: 16px; padding: 4px 0; }
+        .app-config-field { display: flex; flex-direction: column; gap: 6px; }
+        .app-config-field label { font-size: 11px; font-weight: 700; color: var(--text-3); text-transform: uppercase; letter-spacing: .5px; }
+        .app-config-field input, .app-config-field select { height: 44px; border: 1.5px solid var(--border); border-radius: var(--radius-md); padding: 0 14px; font-size: 13.5px; outline: none; transition: var(--transition); font-family: var(--font-body); color: var(--text); background: var(--surface); }
+        .app-config-field input:focus, .app-config-field select:focus { border-color: var(--orange); box-shadow: 0 0 0 3px var(--orange-glow); }
+        .app-status-badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 99px; font-size: 11px; font-weight: 700; }
+        .app-status-badge.connected { background: var(--green-bg); color: #065F46; }
+        .app-status-badge.disconnected { background: #FEF2F2; color: #991B1B; }
+        .conn-dot { width: 7px; height: 7px; border-radius: 50%; }
+        .conn-dot.green { background: var(--green); }
+        .conn-dot.red { background: var(--red); }
+        .app-card.mp-card { border-color: rgba(0,158,227,.35); }
+        .app-card.mp-card:hover { border-color: #009EE3; box-shadow: 0 8px 24px rgba(0,158,227,.15); }
+
+
+/* ═══════════════════════════════════════
            FEED CARDS
         ═══════════════════════════════════════ */
         .feed-section { margin-top: 8px; }
@@ -1652,11 +1742,54 @@
                 </div>
 
                 <div class="level-card">
-                    <div class="level-badge">Minha evolução</div>
-                    <div class="level-title">NÍVEL BRONZE</div>
-                    <div class="level-desc">Fature R$ 10 mil para desbloquear o nível Prata.</div>
-                    <div class="level-bar-bg"><div class="level-bar-fill"></div></div>
-                    <div class="level-progress-text">R$ 784 / R$ 10.000 — 12% concluído</div>
+                    <div style="position:relative;z-index:2;">
+                        <!-- Pixel art 8x8 personagem SVG inline -->
+                        <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px;">
+                            <div class="level-badge">⚔️ Minha evolução</div>
+                            <div style="display:flex;flex-direction:column;align-items:center;gap:2px;">
+                                <svg width="36" height="36" viewBox="0 0 8 8" xmlns="http://www.w3.org/2000/svg" style="image-rendering:pixelated;filter:drop-shadow(0 0 4px rgba(255,200,0,.6));">
+                                    <rect x="2" y="0" width="4" height="1" fill="#FFD700"/>
+                                    <rect x="1" y="1" width="6" height="3" fill="#CD7F32"/>
+                                    <rect x="2" y="1" width="4" height="3" fill="#8B4513"/>
+                                    <rect x="2" y="2" width="1" height="1" fill="#FFD700"/>
+                                    <rect x="5" y="2" width="1" height="1" fill="#FFD700"/>
+                                    <rect x="3" y="4" width="2" height="1" fill="#FFA500"/>
+                                    <rect x="2" y="5" width="4" height="2" fill="#4169E1"/>
+                                    <rect x="1" y="5" width="1" height="3" fill="#8B0000"/>
+                                    <rect x="6" y="5" width="1" height="3" fill="#8B0000"/>
+                                    <rect x="2" y="7" width="2" height="1" fill="#2F4F4F"/>
+                                    <rect x="4" y="7" width="2" height="1" fill="#2F4F4F"/>
+                                </svg>
+                                <span style="font-size:8px;opacity:.6;font-weight:700;letter-spacing:.5px;">HERÓI</span>
+                            </div>
+                        </div>
+
+                        <div class="level-title">NÍVEL BRONZE</div>
+                        <div class="level-desc">Fature R$ 10 mil para desbloquear o Prata ✨</div>
+
+                        <!-- Ranking steps -->
+                        <div class="level-ranks">
+                            <div class="rank-step done" style="color:#CD7F32;">🥉 Bronze</div>
+                            <div class="rank-step atual" style="color:#CD7F32;">→ Prata</div>
+                            <div class="rank-step" style="color:#FFD700;">Ouro</div>
+                            <div class="rank-step" style="color:#B9F2FF;">💎 Diam.</div>
+                        </div>
+
+                        <!-- XP Bar -->
+                        <div style="font-size:9px;opacity:.6;font-weight:700;letter-spacing:.5px;margin-bottom:5px;text-transform:uppercase;">Progresso XP</div>
+                        <div class="level-bar-bg">
+                            <div class="level-bar-fill"></div>
+                        </div>
+                        <div class="level-progress-text" id="dash-level-progress">R$ 784 / R$ 10.000 — 12% concluído</div>
+
+                        <!-- XP Pills -->
+                        <div class="xp-row">
+                            <div class="xp-pill earned">⭐ 1ª Venda</div>
+                            <div class="xp-pill earned">🔥 5 Vendas</div>
+                            <div class="xp-pill">🏆 50 Vendas</div>
+                            <div class="xp-pill">💰 R$50k</div>
+                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -1698,6 +1831,37 @@
                             <div class="feed-card-desc">Descubra quais mercados estão crescendo e atraindo mais vendas no digital.</div>
                             <div class="feed-link">Ver análise <i class="fas fa-arrow-right"></i></div>
                         </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Precisa de Ajuda -->
+            <div class="ajuda-section">
+                <div class="ajuda-section-header">
+                    <div class="ajuda-section-bar"></div>
+                    <div>
+                        <div class="ajuda-section-title">Precisa de ajuda?</div>
+                        <div class="ajuda-section-sub">Escolha o melhor canal para o que precisa</div>
+                    </div>
+                </div>
+                <div class="ajuda-cards">
+                    <div class="ajuda-card" onclick="window.open('https://wa.me/55', '_blank')">
+                        <div class="ajuda-card-icon"><i class="fas fa-headset"></i></div>
+                        <div class="ajuda-card-title">Canais de suporte</div>
+                        <div class="ajuda-card-desc">Suporte sobre a plataforma, pagamento e outros.<br><strong>Disponível todos os dias</strong></div>
+                        <button class="ajuda-card-link">Acessar chat <i class="fas fa-arrow-right" style="font-size:10px;"></i></button>
+                    </div>
+                    <div class="ajuda-card" onclick="window.open('ajuda.html', '_blank')">
+                        <div class="ajuda-card-icon"><i class="fas fa-circle-info"></i></div>
+                        <div class="ajuda-card-title">Dúvidas frequentes</div>
+                        <div class="ajuda-card-desc">As respostas para as principais dúvidas da plataforma num só lugar.</div>
+                        <button class="ajuda-card-link">Acessar central de ajuda <i class="fas fa-arrow-right" style="font-size:10px;"></i></button>
+                    </div>
+                    <div class="ajuda-card" onclick="nav('apps', document.querySelector('[onclick*="apps"]'))">
+                        <div class="ajuda-card-icon"><i class="fas fa-desktop"></i></div>
+                        <div class="ajuda-card-title">Aprenda com a Academy</div>
+                        <div class="ajuda-card-desc">Conteúdos pensados pra te ajudar a crescer na prática com a plataforma.</div>
+                        <button class="ajuda-card-link">Acessar Academy <i class="fas fa-arrow-right" style="font-size:10px;"></i></button>
                     </div>
                 </div>
             </div>
@@ -2226,12 +2390,64 @@
                     <div class="app-status"><div class="app-status-dot"></div>Integração disponível</div>
                     <button class="btn-app-config" onclick="abrirConfigApp('google_analytics')">Configurar</button>
                 </div>
+
+                <!-- Mercado Pago — conectado -->
+                <div class="app-card glass-card mp-card" style="position:relative;">
+                    <div style="position:absolute;top:12px;right:12px;">
+                        <span class="app-status-badge connected" style="font-size:9.5px;padding:3px 8px;">
+                            <span class="conn-dot green"></span> Ativo
+                        </span>
+                    </div>
+                    <div class="app-icon" style="color:#009EE3;background:#E8F6FD;"><i class="fas fa-credit-card"></i></div>
+                    <div style="font-weight:800;font-size:18px;margin-bottom:6px;">Mercado Pago</div>
+                    <div style="font-size:12.5px;color:var(--text-2);line-height:1.65;margin-bottom:14px;text-align:center;padding:0 8px;">Gateway de pagamento ativo. PIX, cartão e boleto integrados.</div>
+                    <div class="app-status"><div class="app-status-dot"></div>Integração ativa</div>
+                    <button class="btn-app-config" onclick="abrirConfigApp('mercado_pago')" style="border-color:#009EE3;color:#009EE3;">Ver configuração</button>
+                </div>
+            </div>
+
+            <!-- Aviso webhook -->
+            <div style="margin-top:20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px 22px;display:flex;align-items:center;gap:16px;box-shadow:var(--shadow-xs);">
+                <div style="width:38px;height:38px;border-radius:10px;background:#FFF4EE;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+                    <i class="fas fa-webhook" style="color:var(--orange);font-size:16px;"></i>
+                </div>
+                <div style="flex:1;">
+                    <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:2px;">Webhook Mercado Pago ativo</div>
+                    <div style="font-size:12px;color:var(--text-3);">Pipedream: <code style="font-size:11px;background:var(--surface-2);padding:2px 6px;border-radius:4px;border:1px solid var(--border);">https://eocjru8dwwdolhx.m.pipedream.net</code></div>
+                </div>
+                <span class="app-status-badge connected"><span class="conn-dot green"></span> Online</span>
             </div>
         </section>
 
     </div><!-- /content-area -->
 </main>
 </div><!-- /maestro-wrapper -->
+
+<!-- ═══════════════════════════════════════════
+     MODAL — APP CONFIG
+═══════════════════════════════════════════ -->
+<div class="modal-overlay" id="modalAppConfig">
+    <div class="modal-content" style="width:520px;">
+        <div class="modal-header">
+            <div style="display:flex;align-items:center;gap:12px;">
+                <div id="app-config-modal-icon" style="width:38px;height:38px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;"></div>
+                <div>
+                    <h3 id="app-config-modal-title" style="margin:0;font-size:16px;font-weight:800;"></h3>
+                    <div id="app-config-modal-status" style="margin-top:4px;"></div>
+                </div>
+            </div>
+            <button class="modal-close" onclick="fecharAppConfigModal()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="modal-body" style="padding:24px 28px;">
+            <p id="app-config-modal-desc" style="font-size:13px;color:var(--text-2);line-height:1.65;margin-bottom:20px;padding:12px 14px;background:var(--surface-2);border-radius:var(--radius-md);border:1px solid var(--border);"></p>
+            <div id="app-config-modal-fields" class="app-config-body"></div>
+        </div>
+        <div class="modal-footer" style="gap:10px;justify-content:flex-end;">
+            <button class="btn-primary btn-light" onclick="fecharAppConfigModal()">Cancelar</button>
+            <button class="btn-primary" id="app-config-modal-save"><i class="fas fa-save"></i> Salvar configuração</button>
+        </div>
+    </div>
+</div>
 
 <!-- ═══════════════════════════════════════════
      MODAL — PRODUCT
@@ -3227,7 +3443,147 @@
         if (fav.classList.contains('active')) { icon.classList.remove('far'); icon.classList.add('fas'); } else { icon.classList.remove('fas'); icon.classList.add('far'); }
     });
 
-    function abrirConfigApp(app) { alert("Configuração do app: " + app); }
+    /* ── APPS CONFIG DATA ── */
+    const APPS_CONFIG = {
+        mailchimp: {
+            nome: 'Mailchimp',
+            icon: 'fab fa-mailchimp',
+            cor: '#FFE01B',
+            desc: 'Conecte seu Mailchimp para automatizar e-mails e campanhas para seus alunos e clientes.',
+            campos: [
+                { id: 'mc_api_key', label: 'API Key', type: 'password', placeholder: 'sua-api-key-mailchimp' },
+                { id: 'mc_audience', label: 'Audience ID (Lista)', type: 'text', placeholder: 'abc123def' }
+            ]
+        },
+        zapier: {
+            nome: 'Zapier',
+            icon: 'fas fa-bolt',
+            cor: '#FF6600',
+            desc: 'Use o Webhook do Zapier para disparar automações quando vendas são aprovadas na plataforma.',
+            campos: [
+                { id: 'zapier_webhook', label: 'Webhook URL do Zapier', type: 'text', placeholder: 'https://hooks.zapier.com/...' }
+            ]
+        },
+        webhooks: {
+            nome: 'Webhooks',
+            icon: 'fas fa-link',
+            cor: '#16C784',
+            desc: 'Receba eventos em tempo real. A plataforma enviará notificações POST para sua URL.',
+            campos: [
+                { id: 'wh_url', label: 'URL de destino', type: 'text', placeholder: 'https://meusite.com/webhook' },
+                { id: 'wh_secret', label: 'Secret (opcional)', type: 'password', placeholder: 'chave-secreta' }
+            ]
+        },
+        openai: {
+            nome: 'OpenAI',
+            icon: 'fas fa-robot',
+            cor: '#10A37F',
+            desc: 'Conecte sua chave da OpenAI para habilitar recursos de IA dentro da plataforma.',
+            campos: [
+                { id: 'oai_key', label: 'API Key OpenAI', type: 'password', placeholder: 'sk-...' },
+                { id: 'oai_model', label: 'Modelo padrão', type: 'select', options: ['gpt-4o', 'gpt-4-turbo', 'gpt-3.5-turbo'] }
+            ]
+        },
+        meta_pixel: {
+            nome: 'Meta Pixel',
+            icon: 'fab fa-facebook',
+            cor: '#1877F2',
+            desc: 'Adicione seu Pixel ID para rastrear conversões, eventos de compra e otimizar campanhas.',
+            campos: [
+                { id: 'meta_pixel_id', label: 'Pixel ID', type: 'text', placeholder: '123456789012345' },
+                { id: 'meta_token', label: 'Conversions API Token (opcional)', type: 'password', placeholder: 'EAAG...' }
+            ]
+        },
+        google_analytics: {
+            nome: 'Google Analytics',
+            icon: 'fab fa-google',
+            cor: '#4285F4',
+            desc: 'Conecte seu GA4 para rastrear visitantes, conversões e comportamento na plataforma.',
+            campos: [
+                { id: 'ga_measurement_id', label: 'Measurement ID (GA4)', type: 'text', placeholder: 'G-XXXXXXXXXX' }
+            ]
+        },
+        mercado_pago: {
+            nome: 'Mercado Pago',
+            icon: 'fas fa-credit-card',
+            cor: '#009EE3',
+            desc: 'Integração ativa. Processa pagamentos via PIX, cartão e boleto diretamente na plataforma.',
+            campos: [
+                { id: 'mp_public_key', label: 'Public Key', type: 'text', placeholder: 'APP_USR-...' },
+                { id: 'mp_access_token', label: 'Access Token', type: 'password', placeholder: 'APP_USR-...' },
+                { id: 'mp_webhook', label: 'Webhook (Pipedream)', type: 'text', placeholder: 'https://eoc...' }
+            ]
+        }
+    };
+
+    function abrirConfigApp(app) {
+        const cfg = APPS_CONFIG[app];
+        if (!cfg) { alert('Configuração não encontrada.'); return; }
+
+        const camposHTML = cfg.campos.map(c => {
+            if (c.type === 'select') {
+                return `<div class="app-config-field">
+                    <label>${c.label}</label>
+                    <select id="appcfg_${c.id}">
+                        ${c.options.map(o => `<option value="${o}">${o}</option>`).join('')}
+                    </select>
+                </div>`;
+            }
+            return `<div class="app-config-field">
+                <label>${c.label}</label>
+                <input type="${c.type}" id="appcfg_${c.id}" placeholder="${c.placeholder || ''}">
+            </div>`;
+        }).join('');
+
+        // Carregar valores salvos do localStorage
+        const saved = JSON.parse(localStorage.getItem('app_cfg_' + app) || '{}');
+
+        document.getElementById('app-config-modal-title').innerText = cfg.nome;
+        document.getElementById('app-config-modal-icon').innerHTML = `<i class="${cfg.icon}" style="color:${cfg.cor};font-size:22px;"></i>`;
+        document.getElementById('app-config-modal-desc').innerText = cfg.desc;
+        document.getElementById('app-config-modal-fields').innerHTML = camposHTML;
+        document.getElementById('app-config-modal-save').onclick = () => salvarConfigApp(app, cfg.campos);
+
+        // Preencher valores salvos
+        setTimeout(() => {
+            cfg.campos.forEach(c => {
+                const el = document.getElementById('appcfg_' + c.id);
+                if (el && saved[c.id]) el.value = saved[c.id];
+            });
+        }, 50);
+
+        const statusEl = document.getElementById('app-config-modal-status');
+        const isSaved = Object.keys(saved).length > 0;
+        statusEl.innerHTML = isSaved
+            ? `<span class="app-status-badge connected"><span class="conn-dot green"></span> Conectado</span>`
+            : `<span class="app-status-badge disconnected"><span class="conn-dot red"></span> Não configurado</span>`;
+
+        document.getElementById('modalAppConfig').classList.add('active');
+    }
+
+    function salvarConfigApp(app, campos) {
+        const dados = {};
+        campos.forEach(c => {
+            const el = document.getElementById('appcfg_' + c.id);
+            if (el) dados[c.id] = el.value;
+        });
+        localStorage.setItem('app_cfg_' + app, JSON.stringify(dados));
+
+        // Feedback visual
+        const btn = document.getElementById('app-config-modal-save');
+        const original = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-check"></i> Salvo!';
+        btn.style.background = 'linear-gradient(135deg, #16C784, #34D399)';
+        setTimeout(() => {
+            btn.innerHTML = original;
+            btn.style.background = '';
+            document.getElementById('modalAppConfig').classList.remove('active');
+        }, 1500);
+    }
+
+    function fecharAppConfigModal() {
+        document.getElementById('modalAppConfig').classList.remove('active');
+    }
     function toggleProdMenu(el) { const submenu = el.parentElement.querySelector('.nav-submenu'); submenu.style.display = submenu.style.display === 'block' ? 'none' : 'block'; }
 
     async function carregarVitrineProdutos() {
