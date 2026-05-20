@@ -992,6 +992,40 @@ afiliado_id:afiliadoRef
 
 const data=await response.json();
 
+const verificarPagamento = setInterval(async()=>{
+
+try{
+
+const res = await fetch(
+'https://onsbuazkqfehkudhladt.supabase.co/functions/v1/check-payment-status?id=' + data.payment_id
+);
+
+const pagamento = await res.json();
+
+console.log('STATUS PIX:', pagamento);
+
+if(
+pagamento.status === 'approved'
+){
+
+clearInterval(verificarPagamento);
+
+document.getElementById('pixModal')?.remove();
+
+alert('Pagamento aprovado 😭🔥');
+
+window.location.href = produtoAtual.url_entrega;
+
+}
+
+}catch(err){
+
+console.log(err);
+
+}
+
+},5000);
+
 document.body.insertAdjacentHTML('beforeend',`
 
 <div id="pixModal" style="
