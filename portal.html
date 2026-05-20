@@ -1832,11 +1832,29 @@
         };
     }
 
-    async function carregarProdutos() {
-        const { data: vendas } = await _supabase.from('vendas').select('*');
+async function carregarProdutos() {
+
+        const {
+            data: { user }
+        } = await _supabase.auth.getUser();
+
+        if (!user) return;
+
+        const { data: vendas } =
+            await _supabase.from('vendas').select('*');
+
         const todasVendas = vendas || [];
-        const { data, error } = await _supabase.from('produtos').select('*').order('created_at', { ascending: false });
-        if (error) return;
+
+        const { data, error } = await _supabase
+            .from('produtos')
+            .select('*')
+            .eq('produtor_id', user.id)
+            .order('created_at', { ascending: false });
+
+        if (error) {
+            console.log(error);
+            return;
+        }
 
         const totalProdutos = data.length;
         const totalVendas = todasVendas.length;
