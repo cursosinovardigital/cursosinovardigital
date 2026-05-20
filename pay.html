@@ -842,6 +842,7 @@ SUPABASE_URL,
 SUPABASE_KEY
 );
 
+let afiliadoRef = null;    
 let produtoAtual=null;
 
 const methods=document.querySelectorAll('.method');
@@ -886,7 +887,7 @@ const params=new URLSearchParams(window.location.search);
 
 const id=params.get('id');
 
-const afiliadoRef=params.get('ref');
+afiliadoRef = params.get('ref');
 
 if(!id){
 alert("Produto não encontrado");
