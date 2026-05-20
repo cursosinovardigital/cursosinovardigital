@@ -200,7 +200,6 @@ header.top-bar {
 .hero-pill.green { background: rgba(22,199,132,.2); border-color: rgba(22,199,132,.4); color: #34D399; }
 .hero-pill.orange { background: rgba(255,102,0,.2); border-color: rgba(255,102,0,.4); color: #FF8A3D; }
 .hero-stats { display: flex; gap: 20px; flex-wrap: wrap; }
-.hero-stat { }
 .hero-stat-label { font-size: 9px; font-weight: 800; opacity: .55; letter-spacing: .6px; text-transform: uppercase; }
 .hero-stat-value { font-family: var(--font-display); font-size: 22px; font-weight: 800; }
 
@@ -218,8 +217,35 @@ header.top-bar {
 .kpi-value.green { color: var(--green); }
 .kpi-value.orange { color: var(--orange); }
 
+/* ── TIPO DE CONTEÚDO INTELIGENTE ── */
+.tipo-conteudo-banner {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 18px; border-radius: var(--radius-md);
+  border: 1.5px solid var(--border); background: var(--surface-2);
+  margin-bottom: 18px;
+}
+.tipo-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 14px; border-radius: 99px;
+  font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .5px;
+}
+.tipo-badge.curso { background: var(--purple-bg); color: var(--purple); }
+.tipo-badge.ebook { background: #ECFEFF; color: #0891B2; }
+.tipo-badge.encapsulado { background: #FFF4EE; color: var(--orange); }
+.tipo-badge.mentoria { background: var(--green-bg); color: #065F46; }
+.tipo-badge.assinatura { background: #F5F3FF; color: #7C3AED; }
+.tipo-badge.servico { background: var(--yellow-bg); color: #92400E; }
+.tipo-badge.software { background: #F0FDF4; color: #166534; }
+.tipo-badge.template { background: #FFF1F2; color: #BE123C; }
+.tipo-badge.evento { background: #FEFCE8; color: #854D0E; }
+.tipo-badge.default { background: var(--surface-2); color: var(--text-2); }
+
+/* Seção de conteúdo por tipo */
+.conteudo-section { display: none; }
+.conteudo-section.active { display: block; animation: fadeUp .2s ease; }
+
 /* ── UPLOAD DE VÍDEO ── */
-.video-source-tabs { display: flex; gap: 6px; margin-bottom: 14px; }
+.video-source-tabs { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
 .vsrc-tab { padding: 8px 14px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-size: 12.5px; font-weight: 700; cursor: pointer; transition: var(--transition); color: var(--text-2); background: var(--surface); display: flex; align-items: center; gap: 6px; }
 .vsrc-tab.active { border-color: var(--orange); color: var(--orange); background: var(--orange-glow); }
 .vsrc-content { display: none; }
@@ -235,6 +261,17 @@ header.top-bar {
 .drop-zone video { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; border-radius: var(--radius-lg); }
 .drop-zone-inner { text-align: center; padding: 32px; }
 .drop-zone-icon { font-size: 48px; color: var(--text-3); margin-bottom: 14px; }
+
+/* Drop zone genérica para arquivos */
+.file-drop-zone {
+  border: 2px dashed var(--border); border-radius: var(--radius-lg);
+  background: var(--surface-2); min-height: 160px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  cursor: pointer; transition: var(--transition); position: relative; overflow: hidden;
+  text-align: center; padding: 28px;
+}
+.file-drop-zone:hover { border-color: var(--orange); background: var(--orange-glow); }
+.file-drop-zone.has-file { border-color: var(--green); background: var(--green-bg); }
 
 .url-input-group { display: flex; gap: 8px; }
 .url-input-group .form-input { flex: 1; }
@@ -379,6 +416,17 @@ input:checked + .slider:before { transform: translateX(18px); }
 .toast.success i { color: var(--green); }
 .toast.error i { color: var(--red); }
 
+/* ── INFO BOX ── */
+.info-box {
+  background: var(--purple-bg); border: 1px solid rgba(91,95,247,.2);
+  border-radius: var(--radius-md); padding: 14px 18px;
+  font-size: 13px; color: var(--purple); margin-bottom: 18px;
+  display: flex; align-items: flex-start; gap: 10px; line-height: 1.55;
+}
+.info-box i { font-size: 16px; margin-top: 1px; flex-shrink: 0; }
+.info-box.orange { background: #FFF4EE; border-color: rgba(255,102,0,.2); color: var(--orange); }
+.info-box.green { background: var(--green-bg); border-color: rgba(22,199,132,.2); color: #065F46; }
+
 /* ── RESPONSIVO ── */
 @media (max-width: 1100px) { .studio-sidebar { display: none; } }
 @media (max-width: 768px) {
@@ -415,8 +463,8 @@ input:checked + .slider:before { transform: translateX(18px); }
     <button class="btn btn-orange btn-sm" onclick="salvarProdutoCompleto()">
       <i class="fas fa-save"></i> Salvar tudo
     </button>
-    <button class="btn btn-primary btn-sm" onclick="publicarAula()">
-      <i class="fas fa-rocket"></i> Publicar aula
+    <button class="btn btn-primary btn-sm" id="btn-top-publicar" onclick="publicarConteudo()">
+      <i class="fas fa-rocket"></i> Publicar
     </button>
   </div>
 </header>
@@ -433,7 +481,7 @@ input:checked + .slider:before { transform: translateX(18px); }
     <i class="fas fa-box"></i> Produto
   </div>
   <div class="studio-tab" onclick="switchTab('alunos', this)">
-    <i class="fas fa-users"></i> Alunos
+    <i class="fas fa-users"></i> Clientes
   </div>
   <div class="studio-tab" onclick="switchTab('integracoes', this)">
     <i class="fas fa-puzzle-piece"></i> Integrações
@@ -469,8 +517,8 @@ input:checked + .slider:before { transform: translateX(18px); }
           </div>
           <div class="hero-stats">
             <div class="hero-stat"><div class="hero-stat-label">Vendas</div><div class="hero-stat-value" id="hero-stat-vendas">0</div></div>
-            <div class="hero-stat"><div class="hero-stat-label">Alunos</div><div class="hero-stat-value" id="hero-stat-alunos">0</div></div>
-            <div class="hero-stat"><div class="hero-stat-label">Aulas</div><div class="hero-stat-value" id="hero-stat-aulas">0</div></div>
+            <div class="hero-stat"><div class="hero-stat-label">Clientes</div><div class="hero-stat-value" id="hero-stat-alunos">0</div></div>
+            <div class="hero-stat"><div class="hero-stat-label">Conteúdos</div><div class="hero-stat-value" id="hero-stat-aulas">0</div></div>
             <div class="hero-stat"><div class="hero-stat-label">Receita</div><div class="hero-stat-value" id="hero-stat-receita">R$ 0</div></div>
           </div>
         </div>
@@ -489,17 +537,16 @@ input:checked + .slider:before { transform: translateX(18px); }
         </div>
         <div class="kpi-card">
           <div class="kpi-icon green"><i class="fas fa-users"></i></div>
-          <div class="kpi-label">Alunos ativos</div>
+          <div class="kpi-label">Clientes ativos</div>
           <div class="kpi-value green" id="kpi-alunos">0</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-icon slate"><i class="fas fa-play"></i></div>
-          <div class="kpi-label">Aulas publicadas</div>
+          <div class="kpi-icon slate"><i class="fas fa-file"></i></div>
+          <div class="kpi-label">Conteúdos publicados</div>
           <div class="kpi-value" id="kpi-aulas">0</div>
         </div>
       </div>
 
-      <!-- Últimas vendas desse produto -->
       <div class="section-header">
         <div class="section-bar"></div>
         <div>
@@ -517,108 +564,334 @@ input:checked + .slider:before { transform: translateX(18px); }
       </div>
     </div>
 
-    <!-- TAB: CONTEÚDO -->
+    <!-- TAB: CONTEÚDO (INTELIGENTE) -->
     <div id="tab-conteudo" class="tab-pane">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;flex-wrap:wrap;gap:14px;">
-        <div class="section-header" style="margin-bottom:0;">
+
+      <!-- Banner do tipo de produto -->
+      <div id="tipo-conteudo-banner" class="tipo-conteudo-banner" style="display:none;">
+        <span id="tipo-conteudo-badge" class="tipo-badge default"><i class="fas fa-tag"></i> Produto</span>
+        <div style="flex:1;">
+          <div style="font-size:13px;font-weight:700;color:var(--text);" id="tipo-conteudo-label">Modo de conteúdo adaptado para o tipo de produto</div>
+          <div style="font-size:12px;color:var(--text-3);margin-top:2px;" id="tipo-conteudo-desc">Configure o conteúdo do seu produto abaixo.</div>
+        </div>
+      </div>
+
+      <!-- ═══════ CURSO ONLINE ═══════ -->
+      <div id="conteudo-curso" class="conteudo-section">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;flex-wrap:wrap;gap:14px;">
+          <div class="section-header" style="margin-bottom:0;">
+            <div class="section-bar"></div>
+            <div>
+              <div class="section-title">Publicar Aula</div>
+              <div class="section-sub">Faça upload de videoaulas ou adicione links externos.</div>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="openModuloModal()"><i class="fas fa-folder-plus"></i> Novo módulo</button>
+        </div>
+
+        <div class="card card-p" style="margin-bottom:22px;">
+          <div class="video-source-tabs">
+            <div class="vsrc-tab active" onclick="switchVideoSrc('upload', this)"><i class="fas fa-upload"></i> Upload local</div>
+            <div class="vsrc-tab" onclick="switchVideoSrc('youtube', this)"><i class="fab fa-youtube" style="color:#FF0000;"></i> YouTube</div>
+            <div class="vsrc-tab" onclick="switchVideoSrc('vimeo', this)"><i class="fab fa-vimeo" style="color:#1AB7EA;"></i> Vimeo</div>
+            <div class="vsrc-tab" onclick="switchVideoSrc('panda', this)"><i class="fas fa-paw" style="color:#FF6B35;"></i> Pandavideo</div>
+            <div class="vsrc-tab" onclick="switchVideoSrc('url', this)"><i class="fas fa-link"></i> URL direta</div>
+          </div>
+
+          <div id="vsrc-upload" class="vsrc-content active">
+            <div class="drop-zone" id="drop-zone" onclick="document.getElementById('video-file').click()"
+                 ondragover="event.preventDefault();this.classList.add('dragging')"
+                 ondragleave="this.classList.remove('dragging')"
+                 ondrop="handleVideoDrop(event)">
+              <video id="v-preview" controls style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:var(--radius-lg);"></video>
+              <div class="drop-zone-inner" id="dz-inner">
+                <div class="drop-zone-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                <div style="font-size:16px;font-weight:700;color:var(--text);margin-bottom:6px;">Arraste ou clique para enviar</div>
+                <div style="font-size:12px;color:var(--text-3);">MP4, MOV, AVI — até 4GB</div>
+              </div>
+              <input type="file" id="video-file" hidden accept="video/*">
+            </div>
+            <div class="upload-bar" id="upload-progress">
+              <div class="upload-bar-fill" id="upload-bar-fill"></div>
+            </div>
+          </div>
+
+          <div id="vsrc-youtube" class="vsrc-content">
+            <div class="url-input-group">
+              <input type="text" class="form-input" id="youtube-url" placeholder="https://www.youtube.com/watch?v=... ou https://youtu.be/...">
+              <button class="btn btn-primary" onclick="previewYouTube()"><i class="fas fa-eye"></i> Preview</button>
+            </div>
+            <div class="embed-preview" id="youtube-preview" style="margin-top:12px;display:none;"><iframe id="youtube-iframe" allowfullscreen></iframe></div>
+          </div>
+
+          <div id="vsrc-vimeo" class="vsrc-content">
+            <div class="url-input-group">
+              <input type="text" class="form-input" id="vimeo-url" placeholder="https://vimeo.com/xxxxxxxx">
+              <button class="btn btn-primary" onclick="previewVimeo()"><i class="fas fa-eye"></i> Preview</button>
+            </div>
+            <div class="embed-preview" id="vimeo-preview" style="margin-top:12px;display:none;"><iframe id="vimeo-iframe" allowfullscreen></iframe></div>
+          </div>
+
+          <div id="vsrc-panda" class="vsrc-content">
+            <div class="url-input-group">
+              <input type="text" class="form-input" id="panda-url" placeholder="URL embed do Pandavideo">
+              <button class="btn btn-primary" onclick="previewPanda()"><i class="fas fa-eye"></i> Preview</button>
+            </div>
+            <div class="embed-preview" id="panda-preview" style="margin-top:12px;display:none;"><iframe id="panda-iframe" allowfullscreen></iframe></div>
+          </div>
+
+          <div id="vsrc-url" class="vsrc-content">
+            <input type="text" class="form-input" id="direct-url" placeholder="https://... URL direta do vídeo (.mp4)">
+          </div>
+
+          <div style="margin-top:18px;" class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Título da aula *</label>
+              <input type="text" id="ipt-titulo" class="form-input" placeholder="Ex: Introdução ao marketing digital">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Módulo *</label>
+              <select id="ipt-modulo-select" class="form-input form-select">
+                <option value="">Selecione ou crie um módulo...</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Descrição da aula</label>
+            <textarea id="ipt-desc" class="form-textarea" placeholder="Descreva o que o aluno vai aprender nessa aula..."></textarea>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:10px;">
+            <button class="btn btn-light" onclick="limparFormAula()"><i class="fas fa-times"></i> Limpar</button>
+            <button class="btn btn-orange" id="btn-pub-aula" onclick="publicarConteudo()"><i class="fas fa-rocket"></i> Publicar aula</button>
+          </div>
+        </div>
+
+        <div class="section-header">
           <div class="section-bar"></div>
           <div>
-            <div class="section-title">Publicar Aula</div>
-            <div class="section-sub">Faça upload de videoaulas ou adicione links de plataformas externas.</div>
+            <div class="section-title">Grade de Conteúdo</div>
+            <div class="section-sub" id="aulas-count-label">Carregando...</div>
           </div>
         </div>
-        <button class="btn btn-primary" onclick="openModuloModal()"><i class="fas fa-folder-plus"></i> Novo módulo</button>
+        <div id="modulos-accordion" style="margin-bottom:22px;"></div>
+        <div class="aulas-grid" id="aulas-grid"></div>
       </div>
 
-      <div class="card card-p" style="margin-bottom:22px;">
-        <!-- Formulário de nova aula -->
-        <div class="video-source-tabs">
-          <div class="vsrc-tab active" onclick="switchVideoSrc('upload', this)"><i class="fas fa-upload"></i> Upload local</div>
-          <div class="vsrc-tab" onclick="switchVideoSrc('youtube', this)"><i class="fab fa-youtube" style="color:#FF0000;"></i> YouTube</div>
-          <div class="vsrc-tab" onclick="switchVideoSrc('vimeo', this)"><i class="fab fa-vimeo" style="color:#1AB7EA;"></i> Vimeo</div>
-          <div class="vsrc-tab" onclick="switchVideoSrc('panda', this)"><i class="fas fa-paw" style="color:#FF6B35;"></i> Pandavideo</div>
-          <div class="vsrc-tab" onclick="switchVideoSrc('url', this)"><i class="fas fa-link"></i> URL direta</div>
+      <!-- ═══════ EBOOK / PDF ═══════ -->
+      <div id="conteudo-ebook" class="conteudo-section">
+        <div class="section-header">
+          <div class="section-bar"></div>
+          <div>
+            <div class="section-title">Arquivo do E-book</div>
+            <div class="section-sub">Faça upload do PDF ou configure o link de entrega.</div>
+          </div>
         </div>
-
-        <div id="vsrc-upload" class="vsrc-content active">
-          <div class="drop-zone" id="drop-zone" onclick="document.getElementById('video-file').click()"
-               ondragover="event.preventDefault();this.classList.add('dragging')"
-               ondragleave="this.classList.remove('dragging')"
-               ondrop="handleVideoDrop(event)">
-            <video id="v-preview" controls style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:var(--radius-lg);"></video>
-            <div class="drop-zone-inner" id="dz-inner">
-              <div class="drop-zone-icon"><i class="fas fa-cloud-upload-alt"></i></div>
-              <div style="font-size:16px;font-weight:700;color:var(--text);margin-bottom:6px;">Arraste ou clique para enviar</div>
-              <div style="font-size:12px;color:var(--text-3);">MP4, MOV, AVI — até 4GB</div>
+        <div class="info-box">
+          <i class="fas fa-info-circle"></i>
+          <span>O arquivo será entregue automaticamente ao comprador após a confirmação do pagamento. Formatos aceitos: PDF, EPUB, MOBI.</span>
+        </div>
+        <div class="card card-p" style="margin-bottom:22px;">
+          <div class="form-group">
+            <label class="form-label">Upload do arquivo (PDF/EPUB)</label>
+            <div class="file-drop-zone" id="ebook-drop-zone" onclick="document.getElementById('ebook-file').click()">
+              <i class="fas fa-file-pdf" style="font-size:40px;color:var(--text-3);margin-bottom:12px;"></i>
+              <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:6px;" id="ebook-filename">Clique ou arraste o arquivo aqui</div>
+              <div style="font-size:12px;color:var(--text-3);">PDF, EPUB, MOBI — até 200MB</div>
+              <input type="file" id="ebook-file" hidden accept=".pdf,.epub,.mobi">
             </div>
-            <input type="file" id="video-file" hidden accept="video/*">
-          </div>
-          <div class="upload-bar" id="upload-progress">
-            <div class="upload-bar-fill" id="upload-bar-fill"></div>
-          </div>
-        </div>
-
-        <div id="vsrc-youtube" class="vsrc-content">
-          <div class="url-input-group">
-            <input type="text" class="form-input" id="youtube-url" placeholder="https://www.youtube.com/watch?v=... ou https://youtu.be/...">
-            <button class="btn btn-primary" onclick="previewYouTube()"><i class="fas fa-eye"></i> Preview</button>
-          </div>
-          <div class="embed-preview" id="youtube-preview" style="margin-top:12px;display:none;"><iframe id="youtube-iframe" allowfullscreen></iframe></div>
-        </div>
-
-        <div id="vsrc-vimeo" class="vsrc-content">
-          <div class="url-input-group">
-            <input type="text" class="form-input" id="vimeo-url" placeholder="https://vimeo.com/xxxxxxxx">
-            <button class="btn btn-primary" onclick="previewVimeo()"><i class="fas fa-eye"></i> Preview</button>
-          </div>
-          <div class="embed-preview" id="vimeo-preview" style="margin-top:12px;display:none;"><iframe id="vimeo-iframe" allowfullscreen></iframe></div>
-        </div>
-
-        <div id="vsrc-panda" class="vsrc-content">
-          <div class="url-input-group">
-            <input type="text" class="form-input" id="panda-url" placeholder="URL embed do Pandavideo">
-            <button class="btn btn-primary" onclick="previewPanda()"><i class="fas fa-eye"></i> Preview</button>
-          </div>
-          <div class="embed-preview" id="panda-preview" style="margin-top:12px;display:none;"><iframe id="panda-iframe" allowfullscreen></iframe></div>
-        </div>
-
-        <div id="vsrc-url" class="vsrc-content">
-          <input type="text" class="form-input" id="direct-url" placeholder="https://... URL direta do vídeo (.mp4)">
-        </div>
-
-        <div style="margin-top:18px;" class="grid-2">
-          <div class="form-group">
-            <label class="form-label">Título da aula *</label>
-            <input type="text" id="ipt-titulo" class="form-input" placeholder="Ex: Introdução ao marketing digital">
+            <div class="upload-bar" id="ebook-upload-progress" style="margin-top:10px;">
+              <div class="upload-bar-fill" id="ebook-bar-fill"></div>
+            </div>
           </div>
           <div class="form-group">
-            <label class="form-label">Módulo *</label>
-            <select id="ipt-modulo-select" class="form-input form-select">
-              <option value="">Selecione ou crie um módulo...</option>
+            <label class="form-label">OU — Link externo de download</label>
+            <input type="url" id="ebook-url-externa" class="form-input" placeholder="https://drive.google.com/... ou Dropbox, etc">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Título do e-book *</label>
+            <input type="text" id="ebook-titulo" class="form-input" placeholder="Nome que será exibido para o comprador">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Descrição / Índice</label>
+            <textarea id="ebook-desc" class="form-textarea" placeholder="O que o leitor vai encontrar neste e-book..."></textarea>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:10px;">
+            <button class="btn btn-orange" onclick="publicarConteudo()"><i class="fas fa-save"></i> Salvar e-book</button>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <div class="section-bar"></div>
+          <div><div class="section-title">E-books publicados</div><div class="section-sub" id="ebook-count-label">Carregando...</div></div>
+        </div>
+        <div class="aulas-grid" id="ebook-grid"></div>
+      </div>
+
+      <!-- ═══════ ENCAPSULADO / FÍSICO ═══════ -->
+      <div id="conteudo-encapsulado" class="conteudo-section">
+        <div class="section-header">
+          <div class="section-bar"></div>
+          <div>
+            <div class="section-title">Produto Físico</div>
+            <div class="section-sub">Configure informações de envio e entrega.</div>
+          </div>
+        </div>
+        <div class="info-box orange">
+          <i class="fas fa-box"></i>
+          <span>Para produtos físicos, configure as informações de estoque, frete e logística abaixo. O comprador receberá o código de rastreio por e-mail.</span>
+        </div>
+        <div class="card card-p" style="margin-bottom:22px;">
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">SKU / Código do produto</label>
+              <input type="text" id="fisico-sku" class="form-input" placeholder="Ex: CAPS-001">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Estoque disponível</label>
+              <input type="number" id="fisico-estoque" class="form-input" placeholder="100" min="0">
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Peso (gramas)</label>
+              <input type="number" id="fisico-peso" class="form-input" placeholder="200">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Prazo de envio (dias úteis)</label>
+              <input type="number" id="fisico-prazo" class="form-input" placeholder="3">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Transportadora / Método de envio</label>
+            <select id="fisico-transportadora" class="form-input form-select">
+              <option value="">Selecione...</option>
+              <option value="correios">Correios (PAC/SEDEX)</option>
+              <option value="jadlog">Jadlog</option>
+              <option value="total">Total Express</option>
+              <option value="loggi">Loggi</option>
+              <option value="retirada">Retirada no local</option>
+              <option value="outro">Outro</option>
             </select>
           </div>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Descrição da aula</label>
-          <textarea id="ipt-desc" class="form-textarea" placeholder="Descreva o que o aluno vai aprender nessa aula..."></textarea>
-        </div>
-        <div style="display:flex;justify-content:flex-end;gap:10px;">
-          <button class="btn btn-light" onclick="limparFormAula()"><i class="fas fa-times"></i> Limpar</button>
-          <button class="btn btn-orange" id="btn-pub-aula" onclick="publicarAula()"><i class="fas fa-rocket"></i> Publicar aula</button>
+          <div class="form-group">
+            <label class="form-label">Instruções de uso / Composição</label>
+            <textarea id="fisico-instrucoes" class="form-textarea" placeholder="Ingredientes, modo de uso, cuidados..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Fotos do produto</label>
+            <div class="file-drop-zone" onclick="document.getElementById('fisico-fotos').click()">
+              <i class="fas fa-camera" style="font-size:32px;color:var(--text-3);margin-bottom:10px;"></i>
+              <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px;">Adicionar fotos do produto</div>
+              <div style="font-size:12px;color:var(--text-3);">JPG, PNG — múltiplos arquivos</div>
+              <input type="file" id="fisico-fotos" hidden accept="image/*" multiple>
+            </div>
+          </div>
+          <div id="fisico-fotos-preview" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;"></div>
+          <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:8px;">
+            <button class="btn btn-orange" onclick="salvarFisicoConfig()"><i class="fas fa-save"></i> Salvar configurações</button>
+          </div>
         </div>
       </div>
 
-      <!-- Grade de aulas existentes -->
-      <div class="section-header">
-        <div class="section-bar"></div>
-        <div>
-          <div class="section-title">Grade de Conteúdo</div>
-          <div class="section-sub" id="aulas-count-label">Carregando...</div>
+      <!-- ═══════ MENTORIA ═══════ -->
+      <div id="conteudo-mentoria" class="conteudo-section">
+        <div class="section-header">
+          <div class="section-bar"></div>
+          <div>
+            <div class="section-title">Sessões de Mentoria</div>
+            <div class="section-sub">Configure sessões, agenda e materiais de apoio.</div>
+          </div>
+        </div>
+        <div class="info-box green">
+          <i class="fas fa-calendar-check"></i>
+          <span>Configure as sessões disponíveis para agendamento. O cliente receberá o link de acesso automaticamente após a compra.</span>
+        </div>
+        <div class="card card-p" style="margin-bottom:22px;">
+          <div class="grid-2">
+            <div class="form-group">
+              <label class="form-label">Duração de cada sessão</label>
+              <select id="mentoria-duracao" class="form-input form-select">
+                <option value="30">30 minutos</option>
+                <option value="45">45 minutos</option>
+                <option value="60" selected>1 hora</option>
+                <option value="90">1h30</option>
+                <option value="120">2 horas</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Total de sessões incluídas</label>
+              <input type="number" id="mentoria-sessoes" class="form-input" placeholder="1" min="1">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Plataforma de videochamada</label>
+            <select id="mentoria-plataforma" class="form-input form-select">
+              <option value="zoom">Zoom</option>
+              <option value="meet">Google Meet</option>
+              <option value="teams">Microsoft Teams</option>
+              <option value="skype">Skype</option>
+              <option value="whatsapp">WhatsApp</option>
+              <option value="outro">Outro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Link de agendamento (Calendly, etc)</label>
+            <input type="url" id="mentoria-calendario" class="form-input" placeholder="https://calendly.com/seu-link">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Bônus / Materiais incluídos</label>
+            <textarea id="mentoria-bonus" class="form-textarea" style="min-height:80px;" placeholder="Ex: Planilha de diagnóstico, acesso à comunidade, gravação da sessão..."></textarea>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:10px;">
+            <button class="btn btn-orange" onclick="salvarMentoriaConfig()"><i class="fas fa-save"></i> Salvar configurações</button>
+          </div>
         </div>
       </div>
-      <div id="modulos-accordion" style="margin-bottom:22px;"></div>
-      <div class="aulas-grid" id="aulas-grid"></div>
-    </div>
+
+      <!-- ═══════ OUTROS TIPOS (genérico) ═══════ -->
+      <div id="conteudo-generico" class="conteudo-section">
+        <div class="section-header">
+          <div class="section-bar"></div>
+          <div>
+            <div class="section-title">Entrega do produto</div>
+            <div class="section-sub">Configure como o cliente vai receber o produto.</div>
+          </div>
+        </div>
+        <div class="card card-p" style="margin-bottom:22px;">
+          <div class="form-group">
+            <label class="form-label">Título do conteúdo *</label>
+            <input type="text" id="generico-titulo" class="form-input" placeholder="Nome do item que será entregue">
+          </div>
+          <div class="form-group">
+            <label class="form-label">URL de acesso / download</label>
+            <input type="url" id="generico-url" class="form-input" placeholder="https://...">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Instruções de acesso</label>
+            <textarea id="generico-instrucoes" class="form-textarea" placeholder="O que o cliente deve fazer após a compra..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Upload de arquivo (opcional)</label>
+            <div class="file-drop-zone" onclick="document.getElementById('generico-file').click()">
+              <i class="fas fa-upload" style="font-size:32px;color:var(--text-3);margin-bottom:10px;"></i>
+              <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px;" id="generico-filename">Arraste ou clique para enviar</div>
+              <div style="font-size:12px;color:var(--text-3);">Qualquer formato — até 500MB</div>
+              <input type="file" id="generico-file" hidden>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:10px;">
+            <button class="btn btn-orange" onclick="publicarConteudo()"><i class="fas fa-save"></i> Salvar entrega</button>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <div class="section-bar"></div>
+          <div><div class="section-title">Conteúdos publicados</div><div class="section-sub" id="generico-count-label">Carregando...</div></div>
+        </div>
+        <div class="aulas-grid" id="generico-grid"></div>
+      </div>
+
+    </div><!-- /tab-conteudo -->
 
     <!-- TAB: PRODUTO -->
     <div id="tab-produto" class="tab-pane">
@@ -639,7 +912,7 @@ input:checked + .slider:before { transform: translateX(18px); }
           </div>
           <div class="form-group">
             <label class="form-label">Tipo do produto</label>
-            <select id="edit-tipo" class="form-input form-select" onchange="atualizarCategorias()">
+            <select id="edit-tipo" class="form-input form-select" onchange="atualizarCategorias(); adaptarConteudoTipo()">
               <option value="curso">Curso Online</option>
               <option value="encapsulado">Encapsulado / Físico</option>
               <option value="ebook">E-book / PDF</option>
@@ -726,26 +999,26 @@ input:checked + .slider:before { transform: translateX(18px); }
       </div>
     </div>
 
-    <!-- TAB: ALUNOS -->
+    <!-- TAB: ALUNOS / CLIENTES -->
     <div id="tab-alunos" class="tab-pane">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;flex-wrap:wrap;gap:14px;">
         <div class="section-header" style="margin-bottom:0;">
           <div class="section-bar"></div>
           <div>
-            <div class="section-title">Alunos Matriculados</div>
+            <div class="section-title" id="clientes-titulo">Clientes / Alunos</div>
             <div class="section-sub" id="alunos-count-label">Carregando...</div>
           </div>
         </div>
         <div style="display:flex;gap:8px;">
           <button class="btn btn-light btn-sm" onclick="exportarAlunos()"><i class="fas fa-download"></i> Exportar CSV</button>
-          <button class="btn btn-primary" onclick="openAlunoModal()"><i class="fas fa-user-plus"></i> Adicionar aluno</button>
+          <button class="btn btn-primary" onclick="openAlunoModal()"><i class="fas fa-user-plus"></i> Adicionar</button>
         </div>
       </div>
       <div class="table-container">
         <table>
-          <thead><tr><th>Aluno</th><th>E-mail</th><th>Status</th><th>Matriculado em</th><th style="text-align:right;">Ações</th></tr></thead>
+          <thead><tr><th>Nome</th><th>E-mail</th><th>Status</th><th>Matriculado em</th><th style="text-align:right;">Ações</th></tr></thead>
           <tbody id="alunos-body">
-            <tr><td colspan="5" style="text-align:center;padding:36px;color:var(--text-3);">Carregando alunos...</td></tr>
+            <tr><td colspan="5" style="text-align:center;padding:36px;color:var(--text-3);">Carregando...</td></tr>
           </tbody>
         </table>
       </div>
@@ -765,35 +1038,23 @@ input:checked + .slider:before { transform: translateX(18px); }
           <h4 style="font-size:11px;font-weight:800;color:var(--text-3);text-transform:uppercase;letter-spacing:.7px;margin-bottom:14px;">Pagamentos</h4>
           <div class="integration-card connected" onclick="openIntegrationModal('mercado_pago')">
             <div class="integration-icon" style="background:#E8F6FD;"><i class="fas fa-credit-card" style="color:#009EE3;"></i></div>
-            <div class="integration-info">
-              <div class="integration-name">Mercado Pago</div>
-              <div class="integration-desc">PIX, cartão e boleto</div>
-            </div>
+            <div class="integration-info"><div class="integration-name">Mercado Pago</div><div class="integration-desc">PIX, cartão e boleto</div></div>
             <div class="integration-status"><div class="status-dot green"></div><span style="color:var(--green);">Ativo</span></div>
           </div>
           <div class="integration-card" onclick="openIntegrationModal('pix_manual')">
             <div class="integration-icon" style="background:#F0FDF4;"><i class="fas fa-qrcode" style="color:#16A34A;"></i></div>
-            <div class="integration-info">
-              <div class="integration-name">PIX Manual</div>
-              <div class="integration-desc">Chave PIX direta</div>
-            </div>
+            <div class="integration-info"><div class="integration-name">PIX Manual</div><div class="integration-desc">Chave PIX direta</div></div>
             <div class="integration-status"><div class="status-dot gray"></div><span style="color:var(--text-3);">Configurar</span></div>
           </div>
           <h4 style="font-size:11px;font-weight:800;color:var(--text-3);text-transform:uppercase;letter-spacing:.7px;margin-bottom:14px;margin-top:22px;">E-mail marketing</h4>
           <div class="integration-card" onclick="openIntegrationModal('mailchimp')">
             <div class="integration-icon" style="background:#FFF9E6;"><i class="fab fa-mailchimp" style="color:#FFE01B;font-size:22px;"></i></div>
-            <div class="integration-info">
-              <div class="integration-name">Mailchimp</div>
-              <div class="integration-desc">E-mails automáticos</div>
-            </div>
+            <div class="integration-info"><div class="integration-name">Mailchimp</div><div class="integration-desc">E-mails automáticos</div></div>
             <div class="integration-status"><div class="status-dot gray"></div><span style="color:var(--text-3);">Conectar</span></div>
           </div>
           <div class="integration-card" onclick="openIntegrationModal('activecampaign')">
             <div class="integration-icon" style="background:#EFF6FF;"><i class="fas fa-envelope-open-text" style="color:#2563EB;"></i></div>
-            <div class="integration-info">
-              <div class="integration-name">ActiveCampaign</div>
-              <div class="integration-desc">CRM e automação</div>
-            </div>
+            <div class="integration-info"><div class="integration-name">ActiveCampaign</div><div class="integration-desc">CRM e automação</div></div>
             <div class="integration-status"><div class="status-dot gray"></div><span style="color:var(--text-3);">Conectar</span></div>
           </div>
         </div>
@@ -801,38 +1062,24 @@ input:checked + .slider:before { transform: translateX(18px); }
           <h4 style="font-size:11px;font-weight:800;color:var(--text-3);text-transform:uppercase;letter-spacing:.7px;margin-bottom:14px;">Analytics & Pixels</h4>
           <div class="integration-card" onclick="openIntegrationModal('meta_pixel')">
             <div class="integration-icon" style="background:#EFF6FF;"><i class="fab fa-facebook" style="color:#1877F2;"></i></div>
-            <div class="integration-info">
-              <div class="integration-name">Meta Pixel</div>
-              <div class="integration-desc">Facebook & Instagram Ads</div>
-            </div>
+            <div class="integration-info"><div class="integration-name">Meta Pixel</div><div class="integration-desc">Facebook & Instagram Ads</div></div>
             <div class="integration-status"><div class="status-dot gray"></div><span style="color:var(--text-3);">Configurar</span></div>
           </div>
           <div class="integration-card" onclick="openIntegrationModal('google_analytics')">
             <div class="integration-icon" style="background:#FFF7ED;"><i class="fab fa-google" style="color:#4285F4;"></i></div>
-            <div class="integration-info">
-              <div class="integration-name">Google Analytics</div>
-              <div class="integration-desc">GA4 e conversões</div>
-            </div>
+            <div class="integration-info"><div class="integration-name">Google Analytics</div><div class="integration-desc">GA4 e conversões</div></div>
             <div class="integration-status"><div class="status-dot gray"></div><span style="color:var(--text-3);">Configurar</span></div>
           </div>
           <h4 style="font-size:11px;font-weight:800;color:var(--text-3);text-transform:uppercase;letter-spacing:.7px;margin-bottom:14px;margin-top:22px;">Automação</h4>
           <div class="integration-card" onclick="openIntegrationModal('zapier')">
             <div class="integration-icon" style="background:#FFF4EE;"><i class="fas fa-bolt" style="color:var(--orange);"></i></div>
-            <div class="integration-info">
-              <div class="integration-name">Zapier</div>
-              <div class="integration-desc">Conecte 5000+ apps</div>
-            </div>
+            <div class="integration-info"><div class="integration-name">Zapier</div><div class="integration-desc">Conecte 5000+ apps</div></div>
             <div class="integration-status"><div class="status-dot gray"></div><span style="color:var(--text-3);">Conectar</span></div>
           </div>
           <div class="integration-card" onclick="openIntegrationModal('webhooks')">
             <div class="integration-icon" style="background:var(--green-bg);"><i class="fas fa-link" style="color:var(--green);"></i></div>
-            <div class="integration-info">
-              <div class="integration-name">Webhooks</div>
-              <div class="integration-desc">Notificações em tempo real</div>
-            </div>
-            <div class="integration-status">
-              <div class="status-dot green"></div><span style="color:var(--green);">Ativo</span>
-            </div>
+            <div class="integration-info"><div class="integration-name">Webhooks</div><div class="integration-desc">Notificações em tempo real</div></div>
+            <div class="integration-status"><div class="status-dot green"></div><span style="color:var(--green);">Ativo</span></div>
           </div>
         </div>
       </div>
@@ -960,8 +1207,8 @@ input:checked + .slider:before { transform: translateX(18px); }
       <button class="btn btn-orange" style="width:100%;margin-bottom:8px;" onclick="salvarProdutoCompleto()">
         <i class="fas fa-save"></i> Salvar tudo
       </button>
-      <button class="btn btn-primary" style="width:100%;" onclick="publicarAula()">
-        <i class="fas fa-rocket"></i> Publicar aula
+      <button class="btn btn-primary" style="width:100%;" onclick="publicarConteudo()">
+        <i class="fas fa-rocket"></i> Publicar conteúdo
       </button>
     </div>
   </div>
@@ -971,14 +1218,14 @@ input:checked + .slider:before { transform: translateX(18px); }
 <div class="modal-overlay" id="modalAluno">
   <div class="modal-box">
     <div class="modal-header">
-      <div class="modal-title">Adicionar aluno</div>
+      <div class="modal-title">Adicionar cliente</div>
       <button class="modal-close" onclick="closeModal('modalAluno')"><i class="fas fa-times"></i></button>
     </div>
     <div class="form-group">
-      <label class="form-label">E-mail do aluno *</label>
+      <label class="form-label">E-mail do cliente *</label>
       <input type="email" id="aluno-email-input" class="form-input" placeholder="email@exemplo.com">
     </div>
-    <p style="font-size:12px;color:var(--text-3);margin-bottom:18px;line-height:1.6;">O aluno será buscado pelo e-mail e receberá acesso imediato ao produto.</p>
+    <p style="font-size:12px;color:var(--text-3);margin-bottom:18px;line-height:1.6;">O cliente será buscado pelo e-mail e receberá acesso imediato ao produto.</p>
     <div style="display:flex;justify-content:flex-end;gap:10px;">
       <button class="btn btn-light" onclick="closeModal('modalAluno')">Cancelar</button>
       <button class="btn btn-green" onclick="adicionarAluno()"><i class="fas fa-user-check"></i> Liberar acesso</button>
@@ -1041,6 +1288,7 @@ let produtoData = null;
 let modulosData = [];
 let aulasData = [];
 let videoSrcAtivo = 'upload';
+let tipoProdutoAtual = 'curso';
 
 // ── UTILS ──
 function toast(msg, type = 'success') {
@@ -1050,7 +1298,7 @@ function toast(msg, type = 'success') {
   icon.className = type === 'success' ? 'fas fa-check-circle' : 'fas fa-exclamation-circle';
   document.getElementById('toast-msg').innerText = msg;
   el.classList.add('show');
-  setTimeout(() => el.classList.remove('show'), 3000);
+  setTimeout(() => el.classList.remove('show'), 3500);
 }
 
 function switchTab(id, el) {
@@ -1076,6 +1324,120 @@ function openModuloModal() { openModal('modalModulo'); }
 function copiarLink(inputId) {
   const input = document.getElementById(inputId);
   navigator.clipboard.writeText(input.value).then(() => toast('Link copiado!'));
+}
+
+// ── TROCA INTELIGENTE DE CONTEÚDO POR TIPO ──
+const TIPOS_CONFIG = {
+  curso: {
+    secao: 'conteudo-curso',
+    badge: 'curso',
+    icone: 'fas fa-play-circle',
+    label: 'Modo: Videoaula',
+    desc: 'Organize seu conteúdo em módulos e aulas em vídeo.',
+    btnLabel: 'Publicar aula',
+    clienteLabel: 'Alunos Matriculados'
+  },
+  ebook: {
+    secao: 'conteudo-ebook',
+    badge: 'ebook',
+    icone: 'fas fa-book',
+    label: 'Modo: E-book / PDF',
+    desc: 'Faça upload do PDF ou configure o link de entrega ao comprador.',
+    btnLabel: 'Salvar e-book',
+    clienteLabel: 'Compradores'
+  },
+  encapsulado: {
+    secao: 'conteudo-encapsulado',
+    badge: 'encapsulado',
+    icone: 'fas fa-box',
+    label: 'Modo: Produto Físico',
+    desc: 'Configure estoque, frete e informações de envio do produto físico.',
+    btnLabel: 'Salvar produto',
+    clienteLabel: 'Compradores'
+  },
+  mentoria: {
+    secao: 'conteudo-mentoria',
+    badge: 'mentoria',
+    icone: 'fas fa-calendar-check',
+    label: 'Modo: Mentoria / Consultoria',
+    desc: 'Configure sessões, calendário de agendamento e materiais de apoio.',
+    btnLabel: 'Salvar mentoria',
+    clienteLabel: 'Mentorados'
+  },
+  assinatura: {
+    secao: 'conteudo-curso',
+    badge: 'assinatura',
+    icone: 'fas fa-arrows-rotate',
+    label: 'Modo: Assinatura / Membership',
+    desc: 'Organize seu conteúdo recorrente em módulos e aulas.',
+    btnLabel: 'Publicar aula',
+    clienteLabel: 'Assinantes'
+  },
+  default: {
+    secao: 'conteudo-generico',
+    badge: 'default',
+    icone: 'fas fa-tag',
+    label: 'Modo: Entrega digital',
+    desc: 'Configure o arquivo ou link de entrega para o comprador.',
+    btnLabel: 'Salvar entrega',
+    clienteLabel: 'Compradores'
+  }
+};
+
+function getTipoConfig(tipo) {
+  return TIPOS_CONFIG[tipo] || TIPOS_CONFIG.default;
+}
+
+function adaptarConteudoTipo(tipo) {
+  tipo = tipo || document.getElementById('edit-tipo')?.value || tipoProdutoAtual || 'curso';
+  tipoProdutoAtual = tipo;
+  const cfg = getTipoConfig(tipo);
+
+  // Ocultar todas as seções
+  document.querySelectorAll('.conteudo-section').forEach(s => s.classList.remove('active'));
+
+  // Ativar a correta
+  const secao = document.getElementById(cfg.secao);
+  if (secao) secao.classList.add('active');
+
+  // Atualizar banner
+  const banner = document.getElementById('tipo-conteudo-banner');
+  if (banner) {
+    banner.style.display = 'flex';
+    const badge = document.getElementById('tipo-conteudo-badge');
+    badge.className = `tipo-badge ${cfg.badge}`;
+    badge.innerHTML = `<i class="${cfg.icone}"></i> ${tipo.charAt(0).toUpperCase() + tipo.slice(1)}`;
+    document.getElementById('tipo-conteudo-label').innerText = cfg.label;
+    document.getElementById('tipo-conteudo-desc').innerText = cfg.desc;
+  }
+
+  // Atualizar botão de publicar
+  const btnTop = document.getElementById('btn-top-publicar');
+  if (btnTop) btnTop.innerHTML = `<i class="fas fa-rocket"></i> Publicar`;
+
+  // Atualizar label de clientes
+  const clientesTitulo = document.getElementById('clientes-titulo');
+  if (clientesTitulo) clientesTitulo.innerText = cfg.clienteLabel;
+
+  // Atualizar hero tipo
+  const heroTipo = document.getElementById('hero-tipo');
+  if (heroTipo) heroTipo.innerHTML = `<i class="fas fa-tag"></i> ${tipo.charAt(0).toUpperCase() + tipo.slice(1)}`;
+}
+
+// ── PUBLICAR CONTEÚDO (dispatcher por tipo) ──
+async function publicarConteudo() {
+  const tipo = tipoProdutoAtual || 'curso';
+  if (tipo === 'curso' || tipo === 'assinatura') {
+    await publicarAula();
+  } else if (tipo === 'ebook') {
+    await publicarEbook();
+  } else if (tipo === 'encapsulado') {
+    await salvarFisicoConfig();
+  } else if (tipo === 'mentoria') {
+    await salvarMentoriaConfig();
+  } else {
+    await publicarGenerico();
+  }
 }
 
 // ── CAPA SYNCING ──
@@ -1110,17 +1472,49 @@ document.getElementById('video-file').addEventListener('change', function(e) {
   document.getElementById('dz-inner').style.display = 'none';
 });
 
+// Ebook file change
+document.getElementById('ebook-file').addEventListener('change', function(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const zone = document.getElementById('ebook-drop-zone');
+  zone.classList.add('has-file');
+  document.getElementById('ebook-filename').innerText = `✓ ${file.name}`;
+});
+
+// Generico file change
+document.getElementById('generico-file').addEventListener('change', function(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  document.getElementById('generico-filename').innerText = `✓ ${file.name}`;
+});
+
+// Fisico fotos
+document.getElementById('fisico-fotos').addEventListener('change', function(e) {
+  const preview = document.getElementById('fisico-fotos-preview');
+  preview.innerHTML = '';
+  Array.from(e.target.files).forEach(file => {
+    const reader = new FileReader();
+    reader.onload = ev => {
+      preview.innerHTML += `<img src="${ev.target.result}" style="width:80px;height:80px;object-fit:cover;border-radius:8px;border:1px solid var(--border);">`;
+    };
+    reader.readAsDataURL(file);
+  });
+});
+
 function handleVideoDrop(e) {
   e.preventDefault();
   const dz = document.getElementById('drop-zone');
   dz.classList.remove('dragging');
   const file = e.dataTransfer.files[0];
   if (file && file.type.startsWith('video/')) {
-    document.getElementById('video-file').files = e.dataTransfer.files;
     const vp = document.getElementById('v-preview');
     vp.src = URL.createObjectURL(file);
     vp.style.display = 'block';
     document.getElementById('dz-inner').style.display = 'none';
+    // Simular seleção no input
+    const dt = new DataTransfer();
+    dt.items.add(file);
+    document.getElementById('video-file').files = dt.files;
   }
 }
 
@@ -1133,8 +1527,7 @@ function previewYouTube() {
   const id = getYouTubeId(url);
   if (!id) { toast('URL do YouTube inválida', 'error'); return; }
   const prev = document.getElementById('youtube-preview');
-  const iframe = document.getElementById('youtube-iframe');
-  iframe.src = `https://www.youtube.com/embed/${id}`;
+  document.getElementById('youtube-iframe').src = `https://www.youtube.com/embed/${id}`;
   prev.style.display = 'block';
 }
 
@@ -1146,17 +1539,15 @@ function previewVimeo() {
   const url = document.getElementById('vimeo-url').value;
   const id = getVimeoId(url);
   if (!id) { toast('URL do Vimeo inválida', 'error'); return; }
-  const prev = document.getElementById('vimeo-preview');
   document.getElementById('vimeo-iframe').src = `https://player.vimeo.com/video/${id}`;
-  prev.style.display = 'block';
+  document.getElementById('vimeo-preview').style.display = 'block';
 }
 
 function previewPanda() {
   const url = document.getElementById('panda-url').value;
   if (!url) return;
-  const prev = document.getElementById('panda-preview');
   document.getElementById('panda-iframe').src = url;
-  prev.style.display = 'block';
+  document.getElementById('panda-preview').style.display = 'block';
 }
 
 function limparFormAula() {
@@ -1176,11 +1567,10 @@ async function carregarProduto() {
   const { data, error } = await _supabase.from('produtos').select('*').eq('id', produtoId).single();
   if (error || !data) { toast('Erro ao carregar produto', 'error'); return; }
   produtoData = data;
+  tipoProdutoAtual = data.tipo_produto || 'curso';
 
   // Hero
   document.getElementById('hero-nome').innerText = data.nome || 'Produto';
-  document.getElementById('hero-tipo').innerHTML = `<i class="fas fa-tag"></i> ${data.tipo_produto || 'Curso'}`;
-  document.getElementById('hero-preco').innerHTML = `<i class="fas fa-dollar-sign"></i> R$ ${Number(data.preco||0).toFixed(2).replace('.',',')}`;
   document.getElementById('breadcrumb-nome').innerText = data.nome || 'Produto';
   document.getElementById('link-checkout-sidebar').value = `${window.location.origin}/pay.html?id=${produtoId}`;
   document.getElementById('link-afiliado-sidebar').value = `${window.location.origin}/vitrine.html?af=meu-id&p=${produtoId}`;
@@ -1199,8 +1589,14 @@ async function carregarProduto() {
   document.getElementById('sidebar-preco').value = data.preco || '';
   document.getElementById('sidebar-comissao').value = data.comissao_afiliado || '';
 
+  // Atualizar preço no hero
+  document.getElementById('hero-preco').innerHTML = `<i class="fas fa-dollar-sign"></i> R$ ${Number(data.preco||0).toFixed(2).replace('.',',')}`;
+
   atualizarCategorias();
   document.getElementById('edit-categoria').value = data.categoria || '';
+
+  // Adaptar conteúdo ao tipo
+  adaptarConteudoTipo(tipoProdutoAtual);
 }
 
 // ── CATEGORIAS ──
@@ -1223,22 +1619,53 @@ function atualizarCategorias() {
   (categoriasPorTipo[tipo] || []).forEach(c => { sel.innerHTML += `<option value="${c}">${c}</option>`; });
 }
 
-// ── MÓDULOS ──
+// ── MÓDULOS — CORRIGIDO ──
+// A tabela modulos tem curso_id (uuid), mas nós usamos produto_id como chave.
+// Solução: insert com curso_id = produtoId (uuid do produto).
 async function carregarModulos() {
-  const { data } = await _supabase.from('modulos').select('*').eq('curso_id', produtoId).order('ordem', { ascending: true });
+  const { data, error } = await _supabase
+    .from('modulos')
+    .select('*')
+    .eq('curso_id', produtoId)
+    .order('ordem', { ascending: true });
+
+  if (error) {
+    console.error('Erro ao carregar módulos:', error.message);
+    // Tentar busca sem filtro para debug
+  }
+
   modulosData = data || [];
+
   const sel = document.getElementById('ipt-modulo-select');
-  sel.innerHTML = '<option value="">— Sem módulo —</option>';
-  modulosData.forEach(m => { sel.innerHTML += `<option value="${m.id}">${m.titulo}</option>`; });
+  if (!sel) return;
+
+  sel.innerHTML = '<option value="">Selecione um módulo...</option>';
+  modulosData.forEach(m => {
+    sel.innerHTML += `<option value="${m.id}">${m.titulo}</option>`;
+  });
 }
 
 async function criarModulo() {
-  const titulo = document.getElementById('modulo-nome-input').value;
+  const titulo = document.getElementById('modulo-nome-input').value.trim();
   const ordem = parseInt(document.getElementById('modulo-ordem-input').value) || (modulosData.length + 1);
+
   if (!titulo) { toast('Digite o nome do módulo', 'error'); return; }
-  const { error } = await _supabase.from('modulos').insert([{ curso_id: produtoId, titulo, ordem }]);
-  if (error) { toast('Erro ao criar módulo', 'error'); return; }
-  toast('Módulo criado!');
+  if (!produtoId) { toast('ID do produto não encontrado', 'error'); return; }
+
+  // curso_id recebe o produtoId (uuid do produto atua como id do curso)
+  const { data, error } = await _supabase.from('modulos').insert([{
+    curso_id: produtoId,
+    titulo: titulo,
+    ordem: ordem
+  }]).select();
+
+  if (error) {
+    console.error('Erro ao criar módulo:', error);
+    toast('Erro ao criar módulo: ' + error.message, 'error');
+    return;
+  }
+
+  toast('Módulo criado com sucesso! ✅');
   closeModal('modalModulo');
   document.getElementById('modulo-nome-input').value = '';
   document.getElementById('modulo-ordem-input').value = '';
@@ -1246,32 +1673,43 @@ async function criarModulo() {
   await carregarAulas();
 }
 
-// ── AULAS ──
+// ── AULAS — CORRIGIDO ──
 async function carregarAulas() {
-  const { data } = await _supabase.from('aulas').select('*').eq('produto_id', produtoId).order('created_at', { ascending: false });
+  const { data, error } = await _supabase
+    .from('aulas')
+    .select('*')
+    .eq('produto_id', produtoId)
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    console.error('Erro ao carregar aulas:', error.message);
+    toast('Erro ao carregar aulas: ' + error.message, 'error');
+    return;
+  }
+
   aulasData = data || [];
   document.getElementById('kpi-aulas').innerText = aulasData.length;
   document.getElementById('hero-stat-aulas').innerText = aulasData.length;
   document.getElementById('aulas-count-label').innerText = `${aulasData.length} aula${aulasData.length !== 1 ? 's' : ''} publicada${aulasData.length !== 1 ? 's' : ''}`;
 
-  // Grid visual de aulas
   const grid = document.getElementById('aulas-grid');
   if (!aulasData.length) {
     grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;"><i class="fas fa-play-circle"></i><h3>Nenhuma aula ainda</h3><p>Publique sua primeira aula usando o formulário acima.</p></div>';
     document.getElementById('modulos-accordion').innerHTML = '';
     return;
   }
+
   grid.innerHTML = aulasData.map(a => `
     <div class="aula-card">
       <div class="aula-thumb">
-        <img src="${a.capa_url || 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=600&auto=format&fit=crop'}" alt="${a.titulo}">
+        <img src="${a.capa_url || 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=600&auto=format&fit=crop'}" alt="${a.titulo || ''}">
         <div class="aula-modulo">${a.modulo || 'Geral'}</div>
         <button class="aula-del" onclick="deletarAula('${a.id}')"><i class="fas fa-trash"></i></button>
-        <div class="aula-play" onclick="abrirAula('${a.video_url}')"><i class="fas fa-play"></i></div>
+        <div class="aula-play" onclick="abrirAula('${a.video_url || ''}')"><i class="fas fa-play"></i></div>
       </div>
       <div class="aula-info">
-        <div class="aula-title">${a.titulo}</div>
-        <div class="aula-desc">${a.descricao || ''}</div>
+        <div class="aula-title">${a.titulo || 'Sem título'}</div>
+        <div class="aula-desc">${a.description || a.descricao || ''}</div>
       </div>
     </div>`).join('');
 
@@ -1297,10 +1735,10 @@ async function carregarAulas() {
             <div class="modulo-aula-num">${i+1}</div>
             <div style="flex:1;">
               <div class="modulo-aula-title">${a.titulo}</div>
-              <div style="font-size:11px;color:var(--text-3);">${a.descricao ? a.descricao.slice(0,60) + (a.descricao.length>60?'...':'') : ''}</div>
+              <div style="font-size:11px;color:var(--text-3);">${(a.description || a.descricao || '').slice(0,60)}</div>
             </div>
             <div class="modulo-aula-actions">
-              <button class="btn btn-sm btn-light btn-icon" onclick="abrirAula('${a.video_url}')" title="Ver"><i class="fas fa-play"></i></button>
+              <button class="btn btn-sm btn-light btn-icon" onclick="abrirAula('${a.video_url || ''}')" title="Ver"><i class="fas fa-play"></i></button>
               <button class="btn btn-sm btn-danger btn-icon" onclick="deletarAula('${a.id}')" title="Excluir"><i class="fas fa-trash"></i></button>
             </div>
           </div>`).join('')}
@@ -1309,37 +1747,66 @@ async function carregarAulas() {
 }
 
 function abrirAula(url) {
-  if (!url) return;
+  if (!url) { toast('Esta aula não tem vídeo vinculado.', 'error'); return; }
   window.open(url, '_blank');
 }
 
+// ── PUBLICAR AULA — CORRIGIDO ──
 async function publicarAula() {
-  const titulo = document.getElementById('ipt-titulo').value;
-  if (!titulo) { toast('Digite o título da aula', 'error'); switchTab('conteudo', document.querySelectorAll('.studio-tab')[1]); return; }
+  const titulo = document.getElementById('ipt-titulo').value.trim();
+  if (!titulo) {
+    toast('Digite o título da aula', 'error');
+    // Garantir que está na aba correta
+    const tabConteudo = document.querySelectorAll('.studio-tab')[1];
+    switchTab('conteudo', tabConteudo);
+    return;
+  }
+
   const moduloId = document.getElementById('ipt-modulo-select').value;
   const moduloSelecionado = modulosData.find(m => m.id === moduloId);
-  const nomeModulo = moduloSelecionado?.titulo || document.getElementById('ipt-modulo-select').options[document.getElementById('ipt-modulo-select').selectedIndex].text || 'Geral';
-  const desc = document.getElementById('ipt-desc').value;
+  const nomeModulo = moduloSelecionado
+    ? moduloSelecionado.titulo
+    : (moduloId ? 'Módulo' : 'Geral');
+
+  const desc = document.getElementById('ipt-desc').value.trim();
   let videoUrl = '';
 
+  // Upload ou URL conforme a fonte ativa
   if (videoSrcAtivo === 'upload') {
     const vFile = document.getElementById('video-file').files[0];
     if (vFile) {
       const btn = document.getElementById('btn-pub-aula');
-      btn.disabled = true; btn.innerText = 'Enviando vídeo...';
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+
       const progressBar = document.getElementById('upload-progress');
       const barFill = document.getElementById('upload-bar-fill');
       progressBar.style.display = 'block';
+
       let progress = 0;
-      const interval = setInterval(() => { progress = Math.min(progress + Math.random() * 8, 90); barFill.style.width = progress + '%'; }, 200);
+      const interval = setInterval(() => {
+        progress = Math.min(progress + Math.random() * 8, 90);
+        barFill.style.width = progress + '%';
+      }, 200);
+
       const vName = `v-${Date.now()}-${vFile.name.replace(/\s+/g, '-')}`;
       const { error: uploadError } = await _supabase.storage.from('cursos').upload(vName, vFile);
+
       clearInterval(interval);
       barFill.style.width = '100%';
-      if (uploadError) { toast('Erro no upload: ' + uploadError.message, 'error'); btn.disabled = false; btn.innerText = '🚀 Publicar aula'; progressBar.style.display = 'none'; return; }
+
+      if (uploadError) {
+        toast('Erro no upload: ' + uploadError.message, 'error');
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-rocket"></i> Publicar aula';
+        progressBar.style.display = 'none';
+        return;
+      }
+
       const { data: urlData } = _supabase.storage.from('cursos').getPublicUrl(vName);
       videoUrl = urlData.publicUrl;
-      btn.disabled = false; btn.innerText = '🚀 Publicar aula';
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fas fa-rocket"></i> Publicar aula';
       setTimeout(() => { progressBar.style.display = 'none'; barFill.style.width = '0%'; }, 1000);
     }
   } else if (videoSrcAtivo === 'youtube') {
@@ -1356,33 +1823,169 @@ async function publicarAula() {
     videoUrl = document.getElementById('direct-url').value;
   }
 
+  // Payload conforme estrutura real da tabela aulas:
+  // id, titulo, description, video_url, ordem, created_at, capa_url, categoria, modulo, modulo_id, curso_id, produto_id
   const payload = {
     produto_id: produtoId,
-    titulo,
+    curso_id: produtoId,   // vincula ao produto como curso
+    titulo: titulo,
+    description: desc,     // campo correto conforme tabela
+    modulo_id: moduloId || null,
     modulo: nomeModulo,
-    descricao: desc,
-    video_url: videoUrl,
-    categoria: 'Geral'
+    video_url: videoUrl || null,
+    categoria: 'Geral',
+    ordem: aulasData.length + 1
   };
 
-  const { error } = await _supabase.from('aulas').insert([payload]);
-  if (error) { toast('Erro ao publicar aula: ' + error.message, 'error'); return; }
+  const { data: novaAula, error } = await _supabase.from('aulas').insert([payload]).select();
+
+  if (error) {
+    console.error('Erro ao publicar aula:', error);
+    toast('Erro ao publicar aula: ' + error.message, 'error');
+    return;
+  }
+
   toast('Aula publicada com sucesso! 🎉');
   limparFormAula();
   await carregarAulas();
 }
 
+// ── PUBLICAR EBOOK ──
+async function publicarEbook() {
+  const titulo = document.getElementById('ebook-titulo').value.trim();
+  if (!titulo) { toast('Digite o título do e-book', 'error'); return; }
+
+  let fileUrl = document.getElementById('ebook-url-externa').value.trim();
+  const file = document.getElementById('ebook-file').files[0];
+
+  if (file && !fileUrl) {
+    const progressBar = document.getElementById('ebook-upload-progress');
+    const barFill = document.getElementById('ebook-bar-fill');
+    progressBar.style.display = 'block';
+
+    let prog = 0;
+    const interval = setInterval(() => { prog = Math.min(prog + 10, 90); barFill.style.width = prog + '%'; }, 150);
+
+    const fName = `ebook-${Date.now()}-${file.name.replace(/\s+/g, '-')}`;
+    const { error: upErr } = await _supabase.storage.from('cursos').upload(fName, file);
+
+    clearInterval(interval);
+    barFill.style.width = '100%';
+    setTimeout(() => { progressBar.style.display = 'none'; barFill.style.width = '0%'; }, 800);
+
+    if (upErr) { toast('Erro no upload: ' + upErr.message, 'error'); return; }
+    const { data: urlData } = _supabase.storage.from('cursos').getPublicUrl(fName);
+    fileUrl = urlData.publicUrl;
+  }
+
+  const payload = {
+    produto_id: produtoId,
+    curso_id: produtoId,
+    titulo: titulo,
+    description: document.getElementById('ebook-desc').value,
+    video_url: fileUrl || null,
+    categoria: 'Ebook',
+    modulo: 'E-book',
+    ordem: 1
+  };
+
+  const { error } = await _supabase.from('aulas').insert([payload]);
+  if (error) { toast('Erro ao salvar: ' + error.message, 'error'); return; }
+
+  toast('E-book publicado com sucesso! 📚');
+  document.getElementById('ebook-titulo').value = '';
+  document.getElementById('ebook-desc').value = '';
+  document.getElementById('ebook-url-externa').value = '';
+  document.getElementById('ebook-filename').innerText = 'Clique ou arraste o arquivo aqui';
+  document.getElementById('ebook-drop-zone').classList.remove('has-file');
+  await carregarAulas();
+}
+
+// ── SALVAR FISICO ──
+async function salvarFisicoConfig() {
+  const config = {
+    sku: document.getElementById('fisico-sku').value,
+    estoque: document.getElementById('fisico-estoque').value,
+    peso: document.getElementById('fisico-peso').value,
+    prazo: document.getElementById('fisico-prazo').value,
+    transportadora: document.getElementById('fisico-transportadora').value,
+    instrucoes: document.getElementById('fisico-instrucoes').value,
+  };
+  // Salva nas configurações do produto
+  const { error } = await _supabase.from('produtos').update({
+    descricao: JSON.stringify(config)
+  }).eq('id', produtoId);
+
+  if (error) { toast('Erro ao salvar: ' + error.message, 'error'); return; }
+  toast('Configurações do produto físico salvas! 📦');
+}
+
+// ── SALVAR MENTORIA ──
+async function salvarMentoriaConfig() {
+  const config = {
+    duracao: document.getElementById('mentoria-duracao').value,
+    sessoes: document.getElementById('mentoria-sessoes').value,
+    plataforma: document.getElementById('mentoria-plataforma').value,
+    calendario: document.getElementById('mentoria-calendario').value,
+    bonus: document.getElementById('mentoria-bonus').value,
+  };
+  const { error } = await _supabase.from('produtos').update({
+    url_entrega: document.getElementById('mentoria-calendario').value,
+    descricao: JSON.stringify(config)
+  }).eq('id', produtoId);
+
+  if (error) { toast('Erro ao salvar: ' + error.message, 'error'); return; }
+  toast('Configurações de mentoria salvas! 🎯');
+}
+
+// ── PUBLICAR GENERICO ──
+async function publicarGenerico() {
+  const titulo = document.getElementById('generico-titulo').value.trim();
+  if (!titulo) { toast('Digite o título do conteúdo', 'error'); return; }
+
+  let fileUrl = document.getElementById('generico-url').value.trim();
+  const file = document.getElementById('generico-file').files[0];
+
+  if (file && !fileUrl) {
+    const fName = `arquivo-${Date.now()}-${file.name.replace(/\s+/g, '-')}`;
+    const { error: upErr } = await _supabase.storage.from('cursos').upload(fName, file);
+    if (upErr) { toast('Erro no upload: ' + upErr.message, 'error'); return; }
+    const { data: urlData } = _supabase.storage.from('cursos').getPublicUrl(fName);
+    fileUrl = urlData.publicUrl;
+  }
+
+  const payload = {
+    produto_id: produtoId,
+    curso_id: produtoId,
+    titulo: titulo,
+    description: document.getElementById('generico-instrucoes').value,
+    video_url: fileUrl || null,
+    categoria: tipoProdutoAtual,
+    modulo: 'Geral',
+    ordem: aulasData.length + 1
+  };
+
+  const { error } = await _supabase.from('aulas').insert([payload]);
+  if (error) { toast('Erro ao publicar: ' + error.message, 'error'); return; }
+
+  toast('Conteúdo publicado com sucesso! ✅');
+  document.getElementById('generico-titulo').value = '';
+  document.getElementById('generico-url').value = '';
+  document.getElementById('generico-instrucoes').value = '';
+  await carregarAulas();
+}
+
 async function deletarAula(id) {
-  if (!confirm('Excluir esta aula permanentemente?')) return;
+  if (!confirm('Excluir este conteúdo permanentemente?')) return;
   const { error } = await _supabase.from('aulas').delete().eq('id', id);
   if (error) { toast('Erro ao excluir', 'error'); return; }
-  toast('Aula removida');
+  toast('Conteúdo removido');
   await carregarAulas();
 }
 
 // ── SALVAR PRODUTO ──
 async function salvarProdutoCompleto() {
-  const nome = document.getElementById('edit-nome').value || document.getElementById('hero-nome').innerText;
+  const nome = document.getElementById('edit-nome').value || produtoData?.nome;
   const preco = parseFloat(document.getElementById('edit-preco').value || document.getElementById('sidebar-preco').value) || 0;
   const comissao = parseFloat(document.getElementById('edit-comissao').value || document.getElementById('sidebar-comissao').value) || 0;
 
@@ -1392,6 +1995,7 @@ async function salvarProdutoCompleto() {
     document.getElementById('capa-file-prod').files[0],
     document.getElementById('capa-file-sidebar').files[0],
   ].filter(Boolean);
+
   if (capaFiles[0]) {
     const file = capaFiles[0];
     const fName = `capa-${Date.now()}-${file.name.replace(/\s+/g, '-')}`;
@@ -1402,9 +2006,11 @@ async function salvarProdutoCompleto() {
     }
   }
 
+  const novoTipo = document.getElementById('edit-tipo').value;
+
   const payload = {
-    nome: document.getElementById('edit-nome').value || produtoData?.nome,
-    tipo_produto: document.getElementById('edit-tipo').value,
+    nome: nome,
+    tipo_produto: novoTipo,
     preco: preco,
     comissao_afiliado: Math.min(100, Math.max(0, comissao)),
     categoria: document.getElementById('edit-categoria').value,
@@ -1418,7 +2024,16 @@ async function salvarProdutoCompleto() {
 
   const { error } = await _supabase.from('produtos').update(payload).eq('id', produtoId);
   if (error) { toast('Erro ao salvar: ' + error.message, 'error'); return; }
+
+  // Sincronizar sidebar
+  document.getElementById('sidebar-preco').value = preco;
+  document.getElementById('sidebar-comissao').value = comissao;
+
   toast('Produto salvo com sucesso! ✅');
+
+  // Readaptar UI ao tipo (caso mudou)
+  adaptarConteudoTipo(novoTipo);
+
   await carregarProduto();
 }
 
@@ -1428,18 +2043,19 @@ async function carregarAlunos() {
   const total = assinaturas?.length || 0;
   document.getElementById('kpi-alunos').innerText = total;
   document.getElementById('hero-stat-alunos').innerText = total;
-  document.getElementById('alunos-count-label').innerText = `${total} aluno${total !== 1 ? 's' : ''} matriculado${total !== 1 ? 's' : ''}`;
+  const cfg = getTipoConfig(tipoProdutoAtual);
+  document.getElementById('alunos-count-label').innerText = `${total} ${(cfg.clienteLabel || 'cliente').toLowerCase()}${total !== 1 ? 's' : ''} matriculado${total !== 1 ? 's' : ''}`;
 
   const tbody = document.getElementById('alunos-body');
   if (!assinaturas || !assinaturas.length) {
-    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:40px;color:var(--text-3);">Nenhum aluno matriculado ainda.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:40px;color:var(--text-3);">Nenhum cliente matriculado ainda.</td></tr>';
     return;
   }
 
   tbody.innerHTML = '';
   for (const a of assinaturas) {
     const { data: perfil } = await _supabase.from('perfis').select('*').eq('id', a.user_id || a.afiliado_id).single();
-    const nome = perfil?.nome_completo || a.user_id || 'Aluno';
+    const nome = perfil?.nome_completo || a.user_id || 'Cliente';
     const email = perfil?.email || '—';
     const data_mat = a.created_at ? new Date(a.created_at).toLocaleDateString('pt-BR') : '—';
     tbody.innerHTML += `<tr>
@@ -1456,11 +2072,11 @@ async function carregarAlunos() {
 
 async function adicionarAluno() {
   const email = document.getElementById('aluno-email-input').value;
-  if (!email) { toast('Digite o e-mail do aluno', 'error'); return; }
+  if (!email) { toast('Digite o e-mail do cliente', 'error'); return; }
   const { data: perfil } = await _supabase.from('perfis').select('*').eq('email', email).single();
   if (!perfil) { toast('Usuário não encontrado com esse e-mail', 'error'); return; }
   const { error } = await _supabase.from('assinaturas').insert([{ user_id: perfil.id, produto_id: produtoId, status: 'ativo' }]);
-  if (error) { toast('Erro ao adicionar aluno', 'error'); return; }
+  if (error) { toast('Erro ao adicionar: ' + error.message, 'error'); return; }
   toast('Acesso liberado com sucesso! 🎉');
   closeModal('modalAluno');
   document.getElementById('aluno-email-input').value = '';
@@ -1468,7 +2084,7 @@ async function adicionarAluno() {
 }
 
 async function revogarAcesso(id) {
-  if (!confirm('Revogar o acesso deste aluno?')) return;
+  if (!confirm('Revogar o acesso deste cliente?')) return;
   const { error } = await _supabase.from('assinaturas').delete().eq('id', id);
   if (error) { toast('Erro ao revogar', 'error'); return; }
   toast('Acesso revogado');
@@ -1477,12 +2093,12 @@ async function revogarAcesso(id) {
 
 function exportarAlunos() {
   const rows = document.querySelectorAll('#alunos-body tr');
-  if (!rows.length || rows[0].cells.length === 1) { toast('Nenhum aluno para exportar', 'error'); return; }
+  if (!rows.length || rows[0].cells.length === 1) { toast('Nenhum cliente para exportar', 'error'); return; }
   let csv = 'Nome,Email,Status,Data\n';
   rows.forEach(r => { if (r.cells.length > 1) csv += Array.from(r.cells).slice(0,4).map(c => `"${c.innerText.trim()}"`).join(',') + '\n'; });
   const blob = new Blob([csv], { type: 'text/csv' });
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob); a.download = 'alunos.csv'; a.click();
+  a.href = URL.createObjectURL(blob); a.download = 'clientes.csv'; a.click();
   toast('Arquivo exportado!');
 }
 
@@ -1500,30 +2116,32 @@ async function carregarVendas() {
   const tbody = document.getElementById('vendas-body');
   if (!vendas || !vendas.length) {
     tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:36px;color:var(--text-3);">Nenhuma venda registrada ainda.</td></tr>';
-    return;
+  } else {
+    tbody.innerHTML = vendas.map(v => `<tr>
+      <td style="font-weight:600;">${v.comprador || 'Anônimo'}</td>
+      <td style="font-weight:800;color:var(--orange);">R$ ${Number(v.valor_total||0).toFixed(2).replace('.',',')}</td>
+      <td><span class="badge ${String(v.status||'').toLowerCase()==='paga'?'badge-success':'badge-warning'}">${v.status||'—'}</span></td>
+      <td>${v.created_at ? new Date(v.created_at).toLocaleDateString('pt-BR') : '—'}</td>
+    </tr>`).join('');
   }
-  tbody.innerHTML = vendas.map(v => `<tr>
-    <td style="font-weight:600;">${v.comprador || 'Anônimo'}</td>
-    <td style="font-weight:800;color:var(--orange);">R$ ${Number(v.valor_total||0).toFixed(2).replace('.',',')}</td>
-    <td><span class="badge ${String(v.status||'').toLowerCase()==='paga'?'badge-success':'badge-warning'}">${v.status||'—'}</span></td>
-    <td>${v.created_at ? new Date(v.created_at).toLocaleDateString('pt-BR') : '—'}</td>
-  </tr>`).join('');
 
   // Financeiro tab
   const finBody = document.getElementById('fin-body');
-  finBody.innerHTML = vendas.map(v => {
-    const brutoV = Number(v.valor_total||0);
-    const liquido = Number(v.valor_liquido||v.valor_total||0);
-    const comissao = brutoV - liquido;
-    return `<tr>
-      <td style="font-weight:600;">${v.comprador||'Anônimo'}</td>
-      <td>R$ ${brutoV.toFixed(2).replace('.',',')}</td>
-      <td style="color:var(--green);">R$ ${liquido.toFixed(2).replace('.',',')}</td>
-      <td style="color:var(--orange);">R$ ${comissao.toFixed(2).replace('.',',')}</td>
-      <td><span class="badge ${String(v.status||'').toLowerCase()==='paga'?'badge-success':'badge-warning'}">${v.status||'—'}</span></td>
-      <td>${v.created_at ? new Date(v.created_at).toLocaleDateString('pt-BR') : '—'}</td>
-    </tr>`;
-  }).join('');
+  if (vendas && vendas.length) {
+    finBody.innerHTML = vendas.map(v => {
+      const brutoV = Number(v.valor_total||0);
+      const liquido = Number(v.valor_liquido||v.valor_total||0);
+      const comissao = brutoV - liquido;
+      return `<tr>
+        <td style="font-weight:600;">${v.comprador||'Anônimo'}</td>
+        <td>R$ ${brutoV.toFixed(2).replace('.',',')}</td>
+        <td style="color:var(--green);">R$ ${liquido.toFixed(2).replace('.',',')}</td>
+        <td style="color:var(--orange);">R$ ${comissao.toFixed(2).replace('.',',')}</td>
+        <td><span class="badge ${String(v.status||'').toLowerCase()==='paga'?'badge-success':'badge-warning'}">${v.status||'—'}</span></td>
+        <td>${v.created_at ? new Date(v.created_at).toLocaleDateString('pt-BR') : '—'}</td>
+      </tr>`;
+    }).join('');
+  }
 
   const ticketMedio = total > 0 ? bruto / total : 0;
   document.getElementById('fin-bruto').innerText = `R$ ${bruto.toFixed(2).replace('.',',')}`;
@@ -1547,7 +2165,7 @@ const APPS_CONFIG = {
   meta_pixel: { nome: 'Meta Pixel', desc: 'Conecte seu Pixel ID para rastrear conversões do Facebook/Instagram Ads.', campos: [{id:'meta_pixel_id',label:'Pixel ID',type:'text',placeholder:'123456789012345'},{id:'meta_token',label:'Conversions API Token (opcional)',type:'password',placeholder:'EAAG...'}] },
   google_analytics: { nome: 'Google Analytics 4', desc: 'Acompanhe visitas e conversões do seu produto com GA4.', campos: [{id:'ga_id',label:'Measurement ID',type:'text',placeholder:'G-XXXXXXXXXX'}] },
   mailchimp: { nome: 'Mailchimp', desc: 'Integre com Mailchimp para automações e-mail marketing.', campos: [{id:'mc_api_key',label:'API Key',type:'password',placeholder:'abc123def-us1'},{id:'mc_list',label:'Audience ID',type:'text',placeholder:'abc123def'}] },
-  activecampaign: { nome: 'ActiveCampaign', desc: 'CRM e automações de e-mail para seus alunos.', campos: [{id:'ac_url',label:'URL da conta',type:'text',placeholder:'https://seuaccount.api-us1.com'},{id:'ac_key',label:'API Key',type:'password',placeholder:'...'}] },
+  activecampaign: { nome: 'ActiveCampaign', desc: 'CRM e automações de e-mail para seus clientes.', campos: [{id:'ac_url',label:'URL da conta',type:'text',placeholder:'https://seuaccount.api-us1.com'},{id:'ac_key',label:'API Key',type:'password',placeholder:'...'}] },
   zapier: { nome: 'Zapier', desc: 'Dispare automações Zapier quando vendas são aprovadas.', campos: [{id:'zapier_webhook',label:'Webhook URL',type:'text',placeholder:'https://hooks.zapier.com/...'}] },
   webhooks: { nome: 'Webhooks', desc: 'Configure uma URL para receber notificações em tempo real.', campos: [{id:'wh_url',label:'URL destino',type:'text',placeholder:'https://...'},{id:'wh_secret',label:'Secret (opcional)',type:'password',placeholder:'chave-secreta'}] },
   pix_manual: { nome: 'PIX Manual', desc: 'Receba pagamentos via chave PIX direto.', campos: [{id:'pix_chave',label:'Chave PIX',type:'text',placeholder:'email@seudominio.com ou CPF'},{id:'pix_nome',label:'Nome do favorecido',type:'text',placeholder:'Seu Nome'}] },
