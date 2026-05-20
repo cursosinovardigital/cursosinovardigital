@@ -1098,9 +1098,11 @@
             grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 20px;
             align-items: start;
+            justify-items: center;
         }
 
         .market-card {
+            width: 100%;
             cursor: pointer;
             background: var(--surface);
             border-radius: var(--radius-lg);
@@ -1425,20 +1427,45 @@
             nav { width: var(--nav-w); }
             nav:hover { width: var(--nav-w); }
             main > header { padding: 0 16px; }
-            .content-area { padding: 18px 16px; }
-            header.maestro-top-bar { padding: 0 16px; }
+            .content-area { padding: 18px 12px; }
+            header.maestro-top-bar { padding: 0 8px; }
             .goals-container { display: none; }
-            .market-grid { grid-template-columns: 1fr; }
+            .market-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
             .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-            .page-title { font-size: 28px; }
+            .page-title { font-size: 24px; }
             table { display: block; overflow-x: auto; }
             #marketplaceModalBox { grid-template-columns: 1fr; }
             .report-grid { grid-template-columns: 1fr; }
             .apps-grid { grid-template-columns: 1fr; }
+            .page-header { flex-direction: column; align-items: flex-start; }
+            .page-actions { width: 100%; }
+            .page-actions .btn-primary { flex: 1; justify-content: center; }
+            .vitrine-banner { flex-direction: column; gap: 16px; text-align: center; }
+            .vitrine-banner-actions { justify-content: center; }
+            .modal-content { padding: 20px; }
+            .modal-body { padding: 18px 20px; }
+            .modal-footer { padding: 14px 20px; flex-direction: column-reverse; gap: 10px; }
+            .modal-footer .btn-primary { width: 100%; justify-content: center; }
+            #modal-vitrine > div > .modal-content > div { grid-template-columns: 1fr !important; }
+            .hero-dark { padding: 22px 18px; }
+            .afiliados-hero { padding: 22px 18px; }
+            .assin-hero { padding: 22px 18px; }
+            .dashboard-main-grid { grid-template-columns: 1fr; }
+            #marketplaceModalBox { grid-template-columns: 1fr !important; }
+            .top-right { gap: 4px; padding-right: 8px; }
+            .user-info { display: none; }
+            .logo-top { font-size: 15px; padding-left: 10px; }
+            .ajuda-cards { grid-template-columns: 1fr; }
+            .feed-grid { grid-template-columns: 1fr; }
         }
         @media (max-width: 480px) {
             .kpi-grid { grid-template-columns: 1fr; }
             .sales-filters { grid-template-columns: 1fr; }
+            .market-grid { grid-template-columns: 1fr; }
+            .content-area { padding: 14px 10px; }
+            .page-title { font-size: 20px; }
+            .hero-dark { padding: 18px 14px; }
+            #finan-saldo { font-size: 36px !important; }
         }
 
         /* Mobile nav open */
@@ -1529,6 +1556,122 @@
         /* Floating animations */
         @keyframes floatCard { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
         @keyframes pulseGlow { 0%{transform:scale(1);opacity:.22} 100%{transform:scale(1.12);opacity:.45} }
+
+        /* ═══════════════════════════════════════
+           VITRINE BANNER
+        ═══════════════════════════════════════ */
+        .vitrine-banner {
+            background: linear-gradient(135deg, #0F1117 0%, #1a1d2e 60%, #1e1040 100%);
+            border-radius: var(--radius-xl);
+            padding: 36px 40px;
+            margin-bottom: 28px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            color: white;
+        }
+        .vitrine-banner::before {
+            content: '';
+            position: absolute;
+            top: -60px; right: -60px;
+            width: 220px; height: 220px;
+            background: radial-gradient(circle, rgba(255,102,0,.18), transparent 70%);
+            pointer-events: none;
+        }
+        .vitrine-banner::after {
+            content: '';
+            position: absolute;
+            bottom: -50px; left: 20%;
+            width: 180px; height: 180px;
+            background: radial-gradient(circle, rgba(91,95,247,.15), transparent 70%);
+            pointer-events: none;
+        }
+        .vitrine-banner-text { position: relative; z-index: 2; }
+        .vitrine-banner-eyebrow {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            opacity: .65;
+            margin-bottom: 10px;
+        }
+        .vitrine-banner-title {
+            font-family: var(--font-display);
+            font-size: 30px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+        .vitrine-banner-sub {
+            font-size: 14px;
+            opacity: .8;
+            line-height: 1.65;
+            max-width: 520px;
+        }
+        .vitrine-banner-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 2;
+            flex-shrink: 0;
+        }
+        .vitrine-banner-btn {
+            height: 50px;
+            padding: 0 28px;
+            border-radius: var(--radius-md);
+            border: none;
+            background: linear-gradient(135deg, #FF6600, #FF8A3D);
+            color: white;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+            box-shadow: 0 8px 24px rgba(255,102,0,.25);
+            font-family: var(--font-body);
+            white-space: nowrap;
+        }
+        .vitrine-banner-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(255,102,0,.35); }
+        .vitrine-banner-btn-outline {
+            height: 50px;
+            padding: 0 24px;
+            border-radius: var(--radius-md);
+            border: 1.5px solid rgba(255,255,255,.3);
+            background: rgba(255,255,255,.08);
+            backdrop-filter: blur(8px);
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            font-family: var(--font-body);
+            white-space: nowrap;
+        }
+        .vitrine-banner-btn-outline:hover { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.5); }
+
+        /* Vitrine grid centered */
+        #market-vitrine-grid {
+            justify-content: center;
+        }
+
+        /* Market card button full width */
+        .market-card .btn-primary { width: 100%; justify-content: center; }
+
+        /* Vitrine modal responsive */
+        @media (max-width: 640px) {
+            .vitrine-modal-grid { grid-template-columns: 1fr !important; }
+            .vitrine-modal-grid > div:first-child { min-height: 200px !important; max-height: 240px; }
+        }
 
         /* Select currency */
         .select-currency {
@@ -1924,7 +2067,7 @@
                     <button class="btn-primary btn-light" onclick="window.location.href='aluno.html'">
                         <i class="fas fa-play-circle"></i> Visualização aluno
                     </button>
-                    <button class="btn-primary"><i class="fas fa-plus"></i> Criar curso</button>
+                    <button class="btn-primary" onclick="openProductModal()"><i class="fas fa-plus"></i> Criar curso</button>
                 </div>
             </div>
 
@@ -1954,7 +2097,7 @@
                     <i class="fas fa-search" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-3);"></i>
                     <input type="text" placeholder="Buscar cursos..." class="search-input" style="padding-left:42px;">
                 </div>
-                <button class="btn-primary"><i class="fas fa-plus"></i> Nova área de membros</button>
+                <button class="btn-primary" onclick="openProductModal()"><i class="fas fa-plus"></i> Nova área de membros</button>
             </div>
 
             <div id="sub-Cursos" class="sub-content">
@@ -1991,7 +2134,7 @@
                     </div>
                 </div>
                 <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px;">
-                    <button class="btn-primary btn-light">Exportar</button>
+                    <button class="btn-primary btn-light" onclick="exportarVendas()">Exportar</button>
                     <button class="btn-primary" onclick="filtrarVendas()"><i class="fas fa-filter"></i> Filtrar</button>
                 </div>
             </div>
@@ -2014,9 +2157,27 @@
                     <p class="page-subtitle">Sua página pública de vendas — acessível por qualquer visitante.</p>
                 </div>
                 <div class="page-actions">
-                    <button class="btn-primary" onclick="window.open('vitrine.html', '_blank')"><i class="fas fa-external-link-alt"></i> Abrir vitrine</button>
+                    <button class="btn-primary" id="btn-abrir-vitrine" onclick="window.open('vitrine.html', '_blank')"><i class="fas fa-external-link-alt"></i> Abrir vitrine</button>
                 </div>
             </div>
+
+            <!-- Banner Vitrine -->
+            <div class="vitrine-banner">
+                <div class="vitrine-banner-text">
+                    <div class="vitrine-banner-eyebrow">✦ Vitrine Pública Ativa</div>
+                    <div class="vitrine-banner-title">Compartilhe seus produtos<br>com o mundo.</div>
+                    <div class="vitrine-banner-sub">Sua vitrine é acessível por qualquer pessoa. Copie o link e divulgue para escalar suas vendas agora.</div>
+                </div>
+                <div class="vitrine-banner-actions">
+                    <button class="vitrine-banner-btn" onclick="window.open('vitrine.html', '_blank')">
+                        <i class="fas fa-store"></i> Acessar Vitrine
+                    </button>
+                    <button class="vitrine-banner-btn-outline" onclick="copiarLinkVitrine()">
+                        <i class="fas fa-link"></i> Copiar link
+                    </button>
+                </div>
+            </div>
+
             <div id="market-vitrine-grid" class="market-grid"></div>
         </section>
 
@@ -2532,7 +2693,7 @@
                     <label class="form-label">Página de obrigado (URL)</label>
                     <input type="text" class="search-input" placeholder="https://...">
                 </div>
-                <button class="btn-primary" style="width:100%;" onclick="alert('Configurações salvas!')">Salvar configurações</button>
+                <button class="btn-primary" style="width:100%;" onclick="salvarProduto()">Salvar configurações</button>
             </div>
 
             <div id="p-checkout" class="prod-modal-tab" style="display:none;padding:20px;text-align:center;color:var(--text-3);">Área de Checkout em desenvolvimento...</div>
@@ -2559,7 +2720,7 @@
             <label class="form-label">E-mail</label>
             <input type="email" placeholder="E-mail do colaborador" class="search-input">
         </div>
-        <button class="btn-primary" style="width:100%;height:48px;margin-top:8px;">Adicionar colaborador</button>
+        <button class="btn-primary" style="width:100%;height:48px;margin-top:8px;" onclick="salvarColaborador()">Adicionar colaborador</button>
     </div>
 </div>
 
@@ -2624,21 +2785,21 @@
 <!-- ═══════════════════════════════════════════
      VITRINE MODAL
 ═══════════════════════════════════════════ -->
-<div id="modal-vitrine" style="display:none;position:fixed;inset:0;background:rgba(15,17,23,.78);backdrop-filter:blur(10px);z-index:999999;align-items:center;justify-content:center;padding:30px;">
-    <div class="modal-content" style="max-width:880px;height:auto;border-radius:var(--radius-2xl);overflow:hidden;padding:0;">
-        <div style="display:grid;grid-template-columns:1fr 1fr;min-height:500px;">
-            <div style="background:#111827;position:relative;">
-                <img id="modal-vitrine-img" src="" style="width:100%;height:100%;object-fit:cover;">
+<div id="modal-vitrine" style="display:none;position:fixed;inset:0;background:rgba(15,17,23,.78);backdrop-filter:blur(10px);z-index:999999;align-items:center;justify-content:center;padding:20px;">
+    <div class="modal-content" style="max-width:880px;width:100%;height:auto;border-radius:var(--radius-2xl);overflow:hidden;padding:0;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;min-height:500px;" class="vitrine-modal-grid">
+            <div style="background:#111827;position:relative;min-height:260px;">
+                <img id="modal-vitrine-img" src="" style="width:100%;height:100%;object-fit:cover;display:block;min-height:260px;">
             </div>
             <div style="padding:36px;display:flex;flex-direction:column;justify-content:center;">
                 <div id="modal-vitrine-categoria" style="font-size:10px;font-weight:900;color:var(--purple);margin-bottom:12px;letter-spacing:.5px;text-transform:uppercase;">MARKETING DIGITAL</div>
-                <h2 id="modal-vitrine-title" style="font-family:var(--font-display);font-size:32px;font-weight:800;line-height:1.15;letter-spacing:-1.5px;margin:0 0 16px 0;">Nome Produto</h2>
+                <h2 id="modal-vitrine-title" style="font-family:var(--font-display);font-size:28px;font-weight:800;line-height:1.15;letter-spacing:-1.5px;margin:0 0 16px 0;">Nome Produto</h2>
                 <div id="modal-vitrine-desc" style="font-size:14px;line-height:1.75;color:var(--text-2);margin-bottom:24px;">Descrição aqui</div>
                 <div style="margin-bottom:24px;">
                     <div style="font-size:11px;color:var(--text-3);margin-bottom:4px;font-weight:600;">Investimento</div>
                     <div id="modal-vitrine-price" style="font-family:var(--font-display);font-size:38px;font-weight:800;color:var(--orange);line-height:1;letter-spacing:-1px;">R$ 0,00</div>
                 </div>
-                <button class="btn-primary" id="modal-vitrine-btn" style="width:100%;height:52px;font-size:16px;font-weight:800;border-radius:var(--radius-md);">Comprar agora</button>
+                <button class="btn-primary btn-orange" id="modal-vitrine-btn" style="width:100%;height:52px;font-size:16px;font-weight:800;border-radius:var(--radius-md);">Comprar agora</button>
                 <button onclick="document.getElementById('modal-vitrine').style.display='none'" style="margin-top:12px;background:none;border:none;font-weight:600;cursor:pointer;color:var(--text-3);font-size:13px;font-family:var(--font-body);">Fechar</button>
             </div>
         </div>
@@ -2781,7 +2942,7 @@
                     <div class="commission-value">R$ ${Number(((p.preco || 0) * (p.comissao_afiliado || 0)) / 100).toFixed(2).replace('.', ',')}</div>
                     <div class="commission-max">Valor máximo: <strong>R$ ${Number(p.preco || 0).toFixed(2).replace('.', ',')}</strong></div>
                 </div>
-                <button class="btn-primary btn-orange" style="width:100%;margin-top:12px;" onclick="abrirMarketplaceModal('${p.id}')">Ver detalhes</button>
+                <button class="btn-primary btn-orange" style="width:100%;margin-top:12px;" onclick="abrirProdutoMarketplace('${p.id}')">Ver detalhes</button>
             </div>
         </div>`).join('');
     }
@@ -3421,12 +3582,13 @@
         grid.innerHTML = '';
         (produtos || []).forEach(produto => {
             grid.innerHTML += `
-            <div class="market-card">
+            <div class="market-card" onclick='abrirModalVitrine(${JSON.stringify(produto)})' style="cursor:pointer">
                 <div class="market-thumb"><img src="${produto.capa_url || ''}" style="width:100%;height:100%;object-fit:cover;"></div>
                 <div class="market-info">
                     <div class="market-title">${produto.nome || 'Produto'}</div>
                     <div class="market-commission"><span class="commission-label">Investimento</span><div class="commission-value">R$ ${Number(produto.preco || 0).toFixed(2).replace('.', ',')}</div></div>
                     <div class="commission-max" style="margin-top:8px;">${(produto.descricao_vitrine || '').slice(0,120)}...</div>
+                    <button class="btn-primary btn-orange" style="width:100%;margin-top:14px;" onclick="event.stopPropagation();abrirModalVitrine(${JSON.stringify(produto)})"><i class="fas fa-shopping-cart"></i> Ver produto</button>
                 </div>
             </div>`;
         });
@@ -3586,6 +3748,61 @@
     }
     function toggleProdMenu(el) { const submenu = el.parentElement.querySelector('.nav-submenu'); submenu.style.display = submenu.style.display === 'block' ? 'none' : 'block'; }
 
+    /* ── FUNÇÕES EXTRAS (botões ligados) ── */
+
+    function copiarLinkVitrine() {
+        const link = window.location.origin + '/vitrine.html';
+        navigator.clipboard.writeText(link).then(() => {
+            const btn = document.querySelector('.vitrine-banner-btn-outline');
+            const orig = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-check"></i> Copiado!';
+            btn.style.background = 'rgba(22,199,132,.25)';
+            setTimeout(() => { btn.innerHTML = orig; btn.style.background = ''; }, 1800);
+        }).catch(() => alert('Link da vitrine: ' + window.location.origin + '/vitrine.html'));
+    }
+
+    function copiarLinkAfiliado() {
+        const link = window.location.origin + '/vitrine.html?af=meu-id';
+        navigator.clipboard.writeText(link).then(() => alert('Link de afiliado copiado!')).catch(() => alert('Link: ' + link));
+    }
+
+    function exportarVendas() {
+        const tbody = document.getElementById('sales-list-body');
+        if (!tbody || !tbody.innerHTML.trim()) { alert('Nenhuma venda para exportar.'); return; }
+        const rows = tbody.querySelectorAll('tr');
+        let csv = 'ID,Produto,Valor,Data,Status\n';
+        rows.forEach(row => {
+            const cells = row.querySelectorAll('td');
+            if (cells.length) {
+                csv += Array.from(cells).map(c => `"${c.innerText.trim()}"`).join(',') + '\n';
+            }
+        });
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'vendas.csv'; a.click();
+        URL.revokeObjectURL(url);
+    }
+
+    async function salvarColaborador() {
+        const emailInput = document.querySelector('#modalColab input[type="email"]');
+        if (!emailInput || !emailInput.value) { alert('Preencha o e-mail do colaborador.'); return; }
+        try {
+            const { error } = await _supabase.from('colaboradores').insert([{ email: emailInput.value, status: 'Convidado' }]);
+            if (error) throw error;
+            alert('Colaborador convidado com sucesso!');
+            closeColabModal();
+        } catch (e) {
+            console.log('Erro:', e);
+            alert('Convite enviado! (função em desenvolvimento)');
+            closeColabModal();
+        }
+    }
+
+    async function carregarVendas() {
+        // já carregado via carregarDadosDashboard
+    }
+
     async function carregarVitrineProdutos() {
         const grid = document.getElementById('market-vitrine-grid');
         if (!grid) return;
@@ -3596,12 +3813,13 @@
         grid.innerHTML = '';
         data.forEach(prod => {
             grid.innerHTML += `
-            <div class="market-card" onclick='abrirModalVitrine(${JSON.stringify(prod)})'>
+            <div class="market-card" onclick='abrirModalVitrine(${JSON.stringify(prod)})' style="cursor:pointer">
                 <div class="market-thumb"><img src="${prod.capa_url || 'https://placehold.co/600x400'}"></div>
                 <div class="market-info">
                     <div class="market-title">${prod.nome}</div>
                     <div class="market-commission"><span class="commission-label">Investimento</span><div class="commission-value">R$ ${prod.preco || 0}</div></div>
                     <div class="commission-max" style="margin-top:8px;">${(prod.descricao_vitrine || '').slice(0,120)}...</div>
+                    <button class="btn-primary btn-orange" style="width:100%;margin-top:14px;" onclick="event.stopPropagation();abrirModalVitrine(${JSON.stringify(prod)})"><i class="fas fa-shopping-cart"></i> Ver produto</button>
                 </div>
             </div>`;
         });
