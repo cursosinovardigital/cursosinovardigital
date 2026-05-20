@@ -7578,7 +7578,7 @@ document.getElementById('sub-Cursos');
     const produtosIds = assinaturas.map(a => a.produto_id);
 
     // Busca SOMENTE cursos
-const { data: produtos } =
+const { data: cursos } =
 await _supabase
 .from('produtos')
 .select('*')
