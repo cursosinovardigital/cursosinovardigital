@@ -7585,7 +7585,7 @@ await _supabase
 .in('id', produtosIds)
 .eq('tipo_produto', 'curso');
 
-    if (!produtos || produtos.length === 0) {
+    if (!cursos || cursos.length === 0) {
 
         cursosBox.innerHTML = `
         <tr>
@@ -7600,7 +7600,7 @@ await _supabase
         return;
     }
 
-    cursosBox.innerHTML = produtos.map(p => {
+    cursosBox.innerHTML = cursos.map(p => {
      
     const totalModulos =
     modulos.filter(
