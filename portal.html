@@ -1955,50 +1955,138 @@ async function carregarProdutos() {
         });
     }
 
-    async function salvarProduto() {
-        const inputNome = document.getElementById('ipt_nome');
-        const inputPreco = document.getElementById('ipt_preco');
-        const inputId = document.getElementById('edit-prod-id');
-        if (!inputNome.value || !inputPreco.value) { alert("Por favor, preencha o nome e o preço."); return; }
+async function salvarProduto() {
 
-        const fileInput = document.getElementById('edit-prod-capa-file');
-        let capaUrl = null;
-        if (fileInput.files.length > 0) {
-            const file = fileInput.files[0];
-            const fileName = `${Date.now()}-${file.name}`;
-            const { data, error } = await _supabase.storage.from('capas').upload(fileName, file);
-            if (error) { console.log(error.message); return; }
-            capaUrl = `${SUPABASE_URL}/storage/v1/object/public/capas/${fileName}`;
-        }
-        let capaFinal = capaUrl;
-        if (!capaFinal && inputId.value) {
-            const { data: produtoAtual } = await _supabase.from('produtos').select('capa_url').eq('id', inputId.value).single();
-            capaFinal = produtoAtual?.capa_url || null;
-        }
+    const inputNome = document.getElementById('ipt_nome');
+    const inputPreco = document.getElementById('ipt_preco');
+    const inputId = document.getElementById('edit-prod-id');
 
-        const payload = {
-            tipo_produto: document.getElementById('ipt_tipo_produto').value,
-            nome: document.getElementById('ipt_nome').value,
-            preco: parseFloat(document.getElementById('ipt_preco').value.replace(',', '.')),
-            capa_url: capaFinal,
-            comissao_afiliado: Math.min(100, Math.max(0, parseFloat(document.getElementById('ipt_comissao_afiliado').value) || 0)),
-            categoria: document.getElementById('ipt_categoria').value,
-            email_suporte: document.getElementById('ipt_email_suporte').value,
-            url_obrigado: document.getElementById('ipt_url_obrigado').value,
-            status: 'Ativo'
-        };
-
-        const id = inputId.value;
-        const res = id ? await _supabase.from('produtos').update(payload).eq('id', id) : await _supabase.from('produtos').insert([payload]);
-        if (!res.error) {
-            alert("Produto salvo com sucesso!");
-            closeProductModal();
-            carregarProdutos();
-            if (typeof carregarMarketplaceReal === 'function') carregarMarketplaceReal();
-        } else {
-            alert("Erro ao salvar: " + res.error.message);
-        }
+    if (!inputNome.value || !inputPreco.value) {
+        alert("Por favor, preencha o nome e o preço.");
+        return;
     }
+
+    const {
+        data: { user }
+    } = await _supabase.auth.getUser();
+
+    if (!user) {
+        alert("Usuário não autenticado.");
+        return;
+    }
+
+    const fileInput = document.getElementById('edit-prod-capa-file');
+
+    let capaUrl = null;
+
+    if (fileInput.files.length > 0) {
+
+        const file = fileInput.files[0];
+
+        const fileName = `${Date.now()}-${file.name}`;
+
+        const { data, error } =
+            await _supabase.storage
+            .from('capas')
+            .upload(fileName, file);
+
+        if (error) {
+            console.log(error.message);
+            return;
+        }
+
+        capaUrl =
+            `${SUPABASE_URL}/storage/v1/object/public/capas/${fileName}`;
+    }
+
+    let capaFinal = capaUrl;
+
+    if (!capaFinal && inputId.value) {
+
+        const { data: produtoAtual } =
+            await _supabase
+            .from('produtos')
+            .select('capa_url')
+            .eq('id', inputId.value)
+            .single();
+
+        capaFinal = produtoAtual?.capa_url || null;
+    }
+
+    const payload = {
+
+        produtor_id: user.id,
+
+        tipo_produto:
+            document.getElementById('ipt_tipo_produto').value,
+
+        nome:
+            document.getElementById('ipt_nome').value,
+
+        preco:
+            parseFloat(
+                document
+                .getElementById('ipt_preco')
+                .value
+                .replace(',', '.')
+            ),
+
+        capa_url: capaFinal,
+
+        comissao_afiliado:
+            Math.min(
+                100,
+                Math.max(
+                    0,
+                    parseFloat(
+                        document
+                        .getElementById('ipt_comissao_afiliado')
+                        .value
+                    ) || 0
+                )
+            ),
+
+        categoria:
+            document.getElementById('ipt_categoria').value,
+
+        email_suporte:
+            document.getElementById('ipt_email_suporte').value,
+
+        url_obrigado:
+            document.getElementById('ipt_url_obrigado').value,
+
+        status: 'Ativo'
+    };
+
+    const id = inputId.value;
+
+    const res = id
+        ? await _supabase
+            .from('produtos')
+            .update(payload)
+            .eq('id', id)
+
+        : await _supabase
+            .from('produtos')
+            .insert([payload]);
+
+    if (!res.error) {
+
+        alert("Produto salvo com sucesso!");
+
+        closeProductModal();
+
+        carregarProdutos();
+
+        if (typeof carregarMarketplaceReal === 'function') {
+            carregarMarketplaceReal();
+        }
+
+    } else {
+
+        alert("Erro ao salvar: " + res.error.message);
+    }
+}
 
     async function carregarDadosDashboard() {
         try {
