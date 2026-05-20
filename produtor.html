@@ -1,583 +1,1593 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inovar Digital | Estúdio Maestro</title>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <style>
-        :root { 
-            --orange: #FF6600; --deep-black: #050608; --card-bg: #0F1216; 
-            --white: #FFFFFF; --text-dim: #94A3B8; --border: #1E293B;
-            --glow: rgba(255, 102, 0, 0.4); --red: #EF4444;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inovar Digital | Estúdio Maestro</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --orange: #FF6600;
+  --orange-light: #FF8A3D;
+  --orange-glow: rgba(255,102,0,.15);
+  --side-black: #0F1117;
+  --white: #FFFFFF;
+  --bg: #F2F4F8;
+  --surface: #FFFFFF;
+  --surface-2: #F8FAFC;
+  --text: #0F1117;
+  --text-2: #475569;
+  --text-3: #94A3B8;
+  --border: #E4E9F0;
+  --border-focus: rgba(255,102,0,.35);
+  --green: #16C784;
+  --green-bg: #ECFDF5;
+  --purple: #5B5FF7;
+  --purple-bg: #EEF2FF;
+  --red: #EF4444;
+  --red-bg: #FEF2F2;
+  --yellow: #F59E0B;
+  --yellow-bg: #FFFBEB;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --shadow-xs: 0 1px 3px rgba(15,17,23,.06);
+  --shadow-sm: 0 4px 12px rgba(15,17,23,.07);
+  --shadow-md: 0 8px 28px rgba(15,17,23,.09);
+  --shadow-lg: 0 16px 48px rgba(15,17,23,.11);
+  --shadow-xl: 0 24px 64px rgba(15,17,23,.14);
+  --top-h: 68px;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-display: 'Sora', sans-serif;
+  --transition: .22s cubic-bezier(.4,0,.2,1);
+}
 
-        * { box-sizing: border-box; font-family: 'Inter', sans-serif; transition: 0.2s ease; }
-        body { margin: 0; background: var(--deep-black); color: var(--white); overflow-x: hidden; font-size: 14px; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-        header { 
-            height: 65px; background: rgba(5, 6, 8, 0.95); backdrop-filter: blur(15px);
-            border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; 
-            align-items: center; padding: 0 40px; position: sticky; top: 0; z-index: 1000;
-        }
-        .logo { font-size: 18px; font-weight: 900; letter-spacing: -1px; }
-        .logo span { color: var(--orange); }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
 
-        .container { max-width: 1500px; margin: 0 auto; padding: 25px 40px; display: grid; grid-template-columns: 1fr 380px; gap: 30px; }
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
 
-        .main-content { display: flex; flex-direction: column; gap: 25px; }
-        .studio-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px; padding: 25px; }
-        
-        .drop-zone { 
-            background: #000; border: 2px dashed var(--border); border-radius: 15px; 
-            aspect-ratio: 16/7; display: flex; flex-direction: column; align-items: center; 
-            justify-content: center; cursor: pointer; margin-bottom: 20px; overflow: hidden;
-        }
-        .drop-zone:hover { border-color: var(--orange); }
-        .drop-zone video { width: 100%; height: 100%; object-fit: cover; }
+/* ── TOP BAR ── */
+header.top-bar {
+  position: sticky; top: 0; z-index: 1000;
+  height: var(--top-h);
+  background: rgba(255,255,255,.92);
+  backdrop-filter: blur(20px) saturate(1.6);
+  border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0 28px;
+  box-shadow: var(--shadow-xs);
+}
 
-        /* AJUSTE PARA 3 INPUTS NA LINHA */
-        .input-row { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 15px; margin-bottom: 15px; }
-        
-        .form-input { 
-            width: 100%; background: #161B22; border: 1px solid var(--border); 
-            border-radius: 10px; padding: 12px 15px; color: white; outline: none; font-size: 14px;
-        }
-        .form-input:focus { border-color: var(--orange); }
+.logo-top {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--font-display); font-size: 18px; font-weight: 800;
+  color: var(--text); text-decoration: none; letter-spacing: -.4px;
+}
+.logo-top .logo-icon {
+  width: 34px; height: 34px;
+  background: linear-gradient(135deg, var(--orange), var(--orange-light));
+  border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  color: white; font-size: 15px; box-shadow: 0 4px 12px rgba(255,102,0,.3);
+}
+.logo-top span { color: var(--orange); }
 
-        .sidebar { display: flex; flex-direction: column; gap: 20px; }
-        .side-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 20px; padding: 20px; }
-        .side-title { font-size: 11px; font-weight: 900; text-transform: uppercase; color: var(--orange); margin-bottom: 15px; display: block; letter-spacing: 1px; }
+.top-center {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  border-radius: var(--radius-md); padding: 8px 16px;
+  font-size: 13px; font-weight: 600; color: var(--text-2);
+}
+.top-center i { color: var(--orange); }
 
-        .tool-item { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 13px; }
-        .switch { position: relative; width: 40px; height: 20px; }
-        .switch input { opacity: 0; width: 0; height: 0; }
-        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background: #1E293B; border-radius: 20px; }
-        .slider:before { position: absolute; content: ""; height: 14px; width: 14px; left: 3px; bottom: 3px; background: white; border-radius: 50%; }
-        input:checked + .slider { background: var(--orange); }
-        input:checked + .slider:before { transform: translateX(20px); }
+.top-actions { display: flex; gap: 8px; align-items: center; }
 
-        .capa-box { 
-            border: 1px dashed var(--border); border-radius: 12px; height: 140px; 
-            display: flex; flex-direction: column; align-items: center; justify-content: center; 
-            cursor: pointer; position: relative; overflow: hidden; background: #080A0C;
-        }
-        .capa-box img { position: absolute; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+.btn { display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 18px; border-radius: var(--radius-md); border: none; font-family: var(--font-body); font-size: 13px; font-weight: 700; cursor: pointer; transition: var(--transition); }
+.btn-primary { background: linear-gradient(135deg, var(--purple), #7A7DFF); color: white; box-shadow: 0 4px 14px rgba(91,95,247,.22); }
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(91,95,247,.3); }
+.btn-orange { background: linear-gradient(135deg, var(--orange), var(--orange-light)); color: white; box-shadow: 0 4px 14px rgba(255,102,0,.2); }
+.btn-orange:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(255,102,0,.3); }
+.btn-green { background: linear-gradient(135deg, var(--green), #34D399); color: white; box-shadow: 0 4px 14px rgba(22,199,132,.2); }
+.btn-green:hover { transform: translateY(-1px); }
+.btn-light { background: var(--surface); color: var(--text); border: 1px solid var(--border); box-shadow: var(--shadow-xs); }
+.btn-light:hover { background: var(--surface-2); }
+.btn-danger { background: linear-gradient(135deg, var(--red), #F87171); color: white; box-shadow: 0 4px 14px rgba(239,68,68,.2); }
+.btn-danger:hover { transform: translateY(-1px); }
+.btn-sm { height: 34px; padding: 0 12px; font-size: 12px; }
+.btn-icon { width: 38px; height: 38px; padding: 0; justify-content: center; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--surface); color: var(--text-2); }
+.btn-icon:hover { border-color: var(--orange); color: var(--orange); background: var(--orange-glow); }
 
-        .grid-section { grid-column: 1 / -1; margin-top: 20px; }
-        .content-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-        .content-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; position: relative; }
-        .content-card:hover { border-color: var(--orange); transform: translateY(-5px); }
-        
-        .card-thumb { width: 100%; aspect-ratio: 16/9; background: #000; position: relative; }
-        .card-thumb img { width: 100%; height: 100%; object-fit: cover; }
-        
-        .btn-del { 
-            position: absolute; top: 10px; right: 10px; background: var(--red); color: white; 
-            border: none; width: 30px; height: 30px; border-radius: 8px; cursor: pointer; z-index: 5;
-        }
+/* ── TABS ── */
+.studio-tabs {
+  display: flex; gap: 2px; padding: 0 28px;
+  background: var(--surface); border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-xs);
+}
+.studio-tab {
+  display: flex; align-items: center; gap: 8px;
+  padding: 16px 18px; cursor: pointer; color: var(--text-3);
+  font-size: 13.5px; font-weight: 600;
+  border-bottom: 2.5px solid transparent;
+  transition: var(--transition); margin-bottom: -1px; white-space: nowrap;
+}
+.studio-tab:hover { color: var(--text); }
+.studio-tab.active { color: var(--orange); border-bottom-color: var(--orange); }
+.studio-tab i { font-size: 15px; }
 
-        .card-info { padding: 15px; }
-        .card-title { font-size: 15px; font-weight: 800; margin-bottom: 5px; }
-        .card-mod { font-size: 9px; font-weight: 900; color: var(--orange); text-transform: uppercase; margin-bottom: 5px; display: block; }
-        .card-desc { font-size: 12px; color: var(--text-dim); height: 36px; overflow: hidden; }
+/* ── LAYOUT ── */
+.studio-body { display: flex; min-height: calc(100vh - var(--top-h) - 53px); }
 
-        .btn-pub { 
-            background: var(--orange); color: white; border: none; padding: 15px; 
-            border-radius: 12px; font-weight: 900; cursor: pointer; width: 100%; margin-top: 10px;
-        }
-        .btn-pub:hover { box-shadow: 0 0 20px var(--glow); }
+.studio-main { flex: 1; overflow-y: auto; }
+.studio-sidebar {
+  width: 320px; flex-shrink: 0;
+  background: var(--surface); border-left: 1px solid var(--border);
+  display: flex; flex-direction: column; overflow-y: auto;
+  max-height: calc(100vh - var(--top-h) - 53px); position: sticky; top: calc(var(--top-h) + 53px);
+}
 
-    </style>
+.tab-pane { display: none; padding: 28px; animation: fadeUp .2s ease; }
+.tab-pane.active { display: block; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+/* ── SECTION HEADERS ── */
+.section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 22px; }
+.section-bar { width: 4px; height: 22px; background: var(--orange); border-radius: 2px; flex-shrink: 0; }
+.section-title { font-family: var(--font-display); font-size: 20px; font-weight: 800; letter-spacing: -.5px; }
+.section-sub { font-size: 13px; color: var(--text-2); margin-top: 3px; }
+
+/* ── CARDS ── */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+.card-p { padding: 22px; }
+.card:hover { box-shadow: var(--shadow-md); }
+
+/* ── FORM ── */
+.form-group { margin-bottom: 18px; }
+.form-label { display: block; font-size: 11px; font-weight: 800; color: var(--text-3); text-transform: uppercase; letter-spacing: .6px; margin-bottom: 7px; }
+.form-input, .form-select, .form-textarea {
+  width: 100%; border: 1.5px solid var(--border); border-radius: var(--radius-md);
+  padding: 0 14px; height: 46px; font-size: 14px; font-family: var(--font-body);
+  color: var(--text); background: var(--surface); outline: none; transition: var(--transition);
+}
+.form-textarea { height: auto; padding: 14px; resize: vertical; line-height: 1.6; min-height: 100px; }
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: var(--orange); box-shadow: 0 0 0 3px var(--orange-glow);
+}
+.form-select { cursor: pointer; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+
+/* ── HERO PRODUTO ── */
+.produto-hero {
+  background: linear-gradient(135deg, #0F1117 0%, #1a1d2e 100%);
+  border-radius: var(--radius-xl); padding: 28px; margin-bottom: 22px;
+  position: relative; overflow: hidden; color: white;
+  display: flex; gap: 24px; align-items: center;
+}
+.produto-hero::before { content:''; position:absolute; top:-60px; right:-60px; width:220px; height:220px; background:radial-gradient(circle, rgba(255,102,0,.18), transparent 70%); pointer-events:none; }
+.produto-hero::after { content:''; position:absolute; bottom:-50px; left:10%; width:180px; height:180px; background:radial-gradient(circle, rgba(91,95,247,.15), transparent 70%); pointer-events:none; }
+.hero-thumb {
+  width: 120px; height: 120px; border-radius: var(--radius-lg); object-fit: cover;
+  border: 2px solid rgba(255,255,255,.2); flex-shrink: 0; position: relative; z-index: 2;
+  background: rgba(255,255,255,.1); cursor: pointer; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.hero-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.hero-thumb:hover .thumb-overlay { opacity: 1; }
+.thumb-overlay {
+  position: absolute; inset: 0; background: rgba(255,102,0,.6);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: var(--transition);
+}
+.hero-info { flex: 1; position: relative; z-index: 2; }
+.hero-eyebrow { font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; opacity: .6; margin-bottom: 8px; }
+.hero-title { font-family: var(--font-display); font-size: 28px; font-weight: 800; line-height: 1.1; margin-bottom: 10px; letter-spacing: -1px; }
+.hero-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.hero-pill { display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 99px; font-size: 11px; font-weight: 700; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15); }
+.hero-pill.green { background: rgba(22,199,132,.2); border-color: rgba(22,199,132,.4); color: #34D399; }
+.hero-pill.orange { background: rgba(255,102,0,.2); border-color: rgba(255,102,0,.4); color: #FF8A3D; }
+.hero-stats { display: flex; gap: 20px; flex-wrap: wrap; }
+.hero-stat { }
+.hero-stat-label { font-size: 9px; font-weight: 800; opacity: .55; letter-spacing: .6px; text-transform: uppercase; }
+.hero-stat-value { font-family: var(--font-display); font-size: 22px; font-weight: 800; }
+
+/* ── KPI GRID ── */
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+.kpi-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px; box-shadow: var(--shadow-sm); transition: var(--transition); }
+.kpi-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.kpi-icon { width: 36px; height: 36px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 15px; margin-bottom: 10px; }
+.kpi-icon.orange { background: #FFF4EE; color: var(--orange); }
+.kpi-icon.purple { background: var(--purple-bg); color: var(--purple); }
+.kpi-icon.green { background: var(--green-bg); color: var(--green); }
+.kpi-icon.slate { background: var(--surface-2); color: var(--text-2); }
+.kpi-label { font-size: 10px; font-weight: 700; color: var(--text-3); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 4px; }
+.kpi-value { font-family: var(--font-display); font-size: 20px; font-weight: 800; color: var(--text); }
+.kpi-value.green { color: var(--green); }
+.kpi-value.orange { color: var(--orange); }
+
+/* ── UPLOAD DE VÍDEO ── */
+.video-source-tabs { display: flex; gap: 6px; margin-bottom: 14px; }
+.vsrc-tab { padding: 8px 14px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); font-size: 12.5px; font-weight: 700; cursor: pointer; transition: var(--transition); color: var(--text-2); background: var(--surface); display: flex; align-items: center; gap: 6px; }
+.vsrc-tab.active { border-color: var(--orange); color: var(--orange); background: var(--orange-glow); }
+.vsrc-content { display: none; }
+.vsrc-content.active { display: block; }
+
+.drop-zone {
+  border: 2px dashed var(--border); border-radius: var(--radius-lg);
+  background: var(--surface-2); min-height: 220px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  cursor: pointer; transition: var(--transition); position: relative; overflow: hidden;
+}
+.drop-zone:hover, .drop-zone.dragging { border-color: var(--orange); background: var(--orange-glow); }
+.drop-zone video { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; border-radius: var(--radius-lg); }
+.drop-zone-inner { text-align: center; padding: 32px; }
+.drop-zone-icon { font-size: 48px; color: var(--text-3); margin-bottom: 14px; }
+
+.url-input-group { display: flex; gap: 8px; }
+.url-input-group .form-input { flex: 1; }
+
+.embed-preview { width: 100%; aspect-ratio: 16/9; border-radius: var(--radius-md); border: 1px solid var(--border); background: #000; overflow: hidden; display: none; }
+.embed-preview iframe { width: 100%; height: 100%; border: none; }
+
+/* ── UPLOAD DE PROGRESSO ── */
+.upload-bar { height: 6px; background: var(--border); border-radius: 99px; overflow: hidden; margin-top: 10px; display: none; }
+.upload-bar-fill { height: 100%; background: linear-gradient(90deg, var(--orange), var(--orange-light)); border-radius: 99px; transition: width .3s ease; width: 0%; }
+
+/* ── AULAS GRID ── */
+.aulas-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.aula-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg); overflow: hidden; transition: var(--transition);
+  box-shadow: var(--shadow-sm); position: relative;
+}
+.aula-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: #D6DAFF; }
+.aula-thumb { width: 100%; height: 160px; position: relative; overflow: hidden; background: #111; }
+.aula-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.aula-card:hover .aula-thumb img { transform: scale(1.06); }
+.aula-thumb::after { content:''; position:absolute; inset:0; background:linear-gradient(to top, rgba(15,17,23,.7), transparent); }
+.aula-play { position: absolute; top:50%; left:50%; transform: translate(-50%,-50%); z-index: 3; width: 44px; height: 44px; background: rgba(255,255,255,.15); backdrop-filter: blur(8px); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 16px; border: 1px solid rgba(255,255,255,.2); cursor: pointer; transition: var(--transition); }
+.aula-play:hover { background: var(--orange); transform: translate(-50%,-50%) scale(1.1); }
+.aula-modulo { position: absolute; top: 10px; left: 10px; z-index: 4; background: rgba(255,255,255,.95); padding: 4px 10px; border-radius: 99px; font-size: 9.5px; font-weight: 800; color: var(--purple); letter-spacing: .5px; text-transform: uppercase; }
+.aula-del { position: absolute; top: 10px; right: 10px; z-index: 4; width: 30px; height: 30px; background: rgba(239,68,68,.9); border: none; border-radius: 8px; color: white; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 12px; transition: var(--transition); }
+.aula-del:hover { background: var(--red); transform: scale(1.1); }
+.aula-info { padding: 14px; }
+.aula-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+.aula-desc { font-size: 12px; color: var(--text-2); line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* ── MÓDULO ACCORDION ── */
+.modulo-item { border: 1px solid var(--border); border-radius: var(--radius-md); margin-bottom: 10px; overflow: hidden; }
+.modulo-header { padding: 14px 18px; background: var(--surface-2); display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.modulo-header-text { flex: 1; font-weight: 700; font-size: 14px; }
+.modulo-count { font-size: 11px; color: var(--text-3); font-weight: 600; }
+.modulo-body { border-top: 1px solid var(--border); background: var(--surface); }
+.modulo-aula-row { padding: 12px 18px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--border); }
+.modulo-aula-row:last-child { border-bottom: none; }
+.modulo-aula-num { width: 28px; height: 28px; border-radius: 8px; background: var(--purple-bg); color: var(--purple); font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.modulo-aula-title { flex: 1; font-size: 13px; font-weight: 600; }
+.modulo-aula-actions { display: flex; gap: 6px; }
+
+/* ── ALUNOS TABLE ── */
+.table-container { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); }
+table { width: 100%; border-collapse: collapse; }
+thead { background: var(--surface-2); }
+th { text-align: left; padding: 12px 16px; color: var(--text-3); font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .8px; border-bottom: 1px solid var(--border); }
+td { padding: 13px 16px; border-bottom: 1px solid var(--border); font-size: 13.5px; color: var(--text-2); font-weight: 500; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--surface-2); }
+
+/* ── BADGE ── */
+.badge { padding: 4px 10px; border-radius: 99px; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .3px; display: inline-flex; align-items: center; gap: 5px; }
+.badge-success { background: var(--green-bg); color: #065F46; }
+.badge-warning { background: var(--yellow-bg); color: #92400E; }
+.badge-info { background: var(--purple-bg); color: var(--purple); }
+.badge-danger { background: var(--red-bg); color: #991B1B; }
+
+/* ── SIDEBAR ── */
+.sidebar-section { padding: 20px; border-bottom: 1px solid var(--border); }
+.sidebar-title { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .8px; color: var(--text-3); margin-bottom: 14px; }
+
+.capa-upload-zone {
+  border: 2px dashed var(--border); border-radius: var(--radius-md);
+  height: 180px; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; cursor: pointer; transition: var(--transition);
+  position: relative; overflow: hidden; background: var(--surface-2);
+}
+.capa-upload-zone:hover { border-color: var(--orange); background: var(--orange-glow); }
+.capa-upload-zone img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+.capa-upload-zone .capa-overlay { position: absolute; inset: 0; background: rgba(255,102,0,.6); display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; opacity: 0; transition: var(--transition); z-index: 2; font-weight: 700; font-size: 13px; }
+.capa-upload-zone:hover .capa-overlay { opacity: 1; }
+
+.switch-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 13px; font-weight: 600; color: var(--text-2); }
+.switch { position: relative; width: 40px; height: 22px; flex-shrink: 0; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background: var(--border); border-radius: 22px; transition: var(--transition); }
+.slider:before { position: absolute; content: ""; height: 16px; width: 16px; left: 3px; bottom: 3px; background: white; border-radius: 50%; transition: var(--transition); }
+input:checked + .slider { background: var(--orange); }
+input:checked + .slider:before { transform: translateX(18px); }
+
+.price-input-group { display: flex; align-items: center; border: 1.5px solid var(--border); border-radius: var(--radius-md); overflow: hidden; transition: var(--transition); }
+.price-input-group:focus-within { border-color: var(--orange); box-shadow: 0 0 0 3px var(--orange-glow); }
+.price-prefix { padding: 0 14px; background: var(--surface-2); border-right: 1px solid var(--border); height: 46px; display: flex; align-items: center; font-weight: 800; color: var(--text-3); font-size: 14px; }
+.price-input-group input { flex: 1; border: none; height: 46px; padding: 0 14px; font-size: 15px; font-weight: 700; font-family: var(--font-body); color: var(--text); background: var(--surface); outline: none; }
+
+.link-copy-row { display: flex; gap: 8px; align-items: center; }
+.link-copy-row input { flex: 1; font-size: 12px; height: 38px; padding: 0 10px; border: 1.5px solid var(--border); border-radius: var(--radius-sm); background: var(--surface-2); font-family: var(--font-body); color: var(--text-2); outline: none; }
+
+/* ── INTEGRATIONS ── */
+.integration-card { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border: 1.5px solid var(--border); border-radius: var(--radius-md); margin-bottom: 10px; transition: var(--transition); cursor: pointer; }
+.integration-card:hover { border-color: var(--purple); background: var(--purple-bg); }
+.integration-card.connected { border-color: rgba(22,199,132,.4); }
+.integration-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+.integration-info { flex: 1; }
+.integration-name { font-size: 14px; font-weight: 700; color: var(--text); }
+.integration-desc { font-size: 11.5px; color: var(--text-3); margin-top: 2px; }
+.integration-status { display: flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 800; }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; }
+.status-dot.green { background: var(--green); }
+.status-dot.gray { background: var(--text-3); }
+
+/* ── MODALS ── */
+.modal-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(15,17,23,.6); backdrop-filter: blur(6px);
+  z-index: 2000; align-items: center; justify-content: center; padding: 24px;
+}
+.modal-overlay.active { display: flex !important; }
+.modal-box {
+  background: var(--surface); border-radius: var(--radius-xl);
+  width: 560px; max-width: 96%; padding: 32px; position: relative;
+  box-shadow: var(--shadow-xl); animation: modalIn .22s ease;
+  max-height: 90vh; overflow-y: auto;
+}
+@keyframes modalIn { from { opacity:0; transform:translateY(14px) scale(.97); } to { opacity:1; transform:translateY(0) scale(1); } }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+.modal-title { font-family: var(--font-display); font-size: 20px; font-weight: 800; }
+.modal-close { width: 32px; height: 32px; border: 1px solid var(--border); background: none; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--text-3); font-size: 14px; transition: var(--transition); }
+.modal-close:hover { background: var(--surface-2); color: var(--text); }
+
+/* ── EMPTY STATES ── */
+.empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 24px; text-align: center; color: var(--text-3); }
+.empty-state i { font-size: 48px; margin-bottom: 16px; color: var(--border); }
+.empty-state h3 { font-size: 18px; font-weight: 700; color: var(--text-2); margin-bottom: 8px; }
+.empty-state p { font-size: 13px; line-height: 1.6; max-width: 340px; }
+
+/* ── TOAST ── */
+.toast {
+  position: fixed; bottom: 24px; right: 24px; z-index: 9999;
+  background: #0F1117; color: white; padding: 14px 20px; border-radius: var(--radius-md);
+  font-size: 13.5px; font-weight: 600; display: flex; align-items: center; gap: 10px;
+  box-shadow: var(--shadow-xl); transform: translateY(80px); opacity: 0;
+  transition: all .3s cubic-bezier(.34,1.56,.64,1);
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast.success { border-left: 4px solid var(--green); }
+.toast.error { border-left: 4px solid var(--red); }
+.toast i { font-size: 16px; }
+.toast.success i { color: var(--green); }
+.toast.error i { color: var(--red); }
+
+/* ── RESPONSIVO ── */
+@media (max-width: 1100px) { .studio-sidebar { display: none; } }
+@media (max-width: 768px) {
+  .kpi-grid { grid-template-columns: 1fr 1fr; }
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .tab-pane { padding: 18px 14px; }
+  .top-center { display: none; }
+  .produto-hero { flex-direction: column; }
+}
+@media (max-width: 480px) { .kpi-grid { grid-template-columns: 1fr; } }
+</style>
 </head>
 <body>
 
-<header>
-    <div class="logo">INOVAR<span>DIGITAL</span></div>
-    <div style="display: flex; gap: 15px;">
-        <button onclick="window.location.href='portal.html'" style="background:transparent; border:1px solid var(--border); color:white; padding:8px 16px; border-radius:10px; cursor:pointer; font-size:12px;">Voltar</button>
-        <button
-    onclick="abrirModalAluno()"
-    style="
-        background:var(--orange);
-        border:none;
-        color:white;
-        padding:8px 16px;
-        border-radius:10px;
-        cursor:pointer;
-        font-size:12px;
-        font-weight:700;
-    ">
+<!-- TOP BAR -->
+<header class="top-bar">
+  <a href="portal.html" class="logo-top">
+    <div class="logo-icon"><i class="fas fa-rocket"></i></div>
+    Inovar<span>Digital</span>
+  </a>
 
-    + Aluno
+  <div class="top-center" id="breadcrumb-produto">
+    <i class="fas fa-store"></i>
+    <span id="breadcrumb-nome">Carregando produto...</span>
+  </div>
 
-</button>
-    </div>
+  <div class="top-actions">
+    <button class="btn btn-light btn-sm" onclick="window.location.href='portal.html'">
+      <i class="fas fa-arrow-left"></i> Voltar
+    </button>
+    <button class="btn btn-light btn-sm" onclick="window.open('aluno.html?id='+produtoId,'_blank')">
+      <i class="fas fa-eye"></i> Preview
+    </button>
+    <button class="btn btn-orange btn-sm" onclick="salvarProdutoCompleto()">
+      <i class="fas fa-save"></i> Salvar tudo
+    </button>
+    <button class="btn btn-primary btn-sm" onclick="publicarAula()">
+      <i class="fas fa-rocket"></i> Publicar aula
+    </button>
+  </div>
 </header>
 
-<div class="container">
-    
-    <div class="main-content">
-        <div class="studio-card">
-            <span class="side-title">Estúdio de Criação</span>
-            <h1 id="nome-produto" style="margin:10px 0 5px; font-size:28px;"></h1>
-
-<p id="descricao-produto" style="color:#94A3B8; margin-bottom:20px;"></p>
-            <div class="drop-zone" onclick="document.getElementById('video-file').click()">
-                <div id="v-placeholder" style="text-align: center;">
-                    <i class="fas fa-play-circle fa-3x" style="color: var(--orange); margin-bottom: 10px;"></i>
-                    <div style="font-weight: 800;">Upload da Videoaula</div>
-                </div>
-                <video id="v-preview" controls style="display:none;"></video>
-                <input type="file" id="video-file" hidden accept="video/*">
-            </div>
-
-            <div class="input-row">
-                <input type="text" id="ipt-titulo" class="form-input" placeholder="Título da aula">
-                <input type="text" id="ipt-modulo" class="form-input" placeholder="Nome do Módulo">
-                <select id="ipt-cat" class="form-input">
-                    <option value="Música">Música</option>
-                    <option value="Marketing">Marketing</option>
-                    <option value="Negócios">Negócios</option>
-                </select>
-            </div>
-            <textarea id="ipt-desc" class="form-input" style="height: 80px; resize: none;" placeholder="Descrição rápida para o aluno..."></textarea>
-        </div>
-    </div>
-
-    <div class="sidebar">
-        <div class="side-card">
-            <span class="side-title">Capa do Marketplace</span>
-            <div class="capa-box" onclick="document.getElementById('capa-file').click()">
-                <img id="capa-preview" style="display:none;">
-                <i class="fas fa-image" style="color:var(--text-dim); margin-bottom:10px"></i>
-                <span style="font-size:11px; color:var(--text-dim)">Upload PNG/JPG</span>
-                <input type="file" id="capa-file" hidden accept="image/*">
-            </div>
-            <button class="btn-pub" id="btn-master-pub" onclick="publicarFull()">
-                <i class="fas fa-rocket"></i> PUBLICAR NO MAESTRO
-            </button>
-        </div>
-
-        <div class="side-card">
-            <span class="side-title">Estratégias de Venda</span>
-            <div class="tool-item"><span>Order Bump</span><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
-            <div class="tool-item"><span>Recuperação Ativa</span><label class="switch"><input type="checkbox" checked><span class="slider"></span></label></div>
-            <div class="tool-item"><span>Upsell 1-Click</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
-        </div>
-    </div>
-
-    <div class="grid-section">
-        <span class="side-title" style="margin-bottom: 20px;">Grade de Conteúdo Atual</span>
-                    <div class="side-card" style="margin-top:30px;">
-
-    <span class="side-title">
-        Alunos Matriculados
-    </span>
-
-    <div id="lista-alunos">
-
-        <div style="
-            color:var(--text-dim);
-            font-size:13px;
-        ">
-            Nenhum aluno ainda.
-        </div>
-
-    </div>
-
-</div>
-        <div class="content-grid" id="main-grid">
-    <div class="content-card" id="demo-card">
-
-        <button
-            class="btn-del"
-            onclick="document.getElementById('demo-card').remove()">
-
-            <i class="fas fa-trash"></i>
-
-        </button>
-
-        <div class="card-thumb">
-
-            <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=1000&auto=format&fit=crop">
-
-            <div style="
-                position:absolute;
-                top:50%;
-                left:50%;
-                transform:translate(-50%,-50%)
-            ">
-                <i class="fas fa-play-circle fa-2x"
-                   style="color:var(--orange)"></i>
-            </div>
-
-        </div>
-
-        <div class="card-info">
-
-            <span class="card-mod">
-                Módulo Exemplo
-            </span>
-
-            <div class="card-title">
-                Aula Inaugural: Boas-vindas
-            </div>
-
-            <div class="card-desc">
-                Este é um exemplo de como suas aulas aparecerão.
-                Você pode excluir este card.
-            </div>
-
-        </div>
-
-    </div>
-
+<!-- STUDIO TABS -->
+<div class="studio-tabs">
+  <div class="studio-tab active" onclick="switchTab('visao-geral', this)">
+    <i class="fas fa-chart-pie"></i> Visão Geral
+  </div>
+  <div class="studio-tab" onclick="switchTab('conteudo', this)">
+    <i class="fas fa-play-circle"></i> Conteúdo
+  </div>
+  <div class="studio-tab" onclick="switchTab('produto', this)">
+    <i class="fas fa-box"></i> Produto
+  </div>
+  <div class="studio-tab" onclick="switchTab('alunos', this)">
+    <i class="fas fa-users"></i> Alunos
+  </div>
+  <div class="studio-tab" onclick="switchTab('integracoes', this)">
+    <i class="fas fa-puzzle-piece"></i> Integrações
+  </div>
+  <div class="studio-tab" onclick="switchTab('financeiro', this)">
+    <i class="fas fa-wallet"></i> Financeiro
+  </div>
 </div>
 
+<!-- STUDIO BODY -->
+<div class="studio-body">
+  <div class="studio-main">
+
+    <!-- TAB: VISÃO GERAL -->
+    <div id="tab-visao-geral" class="tab-pane active">
+      <div class="produto-hero" id="hero-section">
+        <div class="hero-thumb" onclick="document.getElementById('capa-file-hero').click()">
+          <img id="hero-capa" src="" style="display:none;">
+          <div id="hero-capa-placeholder" style="text-align:center;color:rgba(255,255,255,.4);">
+            <i class="fas fa-image" style="font-size:28px;margin-bottom:6px;display:block;"></i>
+            <span style="font-size:10px;font-weight:700;">CAPA</span>
+          </div>
+          <div class="thumb-overlay"><i class="fas fa-camera" style="font-size:22px;color:white;"></i></div>
+          <input type="file" id="capa-file-hero" hidden accept="image/*">
+        </div>
+        <div class="hero-info">
+          <div class="hero-eyebrow">Estúdio Maestro — Produto Ativo</div>
+          <div class="hero-title" id="hero-nome">Produto</div>
+          <div class="hero-pills">
+            <div class="hero-pill green"><i class="fas fa-circle" style="font-size:7px;"></i> Ativo</div>
+            <div class="hero-pill" id="hero-tipo"><i class="fas fa-tag"></i> Curso</div>
+            <div class="hero-pill orange" id="hero-preco"><i class="fas fa-dollar-sign"></i> R$ 0,00</div>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat"><div class="hero-stat-label">Vendas</div><div class="hero-stat-value" id="hero-stat-vendas">0</div></div>
+            <div class="hero-stat"><div class="hero-stat-label">Alunos</div><div class="hero-stat-value" id="hero-stat-alunos">0</div></div>
+            <div class="hero-stat"><div class="hero-stat-label">Aulas</div><div class="hero-stat-value" id="hero-stat-aulas">0</div></div>
+            <div class="hero-stat"><div class="hero-stat-label">Receita</div><div class="hero-stat-value" id="hero-stat-receita">R$ 0</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-icon orange"><i class="fas fa-dollar-sign"></i></div>
+          <div class="kpi-label">Faturamento</div>
+          <div class="kpi-value orange" id="kpi-faturamento">R$ 0,00</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon purple"><i class="fas fa-shopping-cart"></i></div>
+          <div class="kpi-label">Vendas</div>
+          <div class="kpi-value" id="kpi-vendas">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon green"><i class="fas fa-users"></i></div>
+          <div class="kpi-label">Alunos ativos</div>
+          <div class="kpi-value green" id="kpi-alunos">0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon slate"><i class="fas fa-play"></i></div>
+          <div class="kpi-label">Aulas publicadas</div>
+          <div class="kpi-value" id="kpi-aulas">0</div>
+        </div>
+      </div>
+
+      <!-- Últimas vendas desse produto -->
+      <div class="section-header">
+        <div class="section-bar"></div>
+        <div>
+          <div class="section-title">Últimas vendas</div>
+          <div class="section-sub">Transações aprovadas deste produto.</div>
+        </div>
+      </div>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>Comprador</th><th>Valor</th><th>Status</th><th>Data</th></tr></thead>
+          <tbody id="vendas-body">
+            <tr><td colspan="4" style="text-align:center;padding:36px;color:var(--text-3);">Carregando vendas...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB: CONTEÚDO -->
+    <div id="tab-conteudo" class="tab-pane">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;flex-wrap:wrap;gap:14px;">
+        <div class="section-header" style="margin-bottom:0;">
+          <div class="section-bar"></div>
+          <div>
+            <div class="section-title">Publicar Aula</div>
+            <div class="section-sub">Faça upload de videoaulas ou adicione links de plataformas externas.</div>
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="openModuloModal()"><i class="fas fa-folder-plus"></i> Novo módulo</button>
+      </div>
+
+      <div class="card card-p" style="margin-bottom:22px;">
+        <!-- Formulário de nova aula -->
+        <div class="video-source-tabs">
+          <div class="vsrc-tab active" onclick="switchVideoSrc('upload', this)"><i class="fas fa-upload"></i> Upload local</div>
+          <div class="vsrc-tab" onclick="switchVideoSrc('youtube', this)"><i class="fab fa-youtube" style="color:#FF0000;"></i> YouTube</div>
+          <div class="vsrc-tab" onclick="switchVideoSrc('vimeo', this)"><i class="fab fa-vimeo" style="color:#1AB7EA;"></i> Vimeo</div>
+          <div class="vsrc-tab" onclick="switchVideoSrc('panda', this)"><i class="fas fa-paw" style="color:#FF6B35;"></i> Pandavideo</div>
+          <div class="vsrc-tab" onclick="switchVideoSrc('url', this)"><i class="fas fa-link"></i> URL direta</div>
+        </div>
+
+        <div id="vsrc-upload" class="vsrc-content active">
+          <div class="drop-zone" id="drop-zone" onclick="document.getElementById('video-file').click()"
+               ondragover="event.preventDefault();this.classList.add('dragging')"
+               ondragleave="this.classList.remove('dragging')"
+               ondrop="handleVideoDrop(event)">
+            <video id="v-preview" controls style="display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:var(--radius-lg);"></video>
+            <div class="drop-zone-inner" id="dz-inner">
+              <div class="drop-zone-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+              <div style="font-size:16px;font-weight:700;color:var(--text);margin-bottom:6px;">Arraste ou clique para enviar</div>
+              <div style="font-size:12px;color:var(--text-3);">MP4, MOV, AVI — até 4GB</div>
+            </div>
+            <input type="file" id="video-file" hidden accept="video/*">
+          </div>
+          <div class="upload-bar" id="upload-progress">
+            <div class="upload-bar-fill" id="upload-bar-fill"></div>
+          </div>
+        </div>
+
+        <div id="vsrc-youtube" class="vsrc-content">
+          <div class="url-input-group">
+            <input type="text" class="form-input" id="youtube-url" placeholder="https://www.youtube.com/watch?v=... ou https://youtu.be/...">
+            <button class="btn btn-primary" onclick="previewYouTube()"><i class="fas fa-eye"></i> Preview</button>
+          </div>
+          <div class="embed-preview" id="youtube-preview" style="margin-top:12px;display:none;"><iframe id="youtube-iframe" allowfullscreen></iframe></div>
+        </div>
+
+        <div id="vsrc-vimeo" class="vsrc-content">
+          <div class="url-input-group">
+            <input type="text" class="form-input" id="vimeo-url" placeholder="https://vimeo.com/xxxxxxxx">
+            <button class="btn btn-primary" onclick="previewVimeo()"><i class="fas fa-eye"></i> Preview</button>
+          </div>
+          <div class="embed-preview" id="vimeo-preview" style="margin-top:12px;display:none;"><iframe id="vimeo-iframe" allowfullscreen></iframe></div>
+        </div>
+
+        <div id="vsrc-panda" class="vsrc-content">
+          <div class="url-input-group">
+            <input type="text" class="form-input" id="panda-url" placeholder="URL embed do Pandavideo">
+            <button class="btn btn-primary" onclick="previewPanda()"><i class="fas fa-eye"></i> Preview</button>
+          </div>
+          <div class="embed-preview" id="panda-preview" style="margin-top:12px;display:none;"><iframe id="panda-iframe" allowfullscreen></iframe></div>
+        </div>
+
+        <div id="vsrc-url" class="vsrc-content">
+          <input type="text" class="form-input" id="direct-url" placeholder="https://... URL direta do vídeo (.mp4)">
+        </div>
+
+        <div style="margin-top:18px;" class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Título da aula *</label>
+            <input type="text" id="ipt-titulo" class="form-input" placeholder="Ex: Introdução ao marketing digital">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Módulo *</label>
+            <select id="ipt-modulo-select" class="form-input form-select">
+              <option value="">Selecione ou crie um módulo...</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Descrição da aula</label>
+          <textarea id="ipt-desc" class="form-textarea" placeholder="Descreva o que o aluno vai aprender nessa aula..."></textarea>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button class="btn btn-light" onclick="limparFormAula()"><i class="fas fa-times"></i> Limpar</button>
+          <button class="btn btn-orange" id="btn-pub-aula" onclick="publicarAula()"><i class="fas fa-rocket"></i> Publicar aula</button>
+        </div>
+      </div>
+
+      <!-- Grade de aulas existentes -->
+      <div class="section-header">
+        <div class="section-bar"></div>
+        <div>
+          <div class="section-title">Grade de Conteúdo</div>
+          <div class="section-sub" id="aulas-count-label">Carregando...</div>
+        </div>
+      </div>
+      <div id="modulos-accordion" style="margin-bottom:22px;"></div>
+      <div class="aulas-grid" id="aulas-grid"></div>
+    </div>
+
+    <!-- TAB: PRODUTO -->
+    <div id="tab-produto" class="tab-pane">
+      <div class="section-header">
+        <div class="section-bar"></div>
+        <div>
+          <div class="section-title">Editar Produto</div>
+          <div class="section-sub">Informações, preço, capa e configurações do produto.</div>
+        </div>
+      </div>
+
+      <div class="card card-p" style="margin-bottom:18px;">
+        <h3 style="font-size:14px;font-weight:800;color:var(--text-3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:18px;">Informações básicas</h3>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Nome do produto *</label>
+            <input type="text" id="edit-nome" class="form-input" placeholder="Nome do seu produto">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tipo do produto</label>
+            <select id="edit-tipo" class="form-input form-select" onchange="atualizarCategorias()">
+              <option value="curso">Curso Online</option>
+              <option value="encapsulado">Encapsulado / Físico</option>
+              <option value="ebook">E-book / PDF</option>
+              <option value="mentoria">Mentoria</option>
+              <option value="assinatura">Assinatura</option>
+              <option value="servico">Serviço</option>
+              <option value="software">Software / SaaS</option>
+              <option value="template">Template / Planilha</option>
+              <option value="evento">Evento / Workshop</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Preço (R$)</label>
+            <div class="price-input-group">
+              <span class="price-prefix">R$</span>
+              <input type="number" id="edit-preco" placeholder="0,00" step="0.01" min="0">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Comissão afiliado (%)</label>
+            <div class="price-input-group">
+              <span class="price-prefix">%</span>
+              <input type="number" id="edit-comissao" placeholder="50" min="0" max="100">
+            </div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Categoria</label>
+            <select id="edit-categoria" class="form-input form-select"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">E-mail de suporte</label>
+            <input type="email" id="edit-email-suporte" class="form-input" placeholder="suporte@seudominio.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Descrição do produto</label>
+          <textarea id="edit-descricao" class="form-textarea" placeholder="Descreva seu produto para os compradores..."></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Descrição vitrine (exibida no marketplace)</label>
+          <textarea id="edit-descricao-vitrine" class="form-textarea" style="min-height:80px;" placeholder="Texto de destaque para o marketplace..."></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">URL página de obrigado</label>
+          <input type="url" id="edit-url-obrigado" class="form-input" placeholder="https://seusite.com/obrigado">
+        </div>
+      </div>
+
+      <div class="card card-p" style="margin-bottom:18px;">
+        <h3 style="font-size:14px;font-weight:800;color:var(--text-3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:18px;">Capa do produto</h3>
+        <div style="display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:start;">
+          <div class="capa-upload-zone" id="capa-zone-produto" onclick="document.getElementById('capa-file-prod').click()">
+            <img id="capa-preview-prod" style="display:none;" alt="Capa">
+            <div class="capa-overlay"><i class="fas fa-camera" style="font-size:22px;margin-bottom:6px;"></i>Trocar capa</div>
+            <i class="fas fa-image" style="font-size:32px;color:var(--text-3);margin-bottom:8px;"></i>
+            <span style="font-size:11px;color:var(--text-3);font-weight:600;">Clique para enviar</span>
+            <input type="file" id="capa-file-prod" hidden accept="image/*">
+          </div>
+          <div>
+            <p style="font-size:13px;color:var(--text-2);line-height:1.65;margin-bottom:14px;">A capa é exibida no marketplace, na vitrine pública e na área de membros. Use uma imagem de alta qualidade, preferencialmente 800×600px.</p>
+            <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-md);padding:14px;">
+              <div style="font-size:11px;font-weight:700;color:var(--text-3);margin-bottom:8px;text-transform:uppercase;">Dicas</div>
+              <ul style="font-size:12px;color:var(--text-2);line-height:2;padding-left:16px;">
+                <li>PNG ou JPG de alta resolução</li>
+                <li>Tamanho recomendado: 800×600px</li>
+                <li>Máximo 5MB por arquivo</li>
+                <li>Evite textos pequenos na imagem</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;">
+        <button class="btn btn-danger" onclick="confirmarExclusao()"><i class="fas fa-trash"></i> Excluir produto</button>
+        <div style="display:flex;gap:10px;">
+          <button class="btn btn-light" onclick="window.location.href='portal.html'">Cancelar</button>
+          <button class="btn btn-orange" onclick="salvarProdutoCompleto()"><i class="fas fa-save"></i> Salvar alterações</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: ALUNOS -->
+    <div id="tab-alunos" class="tab-pane">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;flex-wrap:wrap;gap:14px;">
+        <div class="section-header" style="margin-bottom:0;">
+          <div class="section-bar"></div>
+          <div>
+            <div class="section-title">Alunos Matriculados</div>
+            <div class="section-sub" id="alunos-count-label">Carregando...</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-light btn-sm" onclick="exportarAlunos()"><i class="fas fa-download"></i> Exportar CSV</button>
+          <button class="btn btn-primary" onclick="openAlunoModal()"><i class="fas fa-user-plus"></i> Adicionar aluno</button>
+        </div>
+      </div>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>Aluno</th><th>E-mail</th><th>Status</th><th>Matriculado em</th><th style="text-align:right;">Ações</th></tr></thead>
+          <tbody id="alunos-body">
+            <tr><td colspan="5" style="text-align:center;padding:36px;color:var(--text-3);">Carregando alunos...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAB: INTEGRAÇÕES -->
+    <div id="tab-integracoes" class="tab-pane">
+      <div class="section-header">
+        <div class="section-bar"></div>
+        <div>
+          <div class="section-title">Apps & Integrações</div>
+          <div class="section-sub">Conecte ferramentas externas ao seu produto.</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
+        <div>
+          <h4 style="font-size:11px;font-weight:800;color:var(--text-3);text-transform:uppercase;letter-spacing:.7px;margin-bottom:14px;">Pagamentos</h4>
+          <div class="integration-card connected" onclick="openIntegrationModal('mercado_pago')">
+            <div class="integration-icon" style="background:#E8F6FD;"><i class="fas fa-credit-card" style="color:#009EE3;"></i></div>
+            <div class="integration-info">
+              <div class="integration-name">Mercado Pago</div>
+              <div class="integration-desc">PIX, cartão e boleto</div>
+            </div>
+            <div class="integration-status"><div class="status-dot green"></div><span style="color:var(--green);">Ativo</span></div>
+          </div>
+          <div class="integration-card" onclick="openIntegrationModal('pix_manual')">
+            <div class="integration-icon" style="background:#F0FDF4;"><i class="fas fa-qrcode" style="color:#16A34A;"></i></div>
+            <div class="integration-info">
+              <div class="integration-name">PIX Manual</div>
+              <div class="integration-desc">Chave PIX direta</div>
+            </div>
+            <div class="integration-status"><div class="status-dot gray"></div><span style="color:var(--text-3);">Configurar</span></div>
+          </div>
+          <h4 style="font-size:11px;font-weight:800;color:var(--text-3);text-transform:uppercase;letter-spacing:.7px;margin-bottom:14px;margin-top:22px;">E-mail marketing</h4>
+          <div class="integration-card" onclick="openIntegrationModal('mailchimp')">
+            <div class="integration-icon" style="background:#FFF9E6;"><i class="fab fa-mailchimp" style="color:#FFE01B;font-size:22px;"></i></div>
+            <div class="integration-info">
+              <div class="integration-name">Mailchimp</div>
+              <div class="integration-desc">E-mails automáticos</div>
+            </div>
+            <div class="integration-status"><div class="status-dot gray"></div><span style="color:var(--text-3);">Conectar</span></div>
+          </div>
+          <div class="integration-card" onclick="openIntegrationModal('activecampaign')">
+            <div class="integration-icon" style="background:#EFF6FF;"><i class="fas fa-envelope-open-text" style="color:#2563EB;"></i></div>
+            <div class="integration-info">
+              <div class="integration-name">ActiveCampaign</div>
+              <div class="integration-desc">CRM e automação</div>
+            </div>
+            <div class="integration-status"><div class="status-dot gray"></div><span style="color:var(--text-3);">Conectar</span></div>
+          </div>
+        </div>
+        <div>
+          <h4 style="font-size:11px;font-weight:800;color:var(--text-3);text-transform:uppercase;letter-spacing:.7px;margin-bottom:14px;">Analytics & Pixels</h4>
+          <div class="integration-card" onclick="openIntegrationModal('meta_pixel')">
+            <div class="integration-icon" style="background:#EFF6FF;"><i class="fab fa-facebook" style="color:#1877F2;"></i></div>
+            <div class="integration-info">
+              <div class="integration-name">Meta Pixel</div>
+              <div class="integration-desc">Facebook & Instagram Ads</div>
+            </div>
+            <div class="integration-status"><div class="status-dot gray"></div><span style="color:var(--text-3);">Configurar</span></div>
+          </div>
+          <div class="integration-card" onclick="openIntegrationModal('google_analytics')">
+            <div class="integration-icon" style="background:#FFF7ED;"><i class="fab fa-google" style="color:#4285F4;"></i></div>
+            <div class="integration-info">
+              <div class="integration-name">Google Analytics</div>
+              <div class="integration-desc">GA4 e conversões</div>
+            </div>
+            <div class="integration-status"><div class="status-dot gray"></div><span style="color:var(--text-3);">Configurar</span></div>
+          </div>
+          <h4 style="font-size:11px;font-weight:800;color:var(--text-3);text-transform:uppercase;letter-spacing:.7px;margin-bottom:14px;margin-top:22px;">Automação</h4>
+          <div class="integration-card" onclick="openIntegrationModal('zapier')">
+            <div class="integration-icon" style="background:#FFF4EE;"><i class="fas fa-bolt" style="color:var(--orange);"></i></div>
+            <div class="integration-info">
+              <div class="integration-name">Zapier</div>
+              <div class="integration-desc">Conecte 5000+ apps</div>
+            </div>
+            <div class="integration-status"><div class="status-dot gray"></div><span style="color:var(--text-3);">Conectar</span></div>
+          </div>
+          <div class="integration-card" onclick="openIntegrationModal('webhooks')">
+            <div class="integration-icon" style="background:var(--green-bg);"><i class="fas fa-link" style="color:var(--green);"></i></div>
+            <div class="integration-info">
+              <div class="integration-name">Webhooks</div>
+              <div class="integration-desc">Notificações em tempo real</div>
+            </div>
+            <div class="integration-status">
+              <div class="status-dot green"></div><span style="color:var(--green);">Ativo</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: FINANCEIRO -->
+    <div id="tab-financeiro" class="tab-pane">
+      <div class="section-header">
+        <div class="section-bar"></div>
+        <div>
+          <div class="section-title">Financeiro do Produto</div>
+          <div class="section-sub">Receita, comissões e transações deste produto.</div>
+        </div>
+      </div>
+      <div class="kpi-grid" style="margin-bottom:28px;">
+        <div class="kpi-card">
+          <div class="kpi-icon orange"><i class="fas fa-coins"></i></div>
+          <div class="kpi-label">Receita bruta</div>
+          <div class="kpi-value orange" id="fin-bruto">R$ 0,00</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon green"><i class="fas fa-hand-holding-usd"></i></div>
+          <div class="kpi-label">Receita líquida</div>
+          <div class="kpi-value green" id="fin-liquido">R$ 0,00</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon purple"><i class="fas fa-users"></i></div>
+          <div class="kpi-label">Comissões pagas</div>
+          <div class="kpi-value" id="fin-comissoes">R$ 0,00</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon slate"><i class="fas fa-chart-line"></i></div>
+          <div class="kpi-label">Ticket médio</div>
+          <div class="kpi-value" id="fin-ticket">R$ 0,00</div>
+        </div>
+      </div>
+      <div class="table-container">
+        <table>
+          <thead><tr><th>Comprador</th><th>Valor bruto</th><th>Líquido</th><th>Comissão afiliado</th><th>Status</th><th>Data</th></tr></thead>
+          <tbody id="fin-body">
+            <tr><td colspan="6" style="text-align:center;padding:36px;color:var(--text-3);">Carregando dados financeiros...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div><!-- /studio-main -->
+
+  <!-- SIDEBAR -->
+  <div class="studio-sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-title">Capa do produto</div>
+      <div class="capa-upload-zone" id="sidebar-capa-zone" onclick="document.getElementById('capa-file-sidebar').click()">
+        <img id="capa-sidebar-img" style="display:none;" alt="Capa">
+        <div class="capa-overlay"><i class="fas fa-camera" style="font-size:20px;margin-bottom:4px;"></i>Trocar capa</div>
+        <i class="fas fa-image" style="font-size:28px;color:var(--text-3);margin-bottom:8px;position:relative;z-index:0;"></i>
+        <span style="font-size:11px;color:var(--text-3);font-weight:600;position:relative;z-index:0;">PNG/JPG 800×600</span>
+        <input type="file" id="capa-file-sidebar" hidden accept="image/*">
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-title">Preço</div>
+      <div class="price-input-group" style="margin-bottom:10px;">
+        <span class="price-prefix">R$</span>
+        <input type="number" id="sidebar-preco" placeholder="0,00" step="0.01" min="0">
+      </div>
+      <div class="sidebar-title" style="margin-top:12px;">Comissão afiliado</div>
+      <div class="price-input-group">
+        <span class="price-prefix">%</span>
+        <input type="number" id="sidebar-comissao" placeholder="50" min="0" max="100">
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-title">Status do produto</div>
+      <div class="switch-row">
+        <span>Produto ativo</span>
+        <label class="switch"><input type="checkbox" id="sw-ativo" checked><span class="slider"></span></label>
+      </div>
+      <div class="switch-row">
+        <span>Marketplace público</span>
+        <label class="switch"><input type="checkbox" id="sw-marketplace" checked><span class="slider"></span></label>
+      </div>
+      <div class="switch-row">
+        <span>Afiliados habilitados</span>
+        <label class="switch"><input type="checkbox" id="sw-afiliados" checked><span class="slider"></span></label>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-title">Estratégias de venda</div>
+      <div class="switch-row">
+        <span>Order Bump</span>
+        <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+      </div>
+      <div class="switch-row">
+        <span>Recuperação ativa</span>
+        <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+      </div>
+      <div class="switch-row">
+        <span>Upsell 1-Click</span>
+        <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+      </div>
+      <div class="switch-row">
+        <span>Urgência / Countdown</span>
+        <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-title">Link de checkout</div>
+      <div class="link-copy-row">
+        <input type="text" id="link-checkout-sidebar" readonly placeholder="Carregando...">
+        <button class="btn btn-sm btn-light" onclick="copiarLink('link-checkout-sidebar')"><i class="fas fa-copy"></i></button>
+      </div>
+      <div class="sidebar-title" style="margin-top:14px;">Link de afiliado</div>
+      <div class="link-copy-row">
+        <input type="text" id="link-afiliado-sidebar" readonly placeholder="Carregando...">
+        <button class="btn btn-sm btn-light" onclick="copiarLink('link-afiliado-sidebar')"><i class="fas fa-copy"></i></button>
+      </div>
+    </div>
+
+    <div class="sidebar-section" style="border-bottom:none;">
+      <button class="btn btn-orange" style="width:100%;margin-bottom:8px;" onclick="salvarProdutoCompleto()">
+        <i class="fas fa-save"></i> Salvar tudo
+      </button>
+      <button class="btn btn-primary" style="width:100%;" onclick="publicarAula()">
+        <i class="fas fa-rocket"></i> Publicar aula
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Adicionar aluno -->
+<div class="modal-overlay" id="modalAluno">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title">Adicionar aluno</div>
+      <button class="modal-close" onclick="closeModal('modalAluno')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">E-mail do aluno *</label>
+      <input type="email" id="aluno-email-input" class="form-input" placeholder="email@exemplo.com">
+    </div>
+    <p style="font-size:12px;color:var(--text-3);margin-bottom:18px;line-height:1.6;">O aluno será buscado pelo e-mail e receberá acesso imediato ao produto.</p>
+    <div style="display:flex;justify-content:flex-end;gap:10px;">
+      <button class="btn btn-light" onclick="closeModal('modalAluno')">Cancelar</button>
+      <button class="btn btn-green" onclick="adicionarAluno()"><i class="fas fa-user-check"></i> Liberar acesso</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Novo módulo -->
+<div class="modal-overlay" id="modalModulo">
+  <div class="modal-box" style="max-width:440px;">
+    <div class="modal-header">
+      <div class="modal-title">Novo módulo</div>
+      <button class="modal-close" onclick="closeModal('modalModulo')"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Nome do módulo *</label>
+      <input type="text" id="modulo-nome-input" class="form-input" placeholder="Ex: Módulo 1 — Fundamentos">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Ordem</label>
+      <input type="number" id="modulo-ordem-input" class="form-input" placeholder="1" min="1">
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:10px;">
+      <button class="btn btn-light" onclick="closeModal('modalModulo')">Cancelar</button>
+      <button class="btn btn-primary" onclick="criarModulo()"><i class="fas fa-folder-plus"></i> Criar módulo</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Integração -->
+<div class="modal-overlay" id="modalIntegracao">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="integ-modal-title">Integração</div>
+      <button class="modal-close" onclick="closeModal('modalIntegracao')"><i class="fas fa-times"></i></button>
+    </div>
+    <p id="integ-modal-desc" style="font-size:13px;color:var(--text-2);line-height:1.65;margin-bottom:20px;padding:12px 14px;background:var(--surface-2);border-radius:var(--radius-md);border:1px solid var(--border);"></p>
+    <div id="integ-modal-fields"></div>
+    <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:18px;">
+      <button class="btn btn-light" onclick="closeModal('modalIntegracao')">Cancelar</button>
+      <button class="btn btn-primary" id="integ-modal-save"><i class="fas fa-save"></i> Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <i class="fas fa-check-circle"></i>
+  <span id="toast-msg">Sucesso!</span>
 </div>
 
 <script>
-    const SUPABASE_URL = 'https://onsbuazkqfehkudhladt.supabase.co';
-    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9uc2J1YXprcWZlaGt1ZGhsYWR0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgzNTI5OTgsImV4cCI6MjA5MzkyODk5OH0.ZypL6LHbPC_z971EDCTh6pVoA7g4qM6hWSWfWVO9a-M';
-    const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const SUPABASE_URL = 'https://onsbuazkqfehkudhladt.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9uc2J1YXprcWZlaGt1ZGhsYWR0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgzNTI5OTgsImV4cCI6MjA5MzkyODk5OH0.ZypL6LHbPC_z971EDCTh6pVoA7g4qM6hWSWfWVO9a-M';
+const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
 
-    // Previews
-    document.getElementById('video-file').onchange = (e) => {
-        const file = e.target.files[0];
-        if(file){
-            document.getElementById('v-preview').src = URL.createObjectURL(file);
-            document.getElementById('v-preview').style.display = 'block';
-            document.getElementById('v-placeholder').style.display = 'none';
-        }
-    }
-    document.getElementById('capa-file').onchange = (e) => {
-        const file = e.target.files[0];
-        if(file){
-            document.getElementById('capa-preview').src = URL.createObjectURL(file);
-            document.getElementById('capa-preview').style.display = 'block';
-        }
-    }
+const urlParams = new URLSearchParams(window.location.search);
+let produtoId = urlParams.get('id');
+let produtoData = null;
+let modulosData = [];
+let aulasData = [];
+let videoSrcAtivo = 'upload';
 
-    async function publicarFull() {
-        const urlParams = new URLSearchParams(window.location.search);
-        const produtoId = urlParams.get('id');
-        if (!produtoId) {
-
-    alert("Produto não encontrado.");
-
-    return;
+// ── UTILS ──
+function toast(msg, type = 'success') {
+  const el = document.getElementById('toast');
+  const icon = el.querySelector('i');
+  el.className = `toast ${type}`;
+  icon.className = type === 'success' ? 'fas fa-check-circle' : 'fas fa-exclamation-circle';
+  document.getElementById('toast-msg').innerText = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 3000);
 }
-        const vFile = document.getElementById('video-file').files[0];
-        const cFile = document.getElementById('capa-file').files[0];
-        const titulo = document.getElementById('ipt-titulo').value;
-        const modulo = document.getElementById('ipt-modulo').value;
-        const desc = document.getElementById('ipt-desc').value;
-        const cat = document.getElementById('ipt-cat').value;
-        const btn = document.getElementById('btn-master-pub');
 
-        if(!vFile || !titulo || !cFile || !modulo) return alert("Por favor, preencha Vídeo, Capa, Título e Módulo.");
+function switchTab(id, el) {
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.studio-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  el.classList.add('active');
+}
 
-        btn.disabled = true;
-        btn.innerText = "Publicando...";
+function switchVideoSrc(src, el) {
+  videoSrcAtivo = src;
+  document.querySelectorAll('.vsrc-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.vsrc-content').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('vsrc-' + src).classList.add('active');
+}
 
-        try {
-            const vName = `v-${Date.now()}`;
-            await _supabase.storage.from('cursos').upload(vName, vFile);
-            const { data: vUrl } = _supabase.storage.from('cursos').getPublicUrl(vName);
+function openModal(id) { document.getElementById(id).classList.add('active'); }
+function closeModal(id) { document.getElementById(id).classList.remove('active'); }
+function openAlunoModal() { openModal('modalAluno'); }
+function openModuloModal() { openModal('modalModulo'); }
 
-            const cName = `c-${Date.now()}`;
-            await _supabase.storage.from('cursos').upload(cName, cFile);
-            const { data: cUrl } = _supabase.storage.from('cursos').getPublicUrl(cName);
+function copiarLink(inputId) {
+  const input = document.getElementById(inputId);
+  navigator.clipboard.writeText(input.value).then(() => toast('Link copiado!'));
+}
 
-            const { error } = await _supabase.from('aulas').insert([{
-   produto_id: produtoId,
-   titulo: titulo,
-   modulo: modulo,
-   descricao: desc,
-   video_url: vUrl.publicUrl,
-   capa_url: cUrl.publicUrl,
-   categoria: cat
-}]);
-            if(error) throw error;
-            location.reload();
-        } catch (e) {
-            alert(e.message);
-            btn.disabled = false;
-        }
-    }
+// ── CAPA SYNCING ──
+function syncCapas(src) {
+  ['capa-preview-prod', 'capa-sidebar-img', 'hero-capa'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.src = src; el.style.display = 'block'; }
+  });
+  const ph = document.getElementById('hero-capa-placeholder');
+  if (ph) ph.style.display = 'none';
+}
 
+function handleCapaChange(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => syncCapas(e.target.result);
+  reader.readAsDataURL(file);
+}
+
+['capa-file-hero', 'capa-file-prod', 'capa-file-sidebar'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('change', e => handleCapaChange(e.target.files[0]));
+});
+
+// ── VIDEO PREVIEWS ──
+document.getElementById('video-file').addEventListener('change', function(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const vp = document.getElementById('v-preview');
+  vp.src = URL.createObjectURL(file);
+  vp.style.display = 'block';
+  document.getElementById('dz-inner').style.display = 'none';
+});
+
+function handleVideoDrop(e) {
+  e.preventDefault();
+  const dz = document.getElementById('drop-zone');
+  dz.classList.remove('dragging');
+  const file = e.dataTransfer.files[0];
+  if (file && file.type.startsWith('video/')) {
+    document.getElementById('video-file').files = e.dataTransfer.files;
+    const vp = document.getElementById('v-preview');
+    vp.src = URL.createObjectURL(file);
+    vp.style.display = 'block';
+    document.getElementById('dz-inner').style.display = 'none';
+  }
+}
+
+function getYouTubeId(url) {
+  const r = url.match(/(?:v=|youtu\.be\/|embed\/)([a-zA-Z0-9_-]{11})/);
+  return r ? r[1] : null;
+}
+function previewYouTube() {
+  const url = document.getElementById('youtube-url').value;
+  const id = getYouTubeId(url);
+  if (!id) { toast('URL do YouTube inválida', 'error'); return; }
+  const prev = document.getElementById('youtube-preview');
+  const iframe = document.getElementById('youtube-iframe');
+  iframe.src = `https://www.youtube.com/embed/${id}`;
+  prev.style.display = 'block';
+}
+
+function getVimeoId(url) {
+  const r = url.match(/vimeo\.com\/(\d+)/);
+  return r ? r[1] : null;
+}
+function previewVimeo() {
+  const url = document.getElementById('vimeo-url').value;
+  const id = getVimeoId(url);
+  if (!id) { toast('URL do Vimeo inválida', 'error'); return; }
+  const prev = document.getElementById('vimeo-preview');
+  document.getElementById('vimeo-iframe').src = `https://player.vimeo.com/video/${id}`;
+  prev.style.display = 'block';
+}
+
+function previewPanda() {
+  const url = document.getElementById('panda-url').value;
+  if (!url) return;
+  const prev = document.getElementById('panda-preview');
+  document.getElementById('panda-iframe').src = url;
+  prev.style.display = 'block';
+}
+
+function limparFormAula() {
+  document.getElementById('ipt-titulo').value = '';
+  document.getElementById('ipt-desc').value = '';
+  document.getElementById('v-preview').style.display = 'none';
+  document.getElementById('dz-inner').style.display = 'flex';
+  document.getElementById('youtube-url').value = '';
+  document.getElementById('vimeo-url').value = '';
+  document.getElementById('youtube-preview').style.display = 'none';
+  document.getElementById('vimeo-preview').style.display = 'none';
+}
+
+// ── CARREGAR PRODUTO ──
 async function carregarProduto() {
+  if (!produtoId) { toast('Produto não encontrado', 'error'); return; }
+  const { data, error } = await _supabase.from('produtos').select('*').eq('id', produtoId).single();
+  if (error || !data) { toast('Erro ao carregar produto', 'error'); return; }
+  produtoData = data;
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const produtoId = urlParams.get('id');
+  // Hero
+  document.getElementById('hero-nome').innerText = data.nome || 'Produto';
+  document.getElementById('hero-tipo').innerHTML = `<i class="fas fa-tag"></i> ${data.tipo_produto || 'Curso'}`;
+  document.getElementById('hero-preco').innerHTML = `<i class="fas fa-dollar-sign"></i> R$ ${Number(data.preco||0).toFixed(2).replace('.',',')}`;
+  document.getElementById('breadcrumb-nome').innerText = data.nome || 'Produto';
+  document.getElementById('link-checkout-sidebar').value = `${window.location.origin}/pay.html?id=${produtoId}`;
+  document.getElementById('link-afiliado-sidebar').value = `${window.location.origin}/vitrine.html?af=meu-id&p=${produtoId}`;
 
-    if (!produtoId) return;
+  if (data.capa_url) syncCapas(data.capa_url);
 
-    const { data, error } = await _supabase
-        .from('produtos')
-        .select('*')
-        .eq('id', produtoId)
-        .single();
+  // Formulário produto
+  document.getElementById('edit-nome').value = data.nome || '';
+  document.getElementById('edit-tipo').value = data.tipo_produto || 'curso';
+  document.getElementById('edit-preco').value = data.preco || '';
+  document.getElementById('edit-comissao').value = data.comissao_afiliado || '';
+  document.getElementById('edit-descricao').value = data.descricao || '';
+  document.getElementById('edit-descricao-vitrine').value = data.descricao_vitrine || '';
+  document.getElementById('edit-email-suporte').value = data.email_suporte || '';
+  document.getElementById('edit-url-obrigado').value = data.url_obrigado || '';
+  document.getElementById('sidebar-preco').value = data.preco || '';
+  document.getElementById('sidebar-comissao').value = data.comissao_afiliado || '';
 
-    if (error || !data) {
-        console.error(error);
-        return;
-    }
-
-    // nome
-    document.getElementById('nome-produto').innerText =
-        data.nome || 'Produto';
-
-    // descrição
-    document.getElementById('descricao-produto').innerText =
-        data.descricao || '';
-
-    // thumb
-if(data.capa_url){
-    document.getElementById('capa-preview').src =
-        data.capa_url;
-
-    document.getElementById('capa-preview').style.display =
-        'block';
+  atualizarCategorias();
+  document.getElementById('edit-categoria').value = data.categoria || '';
 }
 
-}
-    
-    async function carregar() {
-        const urlParams = new URLSearchParams(window.location.search);
-const produtoId = urlParams.get('id');
-
-const { data } = await _supabase
-    .from('aulas')
-    .select('*')
-    .eq('produto_id', produtoId)
-    .order('created_at', { ascending: false });
-        const grid = document.getElementById('main-grid');
-        if(data && data.length > 0) {
-
-    document.getElementById('demo-card')?.remove();
-            data.forEach(a => {
-                const card = `
-                    <div class="content-card">
-                        <button class="btn-del" onclick="deletar(${a.id})"><i class="fas fa-trash"></i></button>
-                        <div class="card-thumb"><img src="${a.capa_url}"></div>
-                        <div class="card-info">
-                            <span class="card-mod">${a.modulo}</span>
-                            <div class="card-title">${a.titulo}</div>
-                            <div class="card-desc">${a.descricao}</div>
-                        </div>
-                    </div>
-                `;
-                grid.innerHTML += card;
-            });
-        }
-    }
-
-    async function deletar(id) {
-        if(confirm("Deseja excluir permanentemente?")){
-            await _supabase.from('aulas').delete().eq('id', id);
-            location.reload();
-        }
-    }
-function abrirModalAluno() {
-
-    document
-        .getElementById('modal-aluno')
-        .style.display = 'flex';
-
-}
-    async function liberarAluno() {
-
-    const email =
-        document
-            .getElementById('email-aluno')
-            .value;
-
-    if (!email) {
-
-        alert('Digite um email');
-        return;
-
-    }
-
-    const {
-        data: usuario
-    } = await _supabase
-        .from('perfis')
-        .select('*')
-        .eq('email', email)
-        .single();
-
-    if (!usuario) {
-
-        alert('Usuário não encontrado');
-        return;
-
-    }
-
-    const urlParams =
-        new URLSearchParams(window.location.search);
-
-    const produtoId =
-        urlParams.get('id');
-
-    await _supabase
-        .from('assinaturas')
-        .insert([{
-
-            user_id: usuario.id,
-            produto_id: produtoId,
-            status: 'ativo'
-
-        }]);
-
-    alert('Aluno liberado 😭🔥');
-
-    document
-        .getElementById('modal-aluno')
-        .style.display = 'none';
-
-    document
-        .getElementById('email-aluno')
-        .value = '';
-
-    carregarAlunos();
-
-}
-
-async function carregarAlunos() {
-
-    const urlParams =
-        new URLSearchParams(window.location.search);
-
-    const produtoId =
-        urlParams.get('id');
-
-    if (!produtoId) return;
-
-    const {
-        data: assinaturas
-    } = await _supabase
-        .from('assinaturas')
-        .select('*')
-        .eq('produto_id', produtoId);
-
-    const lista =
-        document.getElementById('lista-alunos');
-
-    if (!assinaturas || assinaturas.length === 0) {
-
-        lista.innerHTML = `
-            <div style="
-                color:var(--text-dim);
-                font-size:13px;
-            ">
-                Nenhum aluno ainda.
-            </div>
-        `;
-
-        return;
-
-    }
-
-    lista.innerHTML = '';
-
-    for (const assinatura of assinaturas) {
-
-        const {
-            data: perfil
-        } = await _supabase
-            .from('perfis')
-            .select('*')
-            .eq('id', assinatura.user_id)
-            .single();
-
-        if (!perfil) continue;
-
-        lista.innerHTML += `
-
-            <div style="
-                padding:12px;
-                border:1px solid var(--border);
-                border-radius:12px;
-                margin-bottom:10px;
-                background:#0B0E12;
-            ">
-
-                <div style="
-                    font-weight:700;
-                    margin-bottom:5px;
-                ">
-                    ${perfil.nome_completo || 'Aluno'}
-                </div>
-
-                <div style="
-                    color:var(--text-dim);
-                    font-size:12px;
-                ">
-                    ${perfil.email}
-                </div>
-
-            </div>
-
-        `;
-
-    }
-
-}
-
-window.onload = () => {
-
-    carregarProduto();
-    carregar();
-    carregarAlunos();
-
+// ── CATEGORIAS ──
+const categoriasPorTipo = {
+  "curso": ["Marketing Digital","Tráfego Pago","Copywriting","Vendas Online","Programação","IA / Data Science","Música","Idiomas","Investimentos","Fotografia","Design Gráfico","Empreendedorismo","Fitness","Culinária","Desenvolvimento Pessoal","Concursos Públicos"],
+  "mentoria": ["Negócios","Carreira","Liderança","Marketing Digital","Vendas","Relacionamento","Alta Performance","Finanças","Empreendedorismo","Coaching"],
+  "encapsulado": ["Emagrecimento","Saúde Geral","Imunidade","Suplementos Esportivos","Colágeno","Saúde Masculina","Saúde Feminina","Sono e Ansiedade","Cosméticos"],
+  "ebook": ["Finanças Pessoais","Marketing Digital","Produtividade","Saúde","Programação","Relacionamentos","Negócios","Jurídico"],
+  "assinatura": ["Comunidade VIP","Conteúdo Premium","Curso Contínuo","SaaS / Software","Templates Premium","Plano Básico","Plano Avançado"],
+  "servico": ["Consultoria","Gestão de Tráfego","Design Gráfico","Desenvolvimento Web","Copywriting","Edição de Vídeo"],
+  "software": ["SaaS","Aplicativo","Plugin","API","Ferramenta de Automação"],
+  "template": ["Templates Social Media","Planilhas Financeiras","Templates Canva","Templates Notion","Contratos","Scripts de Vendas"],
+  "evento": ["Workshop Online","Webinar","Imersão","Masterclass","Bootcamp","Conferência"],
 };
-    
+
+function atualizarCategorias() {
+  const tipo = document.getElementById('edit-tipo').value;
+  const sel = document.getElementById('edit-categoria');
+  sel.innerHTML = '<option value="">Selecione...</option>';
+  (categoriasPorTipo[tipo] || []).forEach(c => { sel.innerHTML += `<option value="${c}">${c}</option>`; });
+}
+
+// ── MÓDULOS ──
+async function carregarModulos() {
+  const { data } = await _supabase.from('modulos').select('*').eq('curso_id', produtoId).order('ordem', { ascending: true });
+  modulosData = data || [];
+  const sel = document.getElementById('ipt-modulo-select');
+  sel.innerHTML = '<option value="">— Sem módulo —</option>';
+  modulosData.forEach(m => { sel.innerHTML += `<option value="${m.id}">${m.titulo}</option>`; });
+}
+
+async function criarModulo() {
+  const titulo = document.getElementById('modulo-nome-input').value;
+  const ordem = parseInt(document.getElementById('modulo-ordem-input').value) || (modulosData.length + 1);
+  if (!titulo) { toast('Digite o nome do módulo', 'error'); return; }
+  const { error } = await _supabase.from('modulos').insert([{ curso_id: produtoId, titulo, ordem }]);
+  if (error) { toast('Erro ao criar módulo', 'error'); return; }
+  toast('Módulo criado!');
+  closeModal('modalModulo');
+  document.getElementById('modulo-nome-input').value = '';
+  document.getElementById('modulo-ordem-input').value = '';
+  await carregarModulos();
+  await carregarAulas();
+}
+
+// ── AULAS ──
+async function carregarAulas() {
+  const { data } = await _supabase.from('aulas').select('*').eq('produto_id', produtoId).order('created_at', { ascending: false });
+  aulasData = data || [];
+  document.getElementById('kpi-aulas').innerText = aulasData.length;
+  document.getElementById('hero-stat-aulas').innerText = aulasData.length;
+  document.getElementById('aulas-count-label').innerText = `${aulasData.length} aula${aulasData.length !== 1 ? 's' : ''} publicada${aulasData.length !== 1 ? 's' : ''}`;
+
+  // Grid visual de aulas
+  const grid = document.getElementById('aulas-grid');
+  if (!aulasData.length) {
+    grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;"><i class="fas fa-play-circle"></i><h3>Nenhuma aula ainda</h3><p>Publique sua primeira aula usando o formulário acima.</p></div>';
+    document.getElementById('modulos-accordion').innerHTML = '';
+    return;
+  }
+  grid.innerHTML = aulasData.map(a => `
+    <div class="aula-card">
+      <div class="aula-thumb">
+        <img src="${a.capa_url || 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=600&auto=format&fit=crop'}" alt="${a.titulo}">
+        <div class="aula-modulo">${a.modulo || 'Geral'}</div>
+        <button class="aula-del" onclick="deletarAula('${a.id}')"><i class="fas fa-trash"></i></button>
+        <div class="aula-play" onclick="abrirAula('${a.video_url}')"><i class="fas fa-play"></i></div>
+      </div>
+      <div class="aula-info">
+        <div class="aula-title">${a.titulo}</div>
+        <div class="aula-desc">${a.descricao || ''}</div>
+      </div>
+    </div>`).join('');
+
+  // Accordion por módulo
+  const accordion = document.getElementById('modulos-accordion');
+  const porModulo = {};
+  aulasData.forEach(a => {
+    const key = a.modulo || 'Geral';
+    if (!porModulo[key]) porModulo[key] = [];
+    porModulo[key].push(a);
+  });
+  accordion.innerHTML = Object.entries(porModulo).map(([mod, aulas]) => `
+    <div class="modulo-item">
+      <div class="modulo-header" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'block':'none'">
+        <i class="fas fa-folder" style="color:var(--orange);font-size:15px;"></i>
+        <span class="modulo-header-text">${mod}</span>
+        <span class="modulo-count">${aulas.length} aula${aulas.length !== 1 ? 's' : ''}</span>
+        <i class="fas fa-chevron-down" style="font-size:11px;color:var(--text-3);margin-left:8px;"></i>
+      </div>
+      <div class="modulo-body" style="display:none;">
+        ${aulas.map((a, i) => `
+          <div class="modulo-aula-row">
+            <div class="modulo-aula-num">${i+1}</div>
+            <div style="flex:1;">
+              <div class="modulo-aula-title">${a.titulo}</div>
+              <div style="font-size:11px;color:var(--text-3);">${a.descricao ? a.descricao.slice(0,60) + (a.descricao.length>60?'...':'') : ''}</div>
+            </div>
+            <div class="modulo-aula-actions">
+              <button class="btn btn-sm btn-light btn-icon" onclick="abrirAula('${a.video_url}')" title="Ver"><i class="fas fa-play"></i></button>
+              <button class="btn btn-sm btn-danger btn-icon" onclick="deletarAula('${a.id}')" title="Excluir"><i class="fas fa-trash"></i></button>
+            </div>
+          </div>`).join('')}
+      </div>
+    </div>`).join('');
+}
+
+function abrirAula(url) {
+  if (!url) return;
+  window.open(url, '_blank');
+}
+
+async function publicarAula() {
+  const titulo = document.getElementById('ipt-titulo').value;
+  if (!titulo) { toast('Digite o título da aula', 'error'); switchTab('conteudo', document.querySelectorAll('.studio-tab')[1]); return; }
+  const moduloId = document.getElementById('ipt-modulo-select').value;
+  const moduloSelecionado = modulosData.find(m => m.id === moduloId);
+  const nomeModulo = moduloSelecionado?.titulo || document.getElementById('ipt-modulo-select').options[document.getElementById('ipt-modulo-select').selectedIndex].text || 'Geral';
+  const desc = document.getElementById('ipt-desc').value;
+  let videoUrl = '';
+
+  if (videoSrcAtivo === 'upload') {
+    const vFile = document.getElementById('video-file').files[0];
+    if (vFile) {
+      const btn = document.getElementById('btn-pub-aula');
+      btn.disabled = true; btn.innerText = 'Enviando vídeo...';
+      const progressBar = document.getElementById('upload-progress');
+      const barFill = document.getElementById('upload-bar-fill');
+      progressBar.style.display = 'block';
+      let progress = 0;
+      const interval = setInterval(() => { progress = Math.min(progress + Math.random() * 8, 90); barFill.style.width = progress + '%'; }, 200);
+      const vName = `v-${Date.now()}-${vFile.name.replace(/\s+/g, '-')}`;
+      const { error: uploadError } = await _supabase.storage.from('cursos').upload(vName, vFile);
+      clearInterval(interval);
+      barFill.style.width = '100%';
+      if (uploadError) { toast('Erro no upload: ' + uploadError.message, 'error'); btn.disabled = false; btn.innerText = '🚀 Publicar aula'; progressBar.style.display = 'none'; return; }
+      const { data: urlData } = _supabase.storage.from('cursos').getPublicUrl(vName);
+      videoUrl = urlData.publicUrl;
+      btn.disabled = false; btn.innerText = '🚀 Publicar aula';
+      setTimeout(() => { progressBar.style.display = 'none'; barFill.style.width = '0%'; }, 1000);
+    }
+  } else if (videoSrcAtivo === 'youtube') {
+    const url = document.getElementById('youtube-url').value;
+    const id = getYouTubeId(url);
+    videoUrl = id ? `https://www.youtube.com/embed/${id}` : url;
+  } else if (videoSrcAtivo === 'vimeo') {
+    const url = document.getElementById('vimeo-url').value;
+    const id = getVimeoId(url);
+    videoUrl = id ? `https://player.vimeo.com/video/${id}` : url;
+  } else if (videoSrcAtivo === 'panda') {
+    videoUrl = document.getElementById('panda-url').value;
+  } else if (videoSrcAtivo === 'url') {
+    videoUrl = document.getElementById('direct-url').value;
+  }
+
+  const payload = {
+    produto_id: produtoId,
+    titulo,
+    modulo: nomeModulo,
+    descricao: desc,
+    video_url: videoUrl,
+    categoria: 'Geral'
+  };
+
+  const { error } = await _supabase.from('aulas').insert([payload]);
+  if (error) { toast('Erro ao publicar aula: ' + error.message, 'error'); return; }
+  toast('Aula publicada com sucesso! 🎉');
+  limparFormAula();
+  await carregarAulas();
+}
+
+async function deletarAula(id) {
+  if (!confirm('Excluir esta aula permanentemente?')) return;
+  const { error } = await _supabase.from('aulas').delete().eq('id', id);
+  if (error) { toast('Erro ao excluir', 'error'); return; }
+  toast('Aula removida');
+  await carregarAulas();
+}
+
+// ── SALVAR PRODUTO ──
+async function salvarProdutoCompleto() {
+  const nome = document.getElementById('edit-nome').value || document.getElementById('hero-nome').innerText;
+  const preco = parseFloat(document.getElementById('edit-preco').value || document.getElementById('sidebar-preco').value) || 0;
+  const comissao = parseFloat(document.getElementById('edit-comissao').value || document.getElementById('sidebar-comissao').value) || 0;
+
+  let capaUrl = produtoData?.capa_url || null;
+  const capaFiles = [
+    document.getElementById('capa-file-hero').files[0],
+    document.getElementById('capa-file-prod').files[0],
+    document.getElementById('capa-file-sidebar').files[0],
+  ].filter(Boolean);
+  if (capaFiles[0]) {
+    const file = capaFiles[0];
+    const fName = `capa-${Date.now()}-${file.name.replace(/\s+/g, '-')}`;
+    const { error: upErr } = await _supabase.storage.from('capas').upload(fName, file);
+    if (!upErr) {
+      const { data: capaData } = _supabase.storage.from('capas').getPublicUrl(fName);
+      capaUrl = capaData.publicUrl;
+    }
+  }
+
+  const payload = {
+    nome: document.getElementById('edit-nome').value || produtoData?.nome,
+    tipo_produto: document.getElementById('edit-tipo').value,
+    preco: preco,
+    comissao_afiliado: Math.min(100, Math.max(0, comissao)),
+    categoria: document.getElementById('edit-categoria').value,
+    email_suporte: document.getElementById('edit-email-suporte').value,
+    url_obrigado: document.getElementById('edit-url-obrigado').value,
+    descricao: document.getElementById('edit-descricao').value,
+    descricao_vitrine: document.getElementById('edit-descricao-vitrine').value,
+    capa_url: capaUrl,
+    status: document.getElementById('sw-ativo').checked ? 'Ativo' : 'Inativo',
+  };
+
+  const { error } = await _supabase.from('produtos').update(payload).eq('id', produtoId);
+  if (error) { toast('Erro ao salvar: ' + error.message, 'error'); return; }
+  toast('Produto salvo com sucesso! ✅');
+  await carregarProduto();
+}
+
+// ── ALUNOS ──
+async function carregarAlunos() {
+  const { data: assinaturas } = await _supabase.from('assinaturas').select('*').eq('produto_id', produtoId);
+  const total = assinaturas?.length || 0;
+  document.getElementById('kpi-alunos').innerText = total;
+  document.getElementById('hero-stat-alunos').innerText = total;
+  document.getElementById('alunos-count-label').innerText = `${total} aluno${total !== 1 ? 's' : ''} matriculado${total !== 1 ? 's' : ''}`;
+
+  const tbody = document.getElementById('alunos-body');
+  if (!assinaturas || !assinaturas.length) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:40px;color:var(--text-3);">Nenhum aluno matriculado ainda.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = '';
+  for (const a of assinaturas) {
+    const { data: perfil } = await _supabase.from('perfis').select('*').eq('id', a.user_id || a.afiliado_id).single();
+    const nome = perfil?.nome_completo || a.user_id || 'Aluno';
+    const email = perfil?.email || '—';
+    const data_mat = a.created_at ? new Date(a.created_at).toLocaleDateString('pt-BR') : '—';
+    tbody.innerHTML += `<tr>
+      <td><div style="font-weight:700;color:var(--text);">${nome}</div></td>
+      <td>${email}</td>
+      <td><span class="badge badge-success">${a.status || 'Ativo'}</span></td>
+      <td>${data_mat}</td>
+      <td style="text-align:right;">
+        <button class="btn btn-sm btn-danger" onclick="revogarAcesso('${a.id}')"><i class="fas fa-user-slash"></i></button>
+      </td>
+    </tr>`;
+  }
+}
+
+async function adicionarAluno() {
+  const email = document.getElementById('aluno-email-input').value;
+  if (!email) { toast('Digite o e-mail do aluno', 'error'); return; }
+  const { data: perfil } = await _supabase.from('perfis').select('*').eq('email', email).single();
+  if (!perfil) { toast('Usuário não encontrado com esse e-mail', 'error'); return; }
+  const { error } = await _supabase.from('assinaturas').insert([{ user_id: perfil.id, produto_id: produtoId, status: 'ativo' }]);
+  if (error) { toast('Erro ao adicionar aluno', 'error'); return; }
+  toast('Acesso liberado com sucesso! 🎉');
+  closeModal('modalAluno');
+  document.getElementById('aluno-email-input').value = '';
+  await carregarAlunos();
+}
+
+async function revogarAcesso(id) {
+  if (!confirm('Revogar o acesso deste aluno?')) return;
+  const { error } = await _supabase.from('assinaturas').delete().eq('id', id);
+  if (error) { toast('Erro ao revogar', 'error'); return; }
+  toast('Acesso revogado');
+  await carregarAlunos();
+}
+
+function exportarAlunos() {
+  const rows = document.querySelectorAll('#alunos-body tr');
+  if (!rows.length || rows[0].cells.length === 1) { toast('Nenhum aluno para exportar', 'error'); return; }
+  let csv = 'Nome,Email,Status,Data\n';
+  rows.forEach(r => { if (r.cells.length > 1) csv += Array.from(r.cells).slice(0,4).map(c => `"${c.innerText.trim()}"`).join(',') + '\n'; });
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'alunos.csv'; a.click();
+  toast('Arquivo exportado!');
+}
+
+// ── VENDAS ──
+async function carregarVendas() {
+  const { data: vendas } = await _supabase.from('vendas').select('*').eq('produto_id', produtoId).order('created_at', { ascending: false }).limit(20);
+  const total = vendas?.length || 0;
+  let bruto = 0;
+  (vendas || []).forEach(v => { bruto += Number(v.valor_total || 0); });
+  document.getElementById('kpi-vendas').innerText = total;
+  document.getElementById('kpi-faturamento').innerText = `R$ ${bruto.toFixed(2).replace('.',',')}`;
+  document.getElementById('hero-stat-vendas').innerText = total;
+  document.getElementById('hero-stat-receita').innerText = `R$ ${bruto.toFixed(0)}`;
+
+  const tbody = document.getElementById('vendas-body');
+  if (!vendas || !vendas.length) {
+    tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;padding:36px;color:var(--text-3);">Nenhuma venda registrada ainda.</td></tr>';
+    return;
+  }
+  tbody.innerHTML = vendas.map(v => `<tr>
+    <td style="font-weight:600;">${v.comprador || 'Anônimo'}</td>
+    <td style="font-weight:800;color:var(--orange);">R$ ${Number(v.valor_total||0).toFixed(2).replace('.',',')}</td>
+    <td><span class="badge ${String(v.status||'').toLowerCase()==='paga'?'badge-success':'badge-warning'}">${v.status||'—'}</span></td>
+    <td>${v.created_at ? new Date(v.created_at).toLocaleDateString('pt-BR') : '—'}</td>
+  </tr>`).join('');
+
+  // Financeiro tab
+  const finBody = document.getElementById('fin-body');
+  finBody.innerHTML = vendas.map(v => {
+    const brutoV = Number(v.valor_total||0);
+    const liquido = Number(v.valor_liquido||v.valor_total||0);
+    const comissao = brutoV - liquido;
+    return `<tr>
+      <td style="font-weight:600;">${v.comprador||'Anônimo'}</td>
+      <td>R$ ${brutoV.toFixed(2).replace('.',',')}</td>
+      <td style="color:var(--green);">R$ ${liquido.toFixed(2).replace('.',',')}</td>
+      <td style="color:var(--orange);">R$ ${comissao.toFixed(2).replace('.',',')}</td>
+      <td><span class="badge ${String(v.status||'').toLowerCase()==='paga'?'badge-success':'badge-warning'}">${v.status||'—'}</span></td>
+      <td>${v.created_at ? new Date(v.created_at).toLocaleDateString('pt-BR') : '—'}</td>
+    </tr>`;
+  }).join('');
+
+  const ticketMedio = total > 0 ? bruto / total : 0;
+  document.getElementById('fin-bruto').innerText = `R$ ${bruto.toFixed(2).replace('.',',')}`;
+  document.getElementById('fin-liquido').innerText = `R$ ${(bruto * 0.9).toFixed(2).replace('.',',')}`;
+  document.getElementById('fin-comissoes').innerText = `R$ ${(bruto * 0.1).toFixed(2).replace('.',',')}`;
+  document.getElementById('fin-ticket').innerText = `R$ ${ticketMedio.toFixed(2).replace('.',',')}`;
+}
+
+// ── EXCLUIR PRODUTO ──
+async function confirmarExclusao() {
+  if (!confirm('⚠️ Atenção: Esta ação é irreversível. Deseja excluir permanentemente este produto?')) return;
+  const { error } = await _supabase.from('produtos').delete().eq('id', produtoId);
+  if (error) { toast('Erro ao excluir', 'error'); return; }
+  toast('Produto excluído');
+  setTimeout(() => window.location.href = 'portal.html', 1500);
+}
+
+// ── INTEGRAÇÕES ──
+const APPS_CONFIG = {
+  mercado_pago: { nome: 'Mercado Pago', desc: 'Configure as credenciais do Mercado Pago para processar pagamentos.', campos: [{id:'mp_public_key',label:'Public Key',type:'text',placeholder:'APP_USR-...'},{id:'mp_access_token',label:'Access Token',type:'password',placeholder:'APP_USR-...'}] },
+  meta_pixel: { nome: 'Meta Pixel', desc: 'Conecte seu Pixel ID para rastrear conversões do Facebook/Instagram Ads.', campos: [{id:'meta_pixel_id',label:'Pixel ID',type:'text',placeholder:'123456789012345'},{id:'meta_token',label:'Conversions API Token (opcional)',type:'password',placeholder:'EAAG...'}] },
+  google_analytics: { nome: 'Google Analytics 4', desc: 'Acompanhe visitas e conversões do seu produto com GA4.', campos: [{id:'ga_id',label:'Measurement ID',type:'text',placeholder:'G-XXXXXXXXXX'}] },
+  mailchimp: { nome: 'Mailchimp', desc: 'Integre com Mailchimp para automações e-mail marketing.', campos: [{id:'mc_api_key',label:'API Key',type:'password',placeholder:'abc123def-us1'},{id:'mc_list',label:'Audience ID',type:'text',placeholder:'abc123def'}] },
+  activecampaign: { nome: 'ActiveCampaign', desc: 'CRM e automações de e-mail para seus alunos.', campos: [{id:'ac_url',label:'URL da conta',type:'text',placeholder:'https://seuaccount.api-us1.com'},{id:'ac_key',label:'API Key',type:'password',placeholder:'...'}] },
+  zapier: { nome: 'Zapier', desc: 'Dispare automações Zapier quando vendas são aprovadas.', campos: [{id:'zapier_webhook',label:'Webhook URL',type:'text',placeholder:'https://hooks.zapier.com/...'}] },
+  webhooks: { nome: 'Webhooks', desc: 'Configure uma URL para receber notificações em tempo real.', campos: [{id:'wh_url',label:'URL destino',type:'text',placeholder:'https://...'},{id:'wh_secret',label:'Secret (opcional)',type:'password',placeholder:'chave-secreta'}] },
+  pix_manual: { nome: 'PIX Manual', desc: 'Receba pagamentos via chave PIX direto.', campos: [{id:'pix_chave',label:'Chave PIX',type:'text',placeholder:'email@seudominio.com ou CPF'},{id:'pix_nome',label:'Nome do favorecido',type:'text',placeholder:'Seu Nome'}] },
+};
+
+function openIntegrationModal(app) {
+  const cfg = APPS_CONFIG[app];
+  if (!cfg) return;
+  document.getElementById('integ-modal-title').innerText = cfg.nome;
+  document.getElementById('integ-modal-desc').innerText = cfg.desc;
+  const saved = JSON.parse(localStorage.getItem('integ_' + app) || '{}');
+  document.getElementById('integ-modal-fields').innerHTML = cfg.campos.map(c => `
+    <div class="form-group">
+      <label class="form-label">${c.label}</label>
+      <input type="${c.type}" id="integ_${c.id}" class="form-input" placeholder="${c.placeholder || ''}" value="${saved[c.id]||''}">
+    </div>`).join('');
+  document.getElementById('integ-modal-save').onclick = () => {
+    const dados = {};
+    cfg.campos.forEach(c => { const el = document.getElementById('integ_' + c.id); if (el) dados[c.id] = el.value; });
+    localStorage.setItem('integ_' + app, JSON.stringify(dados));
+    toast('Integração salva!');
+    closeModal('modalIntegracao');
+  };
+  openModal('modalIntegracao');
+}
+
+// ── INIT ──
+window.onload = async function() {
+  const { data: { session } } = await _supabase.auth.getSession();
+  if (!session) { window.location.href = 'login.html'; return; }
+  if (!produtoId) {
+    document.getElementById('breadcrumb-nome').innerText = 'Produto não encontrado';
+    return;
+  }
+  await carregarProduto();
+  await carregarModulos();
+  await carregarAulas();
+  await carregarVendas();
+  await carregarAlunos();
+};
 </script>
-    <div id="modal-aluno"
-     style="
-        display:none;
-        position:fixed;
-        inset:0;
-        background:rgba(0,0,0,.7);
-        z-index:99999;
-        align-items:center;
-        justify-content:center;
-     ">
-
-    <div style="
-        width:420px;
-        background:#0F1216;
-        border:1px solid var(--border);
-        border-radius:20px;
-        padding:25px;
-    ">
-
-        <h2 style="margin-top:0;">
-            Liberar aluno
-        </h2>
-
-        <input
-            id="email-aluno"
-            type="email"
-            placeholder="Email do aluno"
-            class="form-input"
-            style="margin-bottom:15px;"
-        >
-
-        <button
-            class="btn-pub"
-            onclick="liberarAluno()">
-
-            Liberar acesso
-
-        </button>
-
-    </div>
-
-</div>
 </body>
 </html>
