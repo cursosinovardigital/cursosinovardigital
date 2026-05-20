@@ -3833,9 +3833,12 @@
         document.getElementById('modal-vitrine-desc').innerText = prod.descricao_vitrine || prod.descricao || 'Sem descrição';
         document.getElementById('modal-vitrine-price').innerText = 'R$ ' + (prod.preco || 0);
         document.getElementById('modal-vitrine-categoria').innerText = prod.categoria || 'MARKETING';
-        document.getElementById('modal-vitrine-btn').onclick = function() {
-            if (prod.url_checkout) window.open(prod.url_checkout, '_blank'); else alert('Checkout não configurado.');
-        };
+document.getElementById('modal-vitrine-btn').onclick = function() {
+    if (prod.url_entrega)
+        window.open(prod.url_entrega, '_blank');
+    else
+        alert('Link não configurado.');
+};
     }
 </script>
 
