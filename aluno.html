@@ -1,613 +1,823 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Área do Aluno | Inovar Digital Premium</title>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root { 
-            --orange: #FF6600; --deep-black: #050608; --card-bg: #0F1216; 
-            --white: #FFFFFF; --text-dim: #94A3B8; --border: #1E293B;
-            --success: #22C55E;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Área do Aluno | Inovar Digital</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Sora:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --orange: #FF6600;
+  --orange-light: #FF8A3D;
+  --orange-glow: rgba(255,102,0,.18);
+  --bg: #07080C;
+  --bg-2: #0D0F15;
+  --card: #111318;
+  --card-2: #161922;
+  --border: rgba(255,255,255,.07);
+  --border-2: rgba(255,255,255,.12);
+  --text: #F1F5F9;
+  --text-2: #94A3B8;
+  --text-3: #475569;
+  --green: #22C55E;
+  --green-bg: rgba(34,197,94,.12);
+  --purple: #7C6FFF;
+  --purple-bg: rgba(124,111,255,.12);
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-display: 'Sora', sans-serif;
+  --nav-w: 340px;
+  --header-h: 64px;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-lg: 22px;
+  --transition: .22s cubic-bezier(.4,0,.2,1);
+}
 
-        * { box-sizing: border-box; font-family: 'Inter', sans-serif; transition: 0.2s ease; }
-        body { margin: 0; background: var(--deep-black); color: var(--white); overflow: hidden; height: 100vh; display: flex; flex-direction: column; }
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
 
-        header { 
-            height: 70px; background: rgba(5, 6, 8, 0.95); backdrop-filter: blur(15px);
-            border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; 
-            align-items: center; padding: 0 40px; flex-shrink: 0; z-index: 100;
-        }
-        .logo { font-size: 18px; font-weight: 900; letter-spacing: -1px; text-decoration: none; color: white; }
-        .logo span { color: var(--orange); }
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  -webkit-font-smoothing: antialiased;
+}
 
-        .header-actions { display: flex; align-items: center; gap: 20px; }
-        .btn-exit { background: transparent; border: 1px solid var(--border); color: white; padding: 8px 16px; border-radius: 10px; cursor: pointer; font-size: 12px; font-weight: 700; text-decoration: none; }
-        .btn-exit:hover { border-color: var(--orange); color: var(--orange); }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,.1); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--orange); }
 
-        main { display: flex; flex: 1; overflow: hidden; }
+/* HEADER */
+header {
+  height: var(--header-h);
+  background: rgba(7,8,12,.92);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 24px 0 20px;
+  flex-shrink: 0;
+  z-index: 200;
+  position: relative;
+}
 
-        /* AREA DO PLAYER */
-        .video-container { flex: 1; padding: 40px; overflow-y: auto; background: radial-gradient(circle at top left, #111418 0%, #050608 100%); }
-        .player-wrapper { 
-            width: 100%; aspect-ratio: 16/9; background: #000; border-radius: 24px; 
-            overflow: hidden; border: 1px solid var(--border); box-shadow: 0 30px 60px rgba(0,0,0,0.6);
-        }
-        .player-wrapper iframe, .player-wrapper video { width: 100%; height: 100%; border: none; }
+.logo {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--font-display); font-size: 17px; font-weight: 800;
+  color: var(--text); text-decoration: none; letter-spacing: -.3px;
+}
+.logo-icon {
+  width: 32px; height: 32px;
+  background: linear-gradient(135deg, var(--orange), var(--orange-light));
+  border-radius: 9px; display: flex; align-items: center; justify-content: center;
+  font-size: 13px; color: white; box-shadow: 0 4px 14px rgba(255,102,0,.35);
+}
+.logo span { color: var(--orange); }
 
-        .lesson-header { display: flex; justify-content: space-between; align-items: flex-start; margin-top: 40px; }
-        .lesson-category { color: var(--orange); font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 12px; display: block; }
-        .lesson-title { font-size: 32px; font-weight: 800; margin: 0; }
-        
-        .btn-complete { 
-            background: rgba(255,255,255,0.05); color: var(--white); border: 1px solid var(--border);
-            padding: 12px 24px; border-radius: 12px; font-weight: 700; cursor: pointer;
-            display: flex; align-items: center; gap: 10px;
-        }
-        .btn-complete.done { background: var(--success); border-color: var(--success); }
-        .btn-complete:hover { transform: scale(1.05); }
+.header-center { flex: 1; display: flex; justify-content: center; }
 
-        .lesson-desc { color: var(--text-dim); line-height: 1.8; font-size: 16px; max-width: 900px; margin-top: 20px; }
+.course-badge-header {
+  display: flex; align-items: center; gap: 10px;
+  background: rgba(255,255,255,.04); border: 1px solid var(--border-2);
+  border-radius: var(--radius-sm); padding: 7px 14px;
+  font-size: 12.5px; font-weight: 700; color: var(--text-2);
+  max-width: 380px; overflow: hidden;
+}
+.course-badge-header i { color: var(--orange); font-size: 12px; }
+.course-badge-header strong { color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-        /* MATERIAIS DE APOIO */
-        .materials-section { margin-top: 40px; border-top: 1px solid var(--border); padding-top: 30px; }
-        .section-title { font-size: 18px; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
-        .materials-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 15px; }
-        .material-item { 
-            background: var(--card-bg); border: 1px solid var(--border); padding: 15px; border-radius: 12px;
-            display: flex; align-items: center; gap: 15px; text-decoration: none; color: white;
-        }
-        .material-item:hover { border-color: var(--orange); background: rgba(255,102,0,0.05); }
-        .material-icon { width: 40px; height: 40px; background: rgba(255,255,255,0.05); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--orange); }
+.header-right { display: flex; align-items: center; gap: 12px; }
 
-        /* SIDEBAR */
-        .sidebar { width: 420px; background: var(--card-bg); border-left: 1px solid var(--border); display: flex; flex-direction: column; overflow: hidden; }
-        .sidebar-header { padding: 30px; border-bottom: 1px solid var(--border); background: #0a0c10; }
-        .sidebar-header h3 { margin: 0; font-size: 18px; font-weight: 800; }
-        .sidebar-content { flex: 1; overflow-y: auto; padding: 15px; }
+.user-pill {
+  display: flex; align-items: center; gap: 10px;
+  background: rgba(255,255,255,.04); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 6px 12px 6px 8px;
+  cursor: pointer; transition: var(--transition);
+}
+.user-pill:hover { border-color: var(--orange); }
+.user-avatar {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--orange), var(--orange-light));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800; color: white; flex-shrink: 0; overflow: hidden;
+}
+.user-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.user-name { font-size: 12.5px; font-weight: 700; color: var(--text); }
+.user-level { font-size: 9px; font-weight: 800; color: var(--orange); text-transform: uppercase; letter-spacing: .5px; }
 
-        .module-group { margin-bottom: 10px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
-        .module-trigger { padding: 18px 20px; background: #161b22; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 800; font-size: 14px; }
-        .module-lessons { background: #080a0c; }
+.btn-exit {
+  height: 34px; padding: 0 14px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border-2); background: transparent; color: var(--text-2);
+  font-size: 12px; font-weight: 700; cursor: pointer;
+  display: flex; align-items: center; gap: 7px;
+  transition: var(--transition); font-family: var(--font-body); text-decoration: none;
+}
+.btn-exit:hover { border-color: var(--orange); color: var(--orange); }
 
-        .lesson-item { display: flex; gap: 15px; padding: 15px 20px; cursor: pointer; border-bottom: 1px solid #111418; align-items: center; }
-        .lesson-item:hover { background: rgba(255,255,255,0.03); }
-        .lesson-item.active { background: rgba(255, 102, 0, 0.08); border-left: 3px solid var(--orange); }
-        
-        .lesson-txt { flex: 1; }
-        .lesson-name { font-size: 13px; font-weight: 600; color: #E2E8F0; margin-bottom: 4px; }
-        .lesson-meta { font-size: 10px; color: var(--text-dim); font-weight: 700; text-transform: uppercase; }
+/* LAYOUT */
+.app-body { display: flex; flex: 1; overflow: hidden; }
 
-        ::-webkit-scrollbar { width: 6px; }
-        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--orange); }
-    </style>
+/* SIDEBAR */
+.sidebar {
+  width: var(--nav-w); flex-shrink: 0;
+  background: var(--bg-2); border-right: 1px solid var(--border);
+  display: flex; flex-direction: column; overflow: hidden;
+}
+
+.sidebar-top {
+  padding: 18px 18px 14px;
+  border-bottom: 1px solid var(--border); flex-shrink: 0;
+}
+
+.sidebar-course-info { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.sidebar-thumb {
+  width: 52px; height: 52px; border-radius: var(--radius-sm);
+  object-fit: cover; border: 1px solid var(--border-2); flex-shrink: 0; background: var(--card);
+}
+.sidebar-course-name { font-family: var(--font-display); font-size: 14px; font-weight: 800; line-height: 1.3; color: var(--text); }
+.sidebar-course-type { font-size: 10px; font-weight: 700; color: var(--orange); text-transform: uppercase; letter-spacing: .5px; margin-top: 3px; }
+
+.progress-section { margin-bottom: 2px; }
+.progress-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 7px; }
+.progress-label { font-size: 10.5px; font-weight: 700; color: var(--text-2); }
+.progress-pct { font-size: 11px; font-weight: 800; color: var(--orange); }
+.progress-track { width: 100%; height: 5px; background: rgba(255,255,255,.07); border-radius: 99px; overflow: hidden; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--orange), var(--orange-light)); border-radius: 99px; transition: width .5s ease; width: 0%; }
+.progress-meta { font-size: 10px; color: var(--text-3); font-weight: 600; margin-top: 5px; }
+
+.sidebar-search { padding: 10px 18px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+.search-box {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,.04); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 0 12px; height: 36px; transition: var(--transition);
+}
+.search-box:focus-within { border-color: var(--orange); }
+.search-box i { color: var(--text-3); font-size: 12px; }
+.search-box input {
+  flex: 1; border: none; background: transparent; outline: none;
+  font-size: 12.5px; color: var(--text); font-family: var(--font-body);
+}
+.search-box input::placeholder { color: var(--text-3); }
+
+.sidebar-scroll { flex: 1; overflow-y: auto; padding: 10px; }
+
+/* MÓDULOS */
+.modulo-group { margin-bottom: 6px; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--border); }
+.modulo-header {
+  padding: 12px 14px; background: rgba(255,255,255,.03);
+  display: flex; align-items: center; gap: 10px;
+  cursor: pointer; user-select: none; transition: var(--transition);
+}
+.modulo-header:hover { background: rgba(255,255,255,.06); }
+.modulo-icon {
+  width: 28px; height: 28px; border-radius: 7px;
+  background: var(--orange-glow); border: 1px solid rgba(255,102,0,.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; color: var(--orange); flex-shrink: 0;
+}
+.modulo-title { flex: 1; font-size: 12.5px; font-weight: 700; color: var(--text); }
+.modulo-count { font-size: 10px; color: var(--text-3); font-weight: 600; }
+.modulo-arrow { font-size: 10px; color: var(--text-3); transition: transform var(--transition); }
+.modulo-group.open .modulo-arrow { transform: rotate(180deg); }
+.modulo-body { display: none; background: rgba(0,0,0,.2); }
+.modulo-group.open .modulo-body { display: block; }
+
+/* AULA ITEM */
+.aula-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; cursor: pointer;
+  border-bottom: 1px solid rgba(255,255,255,.03); transition: var(--transition); position: relative;
+}
+.aula-item:last-child { border-bottom: none; }
+.aula-item:hover { background: rgba(255,255,255,.03); }
+.aula-item.active { background: rgba(255,102,0,.08); border-left: 3px solid var(--orange); }
+.aula-item.active .aula-name { color: var(--orange); }
+
+.aula-thumb {
+  width: 72px; height: 44px; border-radius: 7px; overflow: hidden;
+  flex-shrink: 0; position: relative; background: var(--card); border: 1px solid var(--border);
+}
+.aula-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.aula-thumb-play {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,.3); transition: var(--transition);
+}
+.aula-thumb-play i { font-size: 11px; color: white; }
+.aula-item.active .aula-thumb-play { background: rgba(255,102,0,.4); }
+
+.aula-info { flex: 1; min-width: 0; }
+.aula-name {
+  font-size: 12px; font-weight: 700; color: var(--text); line-height: 1.4;
+  overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+}
+.aula-meta { font-size: 10px; color: var(--text-3); font-weight: 600; margin-top: 3px; }
+
+.aula-check {
+  width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--border-2);
+  flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 8px; color: transparent; transition: var(--transition);
+}
+.aula-check.done { background: var(--green); border-color: var(--green); color: white; }
+
+/* MAIN */
+.main-content { flex: 1; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); }
+.player-area { flex: 1; overflow-y: auto; display: flex; flex-direction: column; }
+
+/* PLAYER */
+.player-section { position: relative; width: 100%; background: #000; flex-shrink: 0; }
+.player-section::before { content: ''; display: block; padding-top: 56.25%; }
+.player-inner { position: absolute; inset: 0; }
+.player-inner iframe, .player-inner video { width: 100%; height: 100%; border: none; display: block; }
+
+/* LESSON INFO */
+.lesson-info {
+  padding: 22px 32px; border-bottom: 1px solid var(--border);
+  background: var(--bg-2); flex-shrink: 0;
+}
+.lesson-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 10px; flex-wrap: wrap; }
+.lesson-tags { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; flex-wrap: wrap; }
+
+.tag {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: 99px;
+  font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .4px;
+}
+.tag-orange { background: var(--orange-glow); color: var(--orange); border: 1px solid rgba(255,102,0,.2); }
+.tag-purple { background: var(--purple-bg); color: var(--purple); border: 1px solid rgba(124,111,255,.2); }
+.tag-green { background: var(--green-bg); color: var(--green); border: 1px solid rgba(34,197,94,.2); }
+
+.lesson-title { font-family: var(--font-display); font-size: 22px; font-weight: 800; color: var(--text); line-height: 1.2; letter-spacing: -.5px; flex: 1; }
+.lesson-actions { display: flex; gap: 8px; flex-shrink: 0; }
+
+.btn-complete {
+  height: 38px; padding: 0 16px; border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-2); background: transparent; color: var(--text-2);
+  font-size: 12.5px; font-weight: 700; cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+  transition: var(--transition); font-family: var(--font-body); white-space: nowrap;
+}
+.btn-complete:hover { border-color: var(--green); color: var(--green); }
+.btn-complete.done { background: var(--green-bg); border-color: var(--green); color: var(--green); }
+
+.btn-nav {
+  height: 38px; width: 38px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border-2); background: transparent; color: var(--text-2);
+  font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: var(--transition);
+}
+.btn-nav:hover { border-color: var(--orange); color: var(--orange); }
+.btn-nav:disabled { opacity: .3; cursor: not-allowed; }
+
+.lesson-desc { font-size: 13.5px; color: var(--text-2); line-height: 1.75; max-width: 720px; }
+
+/* TABS */
+.info-tabs {
+  display: flex; gap: 2px; padding: 0 32px;
+  background: var(--bg-2); border-bottom: 1px solid var(--border); flex-shrink: 0;
+}
+.info-tab {
+  padding: 12px 16px; font-size: 12.5px; font-weight: 700; color: var(--text-3);
+  cursor: pointer; border-bottom: 2px solid transparent; transition: var(--transition);
+  display: flex; align-items: center; gap: 7px;
+}
+.info-tab:hover { color: var(--text-2); }
+.info-tab.active { color: var(--orange); border-bottom-color: var(--orange); }
+
+.tab-content { display: none; padding: 24px 32px; }
+.tab-content.active { display: block; animation: fadeUp .18s ease; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(6px); } to { opacity:1; transform:translateY(0); } }
+
+/* MATERIAIS */
+.materiais-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.material-card {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); text-decoration: none; color: var(--text); transition: var(--transition);
+}
+.material-card:hover { border-color: var(--orange); background: rgba(255,102,0,.05); }
+.material-icon {
+  width: 36px; height: 36px; border-radius: 8px; background: var(--orange-glow);
+  display: flex; align-items: center; justify-content: center; font-size: 15px; color: var(--orange); flex-shrink: 0;
+}
+.material-name { font-size: 12.5px; font-weight: 700; }
+.material-type { font-size: 10px; color: var(--text-3); font-weight: 600; margin-top: 2px; }
+
+/* PRÓXIMAS */
+.proximas-grid { display: flex; flex-direction: column; gap: 8px; }
+.proxima-card {
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); cursor: pointer; transition: var(--transition);
+}
+.proxima-card:hover { border-color: var(--orange); }
+.proxima-thumb { width: 80px; height: 46px; border-radius: 6px; overflow: hidden; flex-shrink: 0; background: var(--card-2); }
+.proxima-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.proxima-num { font-size: 10px; font-weight: 800; color: var(--text-3); }
+.proxima-name { font-size: 12.5px; font-weight: 700; color: var(--text); margin-top: 2px; }
+
+/* EMPTY */
+.empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 20px; text-align: center; color: var(--text-3); }
+.empty-state i { font-size: 36px; margin-bottom: 12px; color: var(--border-2); }
+.empty-state p { font-size: 13px; }
+
+/* WELCOME */
+.welcome-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1; padding: 40px; text-align: center; }
+.welcome-hero-img { width: 100%; max-width: 700px; aspect-ratio: 16/9; object-fit: cover; border-radius: var(--radius-lg); border: 1px solid var(--border); margin-bottom: 32px; display: block; }
+.welcome-title { font-family: var(--font-display); font-size: 32px; font-weight: 800; color: var(--text); margin-bottom: 12px; letter-spacing: -1px; }
+.welcome-sub { font-size: 15px; color: var(--text-2); line-height: 1.7; max-width: 500px; margin-bottom: 28px; }
+.btn-start {
+  height: 52px; padding: 0 32px; border-radius: var(--radius); border: none;
+  background: linear-gradient(135deg, var(--orange), var(--orange-light)); color: white;
+  font-size: 15px; font-weight: 800; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-body);
+  box-shadow: 0 8px 24px rgba(255,102,0,.3); transition: var(--transition); text-decoration: none;
+}
+.btn-start:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(255,102,0,.4); }
+
+/* TOAST */
+.toast {
+  position: fixed; bottom: 24px; right: 24px; z-index: 9999;
+  background: #1a1d24; border: 1px solid var(--border-2); color: var(--text);
+  padding: 13px 18px; border-radius: var(--radius-sm);
+  font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 10px;
+  box-shadow: 0 16px 48px rgba(0,0,0,.4);
+  transform: translateY(80px); opacity: 0;
+  transition: all .3s cubic-bezier(.34,1.56,.64,1);
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast.success { border-left: 3px solid var(--green); }
+.toast.info { border-left: 3px solid var(--orange); }
+
+/* LOADING */
+.loading-pulse { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1; gap: 16px; color: var(--text-3); }
+.spinner { width: 36px; height: 36px; border: 3px solid var(--border-2); border-top-color: var(--orange); border-radius: 50%; animation: spin .7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 768px) {
+  .sidebar { display: none; }
+  .lesson-info { padding: 16px; }
+  .tab-content { padding: 16px; }
+  .lesson-title { font-size: 17px; }
+  .info-tabs { padding: 0 16px; }
+}
+</style>
 </head>
 <body>
 
 <header>
-    <a href="#" class="logo">INOVAR<span>DIGITAL</span> | ALUNO</a>
-    <div class="header-actions">
-        <div style="text-align: right;">
-            <div style="font-size: 13px; font-weight: 800;" id="user-display-name">Carregando...</div>
-            <div style="font-size: 10px; color: var(--orange); font-weight: 900;">ACESSO PREMIUM</div>
-        </div>
-        <a href="portal.html" class="btn-exit">Voltar ao Portal</a>
+  <a href="portal.html" class="logo">
+    <div class="logo-icon"><i class="fas fa-rocket"></i></div>
+    Inovar<span>Digital</span>
+  </a>
+
+  <div class="header-center">
+    <div class="course-badge-header" id="header-course-badge" style="display:none;">
+      <i class="fas fa-play-circle"></i>
+      <strong id="header-course-name">Carregando...</strong>
     </div>
+  </div>
+
+  <div class="header-right">
+    <div class="user-pill">
+      <div class="user-avatar" id="user-avatar-wrap">
+        <span id="user-initial">?</span>
+      </div>
+      <div>
+        <div class="user-name" id="user-name">Carregando...</div>
+        <div class="user-level">Acesso Premium</div>
+      </div>
+    </div>
+    <a href="portal.html" class="btn-exit"><i class="fas fa-arrow-left"></i> Portal</a>
+  </div>
 </header>
 
-<main>
-    <section class="video-container">
-        <div id="course-hero" style="
-    position:relative;
-    width:100%;
-    height:260px;
-    border-radius:24px;
-    overflow:hidden;
-    margin-bottom:30px;
-    border:1px solid var(--border);
-    background:#111;
-">
+<div class="app-body">
 
-    <img id="course-thumb"
-         src=""
-         style="
-            width:100%;
-            height:100%;
-            object-fit:cover;
-            opacity:.45;
-         ">
-
-    <div style="
-        position:absolute;
-        inset:0;
-        background:linear-gradient(
-            to top,
-            rgba(5,6,8,1),
-            rgba(5,6,8,.2)
-        );
-    "></div>
-
-    <div style="
-        position:absolute;
-        bottom:30px;
-        left:30px;
-        z-index:2;
-    ">
-
-        <span style="
-            color:var(--orange);
-            font-size:11px;
-            font-weight:900;
-            letter-spacing:2px;
-            text-transform:uppercase;
-        ">
-            Treinamento Premium
-        </span>
-
-        <h1 id="course-name"
-            style="
-                margin:10px 0 0;
-                font-size:36px;
-                font-weight:800;
-            ">
-        </h1>
-
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="sidebar-course-info">
+        <img id="sidebar-thumb" class="sidebar-thumb" src="" alt="">
+        <div>
+          <div class="sidebar-course-name" id="sidebar-course-name">Carregando...</div>
+          <div class="sidebar-course-type" id="sidebar-course-type">Curso Online</div>
+        </div>
+      </div>
+      <div class="progress-section">
+        <div class="progress-header">
+          <span class="progress-label">Seu progresso</span>
+          <span class="progress-pct" id="progress-pct">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="progress-meta" id="progress-meta">0 de 0 aulas concluídas</div>
+      </div>
     </div>
 
-</div>
-        <div class="player-wrapper" id="player-container">
-            <video id="main-player" controls autoplay></video>
+    <div class="sidebar-search">
+      <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="search-aulas" placeholder="Buscar aulas..." oninput="filtrarAulas(this.value)">
+      </div>
+    </div>
+
+    <div class="sidebar-scroll" id="module-container">
+      <div class="loading-pulse" style="padding:40px 0;">
+        <div class="spinner"></div>
+        <span style="font-size:13px;">Carregando módulos...</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <div class="player-area" id="player-area">
+
+      <div class="welcome-screen" id="welcome-screen">
+        <div class="loading-pulse">
+          <div class="spinner"></div>
+          <span>Carregando sua área de membros...</span>
         </div>
-        
+      </div>
+
+      <div id="video-section" style="display:none; flex-direction:column; flex:1; overflow:hidden;">
+
+        <div class="player-section">
+          <div class="player-inner" id="player-inner"></div>
+        </div>
+
         <div class="lesson-info">
-            <div class="lesson-header">
-                <div>
-                    <span class="lesson-category" id="view-cat">CATEGORIA</span>
-                    <h1 class="lesson-title" id="view-title">Inicie sua jornada</h1>
-                </div>
-                <button class="btn-complete" id="btn-complete" onclick="toggleComplete()">
-                    <i class="far fa-check-circle"></i> Concluir Aula
-                </button>
+          <div class="lesson-tags" id="lesson-tags"></div>
+          <div class="lesson-top">
+            <div class="lesson-title" id="lesson-title">Selecione uma aula</div>
+            <div class="lesson-actions">
+              <button class="btn-nav" id="btn-prev" onclick="navAula(-1)" title="Aula anterior"><i class="fas fa-chevron-left"></i></button>
+              <button class="btn-nav" id="btn-next" onclick="navAula(1)" title="Próxima aula"><i class="fas fa-chevron-right"></i></button>
+              <button class="btn-complete" id="btn-complete" onclick="toggleComplete()">
+                <i class="far fa-check-circle"></i> Marcar como concluída
+              </button>
             </div>
-            <p class="lesson-desc" id="view-desc">Selecione uma aula no menu lateral para começar.</p>
+          </div>
+          <p class="lesson-desc" id="lesson-desc"></p>
         </div>
 
-        <div class="materials-section" id="materials-area" style="display: none;">
-            <div class="section-title"><i class="fas fa-paperclip"></i> Materiais de Apoio</div>
-            <div class="materials-grid" id="materials-list">
-                </div>
-        </div>
-    </section>
-
-    <aside class="sidebar">
-        <div class="sidebar-header">
-
-    <h3 style="margin-bottom:18px;">
-        Conteúdo do Treinamento
-    </h3>
-
-    <div>
-
-        <div style="
-            display:flex;
-            justify-content:space-between;
-            font-size:11px;
-            font-weight:700;
-            margin-bottom:8px;
-            color:var(--text-dim);
-        ">
-
-            <span id="progress-text">
-                0% concluído
-            </span>
-
-            <span id="progress-count">
-                0/0 aulas
-            </span>
-
+        <div class="info-tabs">
+          <div class="info-tab active" onclick="switchInfoTab('desc', this)"><i class="fas fa-align-left"></i> Descrição</div>
+          <div class="info-tab" onclick="switchInfoTab('materiais', this)"><i class="fas fa-paperclip"></i> Materiais</div>
+          <div class="info-tab" onclick="switchInfoTab('proximas', this)"><i class="fas fa-list"></i> Próximas aulas</div>
         </div>
 
-        <div style="
-            width:100%;
-            height:8px;
-            background:#1E293B;
-            border-radius:999px;
-            overflow:hidden;
-        ">
-
-            <div id="progress-bar"
-                 style="
-                    width:0%;
-                    height:100%;
-                    background:linear-gradient(
-                        90deg,
-                        #FF6600,
-                        #ff9248
-                    );
-                    border-radius:999px;
-                    transition:.3s ease;
-                 ">
-            </div>
-
+        <div id="tab-desc" class="tab-content active" style="overflow-y:auto;">
+          <p id="tab-desc-text" style="font-size:14px;color:var(--text-2);line-height:1.8;max-width:700px;">Selecione uma aula para ver a descrição.</p>
         </div>
 
+        <div id="tab-materiais" class="tab-content" style="overflow-y:auto;">
+          <div id="materiais-grid" class="materiais-grid">
+            <div class="empty-state"><i class="fas fa-paperclip"></i><p>Nenhum material nesta aula.</p></div>
+          </div>
+        </div>
+
+        <div id="tab-proximas" class="tab-content" style="overflow-y:auto;">
+          <div id="proximas-list" class="proximas-grid"></div>
+        </div>
+
+      </div>
     </div>
+  </div>
 
 </div>
-        <div class="sidebar-content" id="module-container"></div>
-    </aside>
-</main>
+
+<div class="toast" id="toast">
+  <i class="fas fa-check-circle" style="color:var(--green);"></i>
+  <span id="toast-msg">Mensagem</span>
+</div>
 
 <script>
-    const SUPABASE_URL = 'https://onsbuazkqfehkudhladt.supabase.co';
-    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9uc2J1YXprcWZlaGt1ZGhsYWR0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgzNTI5OTgsImV4cCI6MjA5MzkyODk5OH0.ZypL6LHbPC_z971EDCTh6pVoA7g4qM6hWSWfWVO9a-M';
-    const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const SUPABASE_URL = 'https://onsbuazkqfehkudhladt.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9uc2J1YXprcWZlaGt1ZGhsYWR0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgzNTI5OTgsImV4cCI6MjA5MzkyODk5OH0.ZypL6LHbPC_z971EDCTh6pVoA7g4qM6hWSWfWVO9a-M';
+const _sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
 
-    let aulaAtualId = null;
-
-    async function checarSeguranca() {
-        const { data: { user } } = await _supabase.auth.getUser();
-        if (!user) { window.location.href = 'index.html'; return; }
-        document.getElementById('user-display-name').innerText = user.user_metadata.full_name || user.email.split('@')[0];
-        carregarConteudoCurso();
-    }
-
-    async function carregarConteudoCurso() {
-        const urlParams = new URLSearchParams(window.location.search);
-        const aulaId = urlParams.get('aula');
-
-// Buscar usuário logado
-const { data: { user } } = await _supabase.auth.getUser();
-
-if (!user) {
-    window.location.href = 'login.html';
-    return;
-}
-
-// Buscar assinatura do aluno
-const { data: assinaturas, error: assinaturaError } = await _supabase
-    .from('assinaturas')
-    .select('*')
-    .eq('user_id', user.id);
-
-const assinatura = assinaturas?.[0];
-
-if (assinaturaError || !assinatura) {
-    alert('Você não possui acesso a nenhum curso.');
-    return;
-}
-
-const { data: produto } = await _supabase
-    .from('produtos')
-    .select('*')
-    .eq('id', assinatura.produto_id)
-    .single();
-
-if (produto) {
-
-    document.getElementById('course-name').innerText =
-        produto.nome || 'Curso';
-
-    if (produto.capa_url) {
-
-        document.getElementById('course-thumb').src =
-            produto.capa_url;
-    }
-
-}
-
-// Buscar aulas apenas do curso comprado
-const { data: aulas, error } = await _supabase
-    .from('aulas')
-    .select('*')
-    .eq('produto_id', assinatura.produto_id)
-    .order('ordem', { ascending: true });
-
-if (error || !aulas || aulas.length === 0) {
-    console.error('Erro ao carregar aulas:', error);
-    return;
-}
-
-        const grupos = aulas.reduce((acc, aula) => {
-            const modNome = aula.modulo || 'Início';
-            if (!acc[modNome]) acc[modNome] = [];
-            acc[modNome].push(aula);
-            return acc;
-        }, {});
-
-        renderizarModulos(grupos);
-        atualizarProgresso(aulas);
-
-        // Auto-play na aula da URL ou na primeira
-        let aulaParaIniciar = null;
-
-// prioridade 1 = aula da URL
-if (aulaId) {
-
-    aulaParaIniciar =
-        aulas.find(a => a.id == aulaId);
-
-}
-
-// prioridade 2 = última aula salva
-else if (assinatura.ultima_aula_id) {
-
-    aulaParaIniciar =
-        aulas.find(a =>
-            a.id == assinatura.ultima_aula_id
-        );
-
-}
-
-// prioridade 3 = primeira aula
-else {
-
-    aulaParaIniciar = aulas[0];
-
-}
-        if (aulaParaIniciar) {
-            assistir(aulaParaIniciar.video_url, aulaParaIniciar.titulo, aulaParaIniciar.descricao, aulaParaIniciar.categoria, aulaParaIniciar.id, aulaParaIniciar.material_url);
-        }
-    }
-    async function atualizarProgresso(aulas) {
-
-    const { data: { user } } =
-        await _supabase.auth.getUser();
-
-    if (!user) return;
-
-    const { data: progresso } = await _supabase
-        .from('progresso_aulas')
-        .select('*')
-        .eq('user_id', user.id)
-        .eq('concluida', true);
-
-    const concluidasIds =
-        (progresso || []).map(p => p.aula_id);
-
-    const total = aulas.length;
-
-    const concluidas =
-        aulas.filter(a =>
-            concluidasIds.includes(a.id)
-        ).length;
-
-    const porcentagem =
-        total > 0
-            ? Math.round((concluidas / total) * 100)
-            : 0;
-
-    document.getElementById('progress-text').innerText =
-        `${porcentagem}% concluído`;
-
-    document.getElementById('progress-count').innerText =
-        `${concluidas}/${total} aulas`;
-
-    document.getElementById('progress-bar').style.width =
-        `${porcentagem}%`;
-}
-
-    function renderizarModulos(grupos) {
-        const container = document.getElementById('module-container');
-        container.innerHTML = Object.keys(grupos).map((modNome, index) => `
-            <div class="module-group">
-                <div class="module-trigger" onclick="toggleModule('mod-${index}')">
-                    <span>${modNome}</span><i class="fas fa-chevron-down"></i>
-                </div>
-                <div class="module-lessons" id="mod-${index}">
-                    ${grupos[modNome].map(a => `
-                        <div class="lesson-item"
-     id="item-${a.id}"
-     onclick="assistir('${a.video_url}', '${a.titulo}', '${a.descricao}', '${a.categoria}', '${a.id}', '${a.material_url}')">
-
-    <div style="
-        width:90px;
-        height:55px;
-        border-radius:10px;
-        overflow:hidden;
-        flex-shrink:0;
-        position:relative;
-        border:1px solid rgba(255,255,255,.08);
-    ">
-
-        <img
-            src="${a.capa_url || ''}"
-            style="
-                width:100%;
-                height:100%;
-                object-fit:cover;
-            "
-            onerror="this.onerror=null;
-                     this.src='https://placehold.co/300x200?text=Aula';"
-        >
-
-        <div style="
-            position:absolute;
-            inset:0;
-            background:rgba(0,0,0,.25);
-            display:flex;
-            align-items:center;
-            justify-content:center;
-        ">
-            <i class="fas fa-play"
-               style="font-size:12px; color:white;"></i>
-        </div>
-
-    </div>
-
-    <div class="lesson-txt">
-
-        <div class="lesson-name">
-            ${a.titulo}
-        </div>
-
-        <div class="lesson-meta">
-            ${a.categoria || 'Aula'}
-        </div>
-
-    </div>
-
-</div>
-
-                    `).join('')}
-                </div>
-            </div>
-        `).join('');
-    }
-
-    function assistir(url, titulo, desc, cat, id, material) {
-        aulaAtualId = id;
-        const wrapper = document.getElementById('player-container');
-        
-        // Setup Player
-        if (url.includes('youtube') || url.includes('youtu.be')) {
-            const embed = url.includes('watch?v=') ? url.replace('watch?v=', 'embed/') : url.replace('youtu.be/', 'youtube.com/embed/');
-            wrapper.innerHTML = `<iframe src="${embed}?autoplay=1" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
-        } else {
-            wrapper.innerHTML = `
-    <video id="video-player"
-           src="${url}"
-           controls
-           autoplay
-           controlsList="nodownload">
-    </video>
-`;
-
-const video =
-    document.getElementById('video-player');
-
-video.onended = async () => {
-
-    const { data: aulas } =
-        await _supabase
-            .from('aulas')
-            .select('*')
-            .order('ordem', { ascending: true });
-
-    if (!aulas) return;
-
-    const indexAtual =
-        aulas.findIndex(a => a.id == aulaAtualId);
-
-    const proxima =
-        aulas[indexAtual + 1];
-
-    if (proxima) {
-
-        assistir(
-            proxima.video_url,
-            proxima.titulo,
-            proxima.descricao,
-            proxima.categoria,
-            proxima.id,
-            proxima.material_url
-        );
-
-    }
-
+let state = {
+  user: null, assinatura: null, produto: null,
+  modulos: [], aulas: [], aulaAtual: null,
+  aulaAtualIdx: 0, progresso: new Set()
 };
 
-        document.getElementById('view-title').innerText = titulo;
-        document.getElementById('view-desc').innerText = desc || 'Aproveite sua aula!';
-        document.getElementById('view-cat').innerText = cat || 'Geral';
+function toast(msg, type = 'success') {
+  const el = document.getElementById('toast');
+  const icon = el.querySelector('i');
+  el.className = `toast ${type}`;
+  icon.style.color = type === 'success' ? 'var(--green)' : 'var(--orange)';
+  icon.className = type === 'success' ? 'fas fa-check-circle' : 'fas fa-info-circle';
+  document.getElementById('toast-msg').innerText = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 3000);
+}
 
-        // Reset Botão Concluir
-        const btn = document.getElementById('btn-complete');
-        btn.classList.remove('done');
-        btn.innerHTML = `<i class="far fa-check-circle"></i> Concluir Aula`;
+function switchInfoTab(id, el) {
+  document.querySelectorAll('.info-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('tab-' + id).classList.add('active');
+}
 
-        // Materiais
-        const matArea = document.getElementById('materials-area');
-        if (material) {
-            matArea.style.display = 'block';
-            document.getElementById('materials-list').innerHTML = `
-                <a href="${material}" target="_blank" class="material-item">
-                    <div class="material-icon"><i class="fas fa-file-pdf"></i></div>
-                    <div class="material-txt"><strong>Material de Apoio</strong><br><small>Clique para baixar</small></div>
-                </a>
-            `;
-        } else { matArea.style.display = 'none'; }
+function getYouTubeId(url) {
+  const m = url.match(/(?:v=|youtu\.be\/|embed\/)([a-zA-Z0-9_-]{11})/);
+  return m ? m[1] : null;
+}
+function getVimeoId(url) {
+  const m = url.match(/vimeo\.com\/(\d+)/);
+  return m ? m[1] : null;
+}
 
-        document.querySelectorAll('.lesson-item').forEach(i => i.classList.remove('active'));
-        document.getElementById('item-' + id)?.classList.add('active');
-    }
+function buildPlayer(url) {
+  if (!url) return '<div class="empty-state" style="height:100%;"><i class="fas fa-video-slash"></i><p>Sem vídeo nesta aula.</p></div>';
+  const ytId = getYouTubeId(url);
+  if (ytId) return `<iframe src="https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+  const vmId = getVimeoId(url);
+  if (vmId) return `<iframe src="https://player.vimeo.com/video/${vmId}?autoplay=1" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+  if (url.includes('panda') || (url.includes('embed') && !url.endsWith('.mp4'))) return `<iframe src="${url}" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+  return `<video id="vid-player" src="${url}" controls autoplay style="width:100%;height:100%;background:#000;"></video>`;
+}
+
+function atualizarBarraProgresso() {
+  const total = state.aulas.length;
+  const done = state.progresso.size;
+  const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-pct').innerText = pct + '%';
+  document.getElementById('progress-meta').innerText = `${done} de ${total} aulas concluídas`;
+}
+
+async function carregarProgresso() {
+  if (!state.user) return;
+  const { data } = await _sb.from('progresso_aulas').select('aula_id')
+    .eq('user_id', state.user.id).eq('concluida', true);
+  state.progresso = new Set((data || []).map(p => p.aula_id));
+  atualizarBarraProgresso();
+  state.progresso.forEach(id => {
+    const chk = document.getElementById('chk-' + id);
+    if (chk) { chk.classList.add('done'); chk.innerHTML = '<i class="fas fa-check"></i>'; }
+  });
+}
 
 async function toggleComplete() {
+  if (!state.aulaAtual || !state.user) return;
+  const id = state.aulaAtual.id;
+  const btn = document.getElementById('btn-complete');
+  const jaFeito = state.progresso.has(id);
 
-    const { data: { user } } =
-        await _supabase.auth.getUser();
-
-    if (!user || !aulaAtualId) return;
-
-    const btn =
-        document.getElementById('btn-complete');
-
-    const jaConcluida =
-        btn.classList.contains('done');
-
-    if (jaConcluida) {
-
-        await _supabase
-            .from('progresso_aulas')
-            .delete()
-            .eq('user_id', user.id)
-            .eq('aula_id', aulaAtualId);
-
-        btn.classList.remove('done');
-
-        btn.innerHTML = `
-            <i class="far fa-check-circle"></i>
-            Concluir Aula
-        `;
-
-    } else {
-
-await _supabase
-    .from('progresso_aulas')
-    .insert({
-
-        user_id: user.id,
-        aula_id: aulaAtualId,
-        concluida: true
-    });
-
-await _supabase
-    .from('assinaturas')
-    .update({
-        ultima_aula_id: aulaAtualId
-    })
-    .eq('user_id', user.id);
-
-btn.classList.add('done');
-
-btn.innerHTML = `
-    <i class="fas fa-check-circle"></i>
-    Aula Concluída
-`;
-        
-    }
-
-    // ← AQUI FORA DO ELSE
-
-    const { data: aulasAtualizadas } =
-        await _supabase
-            .from('aulas')
-            .select('*');
-
-    atualizarProgresso(aulasAtualizadas);
+  if (jaFeito) {
+    await _sb.from('progresso_aulas').delete().eq('user_id', state.user.id).eq('aula_id', id);
+    state.progresso.delete(id);
+    btn.classList.remove('done');
+    btn.innerHTML = '<i class="far fa-check-circle"></i> Marcar como concluída';
+    const chk = document.getElementById('chk-' + id);
+    if (chk) { chk.classList.remove('done'); chk.innerHTML = ''; }
+    toast('Aula desmarcada', 'info');
+  } else {
+    await _sb.from('progresso_aulas').upsert({ user_id: state.user.id, aula_id: id, concluida: true });
+    await _sb.from('assinaturas').update({ ultima_aula_id: id }).eq('user_id', state.user.id);
+    state.progresso.add(id);
+    btn.classList.add('done');
+    btn.innerHTML = '<i class="fas fa-check-circle"></i> Concluída!';
+    const chk = document.getElementById('chk-' + id);
+    if (chk) { chk.classList.add('done'); chk.innerHTML = '<i class="fas fa-check"></i>'; }
+    toast('Aula concluída! 🎉');
+    setTimeout(() => {
+      const next = state.aulas[state.aulaAtualIdx + 1];
+      if (next) assistir(next);
+    }, 1500);
+  }
+  atualizarBarraProgresso();
 }
-    
-    function toggleModule(id) {
-        const el = document.getElementById(id);
-        el.style.display = el.style.display === 'none' ? 'block' : 'none';
-    }
 
-    window.onload = checarSeguranca;
+function assistir(aula) {
+  state.aulaAtual = aula;
+  state.aulaAtualIdx = state.aulas.findIndex(a => a.id === aula.id);
+
+  document.getElementById('player-inner').innerHTML = buildPlayer(aula.video_url);
+
+  setTimeout(() => {
+    const vid = document.getElementById('vid-player');
+    if (vid) {
+      vid.onended = () => {
+        const next = state.aulas[state.aulaAtualIdx + 1];
+        if (next) assistir(next);
+      };
+    }
+  }, 500);
+
+  document.getElementById('lesson-title').innerText = aula.titulo || 'Sem título';
+  const descText = aula.description || aula.descricao || 'Sem descrição para esta aula.';
+  document.getElementById('lesson-desc').innerText = descText;
+  document.getElementById('tab-desc-text').innerText = descText;
+
+  const modNome = aula.modulo || 'Geral';
+  const cat = aula.categoria || 'Aula';
+  document.getElementById('lesson-tags').innerHTML = `
+    <span class="tag tag-orange"><i class="fas fa-folder"></i> ${modNome}</span>
+    <span class="tag tag-purple"><i class="fas fa-tag"></i> ${cat}</span>
+    ${state.progresso.has(aula.id) ? '<span class="tag tag-green"><i class="fas fa-check"></i> Concluída</span>' : ''}
+  `;
+
+  const btn = document.getElementById('btn-complete');
+  if (state.progresso.has(aula.id)) {
+    btn.classList.add('done');
+    btn.innerHTML = '<i class="fas fa-check-circle"></i> Concluída!';
+  } else {
+    btn.classList.remove('done');
+    btn.innerHTML = '<i class="far fa-check-circle"></i> Marcar como concluída';
+  }
+
+  document.getElementById('btn-prev').disabled = state.aulaAtualIdx === 0;
+  document.getElementById('btn-next').disabled = state.aulaAtualIdx >= state.aulas.length - 1;
+
+  const mat = aula.material_url;
+  document.getElementById('materiais-grid').innerHTML = mat
+    ? `<a href="${mat}" target="_blank" class="material-card">
+        <div class="material-icon"><i class="fas fa-file-pdf"></i></div>
+        <div><div class="material-name">Material de apoio</div><div class="material-type">Clique para baixar</div></div>
+      </a>`
+    : '<div class="empty-state"><i class="fas fa-paperclip"></i><p>Nenhum material disponível nesta aula.</p></div>';
+
+  const proximas = state.aulas.slice(state.aulaAtualIdx + 1, state.aulaAtualIdx + 4);
+  document.getElementById('proximas-list').innerHTML = proximas.length
+    ? proximas.map((a, i) => `
+        <div class="proxima-card" onclick="assistir(window._aulaById['${a.id}'])">
+          <div class="proxima-thumb"><img src="${a.capa_url || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=200&auto=format&fit=crop'}" alt=""></div>
+          <div>
+            <div class="proxima-num">Aula ${state.aulaAtualIdx + 2 + i}</div>
+            <div class="proxima-name">${a.titulo}</div>
+          </div>
+        </div>`).join('')
+    : '<div class="empty-state"><i class="fas fa-flag-checkered"></i><p>Você chegou ao fim do curso! 🎉</p></div>';
+
+  document.querySelectorAll('.aula-item').forEach(el => el.classList.remove('active'));
+  const item = document.getElementById('aula-item-' + aula.id);
+  if (item) { item.classList.add('active'); item.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+
+  document.getElementById('welcome-screen').style.display = 'none';
+  const vs = document.getElementById('video-section');
+  vs.style.display = 'flex';
+
+  switchInfoTab('desc', document.querySelector('.info-tab'));
+}
+
+function navAula(dir) {
+  const next = state.aulas[state.aulaAtualIdx + dir];
+  if (next) assistir(next);
+}
+
+function renderSidebar(aulas, modulos) {
+  const grupos = {};
+  const ordemModulos = {};
+  modulos.forEach(m => { ordemModulos[m.titulo] = m.ordem || 999; });
+  aulas.forEach(a => {
+    const nome = a.modulo || 'Início';
+    if (!grupos[nome]) grupos[nome] = [];
+    grupos[nome].push(a);
+  });
+
+  const modOrdenados = Object.keys(grupos).sort((a, b) => (ordemModulos[a] || 999) - (ordemModulos[b] || 999));
+
+  document.getElementById('module-container').innerHTML = modOrdenados.map((mod, idx) => {
+    const aulasDoMod = grupos[mod];
+    return `
+      <div class="modulo-group open" id="mod-group-${idx}">
+        <div class="modulo-header" onclick="toggleMod(${idx})">
+          <div class="modulo-icon"><i class="fas fa-folder"></i></div>
+          <div class="modulo-title">${mod}</div>
+          <div class="modulo-count">${aulasDoMod.length}</div>
+          <i class="fas fa-chevron-down modulo-arrow"></i>
+        </div>
+        <div class="modulo-body" id="mod-body-${idx}">
+          ${aulasDoMod.map((a) => {
+            const globalIdx = aulas.findIndex(x => x.id === a.id);
+            return `
+              <div class="aula-item" id="aula-item-${a.id}" onclick="assistir(window._aulaById['${a.id}'])">
+                <div class="aula-thumb">
+                  <img src="${a.capa_url || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=200&auto=format&fit=crop'}" alt="" onerror="this.src='https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=200&auto=format&fit=crop'">
+                  <div class="aula-thumb-play"><i class="fas fa-play"></i></div>
+                </div>
+                <div class="aula-info">
+                  <div class="aula-name">${a.titulo || 'Aula ' + (globalIdx + 1)}</div>
+                  <div class="aula-meta">Aula ${globalIdx + 1} · ${a.categoria || 'Conteúdo'}</div>
+                </div>
+                <div class="aula-check" id="chk-${a.id}"></div>
+              </div>`;
+          }).join('')}
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function toggleMod(idx) {
+  document.getElementById('mod-group-' + idx).classList.toggle('open');
+}
+
+function filtrarAulas(q) {
+  const termo = q.toLowerCase();
+  document.querySelectorAll('.aula-item').forEach(el => {
+    const nome = el.querySelector('.aula-name').innerText.toLowerCase();
+    el.style.display = nome.includes(termo) ? '' : 'none';
+  });
+}
+
+window.onload = async function () {
+  const { data: { session } } = await _sb.auth.getSession();
+  if (!session) { window.location.href = 'login.html'; return; }
+  state.user = session.user;
+
+  const nome = session.user.user_metadata?.full_name || session.user.email?.split('@')[0] || 'Aluno';
+  const foto = session.user.user_metadata?.avatar_url || session.user.user_metadata?.picture || '';
+  document.getElementById('user-name').innerText = nome;
+  const wrap = document.getElementById('user-avatar-wrap');
+  if (foto) {
+    wrap.innerHTML = `<img src="${foto}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
+  } else {
+    document.getElementById('user-initial').innerText = nome[0].toUpperCase();
+  }
+
+  const { data: assinaturas } = await _sb.from('assinaturas')
+    .select('*').eq('user_id', state.user.id).limit(1);
+
+  if (!assinaturas || assinaturas.length === 0) {
+    document.getElementById('welcome-screen').innerHTML = `
+      <div class="empty-state">
+        <i class="fas fa-lock" style="font-size:48px;color:rgba(255,102,0,.3);"></i>
+        <p style="font-size:16px;margin-top:12px;color:var(--text-2);">Você não possui acesso a nenhum curso ainda.</p>
+        <a href="vitrine.html" class="btn-start" style="margin-top:20px;"><i class="fas fa-shopping-cart"></i> Ver produtos</a>
+      </div>`;
+    document.getElementById('module-container').innerHTML = '<div class="empty-state"><i class="fas fa-book"></i><p>Sem cursos matriculados.</p></div>';
+    return;
+  }
+
+  const assinatura = assinaturas[0];
+  state.assinatura = assinatura;
+
+  const { data: produto } = await _sb.from('produtos').select('*').eq('id', assinatura.produto_id).single();
+  state.produto = produto;
+
+  if (produto) {
+    document.getElementById('header-course-badge').style.display = 'flex';
+    document.getElementById('header-course-name').innerText = produto.nome;
+    document.getElementById('sidebar-course-name').innerText = produto.nome;
+    document.getElementById('sidebar-course-type').innerText = (produto.tipo_produto || 'curso').charAt(0).toUpperCase() + (produto.tipo_produto || 'curso').slice(1);
+    if (produto.capa_url) document.getElementById('sidebar-thumb').src = produto.capa_url;
+  }
+
+  const { data: modulos } = await _sb.from('modulos').select('*')
+    .eq('curso_id', assinatura.produto_id).order('ordem', { ascending: true });
+  state.modulos = modulos || [];
+
+  const { data: aulas } = await _sb.from('aulas').select('*')
+    .eq('produto_id', assinatura.produto_id).order('ordem', { ascending: true });
+  state.aulas = aulas || [];
+
+  window._aulaById = {};
+  state.aulas.forEach(a => { window._aulaById[a.id] = a; });
+
+  if (!state.aulas.length) {
+    document.getElementById('welcome-screen').innerHTML = `
+      <div class="empty-state">
+        <i class="fas fa-video-slash" style="font-size:48px;"></i>
+        <p style="font-size:16px;margin-top:12px;color:var(--text-2);">Ainda não há aulas publicadas neste curso.</p>
+        <p style="font-size:13px;color:var(--text-3);margin-top:8px;">Volte em breve!</p>
+      </div>`;
+    document.getElementById('module-container').innerHTML = '<div class="empty-state"><i class="fas fa-box-open"></i><p>Nenhum módulo ainda.</p></div>';
+    return;
+  }
+
+  renderSidebar(state.aulas, state.modulos);
+  await carregarProgresso();
+
+  let aulaInicio = null;
+  const urlParams = new URLSearchParams(window.location.search);
+  const aulaIdParam = urlParams.get('aula');
+  if (aulaIdParam) aulaInicio = state.aulas.find(a => String(a.id) === String(aulaIdParam));
+  else if (assinatura.ultima_aula_id) aulaInicio = state.aulas.find(a => String(a.id) === String(assinatura.ultima_aula_id));
+  if (!aulaInicio) aulaInicio = state.aulas[0];
+
+  const wc = document.getElementById('welcome-screen');
+  if (produto?.capa_url) {
+    wc.innerHTML = `
+      <img src="${produto.capa_url}" class="welcome-hero-img" alt="${produto.nome}">
+      <div class="welcome-title">${produto.nome}</div>
+      <p class="welcome-sub">${produto.descricao || 'Bem-vindo ao seu treinamento. Clique abaixo para começar.'}</p>
+      <button class="btn-start" onclick="assistir(window._aulaById['${aulaInicio.id}'])">
+        <i class="fas fa-play"></i> ${assinatura.ultima_aula_id ? 'Continuar de onde parei' : 'Começar agora'}
+      </button>`;
+  } else {
+    assistir(aulaInicio);
+  }
+};
 </script>
 </body>
 </html>
