@@ -2097,6 +2097,7 @@
         inicializarGrafico();
         await carregarProdutos();
         await carregarDadosDashboard();
+        await carregarLinksAfiliado();
         await atualizarRelatoriosRapidos();
         await carregarFinanceiro();
         await carregarPlanosAssinatura();
@@ -2235,6 +2236,95 @@
             grid.innerHTML += `<div class="market-card" onclick='abrirModalVitrine(${JSON.stringify(prod)})' style="cursor:pointer"><div class="market-thumb"><img src="${prod.capa_url || 'https://placehold.co/600x400'}"></div><div class="market-info"><div class="market-title">${prod.nome}</div><div class="market-commission"><span class="commission-label">Investimento</span><div class="commission-value">R$ ${prod.preco || 0}</div></div><div class="commission-max" style="margin-top:8px;">${(prod.descricao_vitrine || '').slice(0,120)}...</div><button class="btn-primary btn-orange" style="width:100%;margin-top:14px;" onclick="event.stopPropagation();abrirModalVitrine(${JSON.stringify(prod)})"><i class="fas fa-shopping-cart"></i> Ver produto</button></div></div>`;
         });
     }
+    async function carregarLinksAfiliado(){
+
+    const container =
+    document.getElementById('links-container');
+
+    if(!container) return;
+
+    container.innerHTML = 'Carregando produtos...';
+
+    const {
+        data: produtos,
+        error
+    } = await _sb
+    .from('produtos')
+    .select('*');
+
+    if(error){
+
+        console.log(error);
+
+        container.innerHTML =
+        'Erro ao carregar produtos';
+
+        return;
+
+    }
+
+    if(!produtos || produtos.length === 0){
+
+        container.innerHTML =
+        'Nenhum produto encontrado';
+
+        return;
+
+    }
+
+    container.innerHTML = '';
+
+    produtos.forEach(produto => {
+
+        const link =
+        `${window.location.origin}/checkout.html?produto=${produto.id}`;
+
+        container.innerHTML += `
+
+        <div class="link-card">
+
+            <img
+                src="${produto.capa_url || ''}"
+                class="link-prod-thumb"
+            >
+
+            <div class="link-prod-info">
+
+                <div class="link-prod-name">
+                    ${produto.nome || 'Produto'}
+                </div>
+
+                <div class="link-prod-commission">
+                    Comissão:
+                    ${produto.comissao_afiliado || 50}%
+                </div>
+
+            </div>
+
+            <div class="link-input-row">
+
+                <input
+                    type="text"
+                    value="${link}"
+                    readonly
+                >
+
+                <button
+                    class="btn btn-orange"
+                    onclick="navigator.clipboard.writeText('${link}')"
+                >
+                    <i class="fas fa-copy"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+        `;
+
+    });
+
+}
 </script>
 
 </body>
