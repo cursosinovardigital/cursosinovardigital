@@ -1671,7 +1671,53 @@ async function fazerLogout(){
 }
 
 /* INIT */
-window.onload=init;
+window.onload = async function () {
+
+  const {
+    data: { session }
+  } = await _sb.auth.getSession();
+
+  if (!session) {
+
+    window.location.href = 'login.html';
+    return;
+
+  }
+
+  // FOTO GOOGLE
+  const avatar =
+    session.user.user_metadata?.avatar_url ||
+    session.user.user_metadata?.picture ||
+    '';
+
+  if (avatar) {
+
+    document.getElementById('top-avatar').src = avatar;
+
+  }
+
+  // NOME
+  const nome =
+    session.user.user_metadata?.name ||
+    session.user.email ||
+    'Afiliado';
+
+  document.getElementById(
+    'top-username'
+  ).innerText = nome;
+
+  document.getElementById(
+    'hero-name'
+  ).innerText = nome;
+
+  document.getElementById(
+    'evo-hero-name'
+  ).innerText = nome;
+
+  // INICIA SISTEMA
+  await init();
+
+};
 </script>
 </body>
 </html>
