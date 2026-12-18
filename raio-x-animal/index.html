@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual Raio-X Animal: Cães e Gatos + Protocolo Anti-Fogos</title>
+<meta name="description" content="Entenda, eduque e acalme seu cão ou gato sem gritos nem castigos. Manual em PDF com 29 páginas e o Protocolo Anti-Fogos de 14 Dias. R$ 17,90, pagamento único.">
+<meta property="og:type" content="product">
+<meta property="og:title" content="Manual Raio-X Animal: Cães e Gatos + Protocolo Anti-Fogos">
+<meta property="og:description" content="Entenda, eduque e acalme seu cão ou gato sem gritos nem castigos.">
+<meta property="og:image" content="https://cursosinovardigital.github.io/Manual-Raio-X-Animal/capa-ebook.jpg">
+<meta name="theme-color" content="#FAFAF8">
+<link rel="icon" href="assets/avatar.jpg">
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* ---------- hero: benefícios primeiro ---------- */
+.hero{padding:28px 0 56px}
+.hero .grade{display:grid;gap:32px;align-items:center}
+.hero h1{font-size:clamp(1.95rem,7.8vw,3.25rem);margin:14px 0 16px}
+.hero h1 em{font-style:normal;color:var(--petroleo)}
+.hero .lead{font-size:1.06rem;color:var(--cinza);max-width:560px;margin-bottom:22px}
+.hero .checks{margin-bottom:26px;font-size:1rem}
+.compra{display:flex;flex-direction:column;gap:0}
+.preco{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.preco b{font-size:2.4rem;font-weight:800;color:var(--tinta);letter-spacing:-.03em;line-height:1}
+.preco b small{font-size:1rem;font-weight:700;margin-right:3px;letter-spacing:0}
+.preco span{color:var(--cinza);font-size:.92rem}
+.produto{position:relative;width:min(240px,62vw);margin:0 auto}
+.produto img{border-radius:4px 10px 10px 4px;box-shadow:-6px 0 0 -2px rgba(0,0,0,.25) inset,0 28px 50px -18px rgba(15,61,62,.55),0 0 0 1px rgba(0,0,0,.05)}
+.produto .selo{position:absolute;right:-14px;bottom:24px;background:var(--branco);border:1px solid var(--linha);border-radius:12px;padding:10px 12px;font-size:.74rem;line-height:1.25;color:var(--cinza);box-shadow:0 10px 24px -12px rgba(0,0,0,.3)}
+.produto .selo b{display:block;font-size:1.15rem;color:var(--tinta);letter-spacing:-.02em}
+
+/* ---------- números ---------- */
+.numeros{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha);background:var(--branco)}
+.numeros div{padding:20px 12px;text-align:center;font-size:.82rem;color:var(--cinza);line-height:1.3}
+.numeros div+div{border-left:1px solid var(--linha)}
+.numeros b{display:block;font-size:1.6rem;color:var(--tinta);letter-spacing:-.02em;margin-bottom:2px}
+
+/* ---------- dores ---------- */
+.dores{display:grid;gap:0;margin-top:30px;border-top:1px solid var(--tinta)}
+.dor{padding:20px 0;border-bottom:1px solid var(--linha);display:grid;grid-template-columns:34px 1fr;gap:4px 14px}
+.dor .n{font-weight:800;color:var(--ambar);font-variant-numeric:tabular-nums;grid-row:span 2}
+.dor b{color:var(--tinta);font-size:1.06rem}
+.dor span{color:var(--cinza);font-size:.96rem}
+.virada{margin-top:30px;padding:20px 22px;border-left:4px solid var(--petroleo);background:var(--petroleo-claro);border-radius:0 12px 12px 0;color:var(--texto);font-size:1.04rem}
+.virada b{color:var(--petroleo)}
+
+/* ---------- módulos ---------- */
+.cenas{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:30px 0 8px}
+.cenas figure{border-radius:10px;overflow:hidden;position:relative;background:#ddd}
+.cenas figcaption{position:absolute;left:8px;bottom:8px;background:rgba(11,46,47,.86);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.04em;padding:3px 8px;border-radius:6px}
+.nota-cenas{font-size:.84rem;color:var(--cinza)}
+.modulos{list-style:none;margin-top:28px;display:grid;gap:14px}
+.mod{background:var(--branco);border:1px solid var(--linha);border-radius:var(--raio);padding:20px 20px 20px 18px;display:grid;grid-template-columns:44px 1fr;gap:0 14px}
+.mod .n{font-size:1.5rem;font-weight:800;color:var(--ambar);letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+.mod h3{font-size:1.12rem;letter-spacing:-.015em;margin-bottom:4px}
+.mod p{color:var(--cinza);font-size:.96rem}
+.mod.destaque{border-color:var(--petroleo);box-shadow:0 0 0 1px var(--petroleo)}
+.tag{display:inline-block;margin-left:6px;vertical-align:2px;background:var(--ambar-claro);color:#92400E;font-size:.64rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border-radius:5px}
+
+/* ---------- oferta ---------- */
+.oferta{background:var(--petroleo);color:#d5e4e3}
+.oferta h2{color:#fff}
+.oferta .rotulo{color:#bcd3d1}
+.caixa{margin-top:30px;background:var(--branco);color:var(--texto);border-radius:20px;padding:28px 22px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.caixa .topo{display:flex;gap:16px;align-items:center;margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--linha)}
+.caixa .topo img{width:64px;border-radius:2px 5px 5px 2px;box-shadow:0 8px 18px -6px rgba(0,0,0,.35)}
+.caixa h3{font-size:1.25rem}
+.caixa .topo span{font-size:.88rem;color:var(--cinza)}
+.caixa .checks{margin-bottom:24px;font-size:.98rem}
+.caixa .preco{justify-content:space-between;border-top:1px solid var(--linha);padding-top:18px}
+.caixa .btn{max-width:none}
+.seguro{margin-top:10px;font-size:.82rem;color:var(--cinza);text-align:center}
+.garantia{margin-top:20px;display:flex;gap:16px;align-items:center;padding:18px 20px;border:1px solid rgba(255,255,255,.18);border-radius:16px}
+.garantia .sel{flex:none;width:64px;height:64px;border-radius:50%;border:2px solid var(--ambar);display:grid;place-items:center;text-align:center;color:#fff;font-size:.66rem;font-weight:700;letter-spacing:.08em;line-height:1.1}
+.garantia .sel b{display:block;font-size:1.45rem;letter-spacing:-.02em}
+.garantia p{font-size:.95rem}
+.garantia p b{color:#fff}
+
+/* ---------- FAQ ---------- */
+.faq{margin-top:26px;border-top:1px solid var(--tinta)}
+.faq details{border-bottom:1px solid var(--linha)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-weight:700;color:var(--tinta)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:12px;height:12px;border-right:2px solid var(--petroleo);border-bottom:2px solid var(--petroleo);transform:rotate(45deg) translateY(-3px);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+.faq p{padding:0 0 18px;color:var(--cinza);font-size:.97rem}
+
+/* ---------- barra fixa no celular ---------- */
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:10;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(250,250,248,.96);
+  backdrop-filter:blur(8px);border-top:1px solid var(--linha);display:flex;align-items:center;gap:12px;transform:translateY(110%);transition:transform .3s}
+.barra.on{transform:none}
+.barra .v{font-size:.75rem;color:var(--cinza);line-height:1.2;white-space:nowrap}
+.barra .v b{display:block;font-size:1.15rem;color:var(--tinta);letter-spacing:-.02em}
+.barra .btn{min-height:50px;padding:12px 16px;font-size:.98rem}
+footer{padding-bottom:100px}
+
+@media(min-width:820px){
+  .hero{padding:40px 0 72px}
+  .hero .grade{grid-template-columns:1.35fr .65fr;gap:56px}
+  .hero h1{font-size:2.85rem;margin:12px 0 14px}
+  .hero .lead{margin-bottom:18px}
+  .hero .checks{gap:8px;margin-bottom:22px}
+  .produto{width:300px}
+  .numeros div{padding:26px 12px;font-size:.88rem}
+  .dores{grid-template-columns:1fr 1fr;column-gap:40px}
+  .modulos{grid-template-columns:1fr 1fr}
+  .mod.destaque{grid-column:1/-1}
+  .oferta .grade{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .caixa{margin-top:0;padding:34px 32px}
+  .barra{display:none}
+  footer{padding-bottom:40px}
+}
+</style>
+</head>
+<body>
+
+<header class="marca">
+  <div class="wrap"><a href="https://cursosinovardigital.github.io/Manual-Raio-X-Animal/"><img src="assets/avatar.jpg" width="320" height="320" alt="Avatar do canal Raio-X Animal"><span>Raio-X Animal <i>• Material Oficial</i></span></a></div>
+</header>
+
+<main>
+  <!-- 1. HERO: benefícios logo de início -->
+  <section class="hero">
+    <div class="wrap grade">
+      <div>
+        <span class="rotulo">Manual Raio-X Animal</span>
+        <h1>Entenda, eduque e acalme seu cão ou gato <em>sem gritos nem castigos</em></h1>
+        <p class="lead">O manual do canal que mostra o que se passa por dentro do seu pet e como resolver os problemas da rotina pela causa.</p>
+        <ul class="checks">
+          <li><b>Atravesse a virada do ano sem pânico</b> com o Protocolo Anti-Fogos de 14 dias</li>
+          <li><b>Acabe com o escândalo no portão</b> e com o xixi fora do lugar, sem bronca</li>
+          <li><b>Entenda o que cada gesto quer dizer:</b> rabo, orelhas, bocejos e a piscada lenta</li>
+          <li><b>Proteja o sofá e acalme o gato</b> com psicologia felina e gatificação barata</li>
+        </ul>
+        <div class="compra">
+          <div class="preco"><b><small>R$</small>17,90</b><span>pagamento único • download na hora</span></div>
+          <a class="btn ambar" href="../pay.html?id=899fef14-cc74-4071-a461-afd0735ba8d5">Quero o Manual agora</a>
+          <div class="microcopy"><span>PDF de 29 páginas</span><span>Pix ou cartão em até 12x</span><span>Garantia de 7 dias</span></div>
+        </div>
+      </div>
+      <div class="produto">
+        <img src="assets/capa-ebook.jpg" width="600" height="848" alt="Capa do Manual Raio-X Animal">
+        <div class="selo"><b>29 páginas</b>PDF • celular ou A4</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="numeros">
+    <div><b>5</b>módulos práticos</div>
+    <div><b>14 dias</b>de protocolo anti-fogos</div>
+    <div><b>Cães e gatos</b>no mesmo manual</div>
+  </div>
+
+  <!-- 2. DORES -->
+  <section class="secao">
+    <div class="wrap">
+      <div class="estreito" style="margin-left:0">
+        <span class="rotulo">Você se reconhece?</span>
+        <h2>Seu pet não faz birra. Ele está tentando dizer alguma coisa.</h2>
+      </div>
+      <div class="dores">
+        <div class="dor"><span class="n">01</span><b>Pânico com fogos no fim de ano</b><span>Treme, se esconde, tenta fugir, e você não sabe como ajudar.</span></div>
+        <div class="dor"><span class="n">02</span><b>Latidos no portão e no motoboy</b><span>Todo dia o mesmo escândalo, e gritar “para!” só piora.</span></div>
+        <div class="dor"><span class="n">03</span><b>Xixi fora do lugar</b><span>No tapete, na cama, fora da caixa de areia, mesmo depois da bronca.</span></div>
+        <div class="dor"><span class="n">04</span><b>Sofá arranhado e sinais silenciosos</b><span>Objetos no chão e sinais discretos de estresse ou dor que quase ninguém percebe.</span></div>
+      </div>
+      <p class="virada">Quando você entende <b>a causa</b>, a solução fica simples, gentil e muito mais rápida. É isso que o Manual ensina.</p>
+    </div>
+  </section>
+
+  <!-- 3. CONTEÚDO -->
+  <section class="secao fundo-branco">
+    <div class="wrap">
+      <span class="rotulo">O que vem nas 29 páginas</span>
+      <h2>5 módulos práticos, direto ao ponto</h2>
+      <p class="lead">Com as mesmas cenas dos vídeos do canal, para você reconhecer cada situação na hora.</p>
+      <div class="cenas">
+        <figure><img src="assets/cena-fogos.jpg" width="640" height="480" alt="Cena do canal: cachorro assustado com fogos" loading="lazy"><figcaption>Anti-fogos</figcaption></figure>
+        <figure><img src="assets/cena-portao.jpg" width="640" height="480" alt="Cena do canal: cachorro latindo no portão" loading="lazy"><figcaption>Portão</figcaption></figure>
+        <figure><img src="assets/cena-gato.jpg" width="640" height="480" alt="Cena do canal: gato fazendo a piscada lenta" loading="lazy"><figcaption>Gatos</figcaption></figure>
+      </div>
+      <ol class="modulos">
+        <li class="mod"><span class="n">01</span><div><h3>A linguagem secreta de cães e gatos</h3><p>Rabo, orelhas, bocejos, sinais de calma, bigodes e a piscada lenta: o que cada gesto quer dizer.</p></div></li>
+        <li class="mod destaque"><span class="n">02</span><div><h3>Protocolo Anti-Fogos de 14 dias <span class="tag">Fim de ano</span></h3><p>Cronograma dia a dia com dessensibilização e o Checklist da Noite da Virada.</p></div></li>
+        <li class="mod"><span class="n">03</span><div><h3>Adestramento prático sem gritos</h3><p>Portão e motoboy, xixi no lugar certo, fuga pelo portão, passeio sem puxar e os comandos Senta, Fica e Vem.</p></div></li>
+        <li class="mod"><span class="n">04</span><div><h3>Psicologia felina</h3><p>Sofá e objetos derrubados, a regra N+1 da caixa de areia, hidratação e gatificação barata.</p></div></li>
+        <li class="mod"><span class="n">05</span><div><h3>Checklists semanais de bolso</h3><p>Prontos para usar no celular ou imprimir e colar na geladeira.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4. OFERTA + GARANTIA -->
+  <section class="secao oferta" id="oferta">
+    <div class="wrap grade">
+      <div>
+        <span class="rotulo">Oferta</span>
+        <h2>Tudo o que você recebe hoje</h2>
+        <p class="lead" style="color:#bcd3d1">Pagamento único, sem mensalidade. O download é liberado na hora, assim que o pagamento é aprovado.</p>
+        <div class="garantia">
+          <div class="sel"><span><b>7</b>DIAS</span></div>
+          <p><b>Garantia incondicional de 7 dias.</b> Se não gostar, é só pedir o reembolso dentro do prazo e você recebe 100% do valor de volta, sem perguntas.</p>
+        </div>
+      </div>
+      <div class="caixa">
+        <div class="topo"><img src="assets/capa-ebook.jpg" width="600" height="848" alt="" loading="lazy"><div><h3>Manual Raio-X Animal</h3><span>E-book em PDF • 29 páginas</span></div></div>
+        <ul class="checks">
+          <li>E-book completo e ilustrado, para celular ou impressão</li>
+          <li>Protocolo Anti-Fogos de 14 dias + Checklist da Virada</li>
+          <li>Adestramento sem gritos para cães</li>
+          <li>Guia de psicologia felina</li>
+          <li>Checklists semanais prontos</li>
+        </ul>
+        <div class="preco"><span>Acesso imediato por</span><b><small>R$</small>17,90</b></div>
+        <a class="btn ambar" href="../pay.html?id=899fef14-cc74-4071-a461-afd0735ba8d5">Quero o Manual agora</a>
+        <p class="seguro">Compra segura pelo Mercado Pago • Pix ou cartão em até 12x</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. FAQ -->
+  <section class="secao">
+    <div class="wrap estreito">
+      <span class="rotulo">Dúvidas</span>
+      <h2>Perguntas rápidas</h2>
+      <div class="faq">
+        <details><summary>Como eu recebo o Manual?</summary><p>Assim que o pagamento é aprovado, o botão de download do PDF aparece na própria tela de pagamento. No Pix, a aprovação leva poucos segundos.</p></details>
+        <details><summary>Serve para cães e gatos?</summary><p>Sim. Há módulos só de cães, um módulo inteiro de psicologia felina e checklists para os dois.</p></details>
+        <details><summary>Dá tempo de usar o Protocolo Anti-Fogos antes da virada?</summary><p>O protocolo tem 14 dias, então o ideal é começar o quanto antes. Se faltar menos tempo, o Checklist da Noite da Virada ajuda a preparar a casa e o seu pet para a noite.</p></details>
+        <details><summary>Preciso imprimir?</summary><p>Não. O PDF foi feito para ler no celular, mas também fica ótimo impresso em A4.</p></details>
+        <details><summary>Já baixei o guia grátis. O Manual repete o conteúdo?</summary><p>Não. O guia grátis trata de segurança no dia a dia. O Manual aprofunda o comportamento: linguagem corporal, adestramento sem gritos, psicologia felina e o Protocolo Anti-Fogos.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><b>Aviso:</b> este material é educativo e trata de comportamento animal. Ele não substitui a consulta, o diagnóstico nem o tratamento feitos por médico-veterinário. Em caso de dor, doença ou emergência, procure um veterinário.</p>
+    <p>Ainda não pegou o guia grátis? <a href="https://cursosinovardigital.github.io/Manual-Raio-X-Animal/">Baixe as 10 dicas essenciais</a>.</p>
+    <p>© <span id="ano">2026</span> Canal Raio-X Animal. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<div class="barra" id="barra" aria-hidden="true">
+  <div class="v">Manual completo<b>R$ 17,90</b></div>
+  <a class="btn ambar" href="../pay.html?id=899fef14-cc74-4071-a461-afd0735ba8d5" tabindex="-1">Quero o Manual</a>
+</div>
+
+<script>
+document.getElementById('ano').textContent=new Date().getFullYear();
+// repassa o código de afiliado (?ref=) para o checkout
+(function(){var ref=new URLSearchParams(location.search).get('ref');if(!ref)return;document.querySelectorAll('a[href*="pay.html?id="]').forEach(function(a){var u=new URL(a.getAttribute('href'),location.href);u.searchParams.set('ref',ref);a.href=u.href})})();
+var barra=document.getElementById('barra'),oferta=document.getElementById('oferta');
+function ver(){var o=oferta.getBoundingClientRect();barra.classList.toggle('on',scrollY>640&&!(o.top<innerHeight&&o.bottom>0))}
+addEventListener('scroll',ver,{passive:true});addEventListener('resize',ver);ver();
+</script>
+</body>
+</html>

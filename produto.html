@@ -947,6 +947,15 @@ return;
 
 }
 
+// produto com página de vendas própria: leva para ela (mantém o código de afiliado)
+if(data.url_pagina){
+const ref = params.get('ref') || params.get('af');
+const destino = new URL(data.url_pagina, window.location.href);
+if(ref) destino.searchParams.set('ref', ref);
+window.location.replace(destino.href);
+return;
+}
+
 document.getElementById(
 'produto_nome'
 ).innerText = data.nome;
