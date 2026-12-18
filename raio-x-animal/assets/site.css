@@ -1,0 +1,64 @@
+/* Raio-X Animal — estilos compartilhados (guia grátis + Manual) */
+@font-face{font-family:Inter;src:url(fonts/inter-latin-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Inter;src:url(fonts/inter-latin-ext-wght-normal.woff2) format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0}
+
+:root{
+  --papel:#FAFAF8;--branco:#fff;--tinta:#18181B;--texto:#27272A;--cinza:#5B5B63;--linha:#E4E4E0;
+  --petroleo:#0F3D3E;--petroleo-2:#0B2E2F;--petroleo-claro:#EDF3F2;--ambar:#D97706;--ambar-claro:#FDF5E6;
+  --raio:14px;--max:1080px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--papel);color:var(--texto);
+  font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;font-feature-settings:"cv11","ss01"}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{color:var(--tinta);font-weight:800;letter-spacing:-.025em;line-height:1.1;text-wrap:balance}
+p{text-wrap:pretty}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+.estreito{max-width:720px;margin-left:auto;margin-right:auto}
+:focus-visible{outline:3px solid var(--ambar);outline-offset:3px;border-radius:6px}
+
+/* ---------- barra da marca ---------- */
+.marca{border-bottom:1px solid var(--linha);background:var(--papel)}
+.marca .wrap{display:flex;align-items:center;gap:10px;height:56px}
+.marca img{width:34px;height:34px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 0 0 3px var(--linha)}
+.marca span{font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--petroleo)}
+.marca span i{font-style:normal;color:var(--cinza);font-weight:600}
+.marca a{text-decoration:none;display:flex;align-items:center;gap:10px}
+
+/* ---------- tipografia de seção ---------- */
+.rotulo{display:inline-flex;align-items:center;gap:10px;font-size:.74rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--petroleo)}
+.rotulo::before{content:"";width:24px;height:2px;background:var(--ambar)}
+.secao{padding:64px 0}
+.secao h2{font-size:clamp(1.65rem,5.2vw,2.4rem);margin:14px 0 14px}
+.secao .lead{color:var(--cinza);font-size:1.05rem;max-width:620px}
+.fundo-branco{background:var(--branco);border-top:1px solid var(--linha);border-bottom:1px solid var(--linha)}
+
+/* ---------- botões ---------- */
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:420px;min-height:58px;padding:16px 22px;
+  border-radius:12px;background:var(--petroleo);color:#fff;text-decoration:none;font-weight:800;font-size:1.06rem;letter-spacing:.005em;
+  box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 10px 24px -10px rgba(15,61,62,.6);transition:transform .15s,background .15s}
+.btn:hover{background:var(--petroleo-2);transform:translateY(-1px)}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.ambar{background:var(--ambar);color:#1c1300;box-shadow:0 10px 24px -10px rgba(217,119,6,.7)}
+.btn.ambar:hover{background:#c26a05}
+.microcopy{margin-top:12px;font-size:.84rem;color:var(--cinza);display:flex;flex-wrap:wrap;gap:4px 14px}
+.microcopy span{display:inline-flex;align-items:center;gap:6px}
+.microcopy span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--ambar)}
+.link-sec{display:inline-block;margin-top:14px;font-weight:700;color:var(--petroleo);text-underline-offset:4px}
+
+/* ---------- listas ---------- */
+.checks{list-style:none;display:grid;gap:12px}
+.checks li{position:relative;padding-left:32px}
+.checks li::before{content:"";position:absolute;left:0;top:3px;width:20px;height:20px;border-radius:50%;
+  background:var(--petroleo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.4l2.9 2.8 6-6.2' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.checks b{color:var(--tinta)}
+
+/* ---------- rodapé ---------- */
+footer{border-top:1px solid var(--linha);padding:32px 0 40px;font-size:.84rem;color:var(--cinza)}
+footer p+p{margin-top:10px}
+footer b{color:var(--tinta)}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
