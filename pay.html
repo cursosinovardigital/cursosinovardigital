@@ -90,6 +90,9 @@ svg{flex:none}
 .metodo.on{border-color:var(--laranja);background:var(--laranja-claro);box-shadow:0 0 0 3px rgba(255,107,0,.1)}
 .metodo .tag{position:absolute;top:-9px;right:10px;background:var(--verde);color:#fff;font-size:.62rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:6px}
 .painel[hidden]{display:none}
+.carteiras{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:16px}
+.carteiras span{border:1px solid var(--linha);border-radius:8px;padding:6px 10px;font-size:.74rem;font-weight:800;letter-spacing:.02em;color:var(--tinta);background:#fff}
+
 
 .btn{width:100%;min-height:58px;border:0;border-radius:14px;background:var(--laranja);color:#fff;font-weight:800;font-size:1.05rem;letter-spacing:.005em;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 12px 24px -12px rgba(255,107,0,.8);transition:transform .15s,background .15s}
 .btn:hover{background:var(--laranja-esc);transform:translateY(-1px)}
@@ -148,7 +151,7 @@ footer{text-align:center;font-size:.76rem;color:var(--cinza);padding:0 18px 40px
 
 <header class="topo"><div class="in">
   <div class="logo">Inovar <span>Digital</span></div>
-  <div class="seguro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Pagamento 100% seguro</div>
+  <div class="seguro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span data-i="seguro">Pagamento 100% seguro</span></div>
 </div></header>
 
 <!-- carregando -->
@@ -159,16 +162,16 @@ footer{text-align:center;font-size:.76rem;color:var(--cinza);padding:0 18px 40px
 
 <!-- indisponível -->
 <div id="v-indisponivel" class="estado" hidden>
-  <h1>Produto indisponível</h1>
-  <p>Este produto não está à venda no momento ou o link está incorreto.</p>
+  <h1 data-i="indisp_t">Produto indisponível</h1>
+  <p data-i="indisp_p">Este produto não está à venda no momento ou o link está incorreto.</p>
 </div>
 
 <!-- checkout -->
 <div id="v-checkout" hidden>
   <nav class="etapas" aria-label="Etapas da compra">
-    <span class="etapa on" id="e1"><i>1</i>Seus dados</span><span class="tr"></span>
-    <span class="etapa" id="e2"><i>2</i>Pagamento</span><span class="tr"></span>
-    <span class="etapa" id="e3"><i>3</i>Acesso</span>
+    <span class="etapa on" id="e1"><i>1</i><span data-i="e1">Seus dados</span></span><span class="tr"></span>
+    <span class="etapa" id="e2"><i>2</i><span data-i="e2">Pagamento</span></span><span class="tr"></span>
+    <span class="etapa" id="e3"><i>3</i><span data-i="e3">Acesso</span></span>
   </nav>
 
   <main class="grade">
@@ -179,38 +182,38 @@ footer{text-align:center;font-size:.76rem;color:var(--cinza);padding:0 18px 40px
           <div><h1 id="r-nome"></h1><p id="r-desc"></p></div>
         </div>
         <div class="valores">
-          <div><span>Subtotal</span><span id="r-sub"></span></div>
-          <div class="total"><span>Total</span><span id="r-total"></span></div>
+          <div><span data-i="subtotal">Subtotal</span><span id="r-sub"></span></div>
+          <div class="total"><span data-i="total">Total</span><span id="r-total"></span></div>
         </div>
         <ul class="inclui" id="r-inclui"></ul>
         <div class="garantia">
-          <div class="sel"><span><b>7</b>DIAS</span></div>
-          <div><strong>Garantia de 7 dias.</strong> Se não gostar, você pede o reembolso de 100% dentro do prazo.</div>
+          <div class="sel"><span><b>7</b><span data-i="dias">DIAS</span></span></div>
+          <div data-i="garantia"><strong>Garantia de 7 dias.</strong> Se não gostar, você pede o reembolso de 100% dentro do prazo.</div>
         </div>
       </div>
       <div class="selos">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Dados protegidos</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Conexão criptografada</span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>Acesso imediato</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><span data-i="selo1">Dados protegidos</span></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span data-i="selo2">Conexão criptografada</span></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg><span data-i="selo3">Acesso imediato</span></span>
       </div>
     </aside>
 
     <section class="form">
       <div class="card">
-        <h2><b>1</b>Seus dados</h2>
-        <p class="sub">Usamos estes dados só para identificar a sua compra.</p>
-        <div class="campo"><label for="nome">Nome completo</label>
+        <h2><b>1</b><span data-i="dados_t">Seus dados</span></h2>
+        <p class="sub" data-i="dados_s">Usamos estes dados só para identificar a sua compra.</p>
+        <div class="campo"><label for="nome" data-i="nome_l">Nome completo</label>
           <input id="nome" autocomplete="name" placeholder="Como está no seu documento"></div>
-        <div class="campo"><label for="email">E-mail</label>
+        <div class="campo"><label for="email" data-i="email_l">E-mail</label>
           <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="voce@email.com">
           <div class="dica" id="dica-email" hidden></div></div>
         <p class="msg-erro" id="erro-dados" role="alert"></p>
       </div>
 
       <div class="card">
-        <h2><b>2</b>Pagamento</h2>
-        <p class="sub">Escolha como prefere pagar.</p>
-        <div class="metodos" role="tablist">
+        <h2><b>2</b><span data-i="pag_t">Pagamento</span></h2>
+        <p class="sub" data-i="pag_s">Escolha como prefere pagar.</p>
+        <div class="metodos" role="tablist" id="metodos-br">
           <button class="metodo on" id="m-pix" role="tab" aria-selected="true" type="button">
             <span class="tag">Na hora</span>
             <strong><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 16.9a2.9 2.9 0 0 1-2-.8l-2.9-2.9a.6.6 0 0 0-.8 0l-2.9 2.9a2.9 2.9 0 0 1-2 .8h-.6l3.7 3.7a2.9 2.9 0 0 0 4.2 0l3.7-3.7h-.4zM7 7.1a2.9 2.9 0 0 1 2 .8l2.9 2.9a.6.6 0 0 0 .8 0l2.9-2.9a2.9 2.9 0 0 1 2-.8h.4l-3.7-3.7a2.9 2.9 0 0 0-4.2 0L6.5 7.1H7zm13.5 2.8-2.2-2.2h-.7a2 2 0 0 0-1.4.6l-2.9 2.9a1.4 1.4 0 0 1-2 0L8.4 8.3A2 2 0 0 0 7 7.7h-.9L3.9 9.9a2.9 2.9 0 0 0 0 4.2l2.2 2.2H7a2 2 0 0 0 1.4-.6l2.9-2.9a1.4 1.4 0 0 1 2 0l2.9 2.9a2 2 0 0 0 1.4.6h.7l2.2-2.2a2.9 2.9 0 0 0 0-4.2z"/></svg>Pix</strong>
@@ -245,12 +248,24 @@ footer{text-align:center;font-size:.76rem;color:var(--cinza);padding:0 18px 40px
           </div>
         </div>
 
+        <div class="painel" id="p-stripe" hidden>
+          <div class="carteiras" aria-hidden="true">
+            <span>VISA</span><span>Mastercard</span><span>AMEX</span><span>Apple Pay</span><span>Google Pay</span>
+          </div>
+          <button class="btn" id="btn-stripe" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            <span id="btn-stripe-txt">Continue to secure payment</span>
+          </button>
+          <p class="nota">You'll complete your payment on Stripe's secure page and come right back here to get your access.</p>
+          <div class="aguardando" id="stripe-confirmando" role="status" hidden><span class="pulso"></span>Confirming your payment…</div>
+        </div>
+
         <div class="painel" id="p-cartao" hidden>
           <div id="cardBrick"></div>
           <p class="msg-erro" id="erro-cartao" role="alert"></p>
         </div>
       </div>
-      <p class="nota">Pagamento processado pelo Mercado Pago. Seus dados de cartão não passam pelos nossos servidores.</p>
+      <p class="nota" data-i="nota_proc">Pagamento processado pelo Mercado Pago. Seus dados de cartão não passam pelos nossos servidores.</p>
     </section>
   </main>
 </div>
@@ -258,8 +273,8 @@ footer{text-align:center;font-size:.76rem;color:var(--cinza);padding:0 18px 40px
 <!-- sucesso -->
 <div id="v-sucesso" class="sucesso" hidden>
   <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
-  <h1>Pagamento aprovado!</h1>
-  <p>Obrigado pela compra. Seu acesso já está liberado.</p>
+  <h1 data-i="ok_t">Pagamento aprovado!</h1>
+  <p data-i="ok_s">Obrigado pela compra. Seu acesso já está liberado.</p>
   <div class="card">
     <div class="prod"><div class="capa" id="s-capa"></div><div><h1 id="s-nome"></h1><p id="s-email"></p></div></div>
     <a class="btn verde" id="s-acesso" style="margin-top:20px;text-decoration:none" target="_blank" rel="noopener">
@@ -270,7 +285,7 @@ footer{text-align:center;font-size:.76rem;color:var(--cinza);padding:0 18px 40px
   </div>
 </div>
 
-<footer>Inovar Digital • Pagamento processado com segurança pelo Mercado Pago</footer>
+<footer data-i="rodape">Inovar Digital • Pagamento processado com segurança pelo Mercado Pago</footer>
 
 <script>
 (function(){
@@ -284,7 +299,34 @@ const produtoId=params.get('id'), afiliado=params.get('ref')||null;
 let produto=null, polling=null, brickPronto=false;
 const CHAVE='infx_pgto_'+produtoId;
 
-const brl=v=>Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+let EN=false;
+const brl=v=>EN?Number(v).toLocaleString('en-US',{style:'currency',currency:(produto&&produto.moeda)||'USD'}):Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const T={
+  seguro:'100% secure checkout',indisp_t:'Product unavailable',indisp_p:'This product is not on sale right now, or the link is incorrect.',
+  e1:'Your details',e2:'Payment',e3:'Access',subtotal:'Subtotal',total:'Total',dias:'DAYS',
+  garantia:'<strong>7-day guarantee.</strong> Not happy? Ask for a 100% refund within 7 days.',
+  selo1:'Data protected',selo2:'Encrypted connection',selo3:'Instant access',
+  dados_t:'Your details',dados_s:'We only use this to identify your purchase.',nome_l:'Full name',email_l:'Email',
+  pag_t:'Payment',pag_s:'Pay by card, Apple Pay or Google Pay.',
+  nota_proc:'Payments are processed by Stripe. Your card details never touch our servers.',
+  ok_t:'Payment approved!',ok_s:'Thank you for your purchase. Your access is ready.',
+  rodape:'Inovar Digital • Payments securely processed by Stripe',
+  err_nome:'Please enter your full name.',err_email:'Please check your email address.',
+  ph_nome:'As it appears on your ID',vcqd:'Did you mean',
+  inc_ebook:['Instant PDF download','Read on your phone, tablet or computer','One-time payment, no subscription'],
+  inc_curso:['Access right after your payment','Watch anytime, anywhere','One-time payment, no subscription'],
+  s_email:'Purchase registered to ',baixar:'Download now',acessar:'Go to my content',
+  aviso_arq:'Your download link is valid for 7 days. Save the file to your device. If you lose the link, just open this page again on this device.',
+  cancel:'Payment canceled. You can try again whenever you are ready.',
+  redir:'Redirecting to secure payment…'
+};
+function aplicarIdioma(){
+  document.documentElement.lang='en';
+  document.querySelectorAll('[data-i]').forEach(el=>{const k=el.getAttribute('data-i');if(T[k])el.innerHTML=T[k]});
+  $('nome').placeholder=T.ph_nome;
+  $('email').placeholder='you@email.com';
+  $('metodos-br').hidden=true;$('p-pix').hidden=true;$('p-cartao').hidden=true;$('p-stripe').hidden=false;
+}
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function mostrar(v){['v-carregando','v-indisponivel','v-checkout','v-sucesso'].forEach(x=>$(x).hidden=(x!==v));window.scrollTo(0,0)}
 function etapa(n){[1,2,3].forEach(i=>{const e=$('e'+i);e.classList.toggle('on',i===n);e.classList.toggle('ok',i<n)})}
@@ -295,12 +337,13 @@ function lido(){try{return JSON.parse(localStorage.getItem(CHAVE)||'null')}catch
 async function carregar(){
   if(!produtoId){mostrar('v-indisponivel');return}
   try{
-    const r=await fetch(`${SUPABASE_URL}/rest/v1/produtos?id=eq.${encodeURIComponent(produtoId)}&select=id,nome,preco,capa_url,descricao_vitrine,descricao,tipo_produto,status`,{headers:H});
+    const r=await fetch(`${SUPABASE_URL}/rest/v1/produtos?id=eq.${encodeURIComponent(produtoId)}&select=id,nome,preco,moeda,capa_url,descricao_vitrine,descricao,tipo_produto,status`,{headers:H});
     produto=(await r.json())[0];
   }catch(e){}
+  if(produto&&produto.moeda&&produto.moeda!=='BRL'){EN=true;aplicarIdioma()}
   if(!produto||String(produto.status).toLowerCase()!=='ativo'){mostrar('v-indisponivel');return}
 
-  document.title=produto.nome+' | Checkout Seguro';
+  document.title=produto.nome+(EN?' | Secure Checkout':' | Checkout Seguro');
   const capa=produto.capa_url?`<img src="${esc(produto.capa_url)}" alt="">`:'';
   $('r-capa').innerHTML=capa; $('s-capa').innerHTML=capa;
   $('r-nome').textContent=produto.nome; $('s-nome').textContent=produto.nome;
@@ -308,12 +351,19 @@ async function carregar(){
   $('r-sub').textContent=brl(produto.preco); $('r-total').textContent=brl(produto.preco);
   $('btn-pix-txt').textContent='Gerar Pix de '+brl(produto.preco);
   const tipo=produto.tipo_produto||'curso';
-  const itens=tipo==='ebook'
+  const itens=EN?(tipo==='ebook'?T.inc_ebook:T.inc_curso):tipo==='ebook'
     ?['Download do PDF liberado na hora','Leia no celular, tablet ou computador','Pagamento único, sem mensalidade']
     :['Acesso liberado logo após a aprovação','Assista quando e onde quiser','Pagamento único, sem mensalidade'];
   const ok='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
   $('r-inclui').innerHTML=itens.map(t=>`<li>${ok}<span>${t}</span></li>`).join('');
   mostrar('v-checkout');
+  if(EN){$('btn-stripe-txt').textContent='Pay '+brl(produto.preco)+' securely';
+    if(params.get('cancelado')){$('erro-dados').textContent=T.cancel;$('erro-dados').classList.add('on')}
+    const sid=params.get('session_id');
+    if(sid){const ant=lido()||{};salvar({...ant,payment_id:sid});$('stripe-confirmando').hidden=false;$('btn-stripe').hidden=true;
+      etapa(2);history.replaceState(null,'',location.pathname+'?id='+encodeURIComponent(produtoId)+(afiliado?'&ref='+encodeURIComponent(afiliado):''));
+      verificar(sid,true);return}
+  }
 
   // compra já iniciada nesta página? retoma (útil se a pessoa fechou a aba depois de pagar)
   const ant=lido();
@@ -335,16 +385,16 @@ function sugestao(email){
 }
 $('email').addEventListener('blur',()=>{
   const s=sugestao($('email').value.trim()),d=$('dica-email');
-  if(s){d.innerHTML=`Você quis dizer <button type="button">${esc(s)}</button>?`;d.hidden=false;d.querySelector('button').onclick=()=>{$('email').value=s;d.hidden=true}}else d.hidden=true;
+  if(s){d.innerHTML=`${EN?T.vcqd:'Você quis dizer'} <button type="button">${esc(s)}</button>?`;d.hidden=false;d.querySelector('button').onclick=()=>{$('email').value=s;d.hidden=true}}else d.hidden=true;
 });
 ['nome','email'].forEach(id=>$(id).addEventListener('input',()=>{$(id).classList.remove('erro');$('erro-dados').classList.remove('on');
   if($('nome').value.trim().length>2&&/\S+@\S+\.\S{2,}/.test($('email').value))etapa(2);else etapa(1)}));
 function dados(){
   const nome=$('nome').value.trim(), email=$('email').value.trim().toLowerCase();
   let erro='';
-  if(nome.split(/\s+/).length<2||nome.length<5){erro='Digite seu nome completo.';$('nome').classList.add('erro')}
-  else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){erro='Confira o seu e-mail.';$('email').classList.add('erro')}
-  if(erro){$('erro-dados').textContent=erro;$('erro-dados').classList.add('on');$(erro.includes('nome')?'nome':'email').focus();
+  if(nome.split(/\s+/).length<2||nome.length<5){erro=EN?T.err_nome:'Digite seu nome completo.';$('nome').classList.add('erro')}
+  else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){erro=EN?T.err_email:'Confira o seu e-mail.';$('email').classList.add('erro')}
+  if(erro){$('erro-dados').textContent=erro;$('erro-dados').classList.add('on');$($('nome').classList.contains('erro')?'nome':'email').focus();
     $('nome').scrollIntoView({behavior:'smooth',block:'center'});return null}
   return {nome,email};
 }
@@ -399,6 +449,24 @@ async function verificar(id,primeira){
   }catch(e){}
 }
 
+/* ---------- Stripe (produtos em dólar) ---------- */
+$('btn-stripe').onclick=async()=>{
+  const d=dados(); if(!d)return;
+  const b=$('btn-stripe'); b.disabled=true; b.innerHTML='<span class="spin"></span>'+T.redir;
+  try{
+    const r=await fetch(`${SUPABASE_URL}/functions/v1/stripe-checkout`,{method:'POST',headers:H,body:JSON.stringify({
+      produto_id:produto.id,nome:d.nome,email:d.email,afiliado_id:afiliado,
+      retorno_url:location.origin+location.pathname+'?id='+encodeURIComponent(produto.id)+(afiliado?'&ref='+encodeURIComponent(afiliado):'')})});
+    const j=await r.json();
+    if(!r.ok||!j.url)throw new Error(j.error||'Could not start the payment.');
+    salvar({payment_id:j.session_id,nome:d.nome,email:d.email});
+    location.href=j.url;
+  }catch(e){
+    $('erro-dados').textContent=e.message;$('erro-dados').classList.add('on');
+    b.disabled=false;b.innerHTML='<span id="btn-stripe-txt">Pay '+brl(produto.preco)+' securely</span>';
+  }
+};
+
 /* ---------- Cartão (Mercado Pago Card Payment Brick) ---------- */
 async function criarBrick(){
   brickPronto=true;
@@ -438,14 +506,14 @@ function motivo(d){return({
 function sucesso(entrega){
   const ant=lido()||{};
   etapa(3); mostrar('v-sucesso');
-  $('s-email').textContent=ant.email?'Compra registrada no e-mail '+ant.email:'';
+  $('s-email').textContent=ant.email?(EN?T.s_email:'Compra registrada no e-mail ')+ant.email:'';
   const a=$('s-acesso'), url=(entrega&&entrega.url)||('aluno.html?id='+produtoId);
   a.href=url;
   if(entrega&&entrega.tipo==='arquivo'){
-    $('s-acesso-txt').textContent='Baixar agora';
-    $('s-aviso').textContent='O link de download vale por 7 dias. Salve o arquivo no seu celular ou computador. Se perder o link, é só abrir esta mesma página de novo neste aparelho.';
+    $('s-acesso-txt').textContent=EN?T.baixar:'Baixar agora';
+    $('s-aviso').textContent=EN?T.aviso_arq:'O link de download vale por 7 dias. Salve o arquivo no seu celular ou computador. Se perder o link, é só abrir esta mesma página de novo neste aparelho.';
   }else{
-    a.removeAttribute('target');$('s-acesso-txt').textContent='Acessar meu conteúdo';
+    a.removeAttribute('target');$('s-acesso-txt').textContent=EN?T.acessar:'Acessar meu conteúdo';
     $('s-aviso').textContent='';
   }
 }

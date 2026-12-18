@@ -1365,7 +1365,8 @@
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;">
                     <div>
                         <div class="form-group"><label class="form-label">Nome do produto</label><input type="text" id="ipt_nome" class="search-input"></div>
-                        <div class="form-group"><label class="form-label">Valor (R$)</label><input type="number" id="ipt_preco" class="search-input"></div>
+                        <div class="form-group"><label class="form-label">Valor</label><input type="number" id="ipt_preco" class="search-input"></div>
+                        <div class="form-group"><label class="form-label">Moeda e checkout</label><select id="ipt_moeda" class="search-input"><option value="BRL">R$ (Real) • checkout em português: Pix e cartão</option><option value="USD">US$ (Dólar) • checkout em inglês: Stripe</option></select></div>
                         <div class="form-group"><label class="form-label">Tipo do produto</label>
                             <select id="ipt_tipo_produto" class="search-input">
                                 <option value="curso">Curso</option>
@@ -1722,6 +1723,7 @@
         const payload = {
             produtor_id: user.id,
             tipo_produto: document.getElementById('ipt_tipo_produto').value,
+            moeda: (document.getElementById('ipt_moeda') || {}).value || 'BRL',
             nome: document.getElementById('ipt_nome').value,
             preco: parseFloat(document.getElementById('ipt_preco').value.replace(',', '.')),
             capa_url: capaFinal,
@@ -1873,6 +1875,7 @@
         document.getElementById('edit-prod-id').value = p.id;
         document.getElementById('ipt_nome').value = p.nome;
         document.getElementById('ipt_preco').value = p.preco;
+        if (document.getElementById('ipt_moeda')) document.getElementById('ipt_moeda').value = p.moeda || 'BRL';
         const tipo = p.tipo_produto || 'curso';
         document.getElementById('ipt_tipo_produto').value = tipo;
         const selectCategoria = document.getElementById('ipt_categoria');

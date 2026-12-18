@@ -726,18 +726,18 @@ const CAT_COLOR={
 function catEmoji(cat){return CAT_EMOJI[cat]||CAT_EMOJI.default;}
 function catColor(cat){return CAT_COLOR[cat]||CAT_COLOR.default;}
 
-function fmtMoney(n){
+function fmtMoney(n,moeda){
   const num=Number(n||0);
-  return 'R$ '+num.toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:0});
+  return moeda==='USD'
+    ? 'US$ '+num.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
+    : num.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 }
-function fmtInstall(n,parcelas=12){
-  const val=Number(n||0)/parcelas;
-  return `ou ${parcelas}x de R$ ${val.toFixed(2).replace('.',',')}`;
+function fmtInstall(n,moeda,parcelas=12){
+  if(moeda==='USD') return 'Card, Apple Pay or Google Pay';
+  return `ou em até ${parcelas}x no cartão`;
 }
-function fmtOld(n){
-  const v=Number(n||0)*1.35;
-  return 'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:0});
-}
+// sem preço "de" fictício: só mostra preço riscado quando houver um preço anterior real
+function fmtOld(n){ return ''; }
 
 let allProducts=[];
 let favorites=JSON.parse(localStorage.getItem('vitrine_favs')||'[]');
@@ -844,8 +844,8 @@ function renderProducts(list){
         <div class="product-footer">
           <div class="product-price-block">
             <div class="product-price-old">${fmtOld(p.preco)}</div>
-            <div class="product-price">${fmtMoney(p.preco)}</div>
-            <div class="product-installments">${fmtInstall(p.preco)}</div>
+            <div class="product-price">${fmtMoney(p.preco,p.moeda)}</div>
+            <div class="product-installments">${fmtInstall(p.preco,p.moeda)}</div>
           </div>
           <button class="product-cta" onclick="event.stopPropagation();abrirModal(${p.id})">
             <i class="fas fa-shopping-cart"></i> Comprar
@@ -862,8 +862,8 @@ function setFeaturedProduct(data){
   document.getElementById('hero-card-cat').textContent=p.categoria||'Destaque';
   document.getElementById('hero-card-title').textContent=p.nome||'Produto';
   document.getElementById('hero-card-desc').textContent=(p.descricao_vitrine||p.descricao||'Conteúdo premium para transformar sua carreira.').slice(0,80)+'...';
-  document.getElementById('hero-card-price').textContent=fmtMoney(p.preco);
-  document.getElementById('hero-card-inst').textContent=fmtInstall(p.preco);
+  document.getElementById('hero-card-price').textContent=fmtMoney(p.preco,p.moeda);
+  document.getElementById('hero-card-inst').textContent=fmtInstall(p.preco,p.moeda);
   document.getElementById('hero-card-btn').onclick=()=>abrirModal(p.id);
   if(p.capa_url){
     document.getElementById('hero-card-thumb').innerHTML=`<img src="${p.capa_url}" style="width:100%;height:100%;object-fit:cover;border-radius:var(--radius-lg);">`;
@@ -902,8 +902,8 @@ function abrirModal(id){
   document.getElementById('modal-title').textContent=p.nome||'Produto';
   document.getElementById('modal-desc').textContent=p.descricao_vitrine||p.descricao||'Conteúdo premium para transformar seus resultados.';
   document.getElementById('modal-price-old').textContent=fmtOld(p.preco);
-  document.getElementById('modal-price').textContent=fmtMoney(p.preco);
-  document.getElementById('modal-inst').textContent=fmtInstall(p.preco);
+  document.getElementById('modal-price').textContent=fmtMoney(p.preco,p.moeda);
+  document.getElementById('modal-inst').textContent=fmtInstall(p.preco,p.moeda);
 
   const features=['Acesso vitalício','Certificado incluso','Suporte 7 dias','Garantia de 7 dias','Aulas em HD','Material complementar'];
   document.getElementById('modal-features').innerHTML=features.map(f=>`<div class="modal-feature"><i class="fas fa-check-circle"></i> ${f}</div>`).join('');
