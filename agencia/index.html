@@ -368,6 +368,12 @@ footer{border-top:1px solid var(--line);padding:56px 0 120px}
 .sim-top{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #22222a}
 .sim-av{width:34px;height:34px;border-radius:50%;background:var(--ac);display:grid;place-items:center;font:400 15px var(--fd);color:#0a0300}
 .sim-top b{font-size:14px;display:block;line-height:1.2}.sim-top small{font-size:11px;color:var(--mut)}
+.hist{display:grid;gap:8px;opacity:.55}
+.hrow{display:flex;align-items:center;gap:9px;padding:9px 10px;border-radius:12px;background:#17171c}
+.hrow i{width:22px;height:22px;border-radius:50%;background:#2a2a32;flex:none}
+.hrow span{flex:1;display:grid;gap:5px}.hrow span b{display:block;height:6px;border-radius:4px;background:#2a2a32}.hrow span b+b{width:60%}
+.hrow em{font-style:normal;font-size:10.5px;font-weight:700;color:var(--c4);white-space:nowrap}
+@media(max-height:700px){.hist .hrow:nth-child(n+2){display:none}}
 .bub{font-size:13.5px;line-height:1.45;padding:11px 13px;border-radius:16px;max-width:88%;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .5s var(--ease)}
 .bub.on{opacity:1;transform:none}
 .bub small{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin-bottom:4px}
@@ -378,7 +384,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 120px}
 .sim-act{margin-top:6px;display:flex;gap:8px;opacity:.35;pointer-events:none;transition:opacity .3s}
 .sim-act.on{opacity:1;pointer-events:auto}
 .sim-act button{flex:1;padding:13px 0;border-radius:12px;font-weight:700;font-size:14px}
-.sim-act .ok{background:var(--ac);color:#0a0300}
+.sim-act .ok{background:var(--ac);color:#0a0300;transition:transform .15s}.sim-act .ok.press{transform:scale(.9);box-shadow:0 0 0 10px rgba(255,90,31,.25)}
 .sim-act.on .ok{animation:tap 2.4s ease-in-out infinite}
 .sim-act .ed{background:#22222a;color:var(--mut)}
 .sim-done{position:absolute;inset:0;display:grid;place-items:center;background:rgba(8,8,10,.86);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .4s;text-align:center;padding:20px}
@@ -560,6 +566,7 @@ footer{border-top:1px solid var(--line);padding:56px 0 120px}
     <div class="sim-phone rv d1" aria-live="polite">
       <div class="sim-scr" id="simScr">
         <div class="sim-top"><span class="sim-av" id="simAv">?</span><div><b id="simTitle">Seu negócio</b><small>Instagram · comentários</small></div></div>
+        <div class="hist" aria-hidden="true"><div class="hrow"><i></i><span><b></b><b></b></span><em>aprovado ✓</em></div><div class="hrow"><i></i><span><b></b><b></b></span><em>aprovado ✓</em></div><div class="hrow"><i></i><span><b></b><b></b></span><em>aprovado ✓</em></div></div>
         <div class="bub in" id="simQ"><small>Cliente</small><span></span></div>
         <div class="bub out" id="simA"><small>Resposta da equipe</small><span></span></div>
         <div class="sim-act" id="simAct"><button type="button" class="ed" id="simEd">Editar</button><button type="button" class="ok" id="simOk">Aprovar ✓</button></div>
@@ -1106,30 +1113,56 @@ footer{border-top:1px solid var(--line);padding:56px 0 120px}
     salao:{q:'Tem horário sábado pra corte e escova?',a:'Oi! Tenho sábado de manhã e à tarde. Te mandei as opções no direct pra você escolher ✂️'},
     servico:{q:'Vocês atendem na minha região? Como funciona o orçamento?',a:'Atendemos sim! Te chamei no direct pra entender o que você precisa e passar o orçamento 🙂'}
   };
+  var DEMOS=[['Studio Bella','salao'],['Academia Força Total','academia'],['Sabor da Vila','restaurante'],['Clínica Sorrir','clinica'],['Casa & Cia','loja']];
   var f=document.getElementById('simForm');
   if(f){
-    var q=document.getElementById('simQ'),a=document.getElementById('simA'),act=document.getElementById('simAct'),done=document.getElementById('simDone'),scr=document.getElementById('simScr'),timers=[];
+    var q=document.getElementById('simQ'),a=document.getElementById('simA'),act=document.getElementById('simAct'),done=document.getElementById('simDone'),scr=document.getElementById('simScr'),okB=document.getElementById('simOk'),timers=[],auto=true,di=0,visible=false;
+    var title=document.getElementById('simTitle'),av=document.getElementById('simAv'),out=document.getElementById('simOut'),doneTxt=done.querySelector('span'),doneBtn=document.getElementById('simWa');
     function clear(){timers.forEach(clearTimeout);timers=[]}
-    function later(fn,ms){timers.push(setTimeout(fn,reduce?0:ms))}
+    function later(fn,ms){timers.push(setTimeout(fn,reduce?Math.min(ms,30):ms))}
     function typeIn(el,text,cb){var i=0;el.textContent='';(function step(){if(reduce){el.textContent=text;return cb&&cb()}el.textContent=text.slice(0,++i);if(i<text.length)timers.push(setTimeout(step,22));else cb&&cb()})()}
+    function head(n){title.textContent=n;av.textContent=(n[0]||'?').toUpperCase()}
+    function burst(){if(reduce)return;var cols=['#FF5A1F','#4FA8FF','#FF4FD8','#3DDC97','#FFC93C'];for(var i=0;i<26;i++){var sp=document.createElement('span');sp.className='spark';sp.style.left='50%';sp.style.top='45%';sp.style.background=cols[i%5];var ang=Math.random()*Math.PI*2,d=60+Math.random()*90;sp.style.setProperty('--dx',Math.cos(ang)*d+'px');sp.style.setProperty('--dy',Math.sin(ang)*d+'px');scr.appendChild(sp);setTimeout(function(x){x.remove()}.bind(null,sp),1100)}}
+    function play(nome,key,isAuto){
+      clear();var t=T[key];head(nome);
+      q.classList.remove('on');a.classList.remove('on');act.classList.remove('on');done.classList.remove('on');okB.classList.remove('press');
+      later(function(){q.querySelector('span').textContent=t.q;q.classList.add('on')},250);
+      later(function(){a.classList.add('on');a.querySelector('span').innerHTML='<span class="typing"><i></i><i></i><i></i></span>'},1000);
+      later(function(){typeIn(a.querySelector('span'),t.a+' — Equipe '+nome,function(){
+        act.classList.add('on');
+        if(isAuto){
+          later(function(){okB.classList.add('press')},1300);
+          later(function(){okB.classList.remove('press');showDone(true)},1650);
+          later(function(){if(auto){di=(di+1)%DEMOS.length;if(visible)play(DEMOS[di][0],DEMOS[di][1],true)}},4300);
+        }
+      })},2200);
+    }
+    function showDone(isAuto){
+      done.classList.add('on');act.classList.remove('on');burst();
+      doneTxt.textContent=isAuto?'Aprovado em 1 toque. Agora teste com o nome do seu negócio!':'Você aprovou em 1 toque. Quer isso no seu negócio de verdade?';
+      doneBtn.style.display=isAuto?'none':'';
+    }
+    // nunca vazio: já começa com uma conversa pronta
+    (function(){var d=DEMOS[0],t=T[d[1]];head(d[0]);q.querySelector('span').textContent=t.q;a.querySelector('span').textContent=t.a+' — Equipe '+d[0];q.classList.add('on');a.classList.add('on');act.classList.add('on')})();
+    new IntersectionObserver(function(es){visible=es[0].isIntersecting;if(visible&&auto&&!timers.length){di=(di+1)%DEMOS.length;play(DEMOS[di][0],DEMOS[di][1],true)}},{threshold:.4}).observe(document.querySelector('.sim-phone'));
     var nameIn=document.getElementById('simNome');
-    nameIn.addEventListener('input',function(){var n=nameIn.value.trim();document.getElementById('simTitle').textContent=n||'Seu negócio';document.getElementById('simAv').textContent=(n[0]||'?').toUpperCase()});
+    function stopAuto(){if(auto){auto=false;clear()}}
+    nameIn.addEventListener('focus',stopAuto);
+    nameIn.addEventListener('input',function(){stopAuto();head(nameIn.value.trim()||'Seu negócio')});
     f.addEventListener('submit',function(e){
-      e.preventDefault();clear();
+      e.preventDefault();stopAuto();
       if(innerWidth<900){var ph=document.querySelector('.sim-phone');ph&&ph.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})}
-      var nome=nameIn.value.trim()||'Seu negócio',r=document.getElementById('simRamo'),t=T[r.value];
-      q.classList.remove('on');a.classList.remove('on');act.classList.remove('on');done.classList.remove('on');
-      document.getElementById('simWa').href=wa('Olá! Testei o simulador no site da INOVAR. Meu negócio é '+nome+' ('+r.options[r.selectedIndex].text+') e quero automatizar o atendimento.');
-      later(function(){q.querySelector('span').textContent=t.q;q.classList.add('on')},200);
-      later(function(){a.classList.add('on');a.querySelector('span').innerHTML='<span class="typing"><i></i><i></i><i></i></span>'},900);
-      later(function(){typeIn(a.querySelector('span'),t.a+' — Equipe '+nome,function(){act.classList.add('on')})},2100);
-      document.getElementById('simOut').innerHTML='Agora toque em <b>Aprovar</b> no celular.';
+      var nome=nameIn.value.trim()||'Seu negócio',r=document.getElementById('simRamo');
+      doneBtn.href=wa('Olá! Testei o simulador no site e meu negócio é '+nome+' ('+r.options[r.selectedIndex].text+'). Quero automatizar o atendimento.');
+      play(nome,r.value,false);
+      out.innerHTML='Agora toque em <b>Aprovar</b> no celular.';
       if(window.Ino)Ino.say('Olha só, '+nome+' respondendo cliente sozinho! Agora é só aprovar 👆',{auto:true,prop:'phone',happy:true});
     });
-    document.getElementById('simOk').addEventListener('click',function(){
-      done.classList.add('on');act.classList.remove('on');
-      if(!reduce){var cols=['#FF5A1F','#4FA8FF','#FF4FD8','#3DDC97','#FFC93C'];for(var i=0;i<26;i++){var s=document.createElement('span');s.className='spark';s.style.left='50%';s.style.top='45%';s.style.background=cols[i%5];var ang=Math.random()*Math.PI*2,d=60+Math.random()*90;s.style.setProperty('--dx',Math.cos(ang)*d+'px');s.style.setProperty('--dy',Math.sin(ang)*d+'px');scr.appendChild(s);setTimeout(function(x){x.remove()}.bind(null,s),1100)}}
-      document.getElementById('simOut').innerHTML='É assim todo dia: a equipe prepara, você aprova. <a href="'+document.getElementById('simWa').href+'" target="_blank" rel="noopener">Quero no meu negócio ↗</a>';
+    okB.addEventListener('click',function(){
+      if(auto){stopAuto()}
+      showDone(false);
+      if(!doneBtn.href||doneBtn.getAttribute('href')==='#')doneBtn.href=wa('Olá! Vi o simulador no site e quero automatizar o atendimento do meu negócio.');
+      out.innerHTML='É assim todo dia: a equipe prepara, você aprova. <a href="'+doneBtn.href+'" target="_blank" rel="noopener">Quero no meu negócio ↗</a>';
     });
     document.getElementById('simEd').addEventListener('click',function(){if(window.Ino)Ino.say('No dia a dia, "Editar" manda a resposta de volta com o seu ajuste. Você sempre tem a palavra final.',{auto:true,prop:'phone'})});
   }
