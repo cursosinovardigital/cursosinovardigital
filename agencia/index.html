@@ -339,6 +339,118 @@ footer{border-top:1px solid var(--line);padding:56px 0 120px}
 .bubble form button{background:var(--ac);color:#0a0300;border-radius:10px;padding:0 12px;font-weight:700}
 @media(max-width:600px){.bot{width:62px;height:72px}}
 @media(prefers-reduced-motion:reduce){.bot .float,.bot .flame{animation:none}}
+/* ===== CINEMA ===== */
+.hero{--p:0}
+.hero .visual{perspective:1400px}
+.hero .dash{transform:rotateY(calc(var(--p) * -22deg)) rotateX(calc(var(--p) * 10deg)) translate3d(calc(var(--p) * -30px),calc(var(--p) * -50px),0);transform-origin:70% 50%;will-change:transform}
+.hero .phone{translate:calc(var(--p) * 10px) calc(var(--p) * -70px);scale:calc(1 + var(--p) * .14)}
+.hero .toast{translate:calc(var(--p) * -40px) calc(var(--p) * 30px)}
+.hero h1,.hero .sub{translate:0 calc(var(--p) * -40px);opacity:calc(1 - var(--p) * .6)}
+.cine{clip-path:inset(0 0 100% 0);transform:translateY(40px);transition:clip-path 1.1s var(--ease),transform 1.1s var(--ease)}
+.cine.in{clip-path:inset(0);transform:none}
+@media(prefers-reduced-motion:reduce){.cine{clip-path:none;transform:none}.hero{--p:0!important}}
+
+/* ===== SIMULADOR ===== */
+.sim{border-top:1px solid var(--line);background:radial-gradient(70% 90% at 85% 40%,rgba(255,90,31,.10),transparent 60%)}
+.sim-grid{display:grid;grid-template-columns:1fr .9fr;gap:60px;align-items:center}
+.sim-form{display:grid;gap:14px;margin-top:34px;max-width:480px}
+.sim-form label{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+.sim-form input,.sim-form select{width:100%;margin-top:8px;background:var(--s1);border:1px solid #2c2c34;border-radius:12px;padding:15px 16px;color:var(--ink);font:500 16px var(--fb);appearance:none}
+.sim-form input:focus,.sim-form select:focus{outline:none;border-color:var(--ac)}
+.sim-form select{background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 22px) 52%,calc(100% - 16px) 52%;background-size:6px 6px;background-repeat:no-repeat}
+.sim-form .btn{justify-self:start;margin-top:8px}
+.sim-out{margin-top:22px;min-height:24px;color:var(--mut);font-size:14.5px}
+.sim-out a{color:var(--ac);font-weight:600}
+.sim-phone{justify-self:center;width:min(320px,100%);height:min(600px,78vh);border-radius:42px;background:#09090c;border:1px solid #2c2c34;padding:12px;box-shadow:0 60px 120px -30px #000,0 0 0 7px #15151a,0 0 80px -20px rgba(255,90,31,.35)}
+.sim-scr{height:100%;border-radius:32px;background:linear-gradient(180deg,#131318,#0b0b0e);padding:28px 14px 14px;display:flex;flex-direction:column;gap:12px;overflow:hidden;position:relative}
+.sim-top{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid #22222a}
+.sim-av{width:34px;height:34px;border-radius:50%;background:var(--ac);display:grid;place-items:center;font:400 15px var(--fd);color:#0a0300}
+.sim-top b{font-size:14px;display:block;line-height:1.2}.sim-top small{font-size:11px;color:var(--mut)}
+.bub{font-size:13.5px;line-height:1.45;padding:11px 13px;border-radius:16px;max-width:88%;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .5s var(--ease)}
+.bub.on{opacity:1;transform:none}
+.bub small{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;opacity:.6;margin-bottom:4px}
+.bub.in{background:#1c1c22;align-self:flex-start;border-bottom-left-radius:4px;margin-top:auto}
+.bub.out{background:#2a1408;border:1px solid rgba(255,90,31,.4);align-self:flex-end;border-bottom-right-radius:4px}
+.typing{display:inline-flex;gap:4px}.typing i{width:6px;height:6px;border-radius:50%;background:var(--mut);animation:tp 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{50%{transform:translateY(-4px);opacity:.4}}
+.sim-act{margin-top:6px;display:flex;gap:8px;opacity:.35;pointer-events:none;transition:opacity .3s}
+.sim-act.on{opacity:1;pointer-events:auto}
+.sim-act button{flex:1;padding:13px 0;border-radius:12px;font-weight:700;font-size:14px}
+.sim-act .ok{background:var(--ac);color:#0a0300}
+.sim-act.on .ok{animation:tap 2.4s ease-in-out infinite}
+.sim-act .ed{background:#22222a;color:var(--mut)}
+.sim-done{position:absolute;inset:0;display:grid;place-items:center;background:rgba(8,8,10,.86);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .4s;text-align:center;padding:20px}
+.sim-done.on{opacity:1;pointer-events:auto}
+.sim-done b{display:block;font:400 34px/1.1 var(--fd);text-transform:uppercase;color:var(--c4)}
+.sim-done span{display:block;color:var(--mut);font-size:13.5px;margin:8px 0 16px}
+.sim-done .btn{padding:12px 18px;font-size:14px}
+.spark{position:absolute;width:8px;height:8px;border-radius:2px;pointer-events:none;animation:spk 1s ease-out forwards}
+@keyframes spk{to{transform:translate(var(--dx),var(--dy)) rotate(260deg);opacity:0}}
+@media(max-width:900px){.sim-grid{grid-template-columns:1fr;gap:48px}}
+
+/* ===== ANTES E DEPOIS ===== */
+.ba-tabs{display:flex;gap:8px;margin-bottom:24px}
+.ba-tabs button{padding:10px 18px;border-radius:999px;border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--mut)}
+.ba-tabs button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ba{position:relative;aspect-ratio:16/8.4;border-radius:10px;overflow:hidden;user-select:none;touch-action:pan-y;border:1px solid var(--line);--x:50%}
+.ba-side{position:absolute;inset:0;overflow:hidden}
+.ba-after{clip-path:inset(0 0 0 var(--x))}
+.ba-lbl{position:absolute;top:16px;font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:7px 12px;border-radius:999px;z-index:3}
+.ba-before .ba-lbl{left:16px;background:#ddd;color:#333}
+.ba-after .ba-lbl{right:16px;background:var(--ac);color:#0a0300}
+.ba-handle{position:absolute;top:0;bottom:0;left:var(--x);width:2px;background:#fff;z-index:4;transform:translateX(-1px);pointer-events:none}
+.ba-handle::after{content:"⟷";position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-size:20px;box-shadow:0 8px 30px rgba(0,0,0,.5)}
+.ba input[type=range]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:5;margin:0}
+.ba-pane{height:100%}.ba-pane[hidden]{display:none}
+/* site comum */
+.old{background:#f2f2f2;color:#333;font-family:Georgia,'Times New Roman',serif;height:100%;padding:4% 5%}
+.old .bar{background:#3a5a8c;color:#fff;padding:2% 3%;font-size:clamp(10px,1.3vw,15px);display:flex;justify-content:space-between}
+.old h4{font-size:clamp(16px,2.4vw,30px);margin:4% 0 2%;color:#224;max-width:46%}
+.old p{font-size:clamp(9px,1.05vw,13px);line-height:1.5;color:#555;max-width:44%}
+.old .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3%;margin-top:4%}
+.old .grid div{background:#ccc;aspect-ratio:4/3;display:grid;place-items:center;color:#888;font-size:clamp(8px,1vw,12px)}
+.old .mar{margin-top:3%;background:#ff0;color:#c00;font-size:clamp(9px,1vw,12px);padding:1% 2%;display:inline-block}
+/* site inovar */
+.new{background:#08080A;height:100%;padding:4% 5%;display:flex;flex-direction:column;justify-content:center;align-items:flex-end;text-align:right;background-image:radial-gradient(60% 80% at 85% 30%,rgba(255,90,31,.22),transparent 60%)}
+.new .nb{display:flex;justify-content:flex-end;gap:16px;align-items:center;position:absolute;top:14%;left:52%;right:5%}
+.new .nb b{font:400 clamp(14px,2vw,26px) var(--fd)}.new .nb b i{font-style:normal;color:var(--ac)}
+.new .nb span{background:var(--ac);color:#0a0300;border-radius:99px;font-size:clamp(8px,1vw,13px);font-weight:700;padding:1% 2.2%}
+.new h4{font:400 clamp(24px,4.6vw,66px)/1.08 var(--fd);text-transform:uppercase;max-width:46%}
+.new h4 i{font-style:normal;color:var(--ac)}
+.new p{color:var(--mut);font-size:clamp(10px,1.3vw,16px);margin:2% 0 3%;max-width:42%}
+.new .cta{display:inline-flex;gap:8px;align-self:flex-end;background:var(--wa);color:#04140a;font-weight:700;border-radius:99px;font-size:clamp(9px,1.2vw,15px);padding:1.4% 3%}
+/* atendimento */
+.inbox{height:100%;padding:12% 5% 4%;display:flex;flex-direction:column;gap:2.4%;justify-content:center}
+.inbox.bad{background:#ececec;color:#333}
+.inbox.good{background:#0c0c0f;color:var(--ink)}
+.msgr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:2% 3%;border-radius:10px;font-size:clamp(10px,1.25vw,16px)}
+.bad .msgr{background:#fff;border:1px solid #ddd}
+.bad .msgr em{font-style:normal;color:#c33;font-weight:700;white-space:nowrap}
+.good .msgr{background:#16161b;border:1px solid #26262d}
+.good .msgr em{font-style:normal;color:var(--c4);font-weight:700;white-space:nowrap}
+@media(max-width:700px){.ba{aspect-ratio:4/4.6}.new h4{max-width:48%}.new p{max-width:46%}.old .grid{grid-template-columns:1fr 1fr}}
+
+/* ===== CALCULADORA ===== */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.calc-in,.calc-out{border-radius:10px;padding:40px 36px}
+.calc-in{background:var(--s1);display:grid;gap:26px}
+.field label{display:flex;justify-content:space-between;font-size:14.5px;color:var(--mut);margin-bottom:12px}
+.field label b{color:var(--ink);font-weight:600;font-size:16px}
+.field input[type=range]{width:100%;appearance:none;height:6px;border-radius:9px;background:linear-gradient(90deg,var(--ac) var(--f,50%),#2a2a31 var(--f,50%));outline:none}
+.field input[type=range]::-webkit-slider-thumb{appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--ac);cursor:pointer}
+.field input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid var(--ac);cursor:pointer}
+.calc-out{background:var(--ac);color:#0a0300;display:flex;flex-direction:column}
+.calc-out .k{font-size:12.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.calc-out .big{font:400 clamp(56px,7vw,104px)/1 var(--fd);margin:18px 0 6px}
+.calc-out .big small{font:600 16px var(--fb);display:block;margin-top:8px;opacity:.75}
+.calc-out .row{display:flex;gap:28px;margin:18px 0 26px;flex-wrap:wrap}
+.calc-out .row div b{display:block;font:400 34px/1 var(--fd)}
+.calc-out .row div span{font-size:13.5px;opacity:.75}
+.calc-out .note{font-size:12.5px;opacity:.7;margin-top:16px}
+.calc-out .btn{align-self:flex-start;margin-top:auto;border-color:#0a0300}
+.calc-out .btn:hover{background:#0a0300;color:var(--ac)}
+@media(max-width:860px){.calc{grid-template-columns:1fr}.calc-in,.calc-out{padding:32px 24px}}
+
 </style>
 <noscript><style>.rv{opacity:1;transform:none}</style></noscript>
 </head>
@@ -421,6 +533,40 @@ footer{border-top:1px solid var(--line);padding:56px 0 120px}
   </div>
 </div>
 
+<!-- SIMULADOR AO VIVO -->
+<section class="sim" id="simulador">
+  <div class="wrap sim-grid">
+    <div>
+      <span class="tag rv">Teste agora · 10 segundos</span>
+      <h2 class="disp h2 rv d1">Veja a automação <span class="ac">no seu negócio.</span></h2>
+      <p class="lead rv d2" style="margin-top:18px;max-width:44ch">Digite o nome e o ramo. A equipe responde um cliente na hora e você aprova, como seria no seu celular.</p>
+      <form class="sim-form rv d2" id="simForm" autocomplete="off">
+        <div><label for="simNome">Nome do seu negócio</label><input id="simNome" maxlength="40" placeholder="Ex.: Studio Bella" required></div>
+        <div><label for="simRamo">Ramo</label>
+          <select id="simRamo">
+            <option value="academia">Academia / estúdio</option>
+            <option value="clinica">Clínica / consultório</option>
+            <option value="restaurante">Restaurante / delivery</option>
+            <option value="loja">Loja</option>
+            <option value="salao">Salão / barbearia</option>
+            <option value="servico">Prestador de serviço</option>
+          </select></div>
+        <button class="btn btn-ac" type="submit">Ver acontecer <span class="ar">↗</span></button>
+      </form>
+      <p class="sim-out" id="simOut">Exemplo ilustrativo. As respostas reais seguem o tom da sua marca.</p>
+    </div>
+    <div class="sim-phone rv d1" aria-live="polite">
+      <div class="sim-scr" id="simScr">
+        <div class="sim-top"><span class="sim-av" id="simAv">?</span><div><b id="simTitle">Seu negócio</b><small>Instagram · comentários</small></div></div>
+        <div class="bub in" id="simQ"><small>Cliente</small><span></span></div>
+        <div class="bub out" id="simA"><small>Resposta da equipe</small><span></span></div>
+        <div class="sim-act" id="simAct"><button type="button" class="ed" id="simEd">Editar</button><button type="button" class="ok" id="simOk">Aprovar ✓</button></div>
+        <div class="sim-done" id="simDone"><div><b>Publicado ✓</b><span>Você aprovou em 1 toque. Quer isso no seu negócio de verdade?</span><a class="btn btn-ac" id="simWa" href="#" target="_blank" rel="noopener">Quero no meu negócio <span class="ar">↗</span></a></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- MANIFESTO -->
 <div class="manifesto">
   <div class="wrap"><p class="disp rv">Empresa fora do digital <span class="ac">perde cliente</span> todo dia.</p></div>
@@ -479,6 +625,34 @@ footer{border-top:1px solid var(--line);padding:56px 0 120px}
         <div class="w-meta"><h3>Clínica Sorriso Prime</h3><span class="pill">Modelo demonstrativo</span><p>Marca fictícia de demonstração. Fazemos uma prévia assim com a cara do seu negócio.</p></div>
         <span class="link">Quero uma prévia do meu negócio ↗</span>
       </a>
+    </div>
+  </div>
+</section>
+
+<!-- ANTES E DEPOIS -->
+<section id="antes-depois" style="padding-top:20px">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="tag rv">Arraste e compare</span><h2 class="disp h2 rv d1">Antes e <span class="ac">depois.</span></h2></div>
+      <p class="lead rv d2">Ilustração de como fica o seu negócio com e sem a INOVAR.</p>
+    </div>
+    <div class="ba-tabs rv" role="group" aria-label="Comparação">
+      <button aria-pressed="true" data-ba="site">Site</button>
+      <button aria-pressed="false" data-ba="atend">Atendimento</button>
+    </div>
+    <div class="ba rv" id="ba">
+      <div class="ba-side ba-before">
+        <span class="ba-lbl">Comum</span>
+        <div class="ba-pane" data-pane="site"><div class="old"><div class="bar"><span>MEU NEGÓCIO</span><span>Início | Sobre | Contato | Links</span></div><h4>Bem-vindo ao nosso site!!!</h4><p>Somos uma empresa com anos de experiência no mercado, sempre buscando o melhor para nossos clientes. Clique nos links abaixo para saber mais sobre nós e nossos serviços. Telefone no rodapé.</p><div class="grid"><div>foto</div><div>foto</div><div>foto</div></div><span class="mar">★ Visitantes: 000123 ★</span></div></div>
+        <div class="ba-pane" data-pane="atend" hidden><div class="inbox bad"><div class="msgr"><span>"Quanto custa o plano?"</span><em>sem resposta · 2 dias</em></div><div class="msgr"><span>"Tem horário sábado?"</span><em>sem resposta · 1 dia</em></div><div class="msgr"><span>"Vocês entregam?"</span><em>sem resposta · 5 h</em></div><div class="msgr"><span>"Ainda tem?"</span><em>visualizado</em></div></div></div>
+      </div>
+      <div class="ba-side ba-after">
+        <span class="ba-lbl">Com a INOVAR.</span>
+        <div class="ba-pane" data-pane="site"><div class="new"><h4>Seu cliente chega <i>e compra.</i></h4><p>Rápido no celular, com o botão certo no lugar certo.</p><span class="cta">Falar no WhatsApp ↗</span></div></div>
+        <div class="ba-pane" data-pane="atend" hidden><div class="inbox good"><div class="msgr"><span>"Quanto custa o plano?"</span><em>respondido ✓ aprovado</em></div><div class="msgr"><span>"Tem horário sábado?"</span><em>respondido ✓ aprovado</em></div><div class="msgr"><span>"Vocês entregam?"</span><em>respondido ✓ aprovado</em></div><div class="msgr"><span>"Ainda tem?"</span><em>respondido ✓ aprovado</em></div></div></div>
+      </div>
+      <div class="ba-handle"></div>
+      <input type="range" min="0" max="100" value="50" aria-label="Arraste para comparar antes e depois" id="baRange">
     </div>
   </div>
 </section>
@@ -545,6 +719,31 @@ footer{border-top:1px solid var(--line);padding:56px 0 120px}
         </div>
         <ul><li>Funil do guia gratuito ativo</li><li>Controle total pelo celular</li></ul>
         <p class="note">Projeto próprio da INOVAR. Cada negócio tem um resultado diferente; não prometemos números.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULADORA -->
+<section id="calculadora" style="padding-top:40px">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="tag rv">Calculadora</span><h2 class="disp h2 rv d1">Quanto custa <span class="ac">não responder?</span></h2></div>
+      <p class="lead rv d2">Coloque os números do seu negócio. A conta é feita só com o que você informar.</p>
+    </div>
+    <div class="calc">
+      <div class="calc-in rv">
+        <div class="field"><label for="cMsg">Mensagens e comentários por dia <b id="vMsg">20</b></label><input type="range" id="cMsg" min="1" max="200" value="20"></div>
+        <div class="field"><label for="cSem">Quantos ficam sem resposta rápida <b id="vSem">40%</b></label><input type="range" id="cSem" min="0" max="100" value="40"></div>
+        <div class="field"><label for="cConv">De cada 10 que você responde, quantos compram <b id="vConv">2</b></label><input type="range" id="cConv" min="0" max="10" value="2"></div>
+        <div class="field"><label for="cTic">Valor médio de uma venda <b id="vTic">R$ 150</b></label><input type="range" id="cTic" min="10" max="2000" step="10" value="150"></div>
+      </div>
+      <div class="calc-out rv d1" aria-live="polite">
+        <span class="k">Pode estar deixando na mesa por mês</span>
+        <div class="big" id="oVal">R$ 0<small>estimativa com os seus números</small></div>
+        <div class="row"><div><b id="oMsg">0</b><span>conversas sem resposta/mês</span></div><div><b id="oCli">0</b><span>vendas possíveis/mês</span></div></div>
+        <a class="btn" id="cWa" href="#" target="_blank" rel="noopener">Quero parar de perder cliente <span class="ar">↗</span></a>
+        <p class="note">Conta: mensagens por dia × 30 × % sem resposta × taxa de compra × valor médio. É uma estimativa, não uma promessa de resultado.</p>
       </div>
     </div>
   </div>
@@ -793,6 +992,9 @@ footer{border-top:1px solid var(--line);padding:56px 0 120px}
     hero:{p:null,m:'wave',t:'Oi! Eu sou a Ino, a assistente da INOVAR. Vou te acompanhar. Qualquer dúvida, é só me tocar.'},
     servicos:{p:'laptop',t:'Quer ajuda pra escolher o serviço certo pro seu negócio?',c:[{l:'Me ajuda',fn:function(){Ino.say('Me conta: o que você mais precisa agora?',{chips:[{l:'Aparecer no Google',q:'site'},{l:'Responder clientes',q:'atendimento'},{l:'Vídeos para redes',q:'videos'},{l:'Vender curso',q:'infynix'}],form:true})}}]},
     portfolio:{p:'lupa',t:'Esses sites estão no ar de verdade. Pode clicar e navegar!'},
+    simulador:{p:'phone',t:'Testa aí: digita o nome do seu negócio e vê a mágica acontecer!'},
+    'antes-depois':{p:'lupa',t:'Arrasta a barrinha pro lado e compara!'},
+    calculadora:{p:'tag',t:'Coloca os números do seu negócio. A conta é sua, sem chute.'},
     videos:{p:'clap',t:'Tudo produzido pela equipe, do roteiro à edição.'},
     como:{p:'phone',t:'Viu? Você só aprova pelo celular. Simples assim.'},
     precos:{p:'tag',t:'Quer que eu explique o que entra no preço?',c:[{l:'Site de R$ 799',q:'quanto custa um site'},{l:'Gestão e automação',q:'mensalidade gestao'}]},
@@ -879,6 +1081,87 @@ footer{border-top:1px solid var(--line);padding:56px 0 120px}
   }
   st.idle=Date.now();
   requestAnimationFrame(frame);
+})();
+</script>
+<script>
+/* ===== EXPERIÊNCIAS ===== */
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var WA='5511919912900';function wa(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
+  // cinema: títulos entram como cena
+  document.querySelectorAll('section .h2.disp').forEach(function(h){h.classList.remove('rv','d1');h.classList.add('cine')});
+  var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var h=cmap.get(e.target);if(h)h.classList.add('in');cio.unobserve(e.target)}})},{threshold:.15});
+  var cmap=new Map();document.querySelectorAll('.cine').forEach(function(el){cmap.set(el.parentElement,el);cio.observe(el.parentElement)});
+  var hero=document.getElementById('hero');
+  if(!reduce&&hero){var tk=false;addEventListener('scroll',function(){if(tk)return;tk=true;requestAnimationFrame(function(){var p=Math.min(1,Math.max(0,scrollY/(hero.offsetHeight*.9)));hero.style.setProperty('--p',p.toFixed(3));tk=false})},{passive:true})}
+
+  // simulador
+  var T={
+    academia:{q:'Vocês têm aula experimental? Quanto é o plano?',a:'Oi! Temos sim 💪 Te chamei no direct com os horários e os valores dos planos.'},
+    clinica:{q:'Vocês atendem por convênio? Tem horário essa semana?',a:'Oi! Te mandei no direct os convênios aceitos e os horários livres desta semana 😊'},
+    restaurante:{q:'Vocês entregam no meu bairro? Qual o cardápio de hoje?',a:'Entregamos sim! Te mandei o cardápio do dia e o link do pedido no direct 🍽️'},
+    loja:{q:'Ainda tem esse em outra cor? Faz entrega?',a:'Tem sim! Te mandei as cores disponíveis e o prazo de entrega no direct 🛍️'},
+    salao:{q:'Tem horário sábado pra corte e escova?',a:'Oi! Tenho sábado de manhã e à tarde. Te mandei as opções no direct pra você escolher ✂️'},
+    servico:{q:'Vocês atendem na minha região? Como funciona o orçamento?',a:'Atendemos sim! Te chamei no direct pra entender o que você precisa e passar o orçamento 🙂'}
+  };
+  var f=document.getElementById('simForm');
+  if(f){
+    var q=document.getElementById('simQ'),a=document.getElementById('simA'),act=document.getElementById('simAct'),done=document.getElementById('simDone'),scr=document.getElementById('simScr'),timers=[];
+    function clear(){timers.forEach(clearTimeout);timers=[]}
+    function later(fn,ms){timers.push(setTimeout(fn,reduce?0:ms))}
+    function typeIn(el,text,cb){var i=0;el.textContent='';(function step(){if(reduce){el.textContent=text;return cb&&cb()}el.textContent=text.slice(0,++i);if(i<text.length)timers.push(setTimeout(step,22));else cb&&cb()})()}
+    var nameIn=document.getElementById('simNome');
+    nameIn.addEventListener('input',function(){var n=nameIn.value.trim();document.getElementById('simTitle').textContent=n||'Seu negócio';document.getElementById('simAv').textContent=(n[0]||'?').toUpperCase()});
+    f.addEventListener('submit',function(e){
+      e.preventDefault();clear();
+      if(innerWidth<900){var ph=document.querySelector('.sim-phone');ph&&ph.scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'})}
+      var nome=nameIn.value.trim()||'Seu negócio',r=document.getElementById('simRamo'),t=T[r.value];
+      q.classList.remove('on');a.classList.remove('on');act.classList.remove('on');done.classList.remove('on');
+      document.getElementById('simWa').href=wa('Olá! Testei o simulador no site da INOVAR. Meu negócio é '+nome+' ('+r.options[r.selectedIndex].text+') e quero automatizar o atendimento.');
+      later(function(){q.querySelector('span').textContent=t.q;q.classList.add('on')},200);
+      later(function(){a.classList.add('on');a.querySelector('span').innerHTML='<span class="typing"><i></i><i></i><i></i></span>'},900);
+      later(function(){typeIn(a.querySelector('span'),t.a+' — Equipe '+nome,function(){act.classList.add('on')})},2100);
+      document.getElementById('simOut').innerHTML='Agora toque em <b>Aprovar</b> no celular.';
+      if(window.Ino)Ino.say('Olha só, '+nome+' respondendo cliente sozinho! Agora é só aprovar 👆',{auto:true,prop:'phone',happy:true});
+    });
+    document.getElementById('simOk').addEventListener('click',function(){
+      done.classList.add('on');act.classList.remove('on');
+      if(!reduce){var cols=['#FF5A1F','#4FA8FF','#FF4FD8','#3DDC97','#FFC93C'];for(var i=0;i<26;i++){var s=document.createElement('span');s.className='spark';s.style.left='50%';s.style.top='45%';s.style.background=cols[i%5];var ang=Math.random()*Math.PI*2,d=60+Math.random()*90;s.style.setProperty('--dx',Math.cos(ang)*d+'px');s.style.setProperty('--dy',Math.sin(ang)*d+'px');scr.appendChild(s);setTimeout(function(x){x.remove()}.bind(null,s),1100)}}
+      document.getElementById('simOut').innerHTML='É assim todo dia: a equipe prepara, você aprova. <a href="'+document.getElementById('simWa').href+'" target="_blank" rel="noopener">Quero no meu negócio ↗</a>';
+    });
+    document.getElementById('simEd').addEventListener('click',function(){if(window.Ino)Ino.say('No dia a dia, "Editar" manda a resposta de volta com o seu ajuste. Você sempre tem a palavra final.',{auto:true,prop:'phone'})});
+  }
+
+  // antes e depois
+  var ba=document.getElementById('ba'),rg=document.getElementById('baRange');
+  if(ba){
+    function setX(v){ba.style.setProperty('--x',v+'%')}
+    rg.addEventListener('input',function(){setX(rg.value)});
+    document.querySelectorAll('.ba-tabs button').forEach(function(b){b.addEventListener('click',function(){
+      document.querySelectorAll('.ba-tabs button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+      ba.querySelectorAll('.ba-pane').forEach(function(p){p.hidden=p.dataset.pane!==b.dataset.ba});
+      if(!reduce){var v=10;setX(v);rg.value=v;var t0=performance.now();(function an(t){var k=Math.min(1,(t-t0)/900);v=10+80*(1-Math.pow(1-k,3))-40*k*k;setX(v);rg.value=v;if(k<1)requestAnimationFrame(an)})(t0)}
+    })});
+    // dica de movimento ao aparecer
+    var bio=new IntersectionObserver(function(es){if(es[0].isIntersecting&&!reduce){bio.disconnect();var t0=performance.now();(function an(t){var k=Math.min(1,(t-t0)/1600);var v=50+28*Math.sin(k*Math.PI*2)*(1-k);setX(v);rg.value=v;if(k<1)requestAnimationFrame(an)})(t0)}},{threshold:.5});bio.observe(ba);
+  }
+
+  // calculadora
+  var ids=['cMsg','cSem','cConv','cTic'];
+  if(document.getElementById('cMsg')){
+    var fmt=function(n){return 'R$ '+Math.round(n).toLocaleString('pt-BR')};
+    function calc(){
+      var m=+cMsg.value,s=+cSem.value,c=+cConv.value,t=+cTic.value;
+      ids.forEach(function(id){var el=document.getElementById(id);el.style.setProperty('--f',((el.value-el.min)/(el.max-el.min)*100)+'%')});
+      vMsg.textContent=m;vSem.textContent=s+'%';vConv.textContent=c;vTic.textContent=fmt(t);
+      var sem=m*30*s/100,cli=sem*c/10,val=cli*t;
+      oMsg.textContent=Math.round(sem).toLocaleString('pt-BR');oCli.textContent=Math.round(cli).toLocaleString('pt-BR');
+      oVal.firstChild.nodeValue=fmt(val);
+      cWa.href=wa('Olá! Fiz a conta no site da INOVAR.: recebo cerca de '+m+' mensagens por dia e quero parar de deixar cliente sem resposta.');
+    }
+    ids.forEach(function(id){document.getElementById(id).addEventListener('input',calc)});calc();
+    var said=false;document.getElementById('cTic').addEventListener('change',function(){if(!said&&window.Ino){said=true;Ino.say('Viu o tamanho? Responder rápido é exatamente o que a equipe faz por você.',{auto:true,prop:'tag',chips:[{l:'Quero resolver isso ↗',wa:'Olá! Usei a calculadora do site da INOVAR. e quero parar de perder cliente.'}]})}});
+  }
 })();
 </script>
 </body>
