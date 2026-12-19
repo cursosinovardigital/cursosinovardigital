@@ -442,10 +442,11 @@ footer{border-top:1px solid var(--line);padding:56px 0 120px}
 .ar-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
 .ar-evo{display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,2vw,22px);padding:40px 20px 30px;border-radius:10px;background:linear-gradient(180deg,#8fd3ff 0%,#d8f1ff 55%,#74c25c 55%);border:4px solid #3b3b58;position:relative;overflow:hidden}
 .ar-evo figure{text-align:center;position:relative}
-.ar-evo figure::before{content:"";position:absolute;left:50%;bottom:18px;width:120%;height:22px;transform:translateX(-50%);border-radius:50%;background:#a8d98a;box-shadow:0 4px 0 rgba(0,0,0,.15)}
-.ar-evo img{position:relative;image-rendering:pixelated;width:clamp(64px,9vw,96px);height:auto;animation:arBob 2.4s ease-in-out infinite}
-.ar-evo figure:nth-child(3) img{width:clamp(80px,11vw,120px);animation-delay:.4s}
-.ar-evo figure.big img{width:clamp(100px,14vw,150px);animation-delay:.8s}
+.ar-evo figure::before{content:"";position:absolute;left:50%;bottom:22px;width:100%;height:22px;transform:translateX(-50%);border-radius:50%;background:#a8d98a;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.ar-evo img{position:relative;width:clamp(96px,13vw,170px);height:auto;animation:arBob 2.4s ease-in-out infinite;filter:drop-shadow(0 10px 8px rgba(0,0,0,.18))}
+.ar-evo figure:nth-child(3) img{animation-delay:.8s}
+.ar-evo figure.big img{width:clamp(110px,15vw,195px);animation-delay:.4s}
+.ar-pick{font:400 clamp(26px,3vw,40px)/1.1 var(--fd);text-transform:uppercase;margin-bottom:18px}
 .ar-evo figcaption{position:relative;font:600 12px var(--fb);color:#24243a;margin-top:6px;background:#f8f8f0;border:2px solid #3b3b58;border-radius:6px;padding:2px 8px;display:inline-block}
 .ar-arrow{font:400 28px var(--fd);color:#24243a;margin-bottom:60px}
 @keyframes arBob{50%{transform:translateY(-8px)}}
@@ -726,16 +727,14 @@ footer{border-top:1px solid var(--line);padding:56px 0 120px}
       <p class="lead rv d2">O jogo da Infynix: seus pets em pixel art evoluem a cada venda. Escolha o primeiro, capture outros na Jornada e duele na Arena.</p>
     </div>
     <div class="ar-grid">
-      <div class="ar-evo rv" aria-label="Linha de evolução: Fagulha, Labaredo e Vulkanix">
-        <figure><img src="../brand/pets/fagulha0.png" alt="" width="96" height="96"><figcaption>Fagulha</figcaption></figure>
-        <span class="ar-arrow">→</span>
-        <figure><img src="../brand/pets/fagulha1.png" alt="" width="120" height="120"><figcaption>Labaredo</figcaption></figure>
-        <span class="ar-arrow">→</span>
-        <figure class="big"><img src="../brand/pets/fagulha2.png" alt="" width="150" height="150"><figcaption>Vulkanix</figcaption></figure>
+      <div class="ar-evo rv" aria-label="Os três pets iniciais: Fagulha, Gotim e Brotinho">
+        <figure><img src="../brand/pets/hd/fagulha-0.webp" alt="Fagulha, pet do tipo Brasa" width="512" height="512"><figcaption>Fagulha · Brasa</figcaption></figure>
+        <figure class="big"><img src="../brand/pets/hd/gotim-0.webp" alt="Gotim, pet do tipo Maré" width="512" height="512"><figcaption>Gotim · Maré</figcaption></figure>
+        <figure><img src="../brand/pets/hd/brotinho-0.webp" alt="Brotinho, pet do tipo Folha" width="512" height="512"><figcaption>Brotinho · Folha</figcaption></figure>
       </div>
       <div class="ar-side rv d1">
-        <div class="ar-party"><img src="../brand/pets/gotim1.png" alt="" style="--d:0s"><img src="../brand/pets/brotinho2.png" alt="" style="--d:.3s"><img src="../brand/pets/voltix2.png" alt="" style="--d:.6s"><img src="../brand/pets/picotin1.png" alt="" style="--d:.9s"><img src="../brand/pets/bolhuxo0.png" alt="" style="--d:1.2s"></div>
-        <ul class="ar-list"><li><b>7 pets</b> com 3 estágios de evolução</li><li><b>Jornada</b> com 5 regiões, chefes e captura</li><li><b>Arena</b> com duelos automáticos e ranking</li><li><b>Modo Raio:</b> vender bem deixa o time mais forte</li></ul>
+        <p class="ar-pick">Qual vai ser o seu primeiro?</p>
+        <ul class="ar-list"><li><b>3 iniciais</b> para escolher e outros para capturar</li><li><b>Evolução</b> em 3 estágios</li><li><b>Jornada</b> com 5 regiões, chefes e captura</li><li><b>Arena</b> com duelos automáticos e ranking</li><li><b>Modo Raio:</b> vender bem deixa o time mais forte</li></ul>
         <a class="btn btn-ac" href="../arena/">Jogar a demo <span class="ar">↗</span></a>
         <p class="ar-note">Sem cadastro na demo. Produtores Infynix jogam com as vendas reais.</p>
       </div>

@@ -7,6 +7,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0b0b12">
 <link rel="icon" type="image/png" href="../brand/infynix-icon-64.png">
+<link rel="preload" as="image" href="../brand/pets/hd/fagulha-0.webp"><link rel="preload" as="image" href="../brand/pets/hd/gotim-0.webp"><link rel="preload" as="image" href="../brand/pets/hd/brotinho-0.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter+Tight:wght@400;600;700&display=swap" rel="stylesheet">
@@ -18,6 +19,8 @@ html,body{overflow-x:hidden}
 body{background:var(--bg);color:var(--ink);font:500 15px/1.5 var(--fb);min-height:100svh;-webkit-font-smoothing:antialiased;padding-bottom:84px}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 img.px,canvas.px{image-rendering:pixelated;image-rendering:crisp-edges}
+img[src*="/hd/"]{image-rendering:auto!important}
+.pet.locked img[src*="/hd/"]{filter:brightness(0) invert(.25)}
 .px-t{font-family:var(--px);letter-spacing:.02em}
 .wrap{width:min(1100px,100% - 24px);margin-inline:auto}
 /* topo */
@@ -302,7 +305,9 @@ var HOUSE=['Lia Funis','Rafa Tráfego','Mestre do Copy','Duda Lançamento','Nand
 
 /* ================= SPRITES (pixel art gerada) ================= */
 var SPR_CACHE={};
+var HD={fagulha:['../brand/pets/hd/fagulha-0.webp'],gotim:['../brand/pets/hd/gotim-0.webp'],brotinho:['../brand/pets/hd/brotinho-0.webp']};
 function makeSprite(sp,stage,big){
+  if(HD[sp]&&HD[sp][stage])return HD[sp][stage];
   var key=sp+stage;if(SPR_CACHE[key])return SPR_CACHE[key];
   var d=SP[sp],N=32,g=new Array(N*N).fill(0);
   function set(x,y,v){x=Math.round(x);y=Math.round(y);if(x>=0&&x<N&&y>=0&&y<N)g[y*N+x]=v}
