@@ -5,7 +5,7 @@ https://cursosinovardigital.github.io/cursosinovardigital/agencia/
 
 ## O que dá para trocar sem mexer no layout
 
-- **Vídeos:** na seção "Feito em casa", preencha `data-yt` de cada cartão com o ID do YouTube (11 caracteres). Sem ID, a capa abre o link de `data-href`, se houver.
+- **Vídeos:** cada cartão da seção "Feito em casa" usa o ID do YouTube em `data-yt`. A abertura do Endurance/Shackleton foi tirada até sair no YouTube; para voltar, copie um cartão, troque o título e o ID.
 - **WhatsApp:** variável `WA` no script (hoje 5511919912900). As mensagens prontas ficam nos atributos `data-wa`.
 
 ## Robô Ino (assistente)
