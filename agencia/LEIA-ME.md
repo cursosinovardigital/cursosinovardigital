@@ -13,4 +13,5 @@ https://cursosinovardigital.github.io/cursosinovardigital/agencia/
 - Voa pela tela conforme a rolagem, muda de cena (adereço e fala) em cada seção, segue o cursor com os olhos, pisca e dorme depois de 30 s parado.
 - Puxa conversa quando percebe dúvida: parado 8 s em Preços ou Dúvidas, rolando para cima e para baixo várias vezes, parado em cima de um preço, abrindo uma pergunta do FAQ, ou indo fechar a aba (computador).
 - Ao tocar nele, abre o balão com perguntas prontas e um campo livre. As respostas vêm da lista `KB` no script. Pergunta de preço ou de contratação, ou qualquer coisa fora da base, mostra o botão do WhatsApp com a pergunta já escrita.
-- Para usar banco de dados: crie a função `ino-chat` no Supabase e coloque a URL dela em `INO_API`. Se a API falhar ou estiver vazia, o robô usa a lista `KB` da página.
+- Banco de dados: as respostas vêm da tabela `ino_kb` do Supabase (projeto cursosinovardigital) pela função `ino-chat`, e cada pergunta fica salva em `ino_perguntas`. Para mudar uma resposta, edite a tabela. Se a função falhar, o robô usa a lista `KB` da página.
+- IA (opcional, grátis): coloque o segredo `GEMINI_API_KEY` (chave do Google AI Studio) em Edge Functions > Secrets no painel do Supabase. Com ele, o Gemini responde perguntas livres usando só as respostas da tabela.
