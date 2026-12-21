@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://sdk.mercadopago.com/js/v2"></script>
 <style>
 :root{
@@ -142,13 +142,49 @@ footer{text-align:center;font-size:.76rem;color:var(--cinza);padding:0 18px 40px
   .prod .capa{width:92px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== tema INFYNIX (escuro) ===== */
+:root{--laranja:#FF5A1F;--laranja-esc:#e94e15;--laranja-claro:rgba(255,90,31,.10);--tinta:#FAFAFA;--texto:#c9c9d1;--cinza:#9a9aa3;--linha:#26262d;--fundo:#08080A;--branco:#111114;--verde:#3DDC97;--verde-claro:rgba(61,220,151,.08);--vermelho:#ff5c5c}
+body{font-family:'Inter Tight',Inter,system-ui,sans-serif;background:radial-gradient(70% 50% at 85% -10%,rgba(255,90,31,.13),transparent 70%),var(--fundo);background-attachment:fixed}
+.topo{background:rgba(8,8,10,.8);backdrop-filter:blur(14px);border-bottom-color:var(--linha);position:sticky;top:0;z-index:20}
+.topo .in,.etapas,.grade{max-width:1120px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:1.35rem;letter-spacing:.04em;color:var(--tinta)}
+.logo img{width:46px;height:auto}.logo span{color:var(--tinta)}
+.seguro{color:var(--verde)}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01)),var(--branco);border-color:var(--linha);box-shadow:0 30px 60px -40px rgba(0,0,0,.9)}
+.resumo .card{position:relative;overflow:hidden}
+.resumo .card::before{content:"";position:absolute;left:0;top:0;height:2px;width:90px;background:var(--laranja)}
+.card h2 b{background:rgba(255,90,31,.14);color:var(--laranja)}
+.etapa i{background:#1b1b20;color:var(--cinza)}
+.etapa.on i{background:var(--laranja);color:#0a0300}
+.etapa.ok i{background:var(--verde);color:#0a0300}
+.campo input{background:#0c0c0f;border-color:var(--linha);color:var(--tinta)}
+.campo input::placeholder{color:#5f5f68}
+.campo input:focus{box-shadow:0 0 0 4px rgba(255,90,31,.16)}
+.metodo{background:#0c0c0f;border-color:var(--linha);color:var(--texto)}
+.metodo strong{color:var(--tinta)}
+.metodo.on{box-shadow:0 0 0 3px rgba(255,90,31,.14)}
+.metodo .tag{color:#0a0300}
+.btn{color:#0a0300;box-shadow:0 14px 30px -14px rgba(255,90,31,.8)}
+.btn:hover{background:#fff;color:#0a0300}
+.btn.verde{color:#0a0300}
+.spin{border-color:rgba(10,3,0,.3);border-top-color:#0a0300}
+.copia button{background:var(--laranja);color:#0a0300}
+.garantia{color:#b9f3d9;border:1px solid rgba(61,220,151,.2)}
+.garantia strong{color:#fff}
+.prod .capa{box-shadow:0 10px 24px -10px rgba(0,0,0,.9);border:1px solid var(--linha)}
+.esq{background:linear-gradient(90deg,#17171b 25%,#1f1f25 50%,#17171b 75%);background-size:200% 100%}
+.pix-ok .qr{background:#fff}
+#v-carregando,.grade{align-items:start}
+@media(min-width:900px){.grade{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)!important}.resumo{position:sticky;top:84px}}
+footer,.rodape{color:var(--cinza)}
 </style>
 <link rel="icon" type="image/png" href="brand/infynix-icon-64.png"><link rel="apple-touch-icon" href="brand/infynix-icon-512.png">
 </head>
 <body>
 
 <header class="topo"><div class="in">
-  <div class="logo"><span class="brand-word" style="display:inline;white-space:nowrap;letter-spacing:.02em">INFY<span style="margin-left:0;padding-left:0">NIX</span></span></div>
+  <a class="logo" href="./" aria-label="INFYNIX, página inicial"><img src="brand/infynix-logo-static.svg" alt="" width="52" height="32"><span>INFYNIX</span></a>
   <div class="seguro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Pagamento 100% seguro</div>
 </div></header>
 
@@ -405,8 +441,8 @@ async function criarBrick(){
   brickPronto=true;
   const mp=new MercadoPago(MP_PUBLIC,{locale:'pt-BR'});
   await mp.bricks().create('cardPayment','cardBrick',{
-    initialization:{amount:Number(produto.preco)},
-    customization:{paymentMethods:{maxInstallments:12},visual:{style:{theme:'default',customVariables:{baseColor:'#FF6B00',borderRadiusMedium:'12px',borderRadiusLarge:'14px'}},texts:{formSubmit:'Pagar '+brl(produto.preco)}}},
+    initialization:Object.assign({amount:Number(produto.preco)},/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(($('email').value||'').trim())?{payer:{email:$('email').value.trim()}}:{}),
+    customization:{paymentMethods:{maxInstallments:12},visual:{style:{theme:'dark',customVariables:{baseColor:'#FF5A1F',baseColorFirstVariant:'#ff7a45',baseColorSecondVariant:'#e94e15',formBackgroundColor:'#111114',inputBackgroundColor:'#0c0c0f',outlinePrimaryColor:'#26262d',textPrimaryColor:'#FAFAFA',textSecondaryColor:'#9a9aa3',buttonTextColor:'#0a0300',borderRadiusSmall:'10px',borderRadiusMedium:'12px',borderRadiusLarge:'14px',fontSizeMedium:'15px'}},texts:{formSubmit:'Pagar '+brl(produto.preco)}}},
     callbacks:{
       onReady:()=>{},
       onError:e=>console.error(e),
