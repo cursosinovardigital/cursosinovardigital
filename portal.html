@@ -639,7 +639,37 @@
         @media (max-width: 640px) { .vitrine-modal-grid { grid-template-columns: 1fr !important; } .vitrine-modal-grid > div:first-child { min-height: 200px !important; max-height: 240px; } }
 
         .select-currency { border: 1.5px solid var(--border); padding: 8px 14px; border-radius: var(--radius-sm); font-weight: 600; color: var(--text-2); outline: none; cursor: pointer; font-family: var(--font-body); }
-    </style>
+    
+        /* ===== painel responsivo (celular) ===== */
+        .kpi-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+        .kpi-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+        .kpi-value{word-break:normal;overflow-wrap:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .dash-filters{display:grid;grid-template-columns:150px minmax(0,260px) 96px;gap:10px;margin-bottom:20px}
+        .dash-filters .search-input{width:100%;min-width:0}
+        @media (max-width: 900px){.kpi-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+        @media (max-width: 640px){
+            .dash-filters{grid-template-columns:1fr 1fr 84px;gap:8px}
+            .dash-filters #filtro-produto{grid-column:1 / -1;grid-row:2}
+            .kpi-4,.kpi-3{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+            .kpi-card{padding:14px 14px 16px;border-radius:16px}
+            .kpi-card .kpi-icon{width:32px;height:32px;margin-bottom:10px}
+            .kpi-label{font-size:10px;letter-spacing:.4px}
+            .kpi-value{font-size:20px}
+            .content-area{padding-left:14px;padding-right:14px}
+        }
+        @media (max-width: 360px){.kpi-value{font-size:17px}}
+
+        /* ===== barra do topo cinza, vidro e dinâmica (como o topo do Hub) ===== */
+        header.maestro-top-bar{background:rgba(236,238,242,.78);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border-bottom:1px solid rgba(15,23,42,.06);box-shadow:none;transition:background .35s,box-shadow .35s,height .35s}
+        header.maestro-top-bar.rolou{background:rgba(226,229,235,.9);box-shadow:0 10px 30px -18px rgba(15,23,42,.35)}
+        header.maestro-top-bar::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:var(--rolagem,0%);background:linear-gradient(90deg,#FF5A1F,#FF8A3D);transition:width .15s linear;border-radius:0 2px 2px 0}
+        .logo-top .brand-word{color:var(--text)!important}
+        .logo-top .brand-word span{color:var(--orange,#FF6B00)!important}
+        html,body{max-width:100%;overflow-x:hidden}
+        body{grid-template-columns:minmax(0,1fr)}
+        .top-right{min-width:0}
+        @media (max-width: 640px){header.maestro-top-bar{width:100%}.top-right{padding-right:10px}}
+</style>
 <style id="infynix-logo">.logo-icon.lg{background:none!important;box-shadow:none!important;border-radius:0!important;width:62px!important;height:40px!important;padding:0!important}.logo-icon.lg img,.footer-logo img.lg{display:block;width:100%;height:100%;object-fit:contain}.footer-logo img.lg{width:74px;height:46px;flex:none}</style>
 <link rel="icon" type="image/png" href="brand/infynix-icon-64.png"><link rel="apple-touch-icon" href="brand/infynix-icon-512.png">
 </head>
@@ -652,7 +682,7 @@
         </button>
         <a href="#" class="logo-top">
             <div class="logo-icon lg"><img src="brand/infynix-logo.svg" alt="Infynix" width="62" height="40"></div>
-            Infy<span>Nix</span>
+            <span class="brand-word" style="display:inline;white-space:nowrap;letter-spacing:.02em">INFY<span style="margin-left:0;padding-left:0">NIX</span></span>
         </a>
     </div>
 
@@ -781,19 +811,19 @@
 
         <!-- DASHBOARD -->
         <section id="aba-dash" class="aba-section active">
-            <div style="display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;">
-                <select id="filtro-data" class="search-input" style="width:140px;" onchange="carregarDadosDashboard()">
+            <div class="dash-filters">
+                <select id="filtro-data" class="search-input" onchange="carregarDadosDashboard()">
                     <option value="hoje">Hoje</option>
                     <option value="7dias">Últimos 7 dias</option>
                     <option value="30dias">Últimos 30 dias</option>
                 </select>
-                <select id="filtro-produto" class="search-input" style="width:240px;" onchange="carregarDadosDashboard()">
+                <select id="filtro-produto" class="search-input" onchange="carregarDadosDashboard()">
                     <option value="">Todos os produtos</option>
                 </select>
-                <select class="search-input" style="width:100px;"><option>BRL</option></select>
+                <select class="search-input" aria-label="Moeda"><option>BRL</option></select>
             </div>
 
-            <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);">
+            <div class="kpi-grid kpi-4">
                 <div class="kpi-card">
                     <div class="kpi-icon orange"><i class="fas fa-dollar-sign"></i></div>
                     <div class="kpi-label">Valor líquido</div>
@@ -954,7 +984,7 @@
                     </button>
                 </div>
             </div>
-            <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:22px;">
+            <div class="kpi-grid kpi-3">
                 <div class="kpi-card"><div class="kpi-label">Produtos ativos</div><div class="kpi-value" id="kpi-produtos-total">0</div></div>
                 <div class="kpi-card"><div class="kpi-label">Vendas totais</div><div class="kpi-value" id="kpi-produtos-vendas">0</div></div>
                 <div class="kpi-card"><div class="kpi-label">Faturamento</div><div class="kpi-value green" id="kpi-produtos-faturamento">R$ 0,00</div></div>
@@ -1104,7 +1134,7 @@
                     </div>
                 </div>
             </div>
-            <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:22px;">
+            <div class="kpi-grid kpi-4">
                 <div class="kpi-card"><div class="kpi-label">Afiliados</div><div class="kpi-value" id="kpi-afiliados-total">0</div></div>
                 <div class="kpi-card"><div class="kpi-label">Vendas afiliadas</div><div class="kpi-value" id="kpi-afiliados-vendas">0</div></div>
                 <div class="kpi-card"><div class="kpi-label">Comissão pendente</div><div class="kpi-value orange" id="kpi-afiliados-comissao">R$ 0,00</div></div>
@@ -2332,5 +2362,13 @@ const BASE = new URL('./', location.href).href;
 }
 </script>
 
+<script>
+/* topo dinâmico: sombra e barra de progresso conforme a rolagem */
+(function(){var h=document.querySelector('header.maestro-top-bar');if(!h)return;
+function upd(el){var top=el===window?scrollY:el.scrollTop,max=(el===window?document.documentElement.scrollHeight-innerHeight:el.scrollHeight-el.clientHeight)||1;
+h.classList.toggle('rolou',top>8);h.style.setProperty('--rolagem',Math.min(100,top/max*100)+'%')}
+addEventListener('scroll',function(){upd(window)},{passive:true});
+document.querySelectorAll('.content-area').forEach(function(c){c.addEventListener('scroll',function(){upd(c)},{passive:true})});})();
+</script>
 </body>
 </html>
