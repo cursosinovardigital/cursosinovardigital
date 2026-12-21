@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inovar Digital | Console Maestro</title>
+    <title>Infynix | Console Maestro</title>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -651,7 +651,7 @@
         </button>
         <a href="#" class="logo-top">
             <div class="logo-icon lg"><img src="brand/infynix-logo.svg" alt="Infynix" width="62" height="40"></div>
-            Inovar<span>Digital</span>
+            Infy<span>Nix</span>
         </a>
     </div>
 
@@ -1885,7 +1885,7 @@
         document.getElementById('ipt_email_suporte').value = p.email_suporte || '';
         document.getElementById('ipt_url_obrigado').value = p.url_obrigado || '';
         document.getElementById('modal-product-title').innerText = "Editar produto";
-        const linkCheckout = `https://inovar.digital/pay/${p.id}`;
+        const linkCheckout = new URL("pay.html?id=" + encodeURIComponent(p.id), location.href).href;
         const linksTable = document.getElementById('prod-links-table');
         if (linksTable) { linksTable.innerHTML = `<tr><td style="font-weight:600;font-size:13px;">Checkout Maestro</td><td><div style="display:flex;gap:6px;align-items:center;"><input type="text" readonly class="search-input" style="padding:8px;font-size:11px;width:220px;background:var(--surface-2);" value="${linkCheckout}"><button class="btn-primary" style="padding:7px 10px;font-size:10px;" onclick="copyToClipboard('${linkCheckout}')"><i class="far fa-copy"></i></button></div></td><td><span class="badge badge-info">Padrão</span></td><td>R$ ${p.preco.toFixed(2)}</td><td style="text-align:right"><i class="fas fa-external-link-alt" style="cursor:pointer;color:var(--text-3)" onclick="window.open('${linkCheckout}', '_blank')"></i></td></tr>`; }
         openProductModal();
