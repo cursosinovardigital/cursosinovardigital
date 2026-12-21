@@ -1,4 +1,4 @@
-/* ===== ARENA INFYNIX =====
+/* ===== ARENA InfynixHub =====
    Auto-batalha inspirada em jogos de tabuleiro tático. Personagens e nomes originais.
    O servidor (função "jogo") guarda XP, ouro, time e banco. Aqui ficam o desenho, a loja e a simulação da luta. */
 (function () {
@@ -145,7 +145,7 @@
     raiz.innerHTML = `
     <div class="jg">
       <div class="jg-top">
-        <div class="jg-nivel"><div><small>Nível</small><b id="jg-nv">1</b></div><div><small>Seu guerreiro</small><span id="jg-nome">Arena INFYNIX</span></div></div>
+        <div class="jg-nivel"><div><small>Nível</small><b id="jg-nv">1</b></div><div><small>Seu guerreiro</small><span id="jg-nome">Arena InfynixHub</span></div></div>
         <div class="jg-xp"><div class="jg-xp-bar"><i id="jg-xpbar"></i></div><p id="jg-xptxt">Carregando...</p></div>
         <div class="jg-stats"><span class="jg-pill ouro">🪙 <span id="jg-ouro">0</span> ouro</span><span class="jg-pill">⚔️ Fase <span id="jg-fase">1</span></span><span class="jg-pill">🏆 <span id="jg-vd">0V · 0D</span></span><span class="jg-pill">👥 <span id="jg-lim">0/3</span> no tabuleiro</span></div>
       </div>

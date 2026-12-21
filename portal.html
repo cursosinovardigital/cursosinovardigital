@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex,nofollow">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Infynix | Console Maestro</title>
+    <title>InfynixHub | Console Maestro</title>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>try{document.documentElement.dataset.tema=localStorage.getItem("infx_tema")||"escuro"}catch(e){document.documentElement.dataset.tema="escuro"}</script>
@@ -705,7 +705,7 @@
 @media(max-width:700px){.bf-grid{grid-template-columns:1fr}.bfs-dl{grid-template-columns:1fr}.bfs-dl dt{margin-top:8px}}
 .compra-extra{display:block;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--orange,#FF5A1F);text-decoration:none}
 
-/* ===== CARA NOVA INFYNIX + TEMA CLARO/ESCURO ===== */
+/* ===== CARA NOVA InfynixHub + TEMA CLARO/ESCURO ===== */
 :root{--font-body:'Inter Tight','Plus Jakarta Sans',sans-serif;--font-display:'Inter Tight','Sora',sans-serif;--orange:#FF5A1F;--orange-light:#FF7A45;--orange-glow:rgba(255,90,31,.15);--border-focus:rgba(255,90,31,.35)}
 html[data-tema="escuro"]{
   --bg:#08080A;--surface:#111114;--surface-2:#16161b;--white:#111114;
@@ -747,6 +747,7 @@ html[data-tema="escuro"] .brand-word{color:var(--text)!important}
 <style id="infynix-logo">.logo-icon.lg{background:none!important;box-shadow:none!important;border-radius:0!important;width:62px!important;height:40px!important;padding:0!important}.logo-icon.lg img,.footer-logo img.lg{display:block;width:100%;height:100%;object-fit:contain}.footer-logo img.lg{width:74px;height:46px;flex:none}</style>
 <link rel="icon" type="image/png" href="brand/infynix-icon-64.png"><link rel="apple-touch-icon" href="brand/infynix-icon-512.png">
 <link rel="stylesheet" href="assets/jogo.css?v=1">
+<style id="ihub-css">.ihub{display:inline;white-space:nowrap;background-image:linear-gradient(100deg,currentColor 0 40%,#FF5A1F 50%,currentColor 60% 100%);background-size:260% 100%;background-position:130% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:ihub 6s linear infinite}.ihub b{font-weight:inherit;color:#FF5A1F;background-image:linear-gradient(100deg,#FF5A1F 0 40%,#fff 50%,#FF5A1F 60% 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:ihub 6s linear infinite}@keyframes ihub{0%{background-position:130% 0}45%,100%{background-position:-30% 0}}@media(prefers-reduced-motion:reduce){.ihub,.ihub b{animation:none;background-position:50% 0}}</style>
 </head>
 <body>
 
@@ -756,8 +757,8 @@ html[data-tema="escuro"] .brand-word{color:var(--text)!important}
             <i class="fas fa-bars"></i>
         </button>
         <a href="#" class="logo-top">
-            <div class="logo-icon lg"><img src="brand/infynix-logo.svg" alt="Infynix" width="62" height="40"></div>
-            <span class="brand-word" style="display:inline;white-space:nowrap;letter-spacing:.02em">INFY<span style="margin-left:0;padding-left:0">NIX</span></span>
+            <div class="logo-icon lg"><img src="brand/infynix-logo.svg" alt="InfynixHub" width="62" height="40"></div>
+            <span class="brand-word ihub" style="display:inline;white-space:nowrap;letter-spacing:.02em">INFYNIX<b>HUB</b></span>
         </a>
     </div>
 
@@ -804,7 +805,7 @@ html[data-tema="escuro"] .brand-word{color:var(--text)!important}
 
         <div class="nav-item" onclick="nav('jogo', this)">
             <i class="ph ph-sword"></i>
-            <span>Arena INFYNIX</span>
+            <span>Arena InfynixHub</span>
         </div>
 
         <div class="nav-section-label">Produtos</div>
@@ -894,7 +895,7 @@ html[data-tema="escuro"] .brand-word{color:var(--text)!important}
 
 <main>
     <header>
-        <div id="header-path"><strong>INFYNIX</strong> / Dashboard</div>
+        <div id="header-path"><strong>InfynixHub</strong> / Dashboard</div>
         <div style="display:flex;align-items:center;gap:10px;"></div>
     </header>
 
@@ -2339,7 +2340,7 @@ const BASE = new URL('./', location.href).href;
         const aba = document.getElementById('aba-' + id);
         if (aba) aba.classList.add('active');
         if (el) el.classList.add('active');
-        document.getElementById('header-path').innerHTML = `<strong>INFYNIX</strong> / ${el.innerText.trim()}`;
+        document.getElementById('header-path').innerHTML = `<strong>InfynixHub</strong> / ${el.innerText.trim()}`;
         if (id === 'jogo' && window.InfynixJogo) InfynixJogo.abrir();
         if (id === 'compras') carregarCompras();
         if (id === 'briefings') carregarBriefingsRecebidos();
