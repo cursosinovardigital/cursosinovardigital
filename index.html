@@ -853,8 +853,19 @@ main>section:has(+ section.cont){padding-bottom:36px!important}
 .hero-foto .auth-in p{color:#d8d8de}
 @media(max-width:960px){.hero-bg{left:0}.hero-bg img{object-position:62% 20%}.hero-bg::after{background:linear-gradient(180deg,rgba(8,8,10,.55) 0%,rgba(8,8,10,.82) 45%,var(--bg) 100%)}}
 @media(prefers-reduced-motion:reduce){.hero-bg img{animation:none}}
+
+/* Ino discreto: estacionado no canto, mostra "?" quando percebe dúvida */
+.bot{width:76px!important;height:88px!important}
+.bot.hint::after{content:"?";position:absolute;right:-2px;top:-4px;width:24px;height:24px;border-radius:50%;background:var(--ac);color:#0a0300;font:800 15px/24px var(--fb);text-align:center;box-shadow:0 0 0 0 rgba(255,90,31,.7);animation:inoHint 1.4s ease-out infinite;pointer-events:none}
+.bot.hint::before{content:"Dúvida?";position:absolute;right:calc(100% + 8px);top:22px;padding:6px 10px;border-radius:999px;background:rgba(17,17,20,.92);border:1px solid rgba(255,90,31,.5);color:#fff;font:700 12.5px/1 var(--fb);white-space:nowrap;pointer-events:none;animation:inoTag 2.8s ease-in-out infinite}
+@keyframes inoHint{0%{box-shadow:0 0 0 0 rgba(255,90,31,.7);transform:scale(1)}50%{transform:scale(1.12)}100%{box-shadow:0 0 0 14px rgba(255,90,31,0);transform:scale(1)}}
+@keyframes inoTag{0%,100%{opacity:.95;transform:translateX(0)}50%{opacity:.6;transform:translateX(-4px)}}
+@media(max-width:600px){.bot{width:62px!important;height:72px!important}.bot.hint::before{display:none}}
+@media(prefers-reduced-motion:reduce){.bot.hint::after,.bot.hint::before{animation:none}}
+.bot-hint{display:none!important}
 </style>
-<noscript><style>.rv{opacity:1;transform:none}</style></noscript>
+<noscript><style>.rv{opacity:1;transform:none}.bot-hint{display:none!important}
+</style></noscript>
 </head>
 <body>
 
@@ -1385,7 +1396,8 @@ main>section:has(+ section.cont){padding-bottom:36px!important}
   var Ino={
     say:function(text,o){
       o=o||{};
-      if(o.auto&&(st.open||Date.now()-st.closedAt<15000))return;
+      if(o.auto){ if(st.open)return; st.pending={t:text,o:Object.assign({},o,{auto:false})}; if(o.hint)bot.classList.add('hint'); return; }
+      st.pending=null; bot.classList.remove('hint');
       wake();
       btext.textContent=text;bchips.innerHTML='';
       (o.chips||[]).forEach(function(c){
@@ -1412,7 +1424,7 @@ main>section:has(+ section.cont){padding-bottom:36px!important}
 
   var MENU=[{l:'Quanto custa um site?'},{l:'Vocês pedem senha?'},{l:'Como eu aprovo?'},{l:'Quanto tempo leva?'},{l:'Falar com o Víctor',wa:'Olá! Vim pelo site da INFYNIX. e quero falar com o Víctor.'}];
   function openMenu(){Ino.say('Oi! Eu sou a Ino. Escolhe uma pergunta ou digita a sua dúvida:',{chips:MENU,form:true,mood:'wave',happy:true,prop:null});setProp('');setTimeout(function(){if(fine)bin.focus()},200)}
-  body.addEventListener('click',function(){if(st.justDragged){st.justDragged=false;return}bub.classList.contains('on')&&st.open?hide():openMenu()});
+  body.addEventListener('click',function(){if(st.justDragged){st.justDragged=false;return}if(bub.classList.contains('on')&&st.open){hide();return}if(st.pending){var pd=st.pending;Ino.say(pd.t,pd.o)}else openMenu()});
 
   // arrastar: o robô fica onde você soltar e volta ao voo conforme a rolagem
   (function(){
@@ -1430,7 +1442,7 @@ main>section:has(+ section.cont){padding-bottom:36px!important}
     }
     addEventListener('pointerup',up);addEventListener('pointercancel',up);
   })();
-  body.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openMenu()}});
+  body.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();if(st.pending){var pd=st.pending;Ino.say(pd.t,pd.o)}else openMenu()}});
 
   function answer(q,r,showWa){
     var chips=[];
@@ -1487,19 +1499,19 @@ main>section:has(+ section.cont){padding-bottom:36px!important}
     var still=Date.now()-st.lastScrollT;
     if(!st.open&&!st.sleeping&&still>8000&&(st.section==='precos'||st.section==='duvidas')&&!st.said['parado_'+st.section]){
       st.said['parado_'+st.section]=1;
-      Ino.say(st.section==='precos'?'Ficou pensando no valor? Posso te explicar rapidinho ou chamar o Víctor.':'Parece que você está procurando algo. Me conta sua dúvida?',{auto:true,prop:'duvida',form:true,chips:st.section==='precos'?[{l:'Explica o preço',q:'preco site'},{l:'Falar com o Víctor',wa:'Olá! Estou vendo os preços no site da INFYNIX. e tenho uma dúvida.'}]:[]});
+      Ino.say(st.section==='precos'?'Ficou pensando no valor? Posso te explicar rapidinho ou chamar o Víctor.':'Parece que você está procurando algo. Me conta sua dúvida?',{auto:true,hint:true,prop:'duvida',form:true,chips:st.section==='precos'?[{l:'Explica o preço',q:'preco site'},{l:'Falar com o Víctor',wa:'Olá! Estou vendo os preços no site da INFYNIX. e tenho uma dúvida.'}]:[]});
     }
   },1500);
   function wake(){st.idle=Date.now();if(st.sleeping){st.sleeping=false;bot.classList.remove('sleep')}}
-  ['pointermove','keydown','touchstart'].forEach(function(ev){addEventListener(ev,function(){var was=st.sleeping;wake();if(was)Ino.say('Opa! Cochilei. Tô aqui!',{auto:true,happy:true})},{passive:true})});
+  ['pointermove','keydown','touchstart'].forEach(function(ev){addEventListener(ev,function(){wake()},{passive:true})});
   // indecisão: rolar sobe-desce várias vezes
   function onDir(d){
     if(d!==st.lastDir&&st.lastDir!==0){st.dirChanges.push(Date.now());st.dirChanges=st.dirChanges.filter(function(t){return Date.now()-t<6000});
-      if(st.dirChanges.length>=5&&!st.said.indecisao){st.said.indecisao=1;Ino.say('Procurando alguma coisa? Me fala que eu te levo direto.',{auto:true,prop:'lupa',form:true,chips:[{l:'Preços',fn:function(){document.getElementById('precos').scrollIntoView({behavior:'smooth'})}},{l:'Projetos',fn:function(){document.getElementById('portfolio').scrollIntoView({behavior:'smooth'})}}]})}}
+      if(st.dirChanges.length>=5&&!st.said.indecisao){st.said.indecisao=1;Ino.say('Procurando alguma coisa? Me fala que eu te levo direto.',{auto:true,hint:true,prop:'lupa',form:true,chips:[{l:'Preços',fn:function(){document.getElementById('precos').scrollIntoView({behavior:'smooth'})}},{l:'Projetos',fn:function(){document.getElementById('portfolio').scrollIntoView({behavior:'smooth'})}}]})}}
     st.lastDir=d;
   }
   // parado em cima de um preço
-  document.querySelectorAll('.price').forEach(function(p,i){var t;p.addEventListener('pointerenter',function(){t=setTimeout(function(){if(!st.said['hp'+i]){st.said['hp'+i]=1;Ino.say(i?'Os planos mensais começam em R$ 497. Quer que eu explique a diferença? O diagnóstico é grátis!':'Os R$ 799 incluem uma prévia antes de você fechar. Quer um orçamento?',{auto:true,prop:'tag',chips:[{l:'Quero orçamento ↗',wa:i?'Olá! Quero o diagnóstico gratuito de gestão e automação.':'Olá! Quero um orçamento de site.'}]})}},2500)});p.addEventListener('pointerleave',function(){clearTimeout(t)})});
+  document.querySelectorAll('.price').forEach(function(p,i){var t;p.addEventListener('pointerenter',function(){t=setTimeout(function(){if(!st.said['hp'+i]){st.said['hp'+i]=1;Ino.say(i?'Os planos mensais começam em R$ 497. Quer que eu explique a diferença? O diagnóstico é grátis!':'Os R$ 799 incluem uma prévia antes de você fechar. Quer um orçamento?',{auto:true,hint:true,prop:'tag',chips:[{l:'Quero orçamento ↗',wa:i?'Olá! Quero o diagnóstico gratuito de gestão e automação.':'Olá! Quero um orçamento de site.'}]})}},2500)});p.addEventListener('pointerleave',function(){clearTimeout(t)})});
   // abriu uma pergunta do FAQ
   document.querySelectorAll('.qa button').forEach(function(b){b.addEventListener('click',function(){
     var o=b.parentNode.classList.toggle('open');b.setAttribute('aria-expanded',o);
@@ -1527,11 +1539,8 @@ main>section:has(+ section.cont){padding-bottom:36px!important}
     if(dy!==0){st.lastScrollT=Date.now();onDir(dy>0?1:-1)}
     st.vy+=(dy-st.vy)*.15;
     nav.classList.toggle('solid',y>20);fab.classList.toggle('show',y>innerHeight*.7);
-    var m=innerWidth<600?10:28;
-    var span=innerWidth-bw-m*2-(innerWidth<600?70:0);
-    var tx=m+span*(.5+.5*Math.cos(p*Math.PI*7));
-    var ty=innerWidth<600?innerHeight-bh-24:innerHeight*.58+Math.sin(p*Math.PI*14)*innerHeight*.08;
-    if(y<innerHeight*.3&&innerWidth>=600&&!st.open&&!st.park&&!st.drag){tx=innerWidth+40;ty=innerHeight*.55}
+    var tx=innerWidth-bw-(innerWidth<600?14:24);
+    var ty=innerHeight-bh-(innerWidth<600?84:104);
     if(y>=innerHeight*.3&&!st.said.hero&&document.getElementById('entrar').getBoundingClientRect().bottom<innerHeight*.5&&typeof SCENES!=='undefined'){st.said.hero=1;setTimeout(function(){Ino.say(SCENES.hero.t,{auto:true,mood:'wave'})},900)}
     if(st.drag){tx=st.dx;ty=st.dy;st.x=tx;st.y=ty}
     else if(st.park){var k=Math.min(1,Math.abs(y-st.park.sy)/(innerHeight*.6));k=k*k*(3-2*k);
