@@ -832,8 +832,8 @@ main>section:has(+ section.cont){padding-bottom:36px!important}
 /* ===== hero com foto de fundo + login em vidro ===== */
 .hero-foto{overflow:hidden}
 .hero-bg{position:absolute;top:0;bottom:0;left:-16%;right:0;z-index:-2}
-.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:70% 30%;animation:heroFade 1.2s ease-out both}
-@keyframes heroFade{from{opacity:0}to{opacity:1}}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:70% 30%;animation:heroZoom 18s ease-out both}
+@keyframes heroZoom{from{transform:scale(1.08)}to{transform:scale(1)}}
 .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,10,.97) 14%,rgba(8,8,10,.78) 34%,rgba(8,8,10,.12) 52%,rgba(8,8,10,.15) 66%,rgba(8,8,10,.6) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 26%)}
 .hero-foto .tag{color:#d8d8de}
 .hero-foto .sub{color:#c9c9d1}
@@ -890,7 +890,7 @@ main>section:has(+ section.cont){padding-bottom:36px!important}
 
 <!-- 1. HERO -->
 <section class="hero hero-foto" id="hero">
-  <div class="hero-bg" aria-hidden="true"><img src="brand/hero-empreendedor.webp" alt="" width="1920" height="1080" fetchpriority="high"></div>
+  <div class="hero-bg" aria-hidden="true"><img src="brand/hero-empreendedor.webp" alt="" width="1600" height="900" fetchpriority="high"></div>
   <div class="wrap hero-grid">
     <div>
       <span class="tag rv">Guarulhos/SP · Agência digital e plataforma · 2026</span>
