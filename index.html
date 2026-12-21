@@ -1504,8 +1504,8 @@ footer{border-top:1px solid var(--line);padding:56px 0 120px}
   var sp=document.getElementById('splash'),spT=document.getElementById('spTxt'),t0=Date.now();
   function hideSplash(){var w=Math.max(0,750-(Date.now()-t0));setTimeout(function(){sp.classList.add('out')},w)}
   function showSplash(txt){spT.textContent=txt||'';sp.classList.remove('out')}
-  if(document.readyState==='complete')hideSplash();else addEventListener('load',hideSplash);
-  setTimeout(function(){sp.classList.add('out')},3000);
+  if(document.readyState!=='loading')hideSplash();else addEventListener('DOMContentLoaded',hideSplash);
+  setTimeout(function(){sp.classList.add('out')},1800);
   addEventListener('pageshow',function(e){if(e.persisted)sp.classList.add('out')});
 
   var $=function(id){return document.getElementById(id)};
