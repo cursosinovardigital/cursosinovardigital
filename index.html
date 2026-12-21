@@ -187,6 +187,15 @@ section{padding:140px 0}
 .price .btn{align-self:flex-start}
 .p1 .btn{border-color:var(--bg)}.p1 .btn:hover{background:var(--bg);color:var(--ink)}
 .p2 .btn{border-color:#0a0300}.p2 .btn:hover{background:#0a0300;color:var(--ac)}
+.price .modo{align-self:flex-start;margin-top:-4px;padding:6px 11px;border-radius:999px;border:1px solid currentColor;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.planos{display:grid;gap:12px;margin:14px 0 6px}
+.plano{border:1px solid rgba(10,3,0,.28);border-radius:6px;padding:18px 20px;background:rgba(255,255,255,.10)}
+.pl-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.pl-top b{font-size:17px}
+.pl-v{font:400 clamp(30px,3.2vw,42px)/1 var(--fd)}
+.pl-v small{font:600 14px var(--fb);margin-left:4px;opacity:.75}
+.price .plano p{font-size:14.5px;max-width:none;margin:0;opacity:.85}
+.price .lanc{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-top:4px}
 @media(max-width:820px){.prices{grid-template-columns:1fr}.price{padding:36px 26px;min-height:340px}}
 
 /* faq */
@@ -1100,15 +1109,27 @@ footer{border-top:1px solid var(--line);padding:56px 0 120px}
     <div class="prices">
       <div class="price p1 rv">
         <span class="k">Sites</span>
+        <span class="modo">Pagamento único</span>
         <div class="v"><small>a partir de</small>R$ 799</div>
         <p>Você vê uma prévia do seu site antes de fechar.</p>
         <a class="btn" href="#" data-wa="Olá! Quero pedir um orçamento de site (a partir de R$ 799).">Pedir orçamento <span class="ar">↗</span></a>
       </div>
       <div class="price p2 rv d1">
         <span class="k">Gestão e automação</span>
-        <div class="v">Sob consulta</div>
+        <span class="modo">Assinatura mensal</span>
+        <div class="planos">
+          <div class="plano">
+            <div class="pl-top"><b>Automação Essencial</b><span class="pl-v">R$ 497<small>/mês</small></span></div>
+            <p>Robô de atendimento com IA no WhatsApp e no Instagram, treinado com as informações da empresa. Responde as dúvidas dos clientes, qualifica leads e passa a conversa para um humano na hora certa.</p>
+          </div>
+          <div class="plano">
+            <div class="pl-top"><b>Automação + Conteúdo</b><span class="pl-v">R$ 897<small>/mês</small></span></div>
+            <p>Tudo do plano Essencial, mais calendário de conteúdo mensal, criação de posts e legendas com IA e gestão das redes sociais.</p>
+          </div>
+        </div>
         <p>Diagnóstico gratuito no WhatsApp para entender o que dá para automatizar no seu negócio.</p>
         <a class="btn" href="#" data-wa="Olá! Quero agendar o diagnóstico gratuito de gestão e automação.">Agendar diagnóstico <span class="ar">↗</span></a>
+        <span class="lanc">Preços de lançamento</span>
       </div>
     </div>
   </div>
