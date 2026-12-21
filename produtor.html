@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
+<meta name="robots" content="noindex,nofollow">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Infynix | Estúdio Maestro</title>
@@ -1198,7 +1199,7 @@ input:checked + .slider:before { transform: translateX(18px); }
         <input type="text" id="link-checkout-sidebar" readonly placeholder="Carregando...">
         <button class="btn btn-sm btn-light" onclick="copiarLink('link-checkout-sidebar')"><i class="fas fa-copy"></i></button>
       </div>
-      <div class="sidebar-title" style="margin-top:14px;">Link de afiliado</div>
+      <div class="sidebar-title" style="margin-top:14px;">Link para afiliados se cadastrarem</div>
       <div class="link-copy-row">
         <input type="text" id="link-afiliado-sidebar" readonly placeholder="Carregando...">
         <button class="btn btn-sm btn-light" onclick="copiarLink('link-afiliado-sidebar')"><i class="fas fa-copy"></i></button>
@@ -1280,6 +1281,7 @@ input:checked + .slider:before { transform: translateX(18px); }
 </div>
 
 <script>
+const BASE = new URL('./', location.href).href;
 const SUPABASE_URL = 'https://onsbuazkqfehkudhladt.supabase.co';
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9uc2J1YXprcWZlaGt1ZGhsYWR0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgzNTI5OTgsImV4cCI6MjA5MzkyODk5OH0.ZypL6LHbPC_z971EDCTh6pVoA7g4qM6hWSWfWVO9a-M';
 const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
@@ -1574,8 +1576,8 @@ async function carregarProduto() {
   // Hero
   document.getElementById('hero-nome').innerText = data.nome || 'Produto';
   document.getElementById('breadcrumb-nome').innerText = data.nome || 'Produto';
-  document.getElementById('link-checkout-sidebar').value = `${window.location.origin}/pay.html?id=${produtoId}`;
-  document.getElementById('link-afiliado-sidebar').value = `${window.location.origin}/vitrine.html?af=meu-id&p=${produtoId}`;
+  document.getElementById('link-checkout-sidebar').value = `${BASE}pay.html?id=${produtoId}`;
+  document.getElementById('link-afiliado-sidebar').value = `${BASE}produto.html?id=${produtoId}`;
 
   if (data.capa_url) syncCapas(data.capa_url);
 
@@ -1599,6 +1601,7 @@ async function carregarProduto() {
 
   // Adaptar conteúdo ao tipo
   adaptarConteudoTipo(tipoProdutoAtual);
+  preencherConfig();
 }
 
 // ── CATEGORIAS ──
@@ -1903,41 +1906,69 @@ async function publicarEbook() {
   await carregarAulas();
 }
 
+// ── CONFIG POR TIPO (físico, mentoria) ──
+// Fica em produtos.config (jsonb). Nunca sobrescreve a descrição de venda.
+function getConfig(){ return (produtoData && produtoData.config && typeof produtoData.config==='object') ? produtoData.config : {}; }
+async function salvarConfig(chave, valor, extra){
+  const config = Object.assign({}, getConfig(), { [chave]: valor });
+  const { error } = await _supabase.from('produtos').update(Object.assign({ config }, extra||{})).eq('id', produtoId);
+  if (error) {
+    if (/config/.test(error.message)) toast('Falta ativar o campo de configurações no banco (migração pendente). Nada foi apagado.', 'error');
+    else toast('Erro ao salvar: ' + error.message, 'error');
+    return false;
+  }
+  produtoData.config = config; return true;
+}
+function preencherConfig(){
+  const c = getConfig(), f = c.fisico || {}, m = c.mentoria || {};
+  const set = (id,v)=>{ const el=document.getElementById(id); if(el && v!==undefined && v!==null) el.value=v; };
+  set('fisico-sku',f.sku); set('fisico-estoque',f.estoque); set('fisico-peso',f.peso); set('fisico-prazo',f.prazo);
+  set('fisico-transportadora',f.transportadora); set('fisico-instrucoes',f.instrucoes);
+  if (Array.isArray(f.fotos) && f.fotos.length) {
+    document.getElementById('fisico-fotos-preview').innerHTML = f.fotos.map(u=>`<img src="${u}" alt="" style="width:80px;height:80px;object-fit:cover;border-radius:8px;border:1px solid var(--border);">`).join('');
+  }
+  set('mentoria-duracao',m.duracao); set('mentoria-sessoes',m.sessoes); set('mentoria-plataforma',m.plataforma);
+  set('mentoria-calendario',m.calendario); set('mentoria-bonus',m.bonus);
+}
+
 // ── SALVAR FISICO ──
 async function salvarFisicoConfig() {
-  const config = {
-    sku: document.getElementById('fisico-sku').value,
-    estoque: document.getElementById('fisico-estoque').value,
-    peso: document.getElementById('fisico-peso').value,
-    prazo: document.getElementById('fisico-prazo').value,
+  const anterior = getConfig().fisico || {};
+  let fotos = Array.isArray(anterior.fotos) ? anterior.fotos.slice() : [];
+  const novos = Array.from(document.getElementById('fisico-fotos').files || []);
+  if (novos.length) {
+    toast('Enviando fotos...');
+    fotos = [];
+    for (const file of novos) {
+      const nome = `fisico/${produtoId}/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9.\-_]/g,'_')}`;
+      const { error: upErr } = await _supabase.storage.from('capas').upload(nome, file);
+      if (upErr) { toast('Erro ao enviar foto: ' + upErr.message, 'error'); return; }
+      fotos.push(_supabase.storage.from('capas').getPublicUrl(nome).data.publicUrl);
+    }
+  }
+  const fisico = {
+    sku: document.getElementById('fisico-sku').value.trim(),
+    estoque: Number(document.getElementById('fisico-estoque').value) || 0,
+    peso: Number(document.getElementById('fisico-peso').value) || 0,
+    prazo: Number(document.getElementById('fisico-prazo').value) || 0,
     transportadora: document.getElementById('fisico-transportadora').value,
     instrucoes: document.getElementById('fisico-instrucoes').value,
+    fotos
   };
-  // Salva nas configurações do produto
-  const { error } = await _supabase.from('produtos').update({
-    descricao: JSON.stringify(config)
-  }).eq('id', produtoId);
-
-  if (error) { toast('Erro ao salvar: ' + error.message, 'error'); return; }
-  toast('Configurações do produto físico salvas! 📦');
+  if (await salvarConfig('fisico', fisico)) toast('Configurações do produto físico salvas! 📦');
 }
 
 // ── SALVAR MENTORIA ──
 async function salvarMentoriaConfig() {
-  const config = {
+  const mentoria = {
     duracao: document.getElementById('mentoria-duracao').value,
-    sessoes: document.getElementById('mentoria-sessoes').value,
+    sessoes: Number(document.getElementById('mentoria-sessoes').value) || 1,
     plataforma: document.getElementById('mentoria-plataforma').value,
-    calendario: document.getElementById('mentoria-calendario').value,
+    calendario: document.getElementById('mentoria-calendario').value.trim(),
     bonus: document.getElementById('mentoria-bonus').value,
   };
-  const { error } = await _supabase.from('produtos').update({
-    url_entrega: document.getElementById('mentoria-calendario').value,
-    descricao: JSON.stringify(config)
-  }).eq('id', produtoId);
-
-  if (error) { toast('Erro ao salvar: ' + error.message, 'error'); return; }
-  toast('Configurações de mentoria salvas! 🎯');
+  const extra = mentoria.calendario ? { url_entrega: mentoria.calendario } : {};
+  if (await salvarConfig('mentoria', mentoria, extra)) toast('Configurações de mentoria salvas! 🎯');
 }
 
 // ── PUBLICAR GENERICO ──

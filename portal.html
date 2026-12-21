@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
+<meta name="robots" content="noindex,nofollow">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Infynix | Console Maestro</title>
@@ -1514,6 +1515,7 @@
 </div>
 
 <script>
+const BASE = new URL('./', location.href).href;
     const SUPABASE_URL = 'https://onsbuazkqfehkudhladt.supabase.co';
     const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9uc2J1YXprcWZlaGt1ZGhsYWR0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgzNTI5OTgsImV4cCI6MjA5MzkyODk5OH0.ZypL6LHbPC_z971EDCTh6pVoA7g4qM6hWSWfWVO9a-M';
     const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
@@ -1996,7 +1998,7 @@
             const email = document.getElementById('afiliado-email').value;
             const produtoId = document.getElementById('afiliado-produto').value;
             if (!nome || !email || !produtoId) return;
-            const linkAfiliado = `${window.location.origin}/produto.html?id=${produtoId}&af=${nome}`;
+            const linkAfiliado = `${BASE}produto.html?id=${produtoId}&af=${nome}`;
             const { error } = await _supabase.from('afiliados').insert([{ nome, email, produto_id: produtoId, link_afiliado: linkAfiliado }]);
             if (error) return;
             fecharModalAfiliado(); carregarAfiliados();
@@ -2188,19 +2190,20 @@
     function fecharAppConfigModal() { document.getElementById('modalAppConfig').classList.remove('active'); }
 
     function copiarLinkVitrine() {
-        const link = window.location.origin + '/vitrine.html';
+        const link = BASE + 'vitrine.html';
         navigator.clipboard.writeText(link).then(() => {
             const btn = document.querySelector('.vitrine-banner-btn-outline');
             const orig = btn.innerHTML;
             btn.innerHTML = '<i class="fas fa-check"></i> Copiado!';
             btn.style.background = 'rgba(22,199,132,.25)';
             setTimeout(() => { btn.innerHTML = orig; btn.style.background = ''; }, 1800);
-        }).catch(() => alert('Link da vitrine: ' + window.location.origin + '/vitrine.html'));
+        }).catch(() => alert('Link da vitrine: ' + BASE + 'vitrine.html'));
     }
 
     function copiarLinkAfiliado() {
-        const link = window.location.origin + '/vitrine.html?af=meu-id';
-        navigator.clipboard.writeText(link).then(() => alert('Link de afiliado copiado!')).catch(() => alert('Link: ' + link));
+        // Página onde o afiliado escolhe um produto e gera o próprio link de venda (pay.html?ref=ID)
+        const link = BASE + 'vitrine.html';
+        navigator.clipboard.writeText(link).then(() => alert('Link da vitrine de afiliação copiado! Cada afiliado abre o produto e gera o próprio link.')).catch(() => alert('Link: ' + link));
     }
 
     function exportarVendas() {
@@ -2279,7 +2282,7 @@
     produtos.forEach(produto => {
 
         const link =
-        `${window.location.origin}/checkout.html?produto=${produto.id}`;
+        `${BASE}pay.html?id=${produto.id}`;
 
         container.innerHTML += `
 

@@ -1,4 +1,14 @@
 User-agent: *
 Allow: /
+Disallow: /portal.html
+Disallow: /produtor.html
+Disallow: /financeiro.html
+Disallow: /perfil.html
+Disallow: /aluno.html
+Disallow: /afiliado.html
+Disallow: /pay.html
+Disallow: /obrigado.html
+Disallow: /teste.html
+Disallow: /checkout.html
 
 Sitemap: https://cursosinovardigital.github.io/cursosinovardigital/sitemap.xml

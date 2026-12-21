@@ -908,6 +908,7 @@ Especialista em marketing digital
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
 
 <script>
+const BASE = new URL('./', location.href).href;
 
 const SUPABASE_URL =
 'https://onsbuazkqfehkudhladt.supabase.co';
@@ -1295,7 +1296,7 @@ return;
 }
 
 const link =
-`${window.location.origin}/pay.html?id=${produtoId}&ref=${user.id}`;
+`${BASE}pay.html?id=${produtoId}&ref=${user.id}`;
 
 document.getElementById(
 'affiliateLinkInput'
