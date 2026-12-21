@@ -391,9 +391,10 @@
         .feed-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; cursor: pointer; transition: var(--transition); box-shadow: var(--shadow-sm); }
         .feed-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); border-color: #D6DAFF; }
         .feed-thumb { width: 100%; height: 150px; overflow: hidden; position: relative; }
-        .feed-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+        .feed-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 45%; transition: transform .4s ease; }
+        .feed-thumb { background:#07070a; }
         .feed-card:hover .feed-thumb img { transform: scale(1.06); }
-        .feed-thumb::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(15,17,23,.65), rgba(15,17,23,.04)); }
+        .feed-thumb::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(7,7,10,.45), transparent 60%); }
         .feed-badge { position: absolute; top: 12px; left: 12px; z-index: 5; background: rgba(255,255,255,.95); backdrop-filter: blur(8px); padding: 5px 10px; border-radius: 99px; font-size: 9.5px; font-weight: 800; color: var(--purple); letter-spacing: .5px; text-transform: uppercase; }
         .feed-content { padding: 16px; }
         .feed-card-title { font-size: 15px; font-weight: 700; line-height: 1.4; margin-bottom: 8px; color: var(--text); }
@@ -919,7 +920,7 @@
                     <div class="feed-card glass-card" onclick="window.location.href='blog/trafego-2026.html'">
                         <div class="feed-thumb">
                             <div class="feed-badge">Tráfego Pago</div>
-                            <img src="https://images.unsplash.com/photo-1557838923-2985c318be48?q=80&w=1600&auto=format&fit=crop">
+                            <img src="brand/capas/trafego.webp">
                         </div>
                         <div class="feed-content">
                             <div class="feed-card-title">As estratégias de tráfego pago que mais escalam em 2026</div>
@@ -930,7 +931,7 @@
                     <div class="feed-card glass-card" onclick="window.location.href='blog/copywriting-gatilhos-2026.html'">
                         <div class="feed-thumb">
                             <div class="feed-badge">Copywriting</div>
-                            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1600&auto=format&fit=crop">
+                            <img src="brand/capas/copy.webp">
                         </div>
                         <div class="feed-content">
                             <div class="feed-card-title">Os gatilhos mentais que mais convertem em páginas de vendas</div>
@@ -941,7 +942,7 @@
                     <div class="feed-card glass-card" onclick="window.location.href='blog/nichos-lucrativos-2026.html'">
                         <div class="feed-thumb">
                             <div class="feed-badge">Mercado Digital</div>
-                            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1600&auto=format&fit=crop">
+                            <img src="brand/capas/nichos.webp">
                         </div>
                         <div class="feed-content">
                             <div class="feed-card-title">Os nichos mais lucrativos para vender online este ano</div>
