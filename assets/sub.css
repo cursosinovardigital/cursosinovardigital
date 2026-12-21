@@ -98,3 +98,5 @@ footer{border-top:1px solid var(--line);padding:56px 0 30px;font-size:15px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
 .nav .logo{display:inline-flex;align-items:center}.logo-name{font:400 24px/1 var(--fd);letter-spacing:.05em;color:var(--ink);margin-left:10px}@media(max-width:420px){.logo-name{font-size:20px;margin-left:8px}}
+
+html,body{overflow-x:clip}.nav .logo,.nav .wrap>a:first-child{flex:none}@media(max-width:560px){.nav-r .lg{display:none}.nav .wrap{gap:10px}.nav .logo img,.nav .wrap>a:first-child img{width:46px}.logo-name{font-size:19px!important;margin-left:8px}.nav-r .btn-sm{padding:9px 12px;font-size:13px;white-space:nowrap}}@media(max-width:350px){.logo-name{display:none}}
