@@ -11,4 +11,4 @@ Disallow: /obrigado.html
 Disallow: /teste.html
 Disallow: /checkout.html
 
-Sitemap: https://cursosinovardigital.github.io/cursosinovardigital/sitemap.xml
+Sitemap: https://infynixhub.com.br/sitemap.xml
