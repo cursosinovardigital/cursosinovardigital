@@ -523,6 +523,10 @@ function sucesso(entrega){
     a.removeAttribute('target');$('s-acesso-txt').textContent='Enviar o briefing do projeto';
     if(produtoId==='5d6f6e08-ab12-471e-84fd-716ca8a6597a'){const box=document.createElement('div');box.className='upsell';box.innerHTML='<b>Seu 1º mês de administração do site é grátis</b><span>A equipe cuida das atualizações e do suporte do seu site. Depois do 1º mês, você continua por R$ 100/mês só se quiser. Não há cobrança automática: para continuar, é só contratar pela sua área.</span>';a.parentNode.appendChild(box)}
     $('s-aviso').textContent='Entre ou crie sua conta com o mesmo e-mail da compra. Na sua área você conta o que espera e envia logo, fotos e redes sociais. Ficou com dúvida? Fale com a equipe no WhatsApp: (11) 91991-2900.';
+  }else if((produto&&produto.tipo_produto)==='software'){
+    a.removeAttribute('target');a.href='login.html?volta='+encodeURIComponent('portal.html?aba=compras');
+    $('s-acesso-txt').textContent='Entrar e baixar o programa';
+    $('s-aviso').textContent='Entre ou crie sua conta com o mesmo e-mail usado na compra'+(ant.email?' ('+ant.email+')':'')+'. Em Minhas compras fica o download do instalador para Windows, sempre disponível quando você precisar.';
   }else if(entrega&&entrega.tipo==='arquivo'){
     $('s-acesso-txt').textContent='Baixar agora';
     $('s-aviso').textContent='O link de download vale por 7 dias. Salve o arquivo no seu celular ou computador. Ele também fica salvo em Minhas compras: é só entrar no site com o e-mail usado na compra.';

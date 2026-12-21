@@ -749,6 +749,7 @@ html[data-tema="escuro"] .brand-word{color:var(--text)!important}
 <link rel="stylesheet" href="assets/jogo.css?v=1">
 <style id="ihub-css">.ihub{display:inline;white-space:nowrap;background-image:linear-gradient(100deg,currentColor 0 40%,#FF5A1F 50%,currentColor 60% 100%);background-size:260% 100%;background-position:130% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:ihub 6s linear infinite}.ihub b{font-weight:inherit;color:#FF5A1F;background-image:linear-gradient(100deg,#FF5A1F 0 40%,#fff 50%,#FF5A1F 60% 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:ihub 6s linear infinite}@keyframes ihub{0%{background-position:130% 0}45%,100%{background-position:-30% 0}}@media(prefers-reduced-motion:reduce){.ihub,.ihub b{animation:none;background-position:50% 0}}</style>
 <style id="resp-fix">html,body{overflow-x:clip}.logo-top span.ihub,.logo span.ihub,.logo-text span.ihub{color:var(--text,#111)!important}</style>
+<style>.compra-nota{display:block;margin-top:8px;font-size:12px;line-height:1.45;color:var(--text-3)}</style>
 </head>
 <body>
 
@@ -2320,6 +2321,7 @@ const BASE = new URL('./', location.href).href;
             box.innerHTML = d.compras.map(c => {
                 const a = c.acesso; let btn;
                 if (!a) btn = `<span class="compra-btn off">Entrega em preparação${c.suporte ? ' · ' + esc(c.suporte) : ''}</span>`;
+                else if (a.tipo === 'arquivo' && c.tipo === 'software') btn = `<a class="compra-btn" href="${esc(a.url)}" rel="noopener"><i class="fas fa-download"></i> Baixar instalador (Windows)</a><span class="compra-nota">Abra o arquivo baixado e siga o instalador. Se o Windows mostrar um aviso, clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>.</span>`;
                 else if (a.tipo === 'arquivo') btn = `<a class="compra-btn" href="${esc(a.url)}" rel="noopener"><i class="fas fa-download"></i> Baixar</a>`;
                 else if (a.tipo === 'curso') btn = `<a class="compra-btn" href="${esc(a.url)}"><i class="fas fa-play"></i> Assistir</a>`;
                 else if (a.tipo === 'briefing') btn = c.briefing ? `<a class="compra-btn off" href="#" onclick="abrirBriefing('${esc(c.produto_id)}');return false;"><i class="fas fa-check"></i> Briefing enviado · ${esc(c.briefing.status)}</a>` : `<a class="compra-btn" href="#" onclick="abrirBriefing('${esc(c.produto_id)}');return false;"><i class="fas fa-clipboard-list"></i> Enviar briefing</a>`;
@@ -2428,7 +2430,7 @@ const BASE = new URL('./', location.href).href;
 
     window.onload = async function () {
         const { data: { session } } = await _supabase.auth.getSession();
-        if (!session) { window.location.href = 'login.html'; return; }
+        if (!session) { window.location.href = 'login.html?volta=' + encodeURIComponent('portal.html' + location.search); return; }
         const avatar = session.user.user_metadata?.avatar_url || session.user.user_metadata?.picture || '';
         setProfilePhoto(avatar);
         inicializarGrafico();

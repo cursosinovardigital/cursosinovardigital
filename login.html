@@ -126,6 +126,7 @@ main{display:flex!important;flex-direction:column;align-items:center;justify-con
   sb.auth.onAuthStateChange((ev)=>{ if(ev==='PASSWORD_RECOVERY'){ recuperando=true; modoNova(); } });
   sb.auth.getSession().then(({data})=>{ if(recuperando) return; if(data && data.session) location.replace(destino); });
   if(recuperando) modoNova();
+  if(/aba=compras/.test(destino)) $('subt').textContent='Use o mesmo e-mail da sua compra para liberar o download.';
 
   $('olho').addEventListener('click',()=>{ const i=$('senha'), v=i.type==='password'; i.type=v?'text':'password'; $('olho').textContent=v?'Ocultar':'Mostrar'; });
   $('troca').addEventListener('click',()=>{ criando=!criando;
