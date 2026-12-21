@@ -345,7 +345,9 @@ async function carregar(){
   $('r-sub').textContent=brl(produto.preco); $('r-total').textContent=brl(produto.preco);
   $('btn-pix-txt').textContent='Gerar Pix de '+brl(produto.preco);
   const tipo=produto.tipo_produto||'curso';
-  const itens=tipo==='ebook'
+  const itens=tipo==='servico'
+    ?['Depois do pagamento, você envia o briefing com logo, fotos e redes','Você aprova a prévia antes de qualquer publicação','Atendimento direto com a equipe pelo WhatsApp']
+    :tipo==='ebook'
     ?['Download do PDF liberado na hora','Leia no celular, tablet ou computador','Pagamento único, sem mensalidade']
     :['Acesso liberado logo após a aprovação','Assista quando e onde quiser','Pagamento único, sem mensalidade'];
   const ok='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
@@ -476,9 +478,13 @@ function sucesso(entrega){
   const ant=lido()||{};
   etapa(3); mostrar('v-sucesso');
   $('s-email').textContent=ant.email?'Compra registrada no e-mail '+ant.email:'';
-  const a=$('s-acesso'), url=(entrega&&entrega.tipo!=='area_membros'&&entrega.url)||'portal.html?aba=compras';
+  const servico=(produto&&produto.tipo_produto)==='servico';
+  const a=$('s-acesso'), url=servico?('portal.html?aba=briefing&produto='+encodeURIComponent(produtoId)):((entrega&&entrega.tipo!=='area_membros'&&entrega.url)||'portal.html?aba=compras');
   a.href=url;
-  if(entrega&&entrega.tipo==='arquivo'){
+  if(servico){
+    a.removeAttribute('target');$('s-acesso-txt').textContent='Enviar o briefing do projeto';
+    $('s-aviso').textContent='Entre ou crie sua conta com o mesmo e-mail da compra. Na sua área você conta o que espera e envia logo, fotos e redes sociais. Ficou com dúvida? Fale com a equipe no WhatsApp: (11) 91991-2900.';
+  }else if(entrega&&entrega.tipo==='arquivo'){
     $('s-acesso-txt').textContent='Baixar agora';
     $('s-aviso').textContent='O link de download vale por 7 dias. Salve o arquivo no seu celular ou computador. Ele também fica salvo em Minhas compras: é só entrar no site com o e-mail usado na compra.';
   }else{

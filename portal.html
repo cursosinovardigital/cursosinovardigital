@@ -681,6 +681,27 @@
 .compra-btn{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 14px;border-radius:12px;background:var(--orange,#FF5A1F);color:#0a0300;font-weight:800;font-size:14px;text-decoration:none}
 .compra-btn.off{background:transparent;border:1px solid var(--border,#2a2a31);color:var(--text-2)}
 .compras-vazio{grid-column:1/-1;text-align:center;padding:48px 20px;color:var(--text-2)}
+
+.bf-form{display:grid;gap:16px;max-width:900px}
+.bf-card{border:1px solid var(--border,#2a2a31);border-radius:16px;padding:20px;background:var(--card,rgba(255,255,255,.03));display:grid;gap:14px}
+.bf-h{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;color:var(--text)}
+.bf-h span{width:26px;height:26px;border-radius:8px;background:rgba(255,90,31,.15);color:var(--orange,#FF5A1F);display:grid;place-items:center;font-size:13px}
+.bf-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bf-form label{display:grid;gap:6px;font-size:13px;font-weight:700;color:var(--text-2)}
+.bf-form input,.bf-form textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--border,#2a2a31);background:var(--bg-2,rgba(0,0,0,.25));color:var(--text);font:inherit;font-weight:500;font-size:14.5px;resize:vertical}
+.bf-form input:focus,.bf-form textarea:focus{outline:none;border-color:var(--orange,#FF5A1F)}
+.bf-up input{padding:10px;cursor:pointer}.bf-up small{font-weight:500;color:var(--text-3)}
+.bf-files{display:flex;flex-wrap:wrap;gap:8px}
+.bf-files a,.bf-files span{font-size:12.5px;padding:6px 10px;border-radius:999px;border:1px solid var(--border,#2a2a31);color:var(--text-2);text-decoration:none}
+.bf-msg{min-height:20px;font-size:14px;color:var(--text-2)}
+.bf-msg.ok{color:#3DDC97}.bf-msg.err{color:#ff5c5c}
+.bfs-item{border:1px solid var(--border,#2a2a31);border-radius:16px;padding:18px 20px;margin-bottom:14px;background:var(--card,rgba(255,255,255,.03))}
+.bfs-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.bfs-top b{font-size:16px;color:var(--text)}.bfs-top small{color:var(--text-3)}
+.bfs-top select{padding:8px 10px;border-radius:10px;border:1px solid var(--border,#2a2a31);background:transparent;color:var(--text)}
+.bfs-dl{display:grid;grid-template-columns:180px 1fr;gap:6px 16px;margin:14px 0 6px;font-size:14px}
+.bfs-dl dt{color:var(--text-3)}.bfs-dl dd{margin:0;color:var(--text);white-space:pre-wrap;word-break:break-word}
+@media(max-width:700px){.bf-grid{grid-template-columns:1fr}.bfs-dl{grid-template-columns:1fr}.bfs-dl dt{margin-top:8px}}
 </style>
 <style id="infynix-logo">.logo-icon.lg{background:none!important;box-shadow:none!important;border-radius:0!important;width:62px!important;height:40px!important;padding:0!important}.logo-icon.lg img,.footer-logo img.lg{display:block;width:100%;height:100%;object-fit:contain}.footer-logo img.lg{width:74px;height:46px;flex:none}</style>
 <link rel="icon" type="image/png" href="brand/infynix-icon-64.png"><link rel="apple-touch-icon" href="brand/infynix-icon-512.png">
@@ -774,6 +795,11 @@
         <div class="nav-item" onclick="nav('afiliados', this)">
             <i class="ph ph-users-three"></i>
             <span>Meus Afiliados</span>
+        </div>
+
+        <div class="nav-item" onclick="nav('briefings', this)">
+            <i class="ph ph-clipboard-text"></i>
+            <span>Briefings de clientes</span>
         </div>
 
         <div class="nav-item" onclick="nav('vendas', this)">
@@ -1067,6 +1093,67 @@
             </div>
             <div id="compras-aviso" style="display:none;margin-bottom:16px;padding:14px 16px;border-radius:12px;border:1px solid var(--border,#2a2a31);font-size:14px;"></div>
             <div id="compras-lista" class="compras-grid"><div style="padding:36px;color:var(--text-3);">Carregando suas compras...</div></div>
+        </section>
+
+        <section id="aba-briefing" class="aba-section">
+            <div class="page-header">
+                <div class="page-header-left">
+                    <h1 class="page-title">Briefing do seu projeto</h1>
+                    <p class="page-subtitle" id="bf-sub">Conte o que você espera e envie logo, fotos e redes sociais. A equipe começa a partir daqui.</p>
+                </div>
+                <div class="page-actions"><a class="btn-primary btn-light" href="#" onclick="voltarCompras();return false;"><i class="fas fa-arrow-left"></i> Minhas compras</a></div>
+            </div>
+            <form id="bf-form" class="bf-form" novalidate>
+                <div class="bf-card">
+                    <div class="bf-h"><span>1</span>Sobre a empresa</div>
+                    <div class="bf-grid">
+                        <label>Nome da empresa *<input name="empresa" required maxlength="120" placeholder="Ex.: Academia Força Total"></label>
+                        <label>Segmento *<input name="segmento" required maxlength="120" placeholder="Ex.: academia, clínica, loja de roupas"></label>
+                        <label>Cidade / região<input name="cidade" maxlength="120" placeholder="Ex.: Guarulhos/SP"></label>
+                        <label>WhatsApp para contato *<input name="whatsapp" required maxlength="30" inputmode="tel" placeholder="(11) 90000-0000"></label>
+                    </div>
+                </div>
+                <div class="bf-card">
+                    <div class="bf-h"><span>2</span>Redes e presença online</div>
+                    <div class="bf-grid">
+                        <label>Instagram<input name="instagram" maxlength="200" placeholder="@suaempresa"></label>
+                        <label>Facebook<input name="facebook" maxlength="200" placeholder="link ou nome da página"></label>
+                        <label>TikTok / YouTube<input name="outras_redes" maxlength="200" placeholder="links"></label>
+                        <label>Site atual (se tiver)<input name="site_atual" maxlength="200" placeholder="www.suaempresa.com.br"></label>
+                    </div>
+                </div>
+                <div class="bf-card">
+                    <div class="bf-h"><span>3</span>O que você espera</div>
+                    <label>Objetivo do projeto *<textarea name="objetivo" required maxlength="3000" rows="4" placeholder="Ex.: quero mais agendamentos pelo WhatsApp, mostrar os planos e as fotos da academia."></textarea></label>
+                    <div class="bf-grid">
+                        <label>Público principal<input name="publico" maxlength="200" placeholder="Quem são os seus clientes?"></label>
+                        <label>Cores e estilo<input name="estilo" maxlength="200" placeholder="Ex.: preto e vermelho, moderno"></label>
+                    </div>
+                    <label>Referências (sites ou perfis que você gosta)<textarea name="referencias" maxlength="2000" rows="2" placeholder="Cole os links"></textarea></label>
+                    <label>Observações<textarea name="observacoes" maxlength="3000" rows="3" placeholder="Horários, serviços, preços, perguntas mais comuns dos clientes..."></textarea></label>
+                </div>
+                <div class="bf-card">
+                    <div class="bf-h"><span>4</span>Arquivos</div>
+                    <div class="bf-grid">
+                        <label class="bf-up">Logo<input type="file" name="logo" accept="image/*,.pdf,.svg,.ai,.cdr"><small>PNG, JPG, SVG ou PDF</small></label>
+                        <label class="bf-up">Fotos da empresa<input type="file" name="fotos" accept="image/*" multiple><small>Até 20 MB por arquivo</small></label>
+                        <label class="bf-up">Outros arquivos<input type="file" name="outros" multiple><small>Cardápio, tabela de preços, textos...</small></label>
+                    </div>
+                    <div id="bf-arquivos" class="bf-files"></div>
+                </div>
+                <p class="bf-msg" id="bf-msg" role="status"></p>
+                <button type="submit" class="btn-primary" id="bf-enviar"><i class="fas fa-paper-plane"></i> Enviar briefing</button>
+            </form>
+        </section>
+
+        <section id="aba-briefings" class="aba-section">
+            <div class="page-header">
+                <div class="page-header-left">
+                    <h1 class="page-title">Briefings de clientes</h1>
+                    <p class="page-subtitle">O que os clientes dos seus serviços enviaram: dados, objetivos e arquivos.</p>
+                </div>
+            </div>
+            <div id="bfs-lista"><div style="padding:36px;color:var(--text-3);">Carregando...</div></div>
         </section>
 
         <section id="aba-vendas" class="aba-section">
@@ -2064,6 +2151,100 @@ const BASE = new URL('./', location.href).href;
     }
 
 
+
+    // ===== Briefing de serviço (cliente) =====
+    let bfProduto = null, bfExistente = null;
+    const BF_CAMPOS = ['empresa','segmento','cidade','whatsapp','instagram','facebook','outras_redes','site_atual','objetivo','publico','estilo','referencias','observacoes'];
+    const BF_ROTULOS = {empresa:'Empresa',segmento:'Segmento',cidade:'Cidade',whatsapp:'WhatsApp',instagram:'Instagram',facebook:'Facebook',outras_redes:'Outras redes',site_atual:'Site atual',objetivo:'Objetivo',publico:'Público',estilo:'Cores e estilo',referencias:'Referências',observacoes:'Observações'};
+    const escB = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    function voltarCompras() { const el = document.querySelector("[onclick*=\"nav('compras'\"]"); if (el) nav('compras', el); }
+    function abrirBriefing(pid) {
+        bfProduto = pid;
+        const el = document.querySelector("[onclick*=\"nav('compras'\"]");
+        document.querySelectorAll('.aba-section').forEach(s => s.classList.remove('active'));
+        document.getElementById('aba-briefing').classList.add('active');
+        if (el) { document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active')); el.classList.add('active'); }
+        carregarBriefing(); window.scrollTo(0, 0);
+    }
+    async function carregarBriefing() {
+        const f = document.getElementById('bf-form'), msg = document.getElementById('bf-msg');
+        f.reset(); msg.textContent = ''; msg.className = 'bf-msg'; document.getElementById('bf-arquivos').innerHTML = ''; bfExistente = null;
+        const { data: sess } = await _supabase.auth.getSession();
+        if (!sess?.session) { msg.textContent = 'Entre na sua conta para enviar o briefing.'; msg.className = 'bf-msg err'; return; }
+        const { data: prod } = await _supabase.from('produtos').select('nome').eq('id', bfProduto).maybeSingle();
+        if (prod) document.getElementById('bf-sub').textContent = prod.nome + ': conte o que você espera e envie logo, fotos e redes sociais. A equipe começa a partir daqui.';
+        const { data: br } = await _supabase.from('briefings').select('*').eq('produto_id', bfProduto).eq('user_id', sess.session.user.id).order('criado_em', { ascending: false }).limit(1);
+        if (br && br[0]) {
+            bfExistente = br[0];
+            BF_CAMPOS.forEach(k => { if (f.elements[k]) f.elements[k].value = bfExistente.dados?.[k] || ''; });
+            mostrarArquivos(bfExistente.arquivos || [], 'bf-arquivos');
+            const travado = bfExistente.status !== 'recebido';
+            [...f.elements].forEach(x => x.disabled = travado);
+            msg.textContent = travado ? 'A equipe já está trabalhando no seu projeto. Para mudar algo, fale no WhatsApp.' : 'Briefing enviado. Você pode ajustar e enviar de novo enquanto a equipe não começa.';
+            msg.className = 'bf-msg ok';
+        } else { [...f.elements].forEach(x => x.disabled = false); }
+    }
+    async function mostrarArquivos(lista, alvo) {
+        const box = document.getElementById(alvo); if (!box) return;
+        if (!lista.length) { box.innerHTML = ''; return; }
+        const paths = lista.map(a => a.path);
+        const { data } = await _supabase.storage.from('briefings').createSignedUrls(paths, 3600);
+        box.innerHTML = lista.map((a, i) => { const u = data?.[i]?.signedUrl; return u ? `<a href="${escB(u)}" target="_blank" rel="noopener">${escB(a.tipo)}: ${escB(a.nome)}</a>` : `<span>${escB(a.nome)}</span>`; }).join('');
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+        const f = document.getElementById('bf-form'); if (!f) return;
+        f.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const msg = document.getElementById('bf-msg'), bt = document.getElementById('bf-enviar');
+            const faltando = ['empresa','segmento','whatsapp','objetivo'].filter(k => !String(f.elements[k].value).trim());
+            if (faltando.length) { msg.textContent = 'Preencha os campos com * antes de enviar.'; msg.className = 'bf-msg err'; return; }
+            const { data: sess } = await _supabase.auth.getSession(); const user = sess?.session?.user;
+            if (!user) { msg.textContent = 'Entre na sua conta para enviar.'; msg.className = 'bf-msg err'; return; }
+            bt.disabled = true; msg.className = 'bf-msg'; msg.textContent = 'Enviando...';
+            try {
+                const dados = {}; BF_CAMPOS.forEach(k => dados[k] = String(f.elements[k].value || '').trim());
+                const arquivos = [...(bfExistente?.arquivos || [])];
+                for (const campo of ['logo','fotos','outros']) {
+                    for (const file of [...(f.elements[campo].files || [])]) {
+                        if (file.size > 20 * 1024 * 1024) throw new Error(file.name + ' passa de 20 MB.');
+                        const limpo = file.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9._-]+/g, '-').slice(-80);
+                        const path = `${bfProduto}/${user.id}/${Date.now()}-${campo}-${limpo}`;
+                        msg.textContent = 'Enviando ' + file.name + '...';
+                        const { error } = await _supabase.storage.from('briefings').upload(path, file, { upsert: false });
+                        if (error) throw error;
+                        arquivos.push({ path, nome: file.name, tipo: campo, tamanho: file.size });
+                    }
+                }
+                let error;
+                if (bfExistente) ({ error } = await _supabase.from('briefings').update({ dados, arquivos, atualizado_em: new Date().toISOString() }).eq('id', bfExistente.id));
+                else ({ error } = await _supabase.from('briefings').insert({ produto_id: bfProduto, user_id: user.id, email: user.email, dados, arquivos }));
+                if (error) throw error;
+                msg.textContent = 'Briefing enviado! A equipe vai analisar e falar com você pelo WhatsApp.'; msg.className = 'bf-msg ok';
+                await carregarBriefing();
+            } catch (err) { msg.textContent = 'Não foi possível enviar: ' + (err.message || err); msg.className = 'bf-msg err'; }
+            bt.disabled = false;
+        });
+    });
+    // ===== Briefings recebidos (produtor) =====
+    async function carregarBriefingsRecebidos() {
+        const box = document.getElementById('bfs-lista');
+        const { data: sess } = await _supabase.auth.getSession(); const uid = sess?.session?.user?.id;
+        const { data, error } = await _supabase.from('briefings').select('*, produtos!inner(nome, produtor_id)').eq('produtos.produtor_id', uid).order('criado_em', { ascending: false });
+        if (error) { box.innerHTML = '<div class="compras-vazio">Não foi possível carregar os briefings.</div>'; return; }
+        if (!data || !data.length) { box.innerHTML = '<div class="compras-vazio"><i class="fas fa-clipboard-list" style="font-size:38px;opacity:.35"></i><p style="margin-top:12px">Nenhum briefing recebido ainda.</p><p style="font-size:13px;color:var(--text-3)">Quando um cliente comprar um serviço e enviar o briefing, ele aparece aqui.</p></div>'; return; }
+        box.innerHTML = data.map(b => {
+            const dl = BF_CAMPOS.filter(k => b.dados?.[k]).map(k => `<dt>${BF_ROTULOS[k]}</dt><dd>${escB(b.dados[k])}</dd>`).join('');
+            const st = ['recebido','em produção','aguardando cliente','entregue'].map(o => `<option${o === b.status ? ' selected' : ''}>${o}</option>`).join('');
+            return `<div class="bfs-item"><div class="bfs-top"><div><b>${escB(b.dados?.empresa || 'Cliente')}</b> · <small>${escB(b.produtos?.nome)} · ${escB(b.email || '')} · ${new Date(b.criado_em).toLocaleString('pt-BR')}</small></div><select onchange="mudarStatusBriefing('${b.id}', this.value)">${st}</select></div><dl class="bfs-dl">${dl}</dl><div class="bf-files" id="bfs-f-${b.id}"></div></div>`;
+        }).join('');
+        data.forEach(b => mostrarArquivos(b.arquivos || [], 'bfs-f-' + b.id));
+    }
+    async function mudarStatusBriefing(id, status) {
+        const { error } = await _supabase.from('briefings').update({ status, atualizado_em: new Date().toISOString() }).eq('id', id);
+        if (error) alert('Não foi possível mudar o status: ' + error.message);
+    }
+    (function(){ const qs = new URLSearchParams(location.search); if (qs.get('aba') === 'briefing' && /^[0-9a-f-]{36}$/i.test(qs.get('produto') || '')) window.addEventListener('load', () => abrirBriefing(qs.get('produto'))); })();
+
     // ===== Minhas compras (comprador) =====
     async function carregarCompras() {
         const box = document.getElementById('compras-lista'), aviso = document.getElementById('compras-aviso');
@@ -2078,8 +2259,8 @@ const BASE = new URL('./', location.href).href;
             if (d.aviso) { aviso.textContent = d.aviso; aviso.style.display = 'block'; }
             if (!r.ok) throw new Error(d.error || 'Erro ao carregar');
             const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-            const rotulo = { curso: 'Curso', ebook: 'E-book', software: 'Programa', app: 'Aplicativo', fisico: 'Produto físico', mentoria: 'Mentoria' };
-            const icone = { curso: 'fa-play-circle', ebook: 'fa-book', software: 'fa-desktop', app: 'fa-mobile-alt', fisico: 'fa-box', mentoria: 'fa-user-tie' };
+            const rotulo = { servico: 'Serviço da agência', curso: 'Curso', ebook: 'E-book', software: 'Programa', app: 'Aplicativo', fisico: 'Produto físico', mentoria: 'Mentoria' };
+            const icone = { servico: 'fa-rocket', curso: 'fa-play-circle', ebook: 'fa-book', software: 'fa-desktop', app: 'fa-mobile-alt', fisico: 'fa-box', mentoria: 'fa-user-tie' };
             if (!d.compras || !d.compras.length) {
                 box.innerHTML = '<div class="compras-vazio"><i class="fas fa-shopping-bag" style="font-size:40px;opacity:.35"></i><p style="margin-top:12px">Nenhuma compra encontrada para este e-mail.</p><p style="font-size:13px;color:var(--text-3)">Se você comprou com outro e-mail, entre com ele.</p><a href="vitrine.html" class="compra-btn" style="display:inline-flex;margin-top:14px;width:auto">Ver produtos</a></div>';
                 return;
@@ -2089,6 +2270,7 @@ const BASE = new URL('./', location.href).href;
                 if (!a) btn = `<span class="compra-btn off">Entrega em preparação${c.suporte ? ' · ' + esc(c.suporte) : ''}</span>`;
                 else if (a.tipo === 'arquivo') btn = `<a class="compra-btn" href="${esc(a.url)}" rel="noopener"><i class="fas fa-download"></i> Baixar</a>`;
                 else if (a.tipo === 'curso') btn = `<a class="compra-btn" href="${esc(a.url)}"><i class="fas fa-play"></i> Assistir</a>`;
+                else if (a.tipo === 'briefing') btn = c.briefing ? `<a class="compra-btn off" href="#" onclick="abrirBriefing('${esc(c.produto_id)}');return false;"><i class="fas fa-check"></i> Briefing enviado · ${esc(c.briefing.status)}</a>` : `<a class="compra-btn" href="#" onclick="abrirBriefing('${esc(c.produto_id)}');return false;"><i class="fas fa-clipboard-list"></i> Enviar briefing</a>`;
                 else btn = `<a class="compra-btn" href="${esc(a.url)}" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Acessar</a>`;
                 const capa = c.capa_url ? `style="background-image:url('${esc(c.capa_url)}')"` : '';
                 const data = c.comprado_em ? new Date(c.comprado_em).toLocaleDateString('pt-BR') : '';
@@ -2108,6 +2290,7 @@ const BASE = new URL('./', location.href).href;
         if (el) el.classList.add('active');
         document.getElementById('header-path').innerHTML = `<strong>INFYNIX</strong> / ${el.innerText.trim()}`;
         if (id === 'compras') carregarCompras();
+        if (id === 'briefings') carregarBriefingsRecebidos();
         if (id === 'vitrine') carregarVitrineProdutos();
         if (id === 'afiliados') carregarAfiliados();
         if (id === 'membros') carregarAreasMembros();
