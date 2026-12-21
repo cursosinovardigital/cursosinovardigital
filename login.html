@@ -67,7 +67,7 @@ input:focus{border-color:var(--ac);box-shadow:0 0 0 4px rgba(255,90,31,.16)}
 @media(prefers-reduced-motion:reduce){.bg img{animation:none}}
 
 /* ===== fundo de plasma em forma de infinito ===== */
-#plasma{position:fixed;inset:0;width:100%;height:100%;z-index:-2;display:block;background:#050506}
+#plasma{position:fixed;inset:0;width:100%;height:100%;z-index:-2;display:block;background:#050506;opacity:.7;filter:blur(1.5px)}
 .vinheta{position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 30%,rgba(5,5,6,.55) 75%,rgba(5,5,6,.9))}
 main{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:22px;grid-template-columns:none}
 .marca{display:flex;flex-direction:column;align-items:center;gap:6px}
@@ -193,26 +193,26 @@ main{display:flex!important;flex-direction:column;align-items:center;justify-con
   let W,H,dpr,A,cx,cy,V=false,P=[];
   function tam(){dpr=Math.min(devicePixelRatio||1,2);W=c.width=innerWidth*dpr;H=c.height=innerHeight*dpr;cx=W/2;cy=H/2;V=W<H*0.85;A=V?Math.min(H*0.36,W*0.62):Math.min(W*0.36,H*0.62);x.fillStyle='#050506';x.fillRect(0,0,W,H)}
   function ponto(t){const s=Math.sin(t),k=1+s*s,a=A*Math.cos(t)/k,b=A*s*Math.cos(t)/k;return V?[cx+b,cy+a]:[cx+a,cy+b]}
-  const N=innerWidth<700?260:520;
-  for(let i=0;i<N;i++)P.push({t:Math.random()*Math.PI*2,v:(0.004+Math.random()*0.01)*(Math.random()<.5?1:-1),o:(Math.random()-.5)*2,r:.6+Math.random()*2.2,h:8+Math.random()*20});
+  const N=innerWidth<700?70:140;
+  for(let i=0;i<N;i++)P.push({t:Math.random()*Math.PI*2,v:(0.0015+Math.random()*0.004)*(Math.random()<.5?1:-1),o:(Math.random()-.5)*2,r:.5+Math.random()*1.4,h:8+Math.random()*20});
   addEventListener('resize',tam);tam();
   let T=0;
   function quadro(){
     T+=0.016;
     x.globalCompositeOperation='source-over';
-    x.fillStyle='rgba(5,5,6,0.16)';x.fillRect(0,0,W,H);           // rastro
+    x.fillStyle='rgba(5,5,6,0.28)';x.fillRect(0,0,W,H);           // rastro
     x.globalCompositeOperation='lighter';
     // núcleo pulsante da curva
-    x.lineWidth=(2.2+Math.sin(T*2)*0.8)*dpr;x.strokeStyle='rgba(255,110,40,0.10)';x.beginPath();
+    x.lineWidth=(2.2+Math.sin(T*2)*0.8)*dpr;x.strokeStyle='rgba(255,110,40,0.035)';x.beginPath();
     for(let t=0;t<=Math.PI*2+0.02;t+=0.02){const [px,py]=ponto(t);t?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();
     for(const p of P){
       p.t+=p.v*(1+0.35*Math.sin(T+p.o*3));
       const [px,py]=ponto(p.t), [qx,qy]=ponto(p.t+0.01);
       const nx=-(qy-py),ny=qx-px,l=Math.hypot(nx,ny)||1;               // desvio perpendicular = "plasma"
-      const off=(p.o*14+Math.sin(T*3+p.t*6+p.o*5)*10)*dpr;
+      const off=(p.o*38+Math.sin(T*1.2+p.t*4+p.o*5)*14)*dpr;
       const X=px+nx/l*off, Y=py+ny/l*off, R=p.r*dpr;
       const g=x.createRadialGradient(X,Y,0,X,Y,R*6);
-      g.addColorStop(0,'hsla('+p.h+',100%,70%,0.9)');g.addColorStop(.35,'hsla('+p.h+',100%,55%,0.35)');g.addColorStop(1,'hsla('+p.h+',100%,50%,0)');
+      g.addColorStop(0,'hsla('+p.h+',100%,68%,0.55)');g.addColorStop(.35,'hsla('+p.h+',100%,55%,0.14)');g.addColorStop(1,'hsla('+p.h+',100%,50%,0)');
       x.fillStyle=g;x.beginPath();x.arc(X,Y,R*6,0,Math.PI*2);x.fill();
     }
     if(!reduz)requestAnimationFrame(quadro);
