@@ -130,3 +130,5 @@ footer a:hover{color:var(--ink)}
 .fab svg{width:28px;height:28px}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.rv.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.prodbox::after{animation:none}}
+
+.nav .wrap>a:first-child{display:inline-flex;align-items:center}.logo-name{font:400 24px/1 var(--fd);letter-spacing:.05em;margin-left:10px}

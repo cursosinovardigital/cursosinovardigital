@@ -96,3 +96,5 @@ footer{border-top:1px solid var(--line);padding:56px 0 30px;font-size:15px}
 .fab{position:fixed;right:22px;bottom:22px;width:58px;height:58px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(37,211,102,.6);z-index:60}
 .fab svg{width:28px;height:28px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+.nav .logo{display:inline-flex;align-items:center}.logo-name{font:400 24px/1 var(--fd);letter-spacing:.05em;color:var(--ink);margin-left:10px}@media(max-width:420px){.logo-name{font-size:20px;margin-left:8px}}
