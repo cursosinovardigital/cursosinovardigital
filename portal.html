@@ -702,6 +702,7 @@
 .bfs-dl{display:grid;grid-template-columns:180px 1fr;gap:6px 16px;margin:14px 0 6px;font-size:14px}
 .bfs-dl dt{color:var(--text-3)}.bfs-dl dd{margin:0;color:var(--text);white-space:pre-wrap;word-break:break-word}
 @media(max-width:700px){.bf-grid{grid-template-columns:1fr}.bfs-dl{grid-template-columns:1fr}.bfs-dl dt{margin-top:8px}}
+.compra-extra{display:block;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--orange,#FF5A1F);text-decoration:none}
 </style>
 <style id="infynix-logo">.logo-icon.lg{background:none!important;box-shadow:none!important;border-radius:0!important;width:62px!important;height:40px!important;padding:0!important}.logo-icon.lg img,.footer-logo img.lg{display:block;width:100%;height:100%;object-fit:contain}.footer-logo img.lg{width:74px;height:46px;flex:none}</style>
 <link rel="icon" type="image/png" href="brand/infynix-icon-64.png"><link rel="apple-touch-icon" href="brand/infynix-icon-512.png">
@@ -2274,6 +2275,7 @@ const BASE = new URL('./', location.href).href;
                 else btn = `<a class="compra-btn" href="${esc(a.url)}" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Acessar</a>`;
                 const capa = c.capa_url ? `style="background-image:url('${esc(c.capa_url)}')"` : '';
                 const data = c.comprado_em ? new Date(c.comprado_em).toLocaleDateString('pt-BR') : '';
+                if (c.produto_id === '5d6f6e08-ab12-471e-84fd-716ca8a6597a') btn += `<a class="compra-extra" href="checkout/administracao-site/">1º mês de administração grátis · continuar por R$ 100/mês ↗</a>`;
                 return `<div class="compra-card"><div class="compra-capa" ${capa}>${c.capa_url ? '' : `<i class="fas ${icone[c.tipo] || 'fa-box-open'}"></i>`}</div><div class="compra-body"><span class="compra-tipo">${rotulo[c.tipo] || esc(c.tipo)}</span><span class="compra-nome">${esc(c.nome)}</span><span class="compra-data">${data ? 'Comprado em ' + data : ''}</span>${btn}</div></div>`;
             }).join('');
         } catch (e) {

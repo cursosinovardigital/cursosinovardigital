@@ -178,6 +178,7 @@ body{font-family:'Inter Tight',Inter,system-ui,sans-serif;background:radial-grad
 #v-carregando,.grade{align-items:start}
 @media(min-width:900px){.grade{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)!important}.resumo{position:sticky;top:84px}}
 footer,.rodape{color:var(--cinza)}
+.upsell{margin-top:16px;display:grid;gap:4px;padding:14px 16px;border-radius:12px;border:1px dashed rgba(255,90,31,.45);background:rgba(255,90,31,.08);font-size:.9rem}.upsell b{color:var(--laranja)}.upsell span{color:var(--texto)}
 </style>
 <link rel="icon" type="image/png" href="brand/infynix-icon-64.png"><link rel="apple-touch-icon" href="brand/infynix-icon-512.png">
 </head>
@@ -345,7 +346,9 @@ async function carregar(){
   $('r-sub').textContent=brl(produto.preco); $('r-total').textContent=brl(produto.preco);
   $('btn-pix-txt').textContent='Gerar Pix de '+brl(produto.preco);
   const tipo=produto.tipo_produto||'curso';
-  const itens=tipo==='servico'
+  const itens=produtoId==='5d6f6e08-ab12-471e-84fd-716ca8a6597a'
+    ?['Pagamento único, sem mensalidade','Entrega em até 3 dias úteis após o briefing e os materiais','1º mês de administração do site grátis','Você aprova a prévia antes de publicar']
+    :tipo==='servico'
     ?['Depois do pagamento, você envia o briefing com logo, fotos e redes','Você aprova a prévia antes de qualquer publicação','Atendimento direto com a equipe pelo WhatsApp']
     :tipo==='ebook'
     ?['Download do PDF liberado na hora','Leia no celular, tablet ou computador','Pagamento único, sem mensalidade']
@@ -483,6 +486,7 @@ function sucesso(entrega){
   a.href=url;
   if(servico){
     a.removeAttribute('target');$('s-acesso-txt').textContent='Enviar o briefing do projeto';
+    if(produtoId==='5d6f6e08-ab12-471e-84fd-716ca8a6597a'){const box=document.createElement('div');box.className='upsell';box.innerHTML='<b>Seu 1º mês de administração do site é grátis</b><span>A equipe cuida das atualizações e do suporte do seu site. Depois do 1º mês, você continua por R$ 100/mês só se quiser. Não há cobrança automática: para continuar, é só contratar pela sua área.</span>';a.parentNode.appendChild(box)}
     $('s-aviso').textContent='Entre ou crie sua conta com o mesmo e-mail da compra. Na sua área você conta o que espera e envia logo, fotos e redes sociais. Ficou com dúvida? Fale com a equipe no WhatsApp: (11) 91991-2900.';
   }else if(entrega&&entrega.tipo==='arquivo'){
     $('s-acesso-txt').textContent='Baixar agora';
