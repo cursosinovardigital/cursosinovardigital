@@ -748,8 +748,10 @@ window.onload = async function () {
     document.getElementById('user-initial').innerText = nome[0].toUpperCase();
   }
 
-  const { data: assinaturas } = await _sb.from('assinaturas')
-    .select('*').eq('user_id', state.user.id).limit(1);
+  const _cursoPedido = new URLSearchParams(location.search).get('id');
+  let _qa = _sb.from('assinaturas').select('*').eq('user_id', state.user.id);
+  if (_cursoPedido && /^[0-9a-f-]{36}$/i.test(_cursoPedido)) _qa = _qa.eq('produto_id', _cursoPedido);
+  const { data: assinaturas } = await _qa.order('created_at', { ascending: false }).limit(1);
 
   if (!assinaturas || assinaturas.length === 0) {
     document.getElementById('welcome-screen').innerHTML = `

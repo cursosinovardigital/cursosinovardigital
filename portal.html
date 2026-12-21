@@ -669,6 +669,17 @@
         body{grid-template-columns:minmax(0,1fr)}
         .top-right{min-width:0}
         @media (max-width: 640px){header.maestro-top-bar{width:100%}.top-right{padding-right:10px}}
+
+.compras-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.compra-card{border:1px solid var(--border,#2a2a31);border-radius:16px;overflow:hidden;background:var(--card,rgba(255,255,255,.03));display:flex;flex-direction:column}
+.compra-capa{aspect-ratio:16/9;background:#141418 center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:var(--text-3);font-size:34px}
+.compra-body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.compra-tipo{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--orange,#FF5A1F)}
+.compra-nome{font-weight:800;font-size:16px;line-height:1.3;color:var(--text)}
+.compra-data{font-size:12.5px;color:var(--text-3)}
+.compra-btn{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 14px;border-radius:12px;background:var(--orange,#FF5A1F);color:#0a0300;font-weight:800;font-size:14px;text-decoration:none}
+.compra-btn.off{background:transparent;border:1px solid var(--border,#2a2a31);color:var(--text-2)}
+.compras-vazio{grid-column:1/-1;text-align:center;padding:48px 20px;color:var(--text-2)}
 </style>
 <style id="infynix-logo">.logo-icon.lg{background:none!important;box-shadow:none!important;border-radius:0!important;width:62px!important;height:40px!important;padding:0!important}.logo-icon.lg img,.footer-logo img.lg{display:block;width:100%;height:100%;object-fit:contain}.footer-logo img.lg{width:74px;height:46px;flex:none}</style>
 <link rel="icon" type="image/png" href="brand/infynix-icon-64.png"><link rel="apple-touch-icon" href="brand/infynix-icon-512.png">
@@ -719,6 +730,11 @@
         <div class="nav-item active" onclick="nav('dash', this)">
             <i class="ph ph-squares-four"></i>
             <span>Dashboard</span>
+        </div>
+
+        <div class="nav-item" onclick="nav('compras', this)">
+            <i class="ph ph-download-simple"></i>
+            <span>Minhas compras</span>
         </div>
 
         <div class="nav-section-label">Produtos</div>
@@ -1041,6 +1057,17 @@
         </section>
 
         <!-- VENDAS -->
+        <section id="aba-compras" class="aba-section">
+            <div class="page-header">
+                <div class="page-header-left">
+                    <h1 class="page-title">Minhas compras</h1>
+                    <p class="page-subtitle">Tudo o que você comprou com este e-mail: baixe arquivos, abra links e acesse seus cursos.</p>
+                </div>
+            </div>
+            <div id="compras-aviso" style="display:none;margin-bottom:16px;padding:14px 16px;border-radius:12px;border:1px solid var(--border,#2a2a31);font-size:14px;"></div>
+            <div id="compras-lista" class="compras-grid"><div style="padding:36px;color:var(--text-3);">Carregando suas compras...</div></div>
+        </section>
+
         <section id="aba-vendas" class="aba-section">
             <div class="page-header">
                 <div class="page-header-left">
@@ -2035,13 +2062,51 @@ const BASE = new URL('./', location.href).href;
         } catch (error) { console.error(error); }
     }
 
+
+    // ===== Minhas compras (comprador) =====
+    async function carregarCompras() {
+        const box = document.getElementById('compras-lista'), aviso = document.getElementById('compras-aviso');
+        box.innerHTML = '<div style="padding:36px;color:var(--text-3);">Carregando suas compras...</div>';
+        aviso.style.display = 'none';
+        try {
+            const { data: sess } = await _supabase.auth.getSession();
+            const tok = sess?.session?.access_token;
+            if (!tok) { box.innerHTML = '<div class="compras-vazio">Entre na sua conta para ver suas compras.</div>'; return; }
+            const r = await fetch(SUPABASE_URL + '/functions/v1/minhas-compras', { headers: { Authorization: 'Bearer ' + tok, apikey: SUPABASE_KEY } });
+            const d = await r.json();
+            if (d.aviso) { aviso.textContent = d.aviso; aviso.style.display = 'block'; }
+            if (!r.ok) throw new Error(d.error || 'Erro ao carregar');
+            const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+            const rotulo = { curso: 'Curso', ebook: 'E-book', software: 'Programa', app: 'Aplicativo', fisico: 'Produto físico', mentoria: 'Mentoria' };
+            const icone = { curso: 'fa-play-circle', ebook: 'fa-book', software: 'fa-desktop', app: 'fa-mobile-alt', fisico: 'fa-box', mentoria: 'fa-user-tie' };
+            if (!d.compras || !d.compras.length) {
+                box.innerHTML = '<div class="compras-vazio"><i class="fas fa-shopping-bag" style="font-size:40px;opacity:.35"></i><p style="margin-top:12px">Nenhuma compra encontrada para este e-mail.</p><p style="font-size:13px;color:var(--text-3)">Se você comprou com outro e-mail, entre com ele.</p><a href="vitrine.html" class="compra-btn" style="display:inline-flex;margin-top:14px;width:auto">Ver produtos</a></div>';
+                return;
+            }
+            box.innerHTML = d.compras.map(c => {
+                const a = c.acesso; let btn;
+                if (!a) btn = `<span class="compra-btn off">Entrega em preparação${c.suporte ? ' · ' + esc(c.suporte) : ''}</span>`;
+                else if (a.tipo === 'arquivo') btn = `<a class="compra-btn" href="${esc(a.url)}" rel="noopener"><i class="fas fa-download"></i> Baixar</a>`;
+                else if (a.tipo === 'curso') btn = `<a class="compra-btn" href="${esc(a.url)}"><i class="fas fa-play"></i> Assistir</a>`;
+                else btn = `<a class="compra-btn" href="${esc(a.url)}" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Acessar</a>`;
+                const capa = c.capa_url ? `style="background-image:url('${esc(c.capa_url)}')"` : '';
+                const data = c.comprado_em ? new Date(c.comprado_em).toLocaleDateString('pt-BR') : '';
+                return `<div class="compra-card"><div class="compra-capa" ${capa}>${c.capa_url ? '' : `<i class="fas ${icone[c.tipo] || 'fa-box-open'}"></i>`}</div><div class="compra-body"><span class="compra-tipo">${rotulo[c.tipo] || esc(c.tipo)}</span><span class="compra-nome">${esc(c.nome)}</span><span class="compra-data">${data ? 'Comprado em ' + data : ''}</span>${btn}</div></div>`;
+            }).join('');
+        } catch (e) {
+            box.innerHTML = '<div class="compras-vazio">Não foi possível carregar suas compras agora. Tente de novo em instantes.</div>';
+        }
+    }
+    (function(){ const q = new URLSearchParams(location.search).get('aba'); if (q === 'compras') window.addEventListener('load', () => { const el = document.querySelector("[onclick*=\"nav('compras'\"]"); if (el) nav('compras', el); }); })();
+
     function nav(id, el) {
         document.querySelectorAll('.aba-section').forEach(s => s.classList.remove('active'));
         document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
         const aba = document.getElementById('aba-' + id);
         if (aba) aba.classList.add('active');
         if (el) el.classList.add('active');
-        document.getElementById('header-path').innerHTML = `<strong>Maestro</strong> / ${el.innerText.trim()}`;
+        document.getElementById('header-path').innerHTML = `<strong>INFYNIX</strong> / ${el.innerText.trim()}`;
+        if (id === 'compras') carregarCompras();
         if (id === 'vitrine') carregarVitrineProdutos();
         if (id === 'afiliados') carregarAfiliados();
         if (id === 'membros') carregarAreasMembros();

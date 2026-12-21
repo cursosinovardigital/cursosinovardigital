@@ -440,14 +440,14 @@ function sucesso(entrega){
   const ant=lido()||{};
   etapa(3); mostrar('v-sucesso');
   $('s-email').textContent=ant.email?'Compra registrada no e-mail '+ant.email:'';
-  const a=$('s-acesso'), url=(entrega&&entrega.url)||('aluno.html?id='+produtoId);
+  const a=$('s-acesso'), url=(entrega&&entrega.tipo!=='area_membros'&&entrega.url)||'portal.html?aba=compras';
   a.href=url;
   if(entrega&&entrega.tipo==='arquivo'){
     $('s-acesso-txt').textContent='Baixar agora';
-    $('s-aviso').textContent='O link de download vale por 7 dias. Salve o arquivo no seu celular ou computador. Se perder o link, é só abrir esta mesma página de novo neste aparelho.';
+    $('s-aviso').textContent='O link de download vale por 7 dias. Salve o arquivo no seu celular ou computador. Ele também fica salvo em Minhas compras: é só entrar no site com o e-mail usado na compra.';
   }else{
     a.removeAttribute('target');$('s-acesso-txt').textContent='Acessar meu conteúdo';
-    $('s-aviso').textContent='';
+    $('s-aviso').textContent='Entre no site com o e-mail usado na compra. Seu acesso fica salvo em Minhas compras.';
   }
 }
 
