@@ -1991,7 +1991,7 @@ const BASE = new URL('./', location.href).href;
         const tbodyVendas = document.getElementById('sales-list-body');
         if (tbodyVendas) {
             if (!vendas || vendas.length === 0) { tbodyVendas.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:36px;color:var(--text-3);">Nenhuma venda encontrada para o filtro selecionado.</td></tr>`; }
-            else { tbodyVendas.innerHTML = vendas.map(v => `<tr><td style="font-weight:700;color:var(--orange)">#${v.id.toString().slice(0,8)}</td><td>${v.produtos?.nome || 'Produto'}</td><td style="font-weight:700">R$ ${Number(v.valor_total).toFixed(2).replace('.', ',')}</td><td>${new Date(v.created_at).toLocaleDateString('pt-BR')}</td><td><span class="badge ${String(v.status||'').toLowerCase() === 'paga' ? 'badge-success' : 'badge-warning'}">${v.status}</span></td></tr>`).join(''); }
+            else { tbodyVendas.innerHTML = vendas.map(v => `<tr><td style="font-weight:700;color:var(--orange)">#${v.id.toString().slice(0,8)}</td><td>${v.produtos?.nome || 'Produto'}${v.endereco ? `<div style="font-size:12px;color:var(--text-3);margin-top:4px;line-height:1.45">📦 ${escB(v.nome_comprador||'')} · ${escB(v.telefone||'')}<br>${escB(v.endereco.rua)}, ${escB(v.endereco.numero)}${v.endereco.complemento?' - '+escB(v.endereco.complemento):''} · ${escB(v.endereco.bairro)} · ${escB(v.endereco.cidade)}/${escB(v.endereco.uf)} · CEP ${escB(v.endereco.cep)}</div>` : ''}</td><td style="font-weight:700">R$ ${Number(v.valor_total).toFixed(2).replace('.', ',')}</td><td>${new Date(v.created_at).toLocaleDateString('pt-BR')}</td><td><span class="badge ${String(v.status||'').toLowerCase() === 'paga' ? 'badge-success' : 'badge-warning'}">${v.status}</span></td></tr>`).join(''); }
         }
     }
 

@@ -179,6 +179,9 @@ body{font-family:'Inter Tight',Inter,system-ui,sans-serif;background:radial-grad
 @media(min-width:900px){.grade{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)!important}.resumo{position:sticky;top:84px}}
 footer,.rodape{color:var(--cinza)}
 .upsell{margin-top:16px;display:grid;gap:4px;padding:14px 16px;border-radius:12px;border:1px dashed rgba(255,90,31,.45);background:rgba(255,90,31,.08);font-size:.9rem}.upsell b{color:var(--laranja)}.upsell span{color:var(--texto)}
+#entrega .ent-t{margin:18px 0 10px;padding-top:16px;border-top:1px solid var(--linha);font-weight:800;color:var(--tinta)}
+.ent-g{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.linha-frete{display:flex;justify-content:space-between}
 </style>
 <link rel="icon" type="image/png" href="brand/infynix-icon-64.png"><link rel="apple-touch-icon" href="brand/infynix-icon-512.png">
 </head>
@@ -242,6 +245,21 @@ footer,.rodape{color:var(--cinza)}
         <div class="campo"><label for="email">E-mail</label>
           <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="voce@email.com">
           <div class="dica" id="dica-email" hidden></div></div>
+        <div id="entrega" hidden>
+          <div class="ent-t">Entrega</div>
+          <div class="campo"><label for="tel">Telefone / WhatsApp</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000"></div>
+          <div class="ent-g">
+            <div class="campo"><label for="cep">CEP</label><input id="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9"></div>
+            <div class="campo"><label for="numero">Número</label><input id="numero" autocomplete="address-line2" placeholder="123"></div>
+          </div>
+          <div class="campo"><label for="rua">Rua</label><input id="rua" autocomplete="address-line1" placeholder="Rua, avenida..."></div>
+          <div class="campo"><label for="complemento">Complemento (opcional)</label><input id="complemento" placeholder="Apto, bloco..."></div>
+          <div class="ent-g">
+            <div class="campo"><label for="bairro">Bairro</label><input id="bairro" autocomplete="address-level3"></div>
+            <div class="campo"><label for="cidade">Cidade</label><input id="cidade" autocomplete="address-level2"></div>
+          </div>
+          <div class="campo" style="max-width:120px"><label for="uf">UF</label><input id="uf" maxlength="2" autocomplete="address-level1" placeholder="SP"></div>
+        </div>
         <p class="msg-erro" id="erro-dados" role="alert"></p>
       </div>
 
@@ -333,7 +351,7 @@ function lido(){try{return JSON.parse(localStorage.getItem(CHAVE)||'null')}catch
 async function carregar(){
   if(!produtoId){mostrar('v-indisponivel');return}
   try{
-    const r=await fetch(`${SUPABASE_URL}/rest/v1/produtos?id=eq.${encodeURIComponent(produtoId)}&select=id,nome,preco,capa_url,descricao_vitrine,descricao,tipo_produto,status`,{headers:H});
+    const r=await fetch(`${SUPABASE_URL}/rest/v1/produtos?id=eq.${encodeURIComponent(produtoId)}&select=id,nome,preco,capa_url,descricao_vitrine,descricao,tipo_produto,status,config`,{headers:H});
     produto=(await r.json())[0];
   }catch(e){}
   if(!produto||String(produto.status).toLowerCase()!=='ativo'){mostrar('v-indisponivel');return}
@@ -343,10 +361,16 @@ async function carregar(){
   $('r-capa').innerHTML=capa; $('s-capa').innerHTML=capa;
   $('r-nome').textContent=produto.nome; $('s-nome').textContent=produto.nome;
   $('r-desc').textContent=produto.descricao_vitrine||produto.descricao||'';
-  $('r-sub').textContent=brl(produto.preco); $('r-total').textContent=brl(produto.preco);
-  $('btn-pix-txt').textContent='Gerar Pix de '+brl(produto.preco);
+  const FIS=(produto.tipo_produto||'')==='fisico', FRETE=FIS?Math.max(0,Number(((produto.config||{}).fisico||{}).frete_valor)||0):0;
+  produto.total=Math.round((Number(produto.preco)+FRETE)*100)/100; produto.fisico=FIS;
+  $('r-sub').textContent=brl(produto.preco); $('r-total').textContent=brl(produto.total);
+  if(FIS){$('entrega').hidden=false;const lf=document.createElement('div');lf.className='linha-frete';lf.innerHTML='<span>Frete</span><span>'+(FRETE?brl(FRETE):'Grátis')+'</span>';$('r-sub').parentNode.after(lf)}
+  $('btn-pix-txt').textContent='Gerar Pix de '+brl(produto.total);
   const tipo=produto.tipo_produto||'curso';
-  const itens=produtoId==='5d6f6e08-ab12-471e-84fd-716ca8a6597a'
+  const prazoF=((produto.config||{}).fisico||{}).prazo;
+  const itens=(produto.tipo_produto==='fisico')
+    ?['Enviado para o seu endereço'+(prazoF?' em até '+prazoF+' dias úteis':''),'Código de rastreio por e-mail','Pagamento seguro por Pix ou cartão']
+    :produtoId==='5d6f6e08-ab12-471e-84fd-716ca8a6597a'
     ?['Pagamento único, sem mensalidade','Entrega em até 3 dias úteis após o briefing e os materiais','1º mês de administração do site grátis','Você aprova a prévia antes de publicar']
     :tipo==='servico'
     ?['Depois do pagamento, você envia o briefing com logo, fotos e redes','Você aprova a prévia antes de qualquer publicação','Atendimento direto com a equipe pelo WhatsApp']
@@ -388,8 +412,19 @@ function dados(){
   else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){erro='Confira o seu e-mail.';$('email').classList.add('erro')}
   if(erro){$('erro-dados').textContent=erro;$('erro-dados').classList.add('on');$(erro.includes('nome')?'nome':'email').focus();
     $('nome').scrollIntoView({behavior:'smooth',block:'center'});return null}
+  if(produto&&produto.fisico){
+    const g=id=>$(id).value.trim();
+    const end={cep:g('cep').replace(/\D/g,''),rua:g('rua'),numero:g('numero'),complemento:g('complemento'),bairro:g('bairro'),cidade:g('cidade'),uf:g('uf').toUpperCase()};
+    const tel=g('tel');
+    const falta=(tel.replace(/\D/g,'').length<10&&'tel')||(end.cep.length!==8&&'cep')||(!end.rua&&'rua')||(!end.numero&&'numero')||(!end.bairro&&'bairro')||(!end.cidade&&'cidade')||(!/^[A-Z]{2}$/.test(end.uf)&&'uf');
+    if(falta){$(falta).classList.add('erro');$('erro-dados').textContent='Preencha o endereço de entrega completo.';$('erro-dados').classList.add('on');$(falta).focus();return null}
+    return {nome,email,endereco:end,telefone:tel};
+  }
   return {nome,email};
 }
+// CEP: preenche o endereço automaticamente (ViaCEP)
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='cep'){let v=e.target.value.replace(/\D/g,'').slice(0,8);e.target.value=v.length>5?v.slice(0,5)+'-'+v.slice(5):v;
+  if(v.length===8)fetch('https://viacep.com.br/ws/'+v+'/json/').then(r=>r.json()).then(j=>{if(j&&!j.erro){if(!$('rua').value)$('rua').value=j.logradouro||'';if(!$('bairro').value)$('bairro').value=j.bairro||'';$('cidade').value=j.localidade||'';$('uf').value=j.uf||'';$('numero').focus()}}).catch(()=>{})}});
 
 /* ---------- método ---------- */
 function metodo(m){
@@ -406,7 +441,7 @@ $('btn-pix').onclick=async()=>{
   const d=dados(); if(!d)return;
   const b=$('btn-pix'); b.disabled=true; b.innerHTML='<span class="spin"></span>Gerando seu Pix…';
   try{
-    const r=await fetch(`${SUPABASE_URL}/functions/v1/create-payment`,{method:'POST',headers:H,body:JSON.stringify({produto_id:produto.id,nome:d.nome,email:d.email,afiliado_id:afiliado})});
+    const r=await fetch(`${SUPABASE_URL}/functions/v1/create-payment`,{method:'POST',headers:H,body:JSON.stringify({produto_id:produto.id,nome:d.nome,email:d.email,afiliado_id:afiliado,endereco:d.endereco,telefone:d.telefone})});
     const j=await r.json();
     if(!r.ok||!j.qr_code)throw new Error(j.error||'Não foi possível gerar o Pix.');
     const pix={qr:j.qr_code,img:j.qr_code_base64};
@@ -446,8 +481,8 @@ async function criarBrick(){
   brickPronto=true;
   const mp=new MercadoPago(MP_PUBLIC,{locale:'pt-BR'});
   await mp.bricks().create('cardPayment','cardBrick',{
-    initialization:Object.assign({amount:Number(produto.preco)},/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(($('email').value||'').trim())?{payer:{email:$('email').value.trim()}}:{}),
-    customization:{paymentMethods:{maxInstallments:12},visual:{style:{theme:'dark',customVariables:{baseColor:'#FF5A1F',baseColorFirstVariant:'#ff7a45',baseColorSecondVariant:'#e94e15',formBackgroundColor:'#111114',inputBackgroundColor:'#0c0c0f',outlinePrimaryColor:'#26262d',textPrimaryColor:'#FAFAFA',textSecondaryColor:'#9a9aa3',buttonTextColor:'#0a0300',borderRadiusSmall:'10px',borderRadiusMedium:'12px',borderRadiusLarge:'14px',fontSizeMedium:'15px'}},texts:{formSubmit:'Pagar '+brl(produto.preco)}}},
+    initialization:Object.assign({amount:Number(produto.total||produto.preco)},/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(($('email').value||'').trim())?{payer:{email:$('email').value.trim()}}:{}),
+    customization:{paymentMethods:{maxInstallments:12},visual:{style:{theme:'dark',customVariables:{baseColor:'#FF5A1F',baseColorFirstVariant:'#ff7a45',baseColorSecondVariant:'#e94e15',formBackgroundColor:'#111114',inputBackgroundColor:'#0c0c0f',outlinePrimaryColor:'#26262d',textPrimaryColor:'#FAFAFA',textSecondaryColor:'#9a9aa3',buttonTextColor:'#0a0300',borderRadiusSmall:'10px',borderRadiusMedium:'12px',borderRadiusLarge:'14px',fontSizeMedium:'15px'}},texts:{formSubmit:'Pagar '+brl(produto.total||produto.preco)}}},
     callbacks:{
       onReady:()=>{},
       onError:e=>console.error(e),
@@ -456,7 +491,7 @@ async function criarBrick(){
         const d=dados(); if(!d){falha();return}
         fetch(`${SUPABASE_URL}/functions/v1/create-card-payment`,{method:'POST',headers:H,body:JSON.stringify({
           produto_id:produto.id,nome:d.nome,token:f.token,issuer_id:f.issuer_id,payment_method_id:f.payment_method_id,
-          installments:f.installments,afiliado_id:afiliado,payer:{email:d.email,identification:f.payer&&f.payer.identification}})})
+          installments:f.installments,afiliado_id:afiliado,endereco:d.endereco,telefone:d.telefone,payer:{email:d.email,identification:f.payer&&f.payer.identification}})})
         .then(r=>r.json()).then(j=>{
           if(j.status==='approved'){salvar({payment_id:j.id,nome:d.nome,email:d.email});ok();verificar(j.id);return}
           if(j.status==='in_process'||j.status==='pending'){salvar({payment_id:j.id,nome:d.nome,email:d.email});ok();
