@@ -1,203 +1,136 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Central de Ajuda | InfynixHub</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Central de Ajuda | InfynixHub</title>
 <meta name="description" content="Central de ajuda da InfynixHub: dúvidas sobre compras, acesso aos cursos, pagamentos por Pix e cartão, afiliados e o painel do produtor.">
 <link rel="canonical" href="https://infynixhub.com.br/ajuda.html">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --purple-kiwi: #5D5FEF;
-            --text-dark: #1A1D23;
-            --text-muted: #718096;
-            --bg-light: #F4F7FA;
-            --white: #FFFFFF;
-            --border: #E2E8F0;
-        }
-
-        * { box-sizing: border-box; font-family: 'Inter', sans-serif; margin: 0; padding: 0; }
-        body { background-color: var(--white); color: var(--text-dark); line-height: 1.6; }
-
-        /* Header da Página de Ajuda */
-        header {
-            padding: 20px 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid var(--border);
-        }
-        .logo { font-size: 20px; font-weight: 800; }
-        .logo span { color: #FF6600; }
-        .btn-back { 
-            text-decoration: none; 
-            color: var(--purple-kiwi); 
-            font-weight: 600; 
-            font-size: 14px;
-        }
-
-        /* Hero Section com Busca */
-        .hero {
-            background-color: var(--bg-light);
-            padding: 80px 20px;
-            text-align: center;
-        }
-        .hero h1 {
-            font-size: 36px;
-            font-weight: 800;
-            margin-bottom: 30px;
-            color: var(--text-dark);
-        }
-        .search-container {
-            max-width: 700px;
-            margin: 0 auto;
-            position: relative;
-        }
-        .search-container i {
-            position: absolute;
-            left: 25px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: var(--text-muted);
-            font-size: 20px;
-        }
-        .search-input {
-            width: 100%;
-            padding: 20px 20px 20px 65px;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            font-size: 18px;
-            outline: none;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-            transition: 0.3s;
-        }
-        .search-input:focus { border-color: var(--purple-kiwi); box-shadow: 0 4px 20px rgba(93, 95, 239, 0.15); }
-
-        /* Grid de Categorias */
-        .container {
-            max-width: 1100px;
-            margin: 60px auto;
-            padding: 0 20px;
-        }
-        .help-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-        .category-card {
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 40px 30px;
-            text-align: center;
-            text-decoration: none;
-            color: inherit;
-            transition: 0.3s;
-        }
-        .category-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--purple-kiwi);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-        }
-        .category-card i {
-            font-size: 40px;
-            color: var(--purple-kiwi);
-            margin-bottom: 20px;
-            display: block;
-        }
-        .category-card h3 {
-            font-size: 20px;
-            font-weight: 700;
-            margin-bottom: 12px;
-        }
-        .category-card p {
-            color: var(--text-muted);
-            font-size: 15px;
-        }
-
-        /* Footer simples */
-        footer {
-            text-align: center;
-            padding: 60px 20px;
-            border-top: 1px solid var(--border);
-            margin-top: 40px;
-        }
-        .contact-support {
-            display: inline-block;
-            margin-top: 20px;
-            padding: 12px 30px;
-            background-color: var(--purple-kiwi);
-            color: white;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: 700;
-        }
-    </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="brand/infynix-icon-64.png"><link rel="apple-touch-icon" href="brand/infynix-icon-512.png">
-<style id="ihub-css">.ihub{display:inline;white-space:nowrap;background-image:linear-gradient(100deg,currentColor 0 40%,#FF5A1F 50%,currentColor 60% 100%);background-size:260% 100%;background-position:130% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:ihub 6s linear infinite}.ihub b{font-weight:inherit;color:#FF5A1F;background-image:linear-gradient(100deg,#FF5A1F 0 40%,#fff 50%,#FF5A1F 60% 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:ihub 6s linear infinite}@keyframes ihub{0%{background-position:130% 0}45%,100%{background-position:-30% 0}}@media(prefers-reduced-motion:reduce){.ihub,.ihub b{animation:none;background-position:50% 0}}</style>
-<style id="resp-fix">html,body{overflow-x:clip}.logo-top span.ihub,.logo span.ihub,.logo-text span.ihub{color:var(--text,#111)!important}</style>
+<link rel="stylesheet" href="assets/infx-page.css">
+<style>
+.hero{text-align:center;padding:30px 0 34px}
+.hero .lead{margin:0 auto}
+.busca{max-width:640px;margin:28px auto 0;position:relative}
+.busca svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--dim)}
+.busca input{width:100%;padding:17px 18px 17px 50px;border-radius:14px;border:1px solid var(--line);background:var(--s1);color:var(--ink);font:500 16px 'Inter Tight',sans-serif;outline:none}
+.busca input:focus{border-color:rgba(255,90,31,.6);box-shadow:0 0 0 4px rgba(255,90,31,.12)}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:10px 0 34px}
+.cat{padding:20px;text-align:left;cursor:pointer;color:inherit;font:inherit;transition:border-color .25s,transform .25s}
+.cat:hover,.cat.on{border-color:rgba(255,90,31,.55);transform:translateY(-2px)}
+.cat i{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(255,90,31,.12);color:var(--ac);margin-bottom:12px}
+.cat i svg{width:21px;height:21px}
+.cat b{display:block;font-size:16px}.cat span{font-size:13.5px;color:var(--mut)}
+.lista{padding:8px 26px}
+.lista h2{font-size:20px;margin:18px 0 6px}
+.q{border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0}
+.q summary{list-style:none;cursor:pointer;padding:16px 0;font-weight:600;display:flex;justify-content:space-between;gap:14px}
+.q summary::-webkit-details-marker{display:none}
+.q summary::after{content:"+";color:var(--ac);font-size:20px;line-height:1}
+.q[open] summary::after{content:"−"}
+.q p{color:var(--mut);padding:0 0 16px;font-size:15px}
+.q small{display:block;color:var(--dim);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-top:2px}
+.vazio{display:none;color:var(--mut);padding:24px 0;text-align:center}
+.contato{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:26px;margin-top:22px}
+.contato h3{font-size:20px}.contato p{color:var(--mut);font-size:14.5px}
+.contato .acts{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:820px){.cats{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.cats{grid-template-columns:1fr}.lista{padding:4px 18px}}
+</style>
 </head>
 <body>
+<header class="top"><div class="in">
+  <a class="logo" href="./" aria-label="InfynixHub, página inicial"><img src="brand/infynix-logo-static.svg" alt="" width="52" height="32"><span>InfynixHub</span></a>
+  <nav><a href="vitrine.html">Vitrine</a><a href="infynix-hub/">Vender no Hub</a><a class="cta" href="portal.html">Minha área</a></nav>
+</div></header>
 
-<header>
-    <div class="logo"><span class="brand-word ihub" style="display:inline;white-space:nowrap;letter-spacing:.02em">INFYNIX<b>HUB</b></span></div>
-    <a href="index.html" class="btn-back"><i class="fas fa-arrow-left"></i> Voltar para o Console</a>
-</header>
+<main class="wrap">
+  <section class="hero">
+    <span class="kick">Central de ajuda</span>
+    <h1 class="big">Como podemos <em>ajudar?</em></h1>
+    <p class="lead">Respostas rápidas sobre compras, acesso, pagamentos, afiliados e o painel de quem vende.</p>
+    <label class="busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Busque: acesso, Pix, reembolso, afiliado, saque…" aria-label="Buscar na central de ajuda"></label>
+  </section>
 
-<section class="hero">
-    <h1>Como podemos ajudar?</h1>
-    <div class="search-container">
-        <i class="fas fa-search"></i>
-        <input type="text" class="search-input" placeholder="Busque por termos como 'saque', 'reembolso', 'afiliação'...">
+  <div class="cats" id="cats"></div>
+
+  <section class="card lista" id="lista" aria-live="polite"></section>
+  <p class="vazio" id="vazio">Nada encontrado. Tente outra palavra ou fale com a gente abaixo.</p>
+
+  <section class="card contato">
+    <div><h3>Ainda precisa de ajuda?</h3><p>Fale com a equipe da InfynixHub. Respondemos pelo WhatsApp e por e-mail.</p></div>
+    <div class="acts">
+      <a class="btn btn-p" href="https://wa.me/5511919912900?text=Ol%C3%A1!%20Preciso%20de%20ajuda%20com%20a%20InfynixHub." target="_blank" rel="noopener">Falar no WhatsApp</a>
+      <a class="btn btn-s" href="mailto:infynixhub@outlook.com">infynixhub@outlook.com</a>
     </div>
-</section>
+  </section>
+</main>
 
-<div class="container">
-    <div class="help-grid">
-        <a href="#" class="category-card">
-            <i class="fas fa-rocket"></i>
-            <h3>Quero Vender</h3>
-            <p>Configuração de produtos, ofertas, checkout e estratégias de vendas.</p>
-        </a>
+<footer class="ft">InfynixHub · <a href="./">Página inicial</a> · <a href="vitrine.html">Vitrine</a> · <a href="infynix-hub/">Vender no Hub</a></footer>
 
-        <a href="#" class="category-card">
-            <i class="fas fa-shopping-bag"></i>
-            <h3>Quero Comprar</h3>
-            <p>Dúvidas sobre acesso a cursos, notas fiscais e pedidos de reembolso.</p>
-        </a>
-
-        <a href="#" class="category-card">
-            <i class="fas fa-money-bill-wave"></i>
-            <h3>Financeiro</h3>
-            <p>Tudo sobre saques, taxas, antecipações e prazos de recebimento.</p>
-        </a>
-
-        <a href="#" class="category-card">
-            <i class="fas fa-user-plus"></i>
-            <h3>Afiliados</h3>
-            <p>Como se afiliar a produtos e entender o sistema de comissionamento.</p>
-        </a>
-
-        <a href="#" class="category-card">
-            <i class="fas fa-play-circle"></i>
-            <h3>Área de Membros</h3>
-            <p>Personalização da área de alunos e gerenciamento de conteúdo.</p>
-        </a>
-
-        <a href="#" class="category-card">
-            <i class="fas fa-shield-alt"></i>
-            <h3>Conta e Segurança</h3>
-            <p>Como proteger sua conta, alterar dados e gerenciar permissões.</p>
-        </a>
-    </div>
-</div>
-
-<footer>
-    <p>Ainda precisa de suporte?</p>
-    <a href="https://wa.me/5511919912900" target="_blank" class="contact-support">Falar com um Especialista</a>
-</footer>
-
+<script>
+const I={
+  cart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H7"/></svg>',
+  play:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg>',
+  card:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>',
+  rocket:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2m-1-4 4 4m4-11a2 2 0 1 0 0 .01M12 19l-2-2m11-14s-6 0-10 4l-4 6 4 4 6-4c4-4 4-10 4-10z"/></svg>',
+  users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M1 21c0-4 4-6 8-6s8 2 8 6M17 4a4 4 0 0 1 0 8m6 9c0-3-2-5-5-5.5"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
+};
+const CATS=[
+ {id:'compras',ic:'cart',t:'Compras',d:'Como comprar, garantia e reembolso',
+  q:[['Como faço para comprar um produto?','Abra o produto na Vitrine, clique em "Comprar agora", preencha nome e e-mail e escolha Pix ou cartão. Use um e-mail que você acessa: é por ele que a compra fica ligada à sua conta.'],
+     ['Tem garantia?','Sim. Os produtos vendidos na InfynixHub têm garantia de 7 dias. Se não gostar, peça o reembolso dentro desse prazo.'],
+     ['Como peço reembolso?','Dentro dos 7 dias, fale com o produtor pelo e-mail de suporte que aparece na página do produto, ou com a InfynixHub pelo WhatsApp. Informe o e-mail usado na compra.'],
+     ['Comprei, mas não recebi e-mail. E agora?','O acesso não depende de e-mail: entre na InfynixHub com o mesmo e-mail da compra e abra "Minhas compras". Se ainda assim não aparecer, fale com a gente.']]},
+ {id:'acesso',ic:'play',t:'Acesso e área do aluno',d:'Onde ficam cursos, arquivos e links',
+  q:[['Onde encontro o que comprei?','Entre em infynixhub.com.br com o mesmo e-mail da compra e abra "Minhas compras". Cursos abrem na área do aluno; e-books e programas têm o botão de download.'],
+     ['Preciso criar conta?','Sim, é grátis. Crie a conta com o mesmo e-mail usado no pagamento e confirme o e-mail. Assim suas compras aparecem automaticamente.'],
+     ['Por quanto tempo tenho acesso?','O acesso fica disponível na sua conta enquanto o produto estiver ativo, salvo quando o produtor informar outro prazo na página do produto.'],
+     ['Meu progresso fica salvo?','Sim. Na área do aluno, cada aula concluída fica marcada e você continua de onde parou, no celular ou no computador.']]},
+ {id:'pagamento',ic:'card',t:'Pagamentos',d:'Pix, cartão e aprovação',
+  q:[['Quais formas de pagamento são aceitas?','Pix, com aprovação na hora, e cartão de crédito em até 12x. Os pagamentos são processados pelo Mercado Pago; os dados do cartão não passam pelos nossos servidores.'],
+     ['Paguei o Pix, quanto tempo demora?','Normalmente a aprovação é imediata. Se fechar a página antes, sem problema: assim que o Mercado Pago confirma, a compra aparece em "Minhas compras".'],
+     ['O cartão foi recusado, o que faço?','Confira os dados e o limite, ou tente outro cartão. Recusas são decididas pelo banco ou pelo Mercado Pago. O Pix costuma ser a opção mais rápida.']]},
+ {id:'vender',ic:'rocket',t:'Vender no Hub',d:'Cadastro de produto e taxas',
+  q:[['Como começo a vender?','Crie sua conta grátis, abra o painel do produtor e cadastre o produto: nome, preço, capa, categoria e descrição. Para cursos, adicione módulos e aulas. Quando estiver pronto, mude o status para Ativo.'],
+     ['Quanto a InfynixHub cobra?','7,9% + R$ 1,00 por venda aprovada. Não há mensalidade nem custo para cadastrar produtos.'],
+     ['Que tipos de produto posso vender?','Cursos online, e-books, programas, mentorias, serviços e produtos físicos com estoque, frete e código de rastreio.'],
+     ['Posso conectar outras ferramentas?','Sim. Em "Apps e integrações" você liga Webhooks, Zapier, Mailchimp, Meta Pixel e Google Analytics. Cada venda aprovada é enviada automaticamente.']]},
+ {id:'afiliados',ic:'users',t:'Afiliados',d:'Comissões e link de divulgação',
+  q:[['Como me afilio a um produto?','Abra a página do produto e clique em "Quero me afiliar". Você recebe na hora um link próprio para divulgar.'],
+     ['Quanto eu ganho por venda?','A comissão é definida pelo produtor e aparece na página do produto, em reais e em porcentagem.'],
+     ['Como acompanho minhas vendas e saques?','No painel da sua conta, na área de afiliados e no Financeiro, você vê as vendas indicadas, o saldo e pode solicitar saques.']]},
+ {id:'conta',ic:'lock',t:'Conta e segurança',d:'Senha, perfil e dados',
+  q:[['Esqueci minha senha.','Na tela de login, clique em "Esqueci minha senha" e siga o link enviado para o seu e-mail.'],
+     ['Como altero meus dados?','Entre na sua conta e abra o Perfil. Lá você muda nome, foto, dados de contato e senha.'],
+     ['A InfynixHub pede minha senha por mensagem?','Nunca. Ninguém da equipe pede senha ou código por WhatsApp ou e-mail. Se receber esse pedido, não responda.']]}
+];
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+let atual=null;
+const cats=document.getElementById('cats'),lista=document.getElementById('lista'),vazio=document.getElementById('vazio'),q=document.getElementById('q');
+cats.innerHTML=CATS.map(c=>`<button class="card cat" data-id="${c.id}" type="button"><i>${I[c.ic]}</i><b>${c.t}</b><span>${c.d}</span></button>`).join('');
+function render(){
+  const termo=norm(q.value.trim());
+  let html='',n=0;
+  CATS.forEach(c=>{
+    if(atual&&!termo&&c.id!==atual)return;
+    const itens=c.q.filter(([p,r])=>!termo||norm(p+' '+r).includes(termo));
+    if(!itens.length)return;
+    n+=itens.length;
+    html+=`<h2>${c.t}</h2>`+itens.map(([p,r],i)=>`<details class="q"${termo||(atual&&i===0)?' open':''}><summary>${p}</summary><p>${r}</p></details>`).join('');
+  });
+  lista.innerHTML=html;lista.style.display=n?'':'none';vazio.style.display=n?'none':'block';
+  cats.querySelectorAll('.cat').forEach(b=>b.classList.toggle('on',b.dataset.id===atual&&!termo));
+}
+cats.addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;atual=atual===b.dataset.id?null:b.dataset.id;q.value='';render();lista.scrollIntoView({behavior:'smooth',block:'start'})});
+q.addEventListener('input',render);
+const h=location.hash.slice(1);if(CATS.some(c=>c.id===h))atual=h;
+render();
+</script>
+<script src="/assets/pixel.js" defer></script>
 </body>
 </html>

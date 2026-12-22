@@ -1,221 +1,55 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-<meta name="robots" content="noindex,nofollow">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sucesso! Compra Aprovada | InfynixHub</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --orange-inovar: #FF6600;
-            --orange-hover: #e65c00;
-            --success: #22C55E; /* Verde de volta */
-            --success-bg: #DCFCE7;
-            --text-main: #1A1D23;
-            --text-dim: #718096;
-            --bg: #F8FAFC;
-            --white: #FFFFFF;
-            --border: #E2E8F0;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg);
-            color: var(--text-main);
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-        }
-
-        /* --- HEADER --- */
-        .secure-header {
-            width: 100%;
-            background: var(--white);
-            padding: 15px 0;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            justify-content: center;
-        }
-        
-        .header-content {
-            width: 90%;
-            max-width: 1100px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            font-size: 18px;
-            font-weight: 800;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            text-decoration: none;
-            color: var(--text-main);
-        }
-        .logo i { color: var(--orange-inovar); }
-
-        /* --- CONTAINER DE SUCESSO --- */
-        .success-container {
-            width: 90%;
-            max-width: 600px;
-            margin: 60px 0;
-            text-align: center;
-            background: var(--white);
-            padding: 50px 40px;
-            border-radius: 24px;
-            border: 1px solid var(--border);
-            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05);
-        }
-
-        .success-icon {
-            width: 80px;
-            height: 80px;
-            background: var(--success-bg);
-            color: var(--success);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 40px;
-            margin: 0 auto 30px;
-            animation: scaleUp 0.5s ease-out;
-        }
-
-        h1 { font-size: 28px; font-weight: 800; margin-bottom: 15px; letter-spacing: -0.5px; }
-        p.subtitle { color: var(--text-dim); font-size: 16px; line-height: 1.6; margin-bottom: 35px; }
-
-        /* --- BOX DE INSTRUÇÕES --- */
-        .instruction-card {
-            background: #F8FAFC;
-            border-radius: 16px;
-            padding: 30px;
-            text-align: left;
-            margin-bottom: 35px;
-            border: 1px solid var(--border);
-        }
-
-        .instruction-item {
-            display: flex;
-            gap: 15px;
-            margin-bottom: 25px;
-        }
-        .instruction-item:last-child { margin-bottom: 0; }
-        
-        .step-icon {
-            color: var(--text-dim);
-            font-size: 18px;
-            margin-top: 2px;
-            flex-shrink: 0;
-        }
-
-        .step-text { font-size: 14px; font-weight: 700; color: var(--text-main); }
-        .step-text span { display: block; color: var(--text-dim); font-weight: 400; font-size: 13px; margin-top: 4px; line-height: 1.4; }
-
-        /* --- BOTÃO DE ACESSO --- */
-        .btn-access {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-            width: 100%;
-            background: var(--orange-inovar);
-            color: white;
-            padding: 20px;
-            border-radius: 14px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 16px;
-            transition: all 0.2s;
-            box-shadow: 0 8px 20px rgba(255, 102, 0, 0.2);
-        }
-        .btn-access:hover { background: var(--orange-hover); transform: translateY(-2px); box-shadow: 0 10px 25px rgba(255, 102, 0, 0.3); }
-
-        .support-link {
-            margin-top: 30px;
-            font-size: 13px;
-            color: var(--text-dim);
-        }
-        .support-link a { color: var(--orange-inovar); text-decoration: none; font-weight: 600; }
-
-        @keyframes scaleUp {
-            0% { transform: scale(0); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compra aprovada | InfynixHub</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="brand/infynix-icon-64.png"><link rel="apple-touch-icon" href="brand/infynix-icon-512.png">
-<style id="resp-fix">html,body{overflow-x:clip}@media(max-width:600px){.success-container{width:auto;margin:30px 16px;padding:36px 20px;box-sizing:border-box}.btn-access{box-sizing:border-box;max-width:100%}}</style>
+<link rel="stylesheet" href="assets/infx-page.css">
+<style>
+.box{max-width:620px;margin:20px auto 0;padding:40px 34px;text-align:center}
+.ok{width:84px;height:84px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;background:rgba(47,210,122,.12);border:2px solid var(--ok);color:var(--ok);animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}
+.ok svg{width:40px;height:40px;stroke-dasharray:30;stroke-dashoffset:30;animation:tr .5s .35s forwards}
+@keyframes pop{from{transform:scale(.4);opacity:0}}@keyframes tr{to{stroke-dashoffset:0}}
+.box h1{font-size:clamp(28px,4vw,38px);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:10px}
+.box .lead{margin:0 auto 26px}
+.passos{text-align:left;display:flex;flex-direction:column;gap:12px;margin-bottom:28px}
+.passo{display:flex;gap:14px;padding:16px;border-radius:14px;background:var(--s1);border:1px solid var(--line)}
+.passo b.n{width:30px;height:30px;border-radius:50%;background:rgba(255,90,31,.14);color:var(--ac);display:grid;place-items:center;flex:none;font-size:14px}
+.passo strong{display:block;font-size:15px}.passo span{color:var(--mut);font-size:14px}
+.box .btn{width:100%;padding:16px}
+.sup{margin-top:18px;font-size:14px;color:var(--mut)}.sup a{color:var(--ac);font-weight:600;text-decoration:none}
+</style>
 </head>
 <body>
+<header class="top"><div class="in">
+  <a class="logo" href="./" aria-label="InfynixHub, página inicial"><img src="brand/infynix-logo-static.svg" alt="" width="52" height="32"><span>InfynixHub</span></a>
+  <nav><a class="cta" href="portal.html?aba=compras">Minhas compras</a></nav>
+</div></header>
 
-<header class="secure-header">
-    <div class="header-content">
-        <a href="#" class="logo">
-            <img src="brand/infynix-logo.svg" alt="InfynixHub" width="40" height="26" style="height:26px;width:auto;vertical-align:middle;margin-right:6px"> InfynixHub
-        </a>
-        <div style="font-size: 12px; font-weight: 600; color: var(--text-dim);">
-            <i class="fas fa-check-circle" style="color:var(--success)"></i> PAGAMENTO CONFIRMADO
-        </div>
-    </div>
-</header>
-
-<main class="success-container">
-    <div class="success-icon">
-        <i class="fas fa-check"></i>
-    </div>
-
+<main class="wrap">
+  <section class="card box">
+    <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <span class="kick">Pagamento confirmado</span>
     <h1>Sua compra foi aprovada!</h1>
-    <p class="subtitle">Parabéns pelo investimento! O acesso ao curso já foi liberado e os detalhes foram enviados para o seu e-mail.</p>
-
-    <div class="instruction-card">
-        <div class="instruction-item">
-            <i class="fas fa-envelope-open-text step-icon"></i>
-            <div class="step-text">
-                Verifique seu e-mail
-                <span>Os dados de login e senha foram enviados para o endereço cadastrado.</span>
-            </div>
-        </div>
-        <div class="instruction-item">
-            <i class="fas fa-search step-icon"></i>
-            <div class="step-text">
-                Caixa de Entrada ou Spam
-                <span>Dê uma olhadinha no Spam ou Lixo Eletrônico caso não chegue em 2 minutos.</span>
-            </div>
-        </div>
-        <div class="instruction-item">
-            <i class="fas fa-play-circle step-icon"></i>
-            <div class="step-text">
-                Acesso Imediato
-                <span>Clique no botão abaixo para ir à área do aluno e começar seus estudos.</span>
-            </div>
-        </div>
+    <p class="lead">Obrigado pela confiança. O seu acesso já está liberado e fica salvo na sua conta.</p>
+    <div class="passos">
+      <div class="passo"><b class="n">1</b><div><strong>Entre com o mesmo e-mail da compra</strong><span>Se ainda não tem conta, crie uma grátis com esse e-mail e confirme pelo link que chega na sua caixa de entrada.</span></div></div>
+      <div class="passo"><b class="n">2</b><div><strong>Abra "Minhas compras"</strong><span>Cursos abrem na área do aluno; e-books e programas têm botão de download.</span></div></div>
+      <div class="passo"><b class="n">3</b><div><strong>Garantia de 7 dias</strong><span>Se algo não for o que você esperava, fale com o produtor ou com a gente dentro do prazo.</span></div></div>
     </div>
-
-    <a href="portal.html?aba=compras" class="btn-access" id="btn-entrar">
-        VER MINHAS COMPRAS <i class="fas fa-arrow-right"></i>
-    </a>
-    <p style="margin-top:14px;font-size:13px;opacity:.75">Entre com o mesmo e-mail da compra. Seus arquivos, links e cursos ficam salvos lá.</p>
-
-    <div class="support-link">
-        Dúvidas sobre o acesso? <a href="https://wa.me/5511919912900?text=Ol%C3%A1%21%20Preciso%20de%20ajuda%20com%20o%20acesso%20%C3%A0%20minha%20compra." target="_blank" rel="noopener">Fale com nosso suporte</a>
-    </div>
+    <a class="btn btn-p" id="btn-entrar" href="portal.html?aba=compras">Ver minhas compras</a>
+    <p class="sup">Dúvidas sobre o acesso? <a href="https://wa.me/5511919912900?text=Ol%C3%A1%21%20Preciso%20de%20ajuda%20com%20o%20acesso%20%C3%A0%20minha%20compra." target="_blank" rel="noopener">Fale com o suporte</a> · <a href="ajuda.html#acesso">Central de ajuda</a></p>
+  </section>
 </main>
-
+<footer class="ft">InfynixHub · Pagamento processado com segurança pelo Mercado Pago</footer>
 <script>
-    window.onload = function() {
-        const urlParams = new URLSearchParams(window.location.search);
-        const cursoId = urlParams.get('id');
-        if (cursoId) {
-            const btn = document.getElementById('btn-entrar');
-            btn.href = `aluno.html?id=${cursoId}`;
-        }
-    }
+const id=new URLSearchParams(location.search).get('id');
+if(id&&/^[0-9a-f-]{36}$/i.test(id)){const b=document.getElementById('btn-entrar');b.href='aluno.html?id='+id;b.textContent='Ir para a área do aluno';}
 </script>
-
+<script src="/assets/pixel.js" defer></script>
 </body>
 </html>

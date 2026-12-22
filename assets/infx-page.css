@@ -1,0 +1,25 @@
+/* Estilo base das páginas internas da InfynixHub (escuro) */
+:root{--bg:#0a0a0c;--s1:#121216;--s2:#18181d;--line:rgba(255,255,255,.09);--ink:#f4f4f6;--mut:#a1a1ab;--dim:#6f6f79;--ac:#FF5A1F;--ok:#2fd27a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+body{font-family:'Inter Tight',Inter,system-ui,sans-serif;background:radial-gradient(70% 45% at 85% -10%,rgba(255,90,31,.12),transparent 70%),var(--bg);background-attachment:fixed;color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:20;background:rgba(10,10,12,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1160px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Anton,Impact,sans-serif;font-size:1.35rem;letter-spacing:.04em}
+.top nav{display:flex;align-items:center;gap:18px}
+.top nav a{font-size:14px;color:var(--mut);text-decoration:none}.top nav a:hover{color:var(--ink)}
+.top nav a.cta{color:#fff;background:var(--ac);padding:9px 16px;border-radius:999px;font-weight:700}
+.wrap{max-width:1160px;margin:0 auto;padding:40px 22px 80px;width:100%;flex:1}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));border:1px solid var(--line);border-radius:18px}
+.kick{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ac)}
+h1.big{font-weight:800;font-size:clamp(32px,4.6vw,56px);line-height:1.05;letter-spacing:-.035em;margin:12px 0 14px}
+h1.big em{font-style:normal;color:var(--ac)}
+.lead{color:var(--mut);font-size:17px;max-width:62ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:14px 22px;font:700 15px 'Inter Tight',sans-serif;cursor:pointer;text-decoration:none;transition:transform .2s,filter .2s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.btn-p{background:var(--ac);color:#fff;box-shadow:0 10px 30px -10px rgba(255,90,31,.6)}
+.btn-s{background:transparent;color:var(--ink);border:1px solid var(--line)}
+footer.ft{text-align:center;color:var(--dim);font-size:13px;padding:28px 20px;border-top:1px solid var(--line)}
+footer.ft a{color:var(--mut)}
+@media(max-width:640px){.top nav a:not(.cta){display:none}.wrap{padding:28px 16px 60px}}

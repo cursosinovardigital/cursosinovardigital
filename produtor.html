@@ -1718,7 +1718,7 @@ async function carregarAulas() {
   grid.innerHTML = aulasData.map(a => `
     <div class="aula-card">
       <div class="aula-thumb">
-        <img src="${a.capa_url || 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=600&auto=format&fit=crop'}" alt="${a.titulo || ''}">
+        <img src="${a.capa_url || 'brand/infynix-icon-512.png'}" alt="${a.titulo || ''}">
         <div class="aula-modulo">${a.modulo || 'Geral'}</div>
         <button class="aula-del" onclick="deletarAula('${a.id}')"><i class="fas fa-trash"></i></button>
         <div class="aula-play" onclick="abrirAula('${a.video_url || ''}')"><i class="fas fa-play"></i></div>

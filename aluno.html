@@ -588,7 +588,7 @@ async function toggleComplete() {
     toast('Aula desmarcada', 'info');
   } else {
     await _sb.from('progresso_aulas').upsert({ user_id: state.user.id, aula_id: id, concluida: true });
-    await _sb.from('assinaturas').update({ ultima_aula_id: id }).eq('user_id', state.user.id);
+    if (state.assinatura && !state.assinatura.previa) await _sb.from('assinaturas').update({ ultima_aula_id: id }).eq('user_id', state.user.id).eq('produto_id', state.assinatura.produto_id);
     state.progresso.add(id);
     btn.classList.add('done');
     btn.innerHTML = '<i class="fas fa-check-circle"></i> Concluída!';
@@ -656,7 +656,7 @@ function assistir(aula) {
   document.getElementById('proximas-list').innerHTML = proximas.length
     ? proximas.map((a, i) => `
         <div class="proxima-card" onclick="assistir(window._aulaById['${a.id}'])">
-          <div class="proxima-thumb"><img src="${a.capa_url || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=200&auto=format&fit=crop'}" alt=""></div>
+          <div class="proxima-thumb"><img src="${a.capa_url || (state.produto && state.produto.capa_url) || 'brand/infynix-icon-512.png'}" alt=""></div>
           <div>
             <div class="proxima-num">Aula ${state.aulaAtualIdx + 2 + i}</div>
             <div class="proxima-name">${a.titulo}</div>
@@ -708,7 +708,7 @@ function renderSidebar(aulas, modulos) {
             return `
               <div class="aula-item" id="aula-item-${a.id}" onclick="assistir(window._aulaById['${a.id}'])">
                 <div class="aula-thumb">
-                  <img src="${a.capa_url || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=200&auto=format&fit=crop'}" alt="" onerror="this.src='https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=200&auto=format&fit=crop'">
+                  <img src="${a.capa_url || (state.produto && state.produto.capa_url) || 'brand/infynix-icon-512.png'}" alt="" onerror="this.src='brand/infynix-icon-512.png'">
                   <div class="aula-thumb-play"><i class="fas fa-play"></i></div>
                 </div>
                 <div class="aula-info">
@@ -753,7 +753,13 @@ window.onload = async function () {
   const _cursoPedido = new URLSearchParams(location.search).get('id');
   let _qa = _sb.from('assinaturas').select('*').eq('user_id', state.user.id);
   if (_cursoPedido && /^[0-9a-f-]{36}$/i.test(_cursoPedido)) _qa = _qa.eq('produto_id', _cursoPedido);
-  const { data: assinaturas } = await _qa.order('created_at', { ascending: false }).limit(1);
+  let { data: assinaturas } = await _qa.order('created_at', { ascending: false }).limit(1);
+
+  // produtor vendo o próprio curso (prévia como aluno)
+  if ((!assinaturas || !assinaturas.length) && _cursoPedido && /^[0-9a-f-]{36}$/i.test(_cursoPedido)) {
+    const { data: meu } = await _sb.from('produtos').select('id,produtor_id').eq('id', _cursoPedido).maybeSingle();
+    if (meu && meu.produtor_id === state.user.id) assinaturas = [{ id: null, produto_id: meu.id, user_id: state.user.id, previa: true }];
+  }
 
   if (!assinaturas || assinaturas.length === 0) {
     document.getElementById('welcome-screen').innerHTML = `

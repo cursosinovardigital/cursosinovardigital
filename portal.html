@@ -1135,9 +1135,9 @@ html[data-tema="escuro"] .brand-word{color:var(--text)!important}
                         <div style="font-size:14px;opacity:.8;line-height:1.7;max-width:580px;">Centralize seus cursos, acompanhe alunos e ofereça uma experiência premium.</div>
                     </div>
                     <div style="display:flex;gap:14px;flex-wrap:wrap;">
-                        <div class="hero-stat-pill"><div class="hero-stat-label">Cursos</div><div class="hero-stat-value" id="membros-total-cursos">1</div></div>
-                        <div class="hero-stat-pill"><div class="hero-stat-label">Alunos</div><div class="hero-stat-value" id="membros-total-alunos">245</div></div>
-                        <div class="hero-stat-pill"><div class="hero-stat-label">Conclusão</div><div class="hero-stat-value">68%</div></div>
+                        <div class="hero-stat-pill"><div class="hero-stat-label">Cursos</div><div class="hero-stat-value" id="membros-total-cursos">0</div></div>
+                        <div class="hero-stat-pill"><div class="hero-stat-label">Alunos</div><div class="hero-stat-value" id="membros-total-alunos">0</div></div>
+                        <div class="hero-stat-pill"><div class="hero-stat-label">Aulas</div><div class="hero-stat-value" id="membros-total-aulas">0</div></div>
                     </div>
                 </div>
             </div>
@@ -1465,17 +1465,17 @@ html[data-tema="escuro"] .brand-word{color:var(--text)!important}
             <div id="relat-main-list">
                 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-bottom:24px;">
                     <div class="glass-card" style="padding:22px;cursor:pointer;" onclick="openRelat('Receita de co-produção')">
-                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;"><div class="kpi-icon purple" style="width:50px;height:50px;border-radius:14px;"><i class="fas fa-users" style="font-size:20px;"></i></div><span class="pill pill-green">+18%</span></div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;"><div class="kpi-icon purple" style="width:50px;height:50px;border-radius:14px;"><i class="fas fa-users" style="font-size:20px;"></i></div></div>
                         <div class="section-title" style="margin-bottom:8px;">Co-produção</div>
                         <div style="font-size:13px;line-height:1.65;color:var(--text-2);">Acompanhe receita compartilhada entre produtores.</div>
                     </div>
                     <div class="glass-card" style="padding:22px;cursor:pointer;" onclick="openRelat('Vendas abandonadas')">
-                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;"><div class="kpi-icon orange" style="width:50px;height:50px;border-radius:14px;"><i class="fas fa-cart-shopping" style="font-size:20px;"></i></div><span style="font-size:12px;font-weight:700;color:var(--red);">-6%</span></div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;"><div class="kpi-icon orange" style="width:50px;height:50px;border-radius:14px;"><i class="fas fa-cart-shopping" style="font-size:20px;"></i></div></div>
                         <div class="section-title" style="margin-bottom:8px;">Carrinhos</div>
                         <div style="font-size:13px;line-height:1.65;color:var(--text-2);">Veja abandono de checkout e recuperação de vendas.</div>
                     </div>
                     <div class="glass-card" style="padding:22px;cursor:pointer;" onclick="openRelat('Engajamento dos alunos')">
-                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;"><div class="kpi-icon" style="width:50px;height:50px;border-radius:14px;background:#ECFEFF;color:#06B6D4;"><i class="fas fa-fire" style="font-size:20px;"></i></div><span class="pill pill-green">+42%</span></div>
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;"><div class="kpi-icon" style="width:50px;height:50px;border-radius:14px;background:#ECFEFF;color:#06B6D4;"><i class="fas fa-fire" style="font-size:20px;"></i></div></div>
                         <div class="section-title" style="margin-bottom:8px;">Engajamento</div>
                         <div style="font-size:13px;line-height:1.65;color:var(--text-2);">Acompanhe retenção, progresso e atividade dos alunos.</div>
                     </div>
@@ -1771,7 +1771,7 @@ const BASE = new URL('./', location.href).href;
             const faturamento = vendasProduto.reduce((sum, v) => sum + Number(v.valor_total || 0), 0);
             return `<div class="glass-card produto-card" style="padding:20px;border-radius:20px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">
                 <div style="display:flex;align-items:center;gap:18px;flex:1;min-width:300px;">
-                    <img src="${p.capa_url || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop'}" style="width:100px;height:100px;object-fit:cover;border-radius:var(--radius-md);flex-shrink:0;">
+                    <img src="${p.capa_url || 'brand/infynix-icon-512.png'}" style="width:100px;height:100px;object-fit:cover;border-radius:var(--radius-md);flex-shrink:0;">
                     <div style="flex:1;">
                         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;"><div style="font-family:var(--font-display);font-size:20px;font-weight:800;color:var(--text);">${p.nome || 'Produto sem nome'}</div><span class="badge badge-success">ATIVO</span></div>
                         <div style="color:var(--text-2);font-size:13px;line-height:1.6;margin-bottom:14px;">${p.descricao || 'Seu produto já está publicado e pronto para vendas.'}</div>
@@ -2125,21 +2125,37 @@ const BASE = new URL('./', location.href).href;
     }
 
     async function carregarAreasMembros() {
-        const { data: produtos } = await _supabase.from('produtos').select('*');
-        const { data: modulos } = await _supabase.from('modulos').select('*');
-        const { data: aulas } = await _supabase.from('aulas').select('*');
         const { data: userData } = await _supabase.auth.getUser();
         if (!userData?.user) return;
-        const { data: assinaturas } = await _supabase.from('assinaturas').select('*').eq('afiliado_id', userData.user.id).eq('status', 'ativa');
-        if (!assinaturas || assinaturas.length === 0) return;
-        const produtosIds = assinaturas.map(a => a.produto_id);
-        const { data: todosProdutos } = await _supabase.from('produtos').select('*');
-        if (!todosProdutos || todosProdutos.length === 0) return;
-        const cursosComprados = todosProdutos.filter(p => produtosIds.includes(p.id));
-        const mtc = document.getElementById('membros-total-cursos'); if(mtc) mtc.innerText = cursosComprados.length;
-        const mta = document.getElementById('membros-total-alunos'); if(mta) mta.innerText = assinaturas.length;
+        const uid = userData.user.id;
+        const { data: meus } = await _supabase.from('produtos').select('id,nome,descricao,descricao_vitrine,capa_url,status,tipo_produto').eq('produtor_id', uid).eq('tipo_produto', 'curso').order('created_at', { ascending: false });
+        const cursos = meus || [];
+        const ids = cursos.map(c => c.id);
+        let modulos = [], aulas = [], alunos = [];
+        if (ids.length) {
+            const r1 = await _supabase.from('modulos').select('id,curso_id').in('curso_id', ids); modulos = r1.data || [];
+            const r2 = await _supabase.from('aulas').select('id,produto_id').in('produto_id', ids); aulas = r2.data || [];
+            const r3 = await _supabase.from('assinaturas').select('produto_id,user_id').in('produto_id', ids); alunos = r3.data || [];
+        }
+        const set = (id, v) => { const el = document.getElementById(id); if (el) el.innerText = v; };
+        set('membros-total-cursos', cursos.length);
+        set('membros-total-alunos', new Set(alunos.map(a => a.user_id)).size);
+        set('membros-total-aulas', aulas.length);
         const container = document.getElementById('membros-cursos-container');
-        if (container) { container.innerHTML = produtos.filter(p => produtosIds.includes(p.id)).map(p => { const totalModulos = modulos.filter(m => String(m.curso_id) === String(p.id)).length; const totalAulas = aulas.filter(a => String(a.produto_id) === String(p.id)).length; return `<div style="display:flex;align-items:stretch;background:white;border-radius:24px;overflow:hidden;box-shadow:var(--shadow-md);margin-top:22px;"><div style="width:380px;min-width:380px;position:relative;"><img src="${p.capa_url || 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop'}" style="width:100%;height:100%;object-fit:cover;display:block;"><div style="position:absolute;top:16px;left:16px;background:white;padding:8px 14px;border-radius:99px;font-size:12px;font-weight:800;display:flex;align-items:center;gap:7px;box-shadow:var(--shadow-sm);">🔥 EM ANDAMENTO</div></div><div style="flex:1;padding:36px;display:flex;flex-direction:column;justify-content:center;gap:18px;"><div><div style="font-family:var(--font-display);font-size:40px;font-weight:800;line-height:1;color:var(--text);margin-bottom:14px;">${p.nome || 'Curso'}</div><div style="font-size:15px;line-height:1.7;color:var(--text-2);max-width:680px;">${p.descricao || ''}</div></div><div style="display:flex;gap:32px;flex-wrap:wrap;"><div><div style="font-size:10.5px;font-weight:700;color:var(--text-3);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px;">AULAS</div><div style="font-family:var(--font-display);font-size:32px;font-weight:800;color:var(--text);">${totalAulas}</div></div><div><div style="font-size:10.5px;font-weight:700;color:var(--text-3);margin-bottom:4px;text-transform:uppercase;letter-spacing:.4px;">MÓDULOS</div><div style="font-family:var(--font-display);font-size:32px;font-weight:800;color:var(--text);">${totalModulos}</div></div></div><button onclick="window.open('aluno.html?id=${p.id}','_blank')" style="background:linear-gradient(135deg,#635BFF,#8B5CF6);color:white;border:none;padding:16px 28px;border-radius:var(--radius-md);font-size:15px;font-weight:800;cursor:pointer;width:fit-content;font-family:var(--font-body);">▶ Continuar curso</button></div></div>`; }).join(''); }
+        if (!container) return;
+        const e = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        if (!cursos.length) {
+            container.innerHTML = `<div class="glass-card" style="padding:32px;text-align:center;margin-top:22px;"><div class="section-title" style="margin-bottom:8px;">Você ainda não tem cursos</div><div style="font-size:14px;color:var(--text-2);margin-bottom:16px;">Crie um produto do tipo Curso e adicione módulos e aulas para montar a sua área de membros.</div><a href="produtor.html" class="btn-primary" style="display:inline-flex;text-decoration:none;padding:12px 22px;border-radius:12px;">Criar curso</a></div>`;
+            return;
+        }
+        container.innerHTML = cursos.map(p => {
+            const nm = modulos.filter(m => m.curso_id === p.id).length;
+            const na = aulas.filter(a => a.produto_id === p.id).length;
+            const nal = new Set(alunos.filter(a => a.produto_id === p.id).map(a => a.user_id)).size;
+            const capa = p.capa_url ? `<img src="${e(p.capa_url)}" style="width:100%;height:100%;object-fit:cover;display:block;">` : `<div style="width:100%;height:100%;min-height:200px;display:grid;place-items:center;background:radial-gradient(120% 80% at 20% 0%,#ff8a4d,#7a2208 55%,#1a0703);"><img src="brand/infynix-logo-static.svg" style="width:34%;height:auto"></div>`;
+            const st = p.status === 'Ativo' ? '🟢 À VENDA' : '📝 ' + e(String(p.status || 'Rascunho').toUpperCase());
+            return `<div class="membro-card" style="background:var(--surface);border:1px solid var(--border);display:flex;align-items:stretch;border-radius:24px;overflow:hidden;box-shadow:var(--shadow-md);margin-top:22px;flex-wrap:wrap;"><div style="width:340px;max-width:100%;min-width:240px;flex:0 1 340px;position:relative;">${capa}<div style="position:absolute;top:16px;left:16px;background:rgba(0,0,0,.65);color:#fff;padding:7px 12px;border-radius:99px;font-size:11.5px;font-weight:800;">${st}</div></div><div style="flex:1 1 320px;padding:30px;display:flex;flex-direction:column;justify-content:center;gap:16px;"><div><div style="font-family:var(--font-display);font-size:30px;font-weight:800;line-height:1.1;color:var(--text);margin-bottom:10px;">${e(p.nome)}</div><div style="font-size:14.5px;line-height:1.65;color:var(--text-2);max-width:680px;">${e(p.descricao_vitrine || p.descricao || '')}</div></div><div style="display:flex;gap:30px;flex-wrap:wrap;">${[['ALUNOS', nal], ['MÓDULOS', nm], ['AULAS', na]].map(([k, v]) => `<div><div style="font-size:10.5px;font-weight:700;color:var(--text-3);margin-bottom:4px;letter-spacing:.4px;">${k}</div><div style="font-family:var(--font-display);font-size:30px;font-weight:800;color:var(--text);">${v}</div></div>`).join('')}</div><div style="display:flex;gap:10px;flex-wrap:wrap;"><a href="produtor.html?id=${p.id}" style="background:var(--orange,#FF5A1F);color:#fff;padding:13px 22px;border-radius:12px;font-size:14px;font-weight:800;text-decoration:none;">Editar aulas</a><a href="aluno.html?id=${p.id}" target="_blank" style="border:1px solid var(--border,rgba(127,127,127,.3));color:var(--text);padding:13px 22px;border-radius:12px;font-size:14px;font-weight:700;text-decoration:none;">Ver como aluno</a></div></div></div>`;
+        }).join('');
     }
 
     async function carregarAfiliados() {
