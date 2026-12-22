@@ -1,256 +1,330 @@
-<!DOCTYPE html>
-<html lang="pt-br">
+<!doctype html>
+<html lang="pt-BR">
 <head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meu Perfil | InfynixHub</title>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <style>
-        :root { 
-            --orange: #FF6600; --side-black: #111418; --white: #FFFFFF; 
-            --bg: #F4F7FA; --text: #1A1D23; --border: #E2E8F0; --purple-kiwi: #5D5FEF;
-        }
-
-        * { box-sizing: border-box; font-family: 'Inter', sans-serif; transition: 0.2s; }
-        body { margin: 0; background: var(--bg); color: var(--text); }
-
-        /* HEADER FIXO */
-        header { 
-            height: 70px; background: var(--white); border-bottom: 1px solid var(--border); 
-            display: flex; justify-content: space-between; align-items: center; 
-            padding: 0 40px; position: sticky; top: 0; z-index: 100;
-        }
-        .logo { font-size: 20px; font-weight: 900; color: var(--side-black); text-decoration: none; }
-        .logo span { color: var(--orange); }
-
-        .btn-back { 
-            text-decoration: none; color: var(--text); font-weight: 700; 
-            display: flex; align-items: center; gap: 10px; font-size: 14px;
-        }
-
-        /* CONTEÚDO CENTRALIZADO */
-        .container { max-width: 800px; margin: 40px auto; padding: 0 20px; }
-        
-        .profile-card { background: var(--white); border-radius: 15px; border: 1px solid var(--border); padding: 40px; }
-        
-        .profile-header { display: flex; align-items: center; gap: 30px; margin-bottom: 40px; }
-        .avatar-circle { 
-            width: 100px; height: 100px; background: #E2E8F0; border-radius: 50%; 
-            display: flex; align-items: center; justify-content: center; 
-            font-size: 40px; color: #A0AEC0; position: relative; border: 2px solid var(--border);
-            overflow: hidden;
-        }
-        .avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
-        
-        .btn-upload { 
-            position: absolute; bottom: 0; right: 0; background: var(--orange); 
-            width: 32px; height: 32px; border-radius: 50%; border: 3px solid white;
-            color: white; display: flex; align-items: center; justify-content: center; font-size: 12px; cursor: pointer;
-        }
-
-        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-        .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 15px; }
-        .form-group label { font-size: 12px; font-weight: 700; color: #718096; }
-        .form-input { 
-            padding: 12px 15px; border: 1px solid var(--border); border-radius: 8px; 
-            outline: none; font-size: 14px;
-        }
-        .form-input:focus { border-color: var(--purple-kiwi); box-shadow: 0 0 0 3px rgba(93, 95, 239, 0.1); }
-
-        .section-title { margin: 30px 0 20px 0; font-size: 18px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
-        .section-title i { color: var(--orange); }
-
-        .btn-save { 
-            background: var(--purple-kiwi); color: white; border: none; 
-            padding: 15px 30px; border-radius: 8px; font-weight: 700; 
-            cursor: pointer; width: 100%; margin-top: 20px; font-size: 16px;
-        }
-        .btn-save:hover { opacity: 0.9; transform: translateY(-2px); }
-        .btn-save:disabled { opacity: 0.5; cursor: not-allowed; }
-
-    </style>
+<title>Meu perfil | InfynixHub</title>
+<meta name="theme-color" content="#08080A">
 <link rel="icon" type="image/png" href="brand/infynix-icon-64.png"><link rel="apple-touch-icon" href="brand/infynix-icon-512.png">
-<style id="ihub-css">.ihub{display:inline;white-space:nowrap;background-image:linear-gradient(100deg,currentColor 0 40%,#FF5A1F 50%,currentColor 60% 100%);background-size:260% 100%;background-position:130% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:ihub 6s linear infinite}.ihub b{font-weight:inherit;color:#FF5A1F;background-image:linear-gradient(100deg,#FF5A1F 0 40%,#fff 50%,#FF5A1F 60% 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:ihub 6s linear infinite}@keyframes ihub{0%{background-position:130% 0}45%,100%{background-position:-30% 0}}@media(prefers-reduced-motion:reduce){.ihub,.ihub b{animation:none;background-position:50% 0}}</style>
-<style id="resp-fix">html,body{overflow-x:clip}.logo-top span.ihub,.logo span.ihub,.logo-text span.ihub{color:var(--text,#111)!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#08080A;--s1:#111115;--s2:#17171c;--ink:#FAFAFA;--mut:#a3a3ad;--dim:#6b6b75;--line:rgba(255,255,255,.10);--line2:rgba(255,255,255,.18);--ac:#FF5A1F;--ok:#3ddc84;--err:#ff6b6b;--fd:'Anton',Impact,sans-serif;--fb:'Inter Tight',system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{margin:0;font:400 15px/1.5 var(--fb);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;min-height:100svh}
+body::before{content:"";position:fixed;inset:-20% -10% auto auto;width:70vw;height:70vw;max-width:900px;max-height:900px;background:radial-gradient(closest-side,rgba(255,90,31,.16),transparent 70%);pointer-events:none;z-index:0}
+a{color:inherit;text-decoration:none}
+.top{position:sticky;top:0;z-index:20;background:rgba(8,8,10,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1080px;margin:0 auto;height:64px;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo img{height:26px;width:auto}
+.logo span{font:400 22px/1 var(--fd);letter-spacing:.05em}
+.logo span b{font-weight:400;color:var(--ac)}
+.pill{font-size:13.5px;font-weight:600;color:var(--mut);border:1px solid var(--line2);padding:9px 15px;border-radius:999px;transition:color .2s,border-color .2s;white-space:nowrap}
+.pill:hover{color:var(--ink);border-color:var(--ink)}
+main{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:28px 20px 120px}
+.hero{display:flex;align-items:center;gap:22px;padding:26px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,rgba(255,90,31,.10),rgba(255,255,255,.02) 55%);margin-bottom:22px}
+.av{position:relative;width:96px;height:96px;flex:none;border-radius:50%;background:var(--s2);border:2px solid var(--line2);display:grid;place-items:center;overflow:hidden;font:400 38px/1 var(--fd);color:var(--ac)}
+.av img{width:100%;height:100%;object-fit:cover;display:none}
+.av.tem img{display:block}.av.tem .ini{display:none}
+.av-btn{position:absolute;right:-2px;bottom:-2px;width:34px;height:34px;border-radius:50%;background:var(--ac);border:3px solid var(--bg);display:grid;place-items:center;cursor:pointer}
+.av-btn svg{width:15px;height:15px}
+.av-wrap{position:relative}
+.hero h1{margin:0;font:800 clamp(22px,3vw,30px)/1.15 var(--fb)}
+.hero p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.prog{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--mut)}
+.bar{width:160px;height:6px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ac);border-radius:9px;transition:width .5s}
+.grid{display:grid;grid-template-columns:240px 1fr;gap:22px;align-items:start}
+.nav{position:sticky;top:84px;display:flex;flex-direction:column;gap:4px;padding:8px;border:1px solid var(--line);border-radius:18px;background:var(--s1)}
+.nav a{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:12px;color:var(--mut);font-weight:600;font-size:14px}
+.nav a:hover,.nav a.on{background:rgba(255,255,255,.05);color:var(--ink)}
+.nav a.on{box-shadow:inset 3px 0 0 var(--ac)}
+.nav hr{border:0;border-top:1px solid var(--line);margin:6px 4px}
+.nav .sair{color:#ff8b8b}
+.card{border:1px solid var(--line);border-radius:20px;background:var(--s1);padding:24px;margin-bottom:18px;scroll-margin-top:84px}
+.card h2{margin:0;font:800 18px/1.2 var(--fb)}
+.card .sub{margin:4px 0 18px;color:var(--mut);font-size:13.5px}
+.f{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.c6{grid-column:span 6}.c4{grid-column:span 4}.c3{grid-column:span 3}.c2{grid-column:span 2}
+label{display:block}
+label>span{display:block;font-size:12.5px;font-weight:600;color:#d8d8de;margin-bottom:6px}
+label>span em{font-style:normal;color:var(--dim);font-weight:500}
+input,textarea,select{width:100%;height:46px;border-radius:12px;border:1px solid var(--line2);background:rgba(0,0,0,.35);padding:0 14px;color:#fff;font:500 15px var(--fb);outline:none;transition:border-color .2s,box-shadow .2s}
+textarea{height:auto;min-height:92px;padding:12px 14px;resize:vertical;line-height:1.5}
+input::placeholder,textarea::placeholder{color:#777782}
+input:focus,textarea:focus,select:focus{border-color:var(--ac);box-shadow:0 0 0 4px rgba(255,90,31,.16)}
+input[readonly]{color:var(--mut);background:rgba(255,255,255,.03);cursor:not-allowed}
+input.bad{border-color:var(--err)}
+.hint{display:block;margin-top:5px;font-size:12px;color:var(--dim);min-height:16px}
+.hint.err{color:var(--err)}.hint.ok{color:var(--ok)}
+.pw{position:relative}.pw input{padding-right:78px}
+.pw button{position:absolute;right:6px;top:7px;height:32px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--mut);font:600 12px var(--fb);cursor:pointer}
+.btn{height:46px;padding:0 20px;border:0;border-radius:12px;background:var(--ac);color:#0a0300;font:800 15px var(--fb);cursor:pointer;box-shadow:0 14px 30px -14px rgba(255,90,31,.8);transition:filter .2s,transform .15s}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+.btn-ln{background:transparent;color:var(--ink);border:1px solid var(--line2);box-shadow:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.salvar{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:30;display:flex;align-items:center;gap:14px;padding:10px 10px 10px 18px;border-radius:16px;background:rgba(20,20,24,.92);border:1px solid var(--line2);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 24px 60px -20px rgba(0,0,0,.9);transition:transform .35s cubic-bezier(.2,.9,.3,1);width:min(560px,calc(100% - 28px))}
+.salvar.on{transform:translate(-50%,0)}
+.salvar span{flex:1;font-size:14px;color:#d8d8de;font-weight:600}
+.toast{position:fixed;top:78px;left:50%;transform:translate(-50%,-20px);opacity:0;z-index:40;padding:12px 18px;border-radius:12px;background:#15151a;border:1px solid var(--line2);font-weight:600;font-size:14px;transition:opacity .25s,transform .25s;pointer-events:none;max-width:calc(100% - 28px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast.ok{border-color:rgba(61,220,132,.5)}.toast.err{border-color:rgba(255,107,107,.6)}
+.carregando{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;color:var(--mut);font-weight:600}
+@media (max-width:860px){.grid{grid-template-columns:1fr}.nav{position:static;flex-direction:row;overflow-x:auto;padding:6px}.nav a{white-space:nowrap;padding:9px 12px}.nav hr{display:none}.nav a.on{box-shadow:inset 0 -2px 0 var(--ac)}}
+@media (max-width:560px){.hero{flex-direction:column;text-align:center;padding:22px 16px}.prog{justify-content:center}.c4,.c3,.c2{grid-column:span 6}.card{padding:18px}.top .pill{padding:8px 12px;font-size:13px}.logo span{font-size:19px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
 <body>
+<div class="carregando" id="carregando">Carregando seu perfil…</div>
 
-<header>
-    <a href="#" class="logo"><img src="brand/infynix-logo.svg" alt="InfynixHub" width="40" height="26" style="height:26px;width:auto;vertical-align:middle;margin-right:6px"> <span class="brand-word ihub" style="display:inline;white-space:nowrap;letter-spacing:.02em">INFYNIX<b>HUB</b></span></a>
-    <a href="portal.html" class="btn-back"><i class="fas fa-arrow-left"></i> Voltar ao Console</a>
-</header>
+<header class="top"><div class="in">
+  <a class="logo" href="./"><img src="brand/infynix-logo.svg" alt="" width="40" height="26"><span>INFYNIX<b>HUB</b></span></a>
+  <a class="pill" href="portal.html">← Voltar ao painel</a>
+</div></header>
 
-<div class="container">
-    <div class="profile-card">
-        <div class="profile-header">
-            <div class="avatar-circle">
-                <i class="fas fa-user" id="default-icon"></i>
-                <img id="profile-img" src="" style="display:none;">
-                <label class="btn-upload">
-                    <i class="fas fa-camera"></i>
-                    <input type="file" id="file-input" style="display:none;" accept="image/*">
-                </label>
-            </div>
-            <div>
-                <h1 style="margin: 0; font-size: 24px; font-weight: 900;" id="display-name">Carregando...</h1>
-                <p style="color: #718096; margin: 5px 0;" id="display-email">...</p>
-            </div>
-        </div>
-
-        <div class="section-title"><i class="fas fa-user-edit"></i> Dados Pessoais</div>
-        <div class="form-grid">
-            <div class="form-group">
-                <label>NOME COMPLETO</label>
-                <input type="text" id="ipt-nome" class="form-input">
-            </div>
-            <div class="form-group">
-                <label>E-MAIL</label>
-                <input type="email" id="ipt-email" class="form-input" readonly style="background: #F8F9FA; cursor: not-allowed;">
-            </div>
-            <div class="form-group">
-                <label>WHATSAPP</label>
-                <input type="text" id="ipt-whats" class="form-input" placeholder="(11) 99999-9999">
-            </div>
-            <div class="form-group">
-                <label>CPF / CNPJ</label>
-                <input type="text" id="ipt-documento" class="form-input" placeholder="000.000.000-00">
-            </div>
-        </div>
-
-        <div class="section-title"><i class="fas fa-lock"></i> Segurança</div>
-        <div class="form-grid">
-            <div class="form-group">
-                <label>NOVA SENHA</label>
-                <input type="password" id="ipt-senha" class="form-input" placeholder="Mínimo 6 caracteres">
-            </div>
-            <div class="form-group">
-                <label>CONFIRMAR SENHA</label>
-                <input type="password" id="ipt-senha-conf" class="form-input" placeholder="Repita a nova senha">
-            </div>
-        </div>
-
-        <div class="section-title"><i class="fas fa-map-marker-alt"></i> Endereço de Faturamento</div>
-        <div class="form-grid">
-            <div class="form-group" style="grid-column: span 2;">
-                <label>LOGRADOURO</label>
-                <input type="text" id="ipt-rua" class="form-input" placeholder="Rua, Avenida...">
-            </div>
-            <div class="form-group">
-                <label>CIDADE</label>
-                <input type="text" id="ipt-cidade" class="form-input">
-            </div>
-            <div class="form-group">
-                <label>ESTADO</label>
-                <input type="text" id="ipt-estado" class="form-input">
-            </div>
-        </div>
-
-        <button class="btn-save" id="btn-save" onclick="salvarPerfil()">Salvar Alterações</button>
+<main>
+  <section class="hero">
+    <div class="av-wrap">
+      <div class="av" id="av"><span class="ini" id="ini">?</span><img id="avImg" alt="Sua foto"></div>
+      <label class="av-btn" title="Trocar foto" aria-label="Trocar foto">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0a0300" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        <input type="file" id="foto" accept="image/png,image/jpeg,image/webp" hidden>
+      </label>
     </div>
+    <div>
+      <h1 id="hNome">Meu perfil</h1>
+      <p id="hEmail"></p>
+      <div class="prog"><div class="bar"><i id="barra"></i></div><span id="progT">Perfil 0% completo</span></div>
+    </div>
+  </section>
+
+  <div class="grid">
+    <nav class="nav" aria-label="Seções do perfil">
+      <a href="#pessoais" class="on">Dados pessoais</a>
+      <a href="#endereco">Endereço</a>
+      <a href="#seguranca">Senha e acesso</a>
+      <hr>
+      <a href="portal.html">Painel</a>
+      <a href="#" class="sair" id="sair">Sair da conta</a>
+    </nav>
+
+    <div>
+      <section class="card" id="pessoais">
+        <h2>Dados pessoais</h2>
+        <p class="sub">Usamos esses dados nas suas compras, notas e no contato com o suporte.</p>
+        <div class="f">
+          <label class="c6"><span>Nome completo</span><input id="nome" autocomplete="name" maxlength="120" placeholder="Seu nome"></label>
+          <label class="c3"><span>E-mail <em>(da conta)</em></span><input id="email" readonly></label>
+          <label class="c3"><span>WhatsApp</span><input id="whatsapp" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999"><small class="hint" id="hWhats"></small></label>
+          <label class="c6"><span>CPF ou CNPJ <em>(só você e a InfynixHub veem)</em></span><input id="documento" inputmode="numeric" placeholder="000.000.000-00"><small class="hint" id="hDoc"></small></label>
+          <label class="c6"><span>Sobre você <em>(opcional, aparece para seus alunos)</em></span><textarea id="bio" maxlength="400" placeholder="Conte em poucas linhas quem você é e o que ensina ou vende."></textarea><small class="hint" id="hBio"></small></label>
+        </div>
+      </section>
+
+      <section class="card" id="endereco">
+        <h2>Endereço</h2>
+        <p class="sub">Digite o CEP que o resto se preenche sozinho. Fora do Brasil? Escolha o país.</p>
+        <div class="f">
+          <label class="c2"><span>País</span><select id="pais"><option>Brasil</option><option>Portugal</option><option>Estados Unidos</option><option>Espanha</option><option>Argentina</option><option>Outro</option></select></label>
+          <label class="c2"><span>CEP</span><input id="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000"><small class="hint" id="hCep"></small></label>
+          <label class="c2"><span>Estado</span><input id="estado" autocomplete="address-level1" maxlength="40" placeholder="UF"></label>
+          <label class="c4"><span>Rua / Avenida</span><input id="rua" autocomplete="address-line1" maxlength="160"></label>
+          <label class="c2"><span>Número</span><input id="numero" maxlength="20"></label>
+          <label class="c3"><span>Complemento</span><input id="complemento" autocomplete="address-line2" maxlength="80" placeholder="Apto, bloco… (opcional)"></label>
+          <label class="c3"><span>Bairro</span><input id="bairro" maxlength="80"></label>
+          <label class="c6"><span>Cidade</span><input id="cidade" autocomplete="address-level2" maxlength="80"></label>
+        </div>
+      </section>
+
+      <section class="card" id="seguranca">
+        <h2>Senha e acesso</h2>
+        <p class="sub" id="segSub">Troque sua senha quando quiser. Mínimo de 8 caracteres.</p>
+        <div class="f">
+          <label class="c3"><span>Nova senha</span><div class="pw"><input id="senha" type="password" autocomplete="new-password"><button type="button" data-olho="senha">Mostrar</button></div><small class="hint" id="hSenha"></small></label>
+          <label class="c3"><span>Confirmar nova senha</span><div class="pw"><input id="senha2" type="password" autocomplete="new-password"><button type="button" data-olho="senha2">Mostrar</button></div></label>
+        </div>
+        <div class="row"><button class="btn btn-ln" id="trocarSenha" type="button">Trocar senha</button></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div class="salvar" id="barSalvar" role="region" aria-label="Alterações não salvas">
+  <span>Alterações não salvas</span>
+  <button class="btn btn-ln" id="descartar" type="button">Descartar</button>
+  <button class="btn" id="salvar" type="button">Salvar</button>
 </div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-    const SUPABASE_URL = 'https://onsbuazkqfehkudhladt.supabase.co';
-    const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9uc2J1YXprcWZlaGt1ZGhsYWR0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgzNTI5OTgsImV4cCI6MjA5MzkyODk5OH0.ZypL6LHbPC_z971EDCTh6pVoA7g4qM6hWSWfWVO9a-M';
-    const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const SUPABASE_URL = 'https://onsbuazkqfehkudhladt.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9uc2J1YXprcWZlaGt1ZGhsYWR0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgzNTI5OTgsImV4cCI6MjA5MzkyODk5OH0.ZypL6LHbPC_z971EDCTh6pVoA7g4qM6hWSWfWVO9a-M';
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
+const $ = (id) => document.getElementById(id);
+const CAMPOS = ['nome','whatsapp','documento','bio','pais','cep','estado','rua','numero','complemento','bairro','cidade'];
+let user = null, original = {};
 
-    async function carregarDados() {
-        const { data: { user } } = await _supabase.auth.getUser();
-        if (user) {
-            const meta = user.user_metadata;
-            document.getElementById('display-name').innerText = meta.full_name || 'Usuário Maestro';
-            document.getElementById('display-email').innerText = user.email;
-            
-            document.getElementById('ipt-nome').value = meta.full_name || '';
-            document.getElementById('ipt-email').value = user.email;
-            document.getElementById('ipt-whats').value = meta.whatsapp || '';
-            document.getElementById('ipt-documento').value = meta.documento || '';
-            document.getElementById('ipt-rua').value = meta.rua || '';
-            document.getElementById('ipt-cidade').value = meta.cidade || 'Guarulhos';
-            document.getElementById('ipt-estado').value = meta.estado || 'São Paulo';
+function toast(t, tipo) { const el = $('toast'); el.textContent = t; el.className = 'toast on ' + (tipo || ''); clearTimeout(el._t); el._t = setTimeout(() => el.className = 'toast', 3200); }
+const so = (v) => (v || '').replace(/\D/g, '');
 
-            if (meta.avatar_url) {
-                const img = document.getElementById('profile-img');
-                img.src = meta.avatar_url;
-                img.style.display = 'block';
-                document.getElementById('default-icon').style.display = 'none';
-            }
-        }
-    }
+// máscaras
+function mTel(v) { const d = so(v).slice(0, 11); if (d.length <= 10) return d.replace(/(\d{0,2})(\d{0,4})(\d{0,4}).*/, (m, a, b, c) => (a ? '(' + a + (a.length === 2 ? ') ' : '') : '') + b + (c ? '-' + c : '')); return d.replace(/(\d{2})(\d{5})(\d{0,4}).*/, '($1) $2-$3'); }
+function mDoc(v) { const d = so(v).slice(0, 14); if (d.length <= 11) return d.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2'); return d.replace(/^(\d{2})(\d)/, '$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3').replace(/\.(\d{3})(\d)/, '.$1/$2').replace(/(\d{4})(\d)/, '$1-$2'); }
+function mCep(v) { return so(v).slice(0, 8).replace(/(\d{5})(\d)/, '$1-$2'); }
+function cpfOk(c) { c = so(c); if (c.length !== 11 || /^(\d)\1+$/.test(c)) return false; for (let t = 9; t < 11; t++) { let s = 0; for (let i = 0; i < t; i++) s += c[i] * (t + 1 - i); if (((s * 10) % 11) % 10 != c[t]) return false; } return true; }
+function cnpjOk(c) { c = so(c); if (c.length !== 14 || /^(\d)\1+$/.test(c)) return false; const calc = (n) => { let s = 0, p = n - 7; for (let i = 0; i < n; i++) { s += c[i] * p--; if (p < 2) p = 9; } const r = s % 11; return r < 2 ? 0 : 11 - r; }; return calc(12) == c[12] && calc(13) == c[13]; }
 
-    async function salvarPerfil() {
-        const btn = document.getElementById('btn-save');
-        const novaSenha = document.getElementById('ipt-senha').value;
-        const confSenha = document.getElementById('ipt-senha-conf').value;
-        
-        btn.disabled = true;
-        btn.innerText = "Salvando...";
+function validar() {
+  let ok = true;
+  const doc = so($('documento').value);
+  if (doc && !(doc.length === 11 ? cpfOk(doc) : doc.length === 14 ? cnpjOk(doc) : false)) { $('hDoc').textContent = 'CPF ou CNPJ inválido. Confira os números.'; $('hDoc').className = 'hint err'; $('documento').classList.add('bad'); ok = false; }
+  else { $('hDoc').textContent = doc ? (doc.length === 11 ? 'CPF válido' : 'CNPJ válido') : ''; $('hDoc').className = 'hint ok'; $('documento').classList.remove('bad'); }
+  const tel = so($('whatsapp').value);
+  if (tel && tel.length < 10) { $('hWhats').textContent = 'Número incompleto (com DDD).'; $('hWhats').className = 'hint err'; $('whatsapp').classList.add('bad'); ok = false; }
+  else { $('hWhats').textContent = ''; $('whatsapp').classList.remove('bad'); }
+  $('hBio').textContent = $('bio').value.length ? $('bio').value.length + '/400' : '';
+  return ok;
+}
 
-        try {
-            const updates = {
-                data: { 
-                    full_name: document.getElementById('ipt-nome').value,
-                    whatsapp: document.getElementById('ipt-whats').value,
-                    documento: document.getElementById('ipt-documento').value,
-                    rua: document.getElementById('ipt-rua').value,
-                    cidade: document.getElementById('ipt-cidade').value,
-                    estado: document.getElementById('ipt-estado').value
-                }
-            };
+function valores() { const o = {}; CAMPOS.forEach((k) => o[k] = ($(k).value || '').trim()); return o; }
+function mudou() { const v = valores(); return CAMPOS.some((k) => (v[k] || '') !== (original[k] || '')); }
+function atualizarBarra() { $('barSalvar').classList.toggle('on', mudou()); progresso(); }
+function progresso() {
+  const v = valores(); const peso = ['nome','whatsapp','documento','cep','rua','numero','cidade','estado'];
+  let n = peso.filter((k) => v[k]).length + ($('av').classList.contains('tem') ? 1 : 0);
+  const pct = Math.round(n / (peso.length + 1) * 100);
+  $('barra').style.width = pct + '%'; $('progT').textContent = 'Perfil ' + pct + '% completo';
+}
+function cabecalho() {
+  const nome = $('nome').value.trim() || (user && user.email.split('@')[0]) || 'Meu perfil';
+  $('hNome').textContent = nome;
+  $('ini').textContent = (nome.trim()[0] || '?').toUpperCase();
+}
+function foto(url) { if (url) { $('avImg').src = url; $('av').classList.add('tem'); } else $('av').classList.remove('tem'); }
 
-            if (novaSenha) {
-                if (novaSenha !== confSenha) throw new Error("As senhas não conferem!");
-                if (novaSenha.length < 6) throw new Error("A senha deve ter no mínimo 6 caracteres.");
-                updates.password = novaSenha;
-            }
+async function carregar() {
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) { location.replace('login.html?volta=perfil.html'); return; }
+  user = session.user;
+  const meta = user.user_metadata || {};
+  const [p, d] = await Promise.all([
+    sb.from('perfis').select('nome_completo,foto_url,bio').eq('id', user.id).maybeSingle(),
+    sb.from('perfil_dados').select('*').eq('id', user.id).maybeSingle()
+  ]);
+  const P = p.data || {}, D = d.data || {};
+  original = {
+    nome: P.nome_completo || meta.full_name || meta.name || '',
+    whatsapp: D.whatsapp || meta.whatsapp || '',
+    documento: D.documento || meta.documento || '',
+    bio: P.bio || '',
+    pais: D.pais || 'Brasil',
+    cep: D.cep || '', estado: D.estado || meta.estado || '', rua: D.rua || meta.rua || '', numero: D.numero || '',
+    complemento: D.complemento || '', bairro: D.bairro || '', cidade: D.cidade || meta.cidade || ''
+  };
+  if (original.whatsapp) original.whatsapp = mTel(original.whatsapp);
+  if (original.documento) original.documento = mDoc(original.documento);
+  if (original.cep && original.pais === 'Brasil') original.cep = mCep(original.cep);
+  preencher(original);
+  $('email').value = user.email;
+  $('hEmail').textContent = user.email;
+  foto(P.foto_url || meta.avatar_url || meta.picture || '');
+  const google = (user.app_metadata && (user.app_metadata.providers || [user.app_metadata.provider]) || []).includes('google');
+  if (google) $('segSub').textContent = 'Você entra com o Google. Se quiser, crie também uma senha para entrar com e-mail. Mínimo de 8 caracteres.';
+  cabecalho(); validar(); atualizarBarra();
+  $('carregando').remove();
+}
+function preencher(o) { CAMPOS.forEach((k) => { $(k).value = o[k] || ''; }); }
 
-            const { error } = await _supabase.auth.updateUser(updates);
-            if (error) throw error;
+async function salvar() {
+  if (!validar()) { toast('Confira os campos marcados em vermelho.', 'err'); return; }
+  const v = valores(), btn = $('salvar');
+  btn.disabled = true; btn.textContent = 'Salvando…';
+  try {
+    const r1 = await sb.from('perfis').upsert({ id: user.id, nome_completo: v.nome || null, bio: v.bio || null, updated_at: new Date().toISOString() }, { onConflict: 'id' });
+    if (r1.error) throw r1.error;
+    const r2 = await sb.from('perfil_dados').upsert({ id: user.id, whatsapp: so(v.whatsapp) || null, documento: so(v.documento) || null, pais: v.pais || 'Brasil', cep: (v.pais === 'Brasil' ? so(v.cep) : v.cep) || null, estado: v.estado || null, rua: v.rua || null, numero: v.numero || null, complemento: v.complemento || null, bairro: v.bairro || null, cidade: v.cidade || null, updated_at: new Date().toISOString() }, { onConflict: 'id' });
+    if (r2.error) throw r2.error;
+    // mantém o nome no login (usado no painel e nos e-mails)
+    await sb.auth.updateUser({ data: { full_name: v.nome || null } });
+    original = v; atualizarBarra(); cabecalho();
+    toast('Perfil salvo ✓', 'ok');
+  } catch (e) { console.warn(e); toast('Não foi possível salvar: ' + (e.message || 'tente de novo'), 'err'); }
+  finally { btn.disabled = false; btn.textContent = 'Salvar'; }
+}
 
-            alert("Perfil atualizado com sucesso!");
-            location.reload();
-        } catch (err) {
-            alert("Erro: " + err.message);
-        } finally {
-            btn.disabled = false;
-            btn.innerText = "Salvar Alterações";
-        }
-    }
+async function trocarSenha() {
+  const s = $('senha').value, s2 = $('senha2').value, h = $('hSenha');
+  if (s.length < 8) { h.textContent = 'Use pelo menos 8 caracteres.'; h.className = 'hint err'; return; }
+  if (s !== s2) { h.textContent = 'As duas senhas não são iguais.'; h.className = 'hint err'; return; }
+  const btn = $('trocarSenha'); btn.disabled = true; btn.textContent = 'Trocando…';
+  const { error } = await sb.auth.updateUser({ password: s });
+  btn.disabled = false; btn.textContent = 'Trocar senha';
+  if (error) { h.textContent = /reauth|recent/i.test(error.message) ? 'Por segurança, saia e entre de novo antes de trocar a senha.' : 'Não foi possível trocar: ' + error.message; h.className = 'hint err'; return; }
+  $('senha').value = ''; $('senha2').value = ''; h.textContent = 'Senha trocada ✓'; h.className = 'hint ok'; toast('Senha trocada ✓', 'ok');
+}
 
-    document.getElementById('file-input').onchange = async (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
+async function enviarFoto(file) {
+  if (!file) return;
+  if (!/^image\/(png|jpe?g|webp)$/.test(file.type)) { toast('Use uma imagem PNG, JPG ou WEBP.', 'err'); return; }
+  if (file.size > 3 * 1024 * 1024) { toast('A imagem precisa ter até 3 MB.', 'err'); return; }
+  const local = URL.createObjectURL(file); const antes = $('avImg').src; foto(local);
+  try {
+    const ext = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg';
+    const path = `${user.id}/avatar-${Date.now()}.${ext}`;
+    const up = await sb.storage.from('avatars').upload(path, file, { upsert: true, contentType: file.type, cacheControl: '3600' });
+    if (up.error) throw up.error;
+    const url = sb.storage.from('avatars').getPublicUrl(path).data.publicUrl;
+    const r = await sb.from('perfis').upsert({ id: user.id, foto_url: url, updated_at: new Date().toISOString() }, { onConflict: 'id' });
+    if (r.error) throw r.error;
+    await sb.auth.updateUser({ data: { avatar_url: url } });
+    foto(url); progresso(); toast('Foto atualizada ✓', 'ok');
+  } catch (e) { console.warn(e); foto(antes && !antes.startsWith('blob:') ? antes : ''); toast('Não foi possível enviar a foto: ' + (e.message || ''), 'err'); }
+}
 
-        try {
-            const { data: { user } } = await _supabase.auth.getUser();
-            const fileExt = file.name.split('.').pop();
-            const fileName = `${user.id}-${Math.random()}.${fileExt}`;
-            const filePath = `${fileName}`;
+async function buscarCep() {
+  if ($('pais').value !== 'Brasil') return;
+  const c = so($('cep').value), h = $('hCep');
+  if (c.length !== 8) { h.textContent = ''; return; }
+  h.textContent = 'Buscando…'; h.className = 'hint';
+  try {
+    const r = await fetch('https://viacep.com.br/ws/' + c + '/json/').then((x) => x.json());
+    if (r.erro) throw 0;
+    $('rua').value = r.logradouro || $('rua').value; $('bairro').value = r.bairro || $('bairro').value;
+    $('cidade').value = r.localidade || ''; $('estado').value = r.uf || '';
+    h.textContent = 'Endereço encontrado ✓'; h.className = 'hint ok';
+    if (!$('numero').value) $('numero').focus();
+    atualizarBarra();
+  } catch { h.textContent = 'CEP não encontrado. Preencha à mão.'; h.className = 'hint err'; }
+}
 
-            const { error: uploadError } = await _supabase.storage
-                .from('avatars')
-                .upload(filePath, file, { upsert: true });
+// eventos
+$('whatsapp').addEventListener('input', (e) => { e.target.value = mTel(e.target.value); });
+$('documento').addEventListener('input', (e) => { e.target.value = mDoc(e.target.value); });
+$('cep').addEventListener('input', (e) => { if ($('pais').value === 'Brasil') e.target.value = mCep(e.target.value); if (so(e.target.value).length === 8) buscarCep(); });
+['documento','whatsapp'].forEach((k) => $(k).addEventListener('blur', validar));
+$('bio').addEventListener('input', validar);
+$('nome').addEventListener('input', cabecalho);
+CAMPOS.forEach((k) => { $(k).addEventListener('input', atualizarBarra); $(k).addEventListener('change', atualizarBarra); });
+$('salvar').onclick = salvar;
+$('descartar').onclick = () => { preencher(original); validar(); cabecalho(); atualizarBarra(); };
+$('trocarSenha').onclick = trocarSenha;
+$('foto').addEventListener('change', (e) => enviarFoto(e.target.files[0]));
+document.querySelectorAll('[data-olho]').forEach((b) => b.onclick = () => { const i = $(b.dataset.olho), v = i.type === 'password'; i.type = v ? 'text' : 'password'; b.textContent = v ? 'Ocultar' : 'Mostrar'; });
+$('sair').onclick = async (e) => { e.preventDefault(); await sb.auth.signOut(); location.replace('login.html'); };
+window.addEventListener('beforeunload', (e) => { if (mudou()) { e.preventDefault(); e.returnValue = ''; } });
+document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); if (mudou()) salvar(); } });
+// menu lateral acompanha a rolagem
+const links = [...document.querySelectorAll('.nav a[href^="#"]:not(#sair)')];
+const obs = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id)); }), { rootMargin: '-40% 0px -55% 0px' });
+['pessoais','endereco','seguranca'].forEach((id) => obs.observe($(id)));
 
-            if (uploadError) throw uploadError;
-
-            const { data: { publicUrl } } = _supabase.storage.from('avatars').getPublicUrl(filePath);
-            
-            const { error: updateError } = await _supabase.auth.updateUser({ 
-                data: { avatar_url: publicUrl } 
-            });
-
-            if (updateError) throw updateError;
-            
-            location.reload();
-        } catch (err) {
-            alert("Erro no upload: " + err.message);
-        }
-    };
-
-    window.onload = carregarDados;
+carregar().catch((e) => { console.warn(e); $('carregando').textContent = 'Não foi possível carregar seu perfil. Recarregue a página.'; });
 </script>
-
 </body>
 </html>
