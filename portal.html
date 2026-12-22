@@ -751,6 +751,13 @@ html[data-tema="escuro"] .brand-word{color:var(--text)!important}
 <style id="ihub-css">.ihub{display:inline;white-space:nowrap;background-image:linear-gradient(100deg,currentColor 0 40%,#FF5A1F 50%,currentColor 60% 100%);background-size:260% 100%;background-position:130% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:ihub 6s linear infinite}.ihub b{font-weight:inherit;color:#FF5A1F;background-image:linear-gradient(100deg,#FF5A1F 0 40%,#fff 50%,#FF5A1F 60% 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:ihub 6s linear infinite}@keyframes ihub{0%{background-position:130% 0}45%,100%{background-position:-30% 0}}@media(prefers-reduced-motion:reduce){.ihub,.ihub b{animation:none;background-position:50% 0}}</style>
 <style id="resp-fix">html,body{overflow-x:clip}.logo-top span.ihub,.logo span.ihub,.logo-text span.ihub{color:var(--text,#111)!important}</style>
 <style>.compra-nota{display:block;margin-top:8px;font-size:12px;line-height:1.45;color:var(--text-3)}</style>
+
+<style id="kpi-premium">
+.kpi-icon.px{--k:255,90,31;position:relative;background:radial-gradient(120% 120% at 0% 0%,rgba(var(--k),.30),rgba(var(--k),.07) 55%,rgba(255,255,255,.02)),#141418!important;border:1px solid rgba(var(--k),.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 10px 26px -12px rgba(var(--k),.75);color:rgb(var(--k))!important;border-radius:12px!important}
+.kpi-icon.px::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.10),transparent 45%);pointer-events:none}
+.kpi-icon.px svg{width:52%;height:52%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(var(--k),.55))}
+.kpi-icon.px.k-orange{--k:255,106,48}.kpi-icon.px.k-violet{--k:139,124,255}.kpi-icon.px.k-blue{--k:94,166,255}.kpi-icon.px.k-green{--k:52,211,153}.kpi-icon.px.k-amber{--k:251,191,36}.kpi-icon.px.k-cyan{--k:34,211,238}
+</style>
 </head>
 <body>
 
@@ -2673,5 +2680,30 @@ document.querySelectorAll('.content-area').forEach(function(c){c.addEventListene
 (function(){var b=document.getElementById('temaBtn');if(!b)return;b.addEventListener('click',function(){var t=document.documentElement.dataset.tema==='escuro'?'claro':'escuro';document.documentElement.dataset.tema=t;try{localStorage.setItem('infx_tema',t)}catch(e){}});})();
 </script>
 <script src="assets/jogo.js?v=1"></script>
+
+<script id="kpi-premium-js">/* Ícones: Lucide (lucide.dev), licença ISC */
+(function(){
+  var I={
+    'fa-dollar-sign':['k-orange','<path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/>'],
+    'fa-shopping-cart':['k-violet','<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>'],
+    'fa-cart-shopping':['k-orange','<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>'],
+    'fa-barcode':['k-blue','<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/>'],
+    'fa-chart-pie':['k-green','<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>'],
+    'fa-coins':['k-violet','<circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/>'],
+    'fa-percent':['k-amber','<line x1="19" x2="5" y1="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>'],
+    'fa-money-bill-wave':['k-green','<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>'],
+    'fa-users':['k-violet','<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>'],
+    'fa-fire':['k-cyan','<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>']
+  };
+  function trocar(root){
+    (root||document).querySelectorAll('.kpi-icon:not(.px) > i').forEach(function(i){
+      for (var k in I){ if (i.classList.contains(k)){ var box=i.parentNode; box.classList.add('px',I[k][0]); box.style.background=''; box.style.color='';
+        i.outerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+I[k][1]+'</svg>'; return; } }
+    });
+  }
+  if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){trocar()}); else trocar();
+  window.InfxIcones={trocar:trocar};
+})();
+</script>
 </body>
 </html>
