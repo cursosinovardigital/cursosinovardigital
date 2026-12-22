@@ -444,6 +444,33 @@ input:checked + .slider:before { transform: translateX(18px); }
 <link rel="icon" type="image/png" href="brand/infynix-icon-64.png"><link rel="apple-touch-icon" href="brand/infynix-icon-512.png">
 <style id="ihub-css">.ihub{display:inline;white-space:nowrap;background-image:linear-gradient(100deg,currentColor 0 40%,#FF5A1F 50%,currentColor 60% 100%);background-size:260% 100%;background-position:130% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:ihub 6s linear infinite}.ihub b{font-weight:inherit;color:#FF5A1F;background-image:linear-gradient(100deg,#FF5A1F 0 40%,#fff 50%,#FF5A1F 60% 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:ihub 6s linear infinite}@keyframes ihub{0%{background-position:130% 0}45%,100%{background-position:-30% 0}}@media(prefers-reduced-motion:reduce){.ihub,.ihub b{animation:none;background-position:50% 0}}</style>
 <style id="resp-fix">html,body{overflow-x:clip}.logo-top span.ihub,.logo span.ihub,.logo-text span.ihub{color:var(--text,#111)!important}@media(max-width:760px){header.top-bar{padding:0 12px;gap:8px}.top-center{display:none!important}.top-actions{gap:6px}.top-actions .btn{font-size:0;padding:9px 10px}.top-actions .btn i{font-size:14px;margin:0}.studio-tabs{overflow-x:auto;padding:0 10px;scrollbar-width:none}.studio-tab{white-space:nowrap;flex:none}}@media(max-width:420px){.logo-top .brand-word{font-size:16px}.logo-icon.lg img{width:40px;height:auto}}</style>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style id="estudio-dark">
+:root{--orange:#FF5A1F;--orange-light:#ff7a45;--orange-glow:rgba(255,90,31,.18);--bg:#0a0a0c;--surface:#121216;--surface-2:#18181d;--text:#f4f4f6;--text-2:#b4b4bd;--text-3:#73737d;--border:rgba(255,255,255,.09);--border-focus:rgba(255,90,31,.5);--green:#2fd27a;--green-bg:rgba(47,210,122,.12);--purple:#FF5A1F;--purple-bg:rgba(255,90,31,.12);--red:#ff4d4f;--red-bg:rgba(255,77,79,.12);--yellow:#ffc53d;--yellow-bg:rgba(255,197,61,.12);--shadow-xs:none;--shadow-sm:0 8px 24px -12px rgba(0,0,0,.7);--shadow-md:0 16px 40px -18px rgba(0,0,0,.8);--shadow-lg:0 24px 60px -20px rgba(0,0,0,.85);--shadow-xl:0 30px 80px -24px rgba(0,0,0,.9);--font-body:'Inter Tight',Inter,system-ui,sans-serif;--font-display:'Inter Tight',Inter,system-ui,sans-serif;--radius-md:14px;--radius-lg:18px}
+body{background:radial-gradient(60% 40% at 85% -10%,rgba(255,90,31,.10),transparent 70%),var(--bg);background-attachment:fixed;color:var(--text)}
+header.top-bar{background:rgba(10,10,12,.85)!important;border-bottom:1px solid var(--border)!important;box-shadow:none!important}
+.card,.glass-card,.section-card,.kpi-card,.panel,.form-card,.modal-content,.modal-box,.content-card,.upload-zone,.capa-upload-zone,.tab-nav,.sub-nav,.table-container,table{background-color:var(--surface)}
+[class*="card"]{border-color:var(--border)}
+input,select,textarea{background:var(--surface-2)!important;color:var(--text)!important;border:1px solid var(--border)!important;border-radius:12px!important}
+input::placeholder,textarea::placeholder{color:var(--text-3)!important}
+input:focus,select:focus,textarea:focus{border-color:var(--border-focus)!important;box-shadow:0 0 0 4px var(--orange-glow)!important;outline:none}
+select option{background:#18181d;color:var(--text)}
+.btn-primary,.btn-orange{background:var(--orange)!important;color:#fff!important;box-shadow:0 10px 26px -12px rgba(255,90,31,.8)!important;border:0!important}
+.btn-light,.btn-secondary,.btn-ghost{background:transparent!important;color:var(--text)!important;border:1px solid var(--border)!important;box-shadow:none!important}
+.btn-green{background:var(--green)!important;color:#06140c!important}
+.btn-danger{background:transparent!important;color:var(--red)!important;border:1px solid rgba(255,77,79,.35)!important;box-shadow:none!important}
+.kpi-icon.orange,.info-box.orange,.tipo-badge.encapsulado{background:rgba(255,90,31,.12)!important}
+.tipo-badge{background:rgba(255,255,255,.06)!important;color:var(--text-2)!important}
+.tipo-badge.curso,.tipo-badge.encapsulado{color:var(--orange)!important}
+.aula-modulo{background:rgba(0,0,0,.7)!important;color:#fff!important}
+table th{color:var(--text-3)!important;background:transparent!important;border-color:var(--border)!important}
+table td{border-color:var(--border)!important;color:var(--text-2)}
+.badge-success{background:var(--green-bg)!important;color:var(--green)!important}
+.badge-warning{background:var(--yellow-bg)!important;color:var(--yellow)!important}
+.toast,#toast{background:#18181d!important;color:var(--text)!important;border:1px solid var(--border)!important}
+h1,h2,h3,.section-title,.hero-title{letter-spacing:-.02em}
+::-webkit-scrollbar-thumb{background:#2a2a31}
+</style>
 </head>
 <body>
 
@@ -924,7 +951,7 @@ input:checked + .slider:before { transform: translateX(18px); }
             <label class="form-label">Tipo do produto</label>
             <select id="edit-tipo" class="form-input form-select" onchange="adaptarConteudoTipo()">
               <option value="curso">Curso Online</option>
-              <option value="encapsulado">Encapsulado / Físico</option>
+              <option value="encapsulado">Produto físico</option>
               <option value="ebook">E-book / PDF</option>
               <option value="mentoria">Mentoria</option>
               <option value="assinatura">Assinatura</option>
@@ -1056,13 +1083,13 @@ input:checked + .slider:before { transform: translateX(18px); }
             <div class="integration-status"><div class="status-dot green"></div><span style="color:var(--green);">Ativo</span></div>
           </div>
           <div class="integration-card" onclick="openIntegrationModal('pix_manual')">
-            <div class="integration-icon" style="background:#F0FDF4;"><i class="fas fa-qrcode" style="color:#16A34A;"></i></div>
+            <div class="integration-icon" style="background:rgba(47,210,122,.12);"><i class="fas fa-qrcode" style="color:#16A34A;"></i></div>
             <div class="integration-info"><div class="integration-name">PIX Manual</div><div class="integration-desc">Chave PIX direta</div></div>
             <div class="integration-status"><div class="status-dot gray"></div><span style="color:var(--text-3);">Configurar</span></div>
           </div>
           <h4 style="font-size:11px;font-weight:800;color:var(--text-3);text-transform:uppercase;letter-spacing:.7px;margin-bottom:14px;margin-top:22px;">E-mail marketing</h4>
           <div class="integration-card" onclick="openIntegrationModal('mailchimp')">
-            <div class="integration-icon" style="background:#FFF9E6;"><i class="fab fa-mailchimp" style="color:#FFE01B;font-size:22px;"></i></div>
+            <div class="integration-icon" style="background:rgba(255,197,61,.12);"><i class="fab fa-mailchimp" style="color:#FFE01B;font-size:22px;"></i></div>
             <div class="integration-info"><div class="integration-name">Mailchimp</div><div class="integration-desc">E-mails automáticos</div></div>
             <div class="integration-status"><div class="status-dot gray"></div><span style="color:var(--text-3);">Conectar</span></div>
           </div>
@@ -1080,13 +1107,13 @@ input:checked + .slider:before { transform: translateX(18px); }
             <div class="integration-status"><div class="status-dot gray"></div><span style="color:var(--text-3);">Configurar</span></div>
           </div>
           <div class="integration-card" onclick="openIntegrationModal('google_analytics')">
-            <div class="integration-icon" style="background:#FFF7ED;"><i class="fab fa-google" style="color:#4285F4;"></i></div>
+            <div class="integration-icon" style="background:rgba(255,90,31,.12);"><i class="fab fa-google" style="color:#4285F4;"></i></div>
             <div class="integration-info"><div class="integration-name">Google Analytics</div><div class="integration-desc">GA4 e conversões</div></div>
             <div class="integration-status"><div class="status-dot gray"></div><span style="color:var(--text-3);">Configurar</span></div>
           </div>
           <h4 style="font-size:11px;font-weight:800;color:var(--text-3);text-transform:uppercase;letter-spacing:.7px;margin-bottom:14px;margin-top:22px;">Automação</h4>
           <div class="integration-card" onclick="openIntegrationModal('zapier')">
-            <div class="integration-icon" style="background:#FFF4EE;"><i class="fas fa-bolt" style="color:var(--orange);"></i></div>
+            <div class="integration-icon" style="background:rgba(255,90,31,.12);"><i class="fas fa-bolt" style="color:var(--orange);"></i></div>
             <div class="integration-info"><div class="integration-name">Zapier</div><div class="integration-desc">Conecte 5000+ apps</div></div>
             <div class="integration-status"><div class="status-dot gray"></div><span style="color:var(--text-3);">Conectar</span></div>
           </div>
@@ -1582,7 +1609,7 @@ async function carregarProduto() {
   const { data, error } = await _supabase.from('produtos').select('*').eq('id', produtoId).single();
   if (error || !data) { toast('Erro ao carregar produto', 'error'); return; }
   produtoData = data;
-  tipoProdutoAtual = data.tipo_produto || 'curso';
+  tipoProdutoAtual = (data.tipo_produto === 'fisico' ? 'encapsulado' : data.tipo_produto) || 'curso';
 
   // Hero
   document.getElementById('hero-nome').innerText = data.nome || 'Produto';
@@ -1594,7 +1621,7 @@ async function carregarProduto() {
 
   // Formulário produto
   document.getElementById('edit-nome').value = data.nome || '';
-  document.getElementById('edit-tipo').value = data.tipo_produto || 'curso';
+  document.getElementById('edit-tipo').value = (data.tipo_produto === 'fisico' ? 'encapsulado' : data.tipo_produto) || 'curso';
   document.getElementById('edit-preco').value = data.preco || '';
   document.getElementById('edit-comissao').value = data.comissao_afiliado || '';
   document.getElementById('edit-descricao').value = data.descricao || '';
@@ -2055,7 +2082,7 @@ async function salvarProdutoCompleto() {
 
   const payload = {
     nome: nome,
-    tipo_produto: novoTipo,
+    tipo_produto: novoTipo === 'encapsulado' ? 'fisico' : novoTipo,
     preco: preco,
     comissao_afiliado: Math.min(100, Math.max(0, comissao)),
     categoria: document.getElementById('edit-categoria').value,

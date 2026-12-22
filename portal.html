@@ -1579,7 +1579,7 @@ html[data-tema="escuro"] .brand-word{color:var(--text)!important}
                         <div class="form-group"><label class="form-label">Tipo do produto</label>
                             <select id="ipt_tipo_produto" class="search-input">
                                 <option value="curso">Curso</option>
-                                <option value="encapsulado">Encapsulado / Físico</option>
+                                <option value="fisico">Produto físico</option>
                                 <option value="ebook">E-book / PDF</option>
                                 <option value="mentoria">Mentoria</option>
                                 <option value="assinatura">Assinatura</option>
@@ -1759,9 +1759,12 @@ const BASE = new URL('./', location.href).href;
         const todasVendas = vendas || [];
         const { data, error } = await _supabase.from('produtos').select('*').eq('produtor_id', user.id).order('created_at', { ascending: false });
         if (error) { console.log(error); return; }
-        const totalProdutos = data.length;
-        const totalVendas = todasVendas.length;
-        const faturamentoTotal = todasVendas.reduce((sum, v) => sum + Number(v.valor_total || 0), 0);
+        const meusIds = new Set(data.map(p => p.id));
+        const APROV = ['approved','paga','pago','aprovada','aprovado'];
+        const aprovadas = todasVendas.filter(v => meusIds.has(v.produto_id) && APROV.includes(String(v.status || '').toLowerCase()));
+        const totalProdutos = data.filter(p => String(p.status || '').toLowerCase() === 'ativo').length;
+        const totalVendas = aprovadas.length;
+        const faturamentoTotal = aprovadas.reduce((sum, v) => sum + Number(v.valor_total || 0), 0);
         document.getElementById('kpi-produtos-total').innerText = totalProdutos;
         document.getElementById('kpi-produtos-vendas').innerText = totalVendas;
         document.getElementById('kpi-produtos-faturamento').innerText = 'R$ ' + faturamentoTotal.toFixed(2).replace('.', ',');
@@ -1834,7 +1837,7 @@ const BASE = new URL('./', location.href).href;
             "Finanças e Investimentos","Empreendedorismo","Desenvolvimento Pessoal",
             "Espiritualidade","Life Coaching","Coaching Executivo","Mentoria de Carreira"
         ],
-        "encapsulado": [
+        "fisico": [
             "Emagrecimento","Queima de Gordura","Termogênico","Inibidor de Apetite",
             "Saúde Geral","Imunidade","Probióticos","Vitaminas e Minerais",
             "Suplementos Esportivos","Ganho de Massa Muscular","Pré-Treino","Proteína",
@@ -1934,12 +1937,15 @@ const BASE = new URL('./', location.href).href;
             categoria: document.getElementById('ipt_categoria').value,
             subcategoria: (document.getElementById('ipt_subcategoria') || {}).value || null,
             email_suporte: document.getElementById('ipt_email_suporte').value,
-            url_obrigado: document.getElementById('ipt_url_obrigado').value,
-            status: 'Ativo'
+            url_obrigado: document.getElementById('ipt_url_obrigado').value
         };
         const id = inputId.value;
-        const res = id ? await _supabase.from('produtos').update(payload).eq('id', id) : await _supabase.from('produtos').insert([payload]);
-        if (!res.error) { alert("Produto salvo com sucesso!"); closeProductModal(); carregarProdutos(); if (typeof carregarMarketplaceReal === 'function') carregarMarketplaceReal(); } else { alert("Erro ao salvar: " + res.error.message); }
+        if (!payload.nome || !(payload.preco > 0)) { alert('Preencha o nome e um preço maior que zero.'); return; }
+        if (!id) payload.status = 'Rascunho';
+        const res = id ? await _supabase.from('produtos').update(payload).eq('id', id) : await _supabase.from('produtos').insert([payload]).select('id').single();
+        if (res.error) { alert("Erro ao salvar: " + res.error.message); return; }
+        if (!id && res.data && res.data.id) { window.location.href = 'produtor.html?id=' + res.data.id + '&novo=1'; return; }
+        alert("Produto salvo com sucesso!"); closeProductModal(); carregarProdutos(); if (typeof carregarMarketplaceReal === 'function') carregarMarketplaceReal();
     }
 
     async function carregarDadosDashboard() {
@@ -2025,13 +2031,16 @@ const BASE = new URL('./', location.href).href;
         const produtoFiltro = document.getElementById('filtro-vendas-produto')?.value || '';
         const dataDeStr = document.getElementById('filtro-data-de')?.value || '';
         const dataAteStr = document.getElementById('filtro-data-ate')?.value || '';
-        let query = _supabase.from('vendas').select('*, produtos(nome)').order('created_at', { ascending: false });
+        let query = _supabase.from('vendas').select('*').order('created_at', { ascending: false });
         if (statusFiltro) query = query.eq('status', statusFiltro);
         if (produtoFiltro) query = query.eq('produto_id', produtoFiltro);
         if (dataDeStr) query = query.gte('created_at', new Date(dataDeStr).toISOString());
         if (dataAteStr) { const ate = new Date(dataAteStr); ate.setHours(23, 59, 59, 999); query = query.lte('created_at', ate.toISOString()); }
-        const { data: vendas, error } = await query;
+        const { data: vendasRaw, error } = await query;
         if (error) { console.error(error); return; }
+        const { data: nomesProd } = await _supabase.from('produtos').select('id,nome');
+        const mapaNomes = {}; (nomesProd || []).forEach(p => { mapaNomes[p.id] = p.nome; });
+        const vendas = (vendasRaw || []).map(v => ({ ...v, produtos: mapaNomes[v.produto_id] ? { nome: mapaNomes[v.produto_id] } : null }));
         const resumoExistente = document.getElementById('resumo-vendas-dinamico');
         if (resumoExistente) resumoExistente.remove();
         if (vendas && vendas.length > 0) {
@@ -2393,9 +2402,15 @@ const BASE = new URL('./', location.href).href;
         });
     }
 
-    function openProductModal() { if (!document.getElementById('edit-prod-id').value) ligarCategorias('', ''); document.getElementById('modalProduct').classList.add('active'); }
+    function openProductModal() { const novo = !document.getElementById('edit-prod-id').value; if (novo) ligarCategorias('', ''); const bd = document.getElementById('btn-del-prod'); if (bd) bd.style.display = novo ? 'none' : ''; document.getElementById('modalProduct').classList.add('active'); }
     function closeProductModal() { document.getElementById('modalProduct').classList.remove('active'); document.getElementById('edit-prod-id').value = ''; }
-    function deleteProductFromModal() { if (confirm("Deseja realmente excluir?")) alert("Em breve..."); }
+    async function deleteProductFromModal() {
+        const id = document.getElementById('edit-prod-id').value; if (!id) return;
+        if (!confirm('Excluir este produto? Essa ação não pode ser desfeita.')) return;
+        const { error } = await _supabase.from('produtos').delete().eq('id', id);
+        if (error) { alert('Não foi possível excluir: ' + error.message + (/foreign|violates/i.test(error.message) ? ' (produtos com vendas não podem ser excluídos; deixe como Inativo)' : '')); return; }
+        closeProductModal(); carregarProdutos(); if (typeof carregarMarketplaceReal === 'function') carregarMarketplaceReal();
+    }
     function openColabModal() { document.getElementById('modalColab').classList.add('active'); }
     function closeColabModal() { document.getElementById('modalColab').classList.remove('active'); }
     function openRelat(titulo) { document.getElementById('relat-main-list').style.display = 'none'; document.getElementById('relat-detail').classList.add('active'); document.getElementById('relat-title-display').innerText = titulo; }
