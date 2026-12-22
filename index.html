@@ -153,6 +153,14 @@ section{padding:140px 0}
 .vid:hover .pl{transform:scale(1.1)}
 .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .thumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.vids.vids-4{grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 18px}
+.vids-4 .thumb{aspect-ratio:9/16}
+.vids-4 .thumb .k{left:14px;top:14px;font-size:10px;padding:5px 9px;border-radius:999px;background:rgba(0,0,0,.55);opacity:1}
+.vids-4 .thumb .pl{right:14px;top:auto;bottom:14px;width:42px;height:42px}
+.vids-4 .cap{flex-direction:column;gap:2px;font-size:13.5px}
+@media(max-width:960px){.vids.vids-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.vids.vids-4{gap:16px 12px}.vids-4 .thumb .k{font-size:9px}}
 .vid .cap{display:flex;justify-content:space-between;gap:12px;padding:14px 2px 0;font-size:14.5px;color:var(--mut)}
 .vid .cap b{color:var(--ink);font-weight:600}
 @media(max-width:960px){.vids{grid-template-columns:1fr 1fr}}
@@ -904,6 +912,9 @@ main>section:has(+ section.cont){padding-bottom:36px!important}
 .price{padding:28px!important}.price .inc li{padding-top:5px!important;padding-bottom:5px!important}
 </style>
 
+
+
+
 <style id="lang-css">.lang{display:inline-flex;align-items:center;gap:2px;margin-right:10px;padding:3px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.25)}.lang a{white-space:nowrap;font:700 11px/1 var(--fb,system-ui);letter-spacing:.06em;padding:6px 8px;border-radius:999px;color:rgba(255,255,255,.6);text-decoration:none}.lang a:hover{color:#fff}.lang a[aria-current]{background:#fff;color:#0a0a0c}@media(max-width:560px){.lang{position:relative;margin-right:6px}.lang a{padding:6px 8px;font-size:10px}.lang a:not([aria-current]){display:none}.lang a[aria-current]::after{content:" ▾"}.lang.open{flex-direction:column;position:absolute;top:52px;right:12px;z-index:60;background:#111116}.lang.open a{display:block}}@media(max-width:430px){.nav .logo img{width:46px;height:auto}.nav .logo-name{font-size:17px!important;margin-left:6px!important}.nav .nav-r .btn-sm{padding:9px 12px;font-size:12.5px}.nav .nav-r .btn-sm .ar{display:none}.lang{margin-right:4px}.lang a{padding:5px 7px}}@media(max-width:340px){.nav .logo-name{display:none}}</style><script>document.addEventListener("click",function(e){var l=e.target.closest(".lang");if(!l||innerWidth>560)return;var a=e.target.closest("a");if(a&&a.hasAttribute("aria-current")){e.preventDefault();l.classList.toggle("open")}})</script>
 <link rel="alternate" hreflang="pt-BR" href="https://infynixhub.com.br/">
 <link rel="alternate" hreflang="en" href="https://infynixhub.com.br/en/">
@@ -1117,17 +1128,25 @@ main>section:has(+ section.cont){padding-bottom:36px!important}
   <div class="wrap">
     <div class="head">
       <div><span class="tag rv">Vídeos e conteúdo</span><h2 class="disp h2 rv d1">Vídeos que <span class="ac">vendem.</span></h2></div>
-      <p class="lead rv d2">Demonstração de produto e Shorts produzidos pela equipe, do roteiro à edição.</p>
+      <p class="lead rv d2">Os Shorts mais vistos do nosso canal Raio-X Animal e um drama estilo Roblox feito no INFYNIX3D.</p>
     </div>
     <!-- Para tocar no próprio site, preencha data-yt com o ID do YouTube (11 caracteres). Sem ID, a capa abre o link de data-href, se houver. -->
-    <div class="vids vids-2">
-      <div class="vid" data-cat="video" data-yt="i1FfvyyrTSc" data-href="">
-        <button class="thumb" aria-label="Raio-X Animal"><span class="bg" style="background:linear-gradient(150deg,#ff7a3d,#3a1305 75%)"></span><span class="k">Vídeos e 3D</span><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="t">Raio-X Animal</span></button>
-        <div class="cap"><b>Raio-X Animal</b><span>Pets · Shorts e 3D</span></div>
+    <div class="vids vids-4">
+      <div class="vid" data-cat="video" data-yt="480TDqKkSEU" data-href="">
+        <button class="thumb" aria-label="Gato e cachorro: a introdução perfeita"><span class="bg" style="background:#151515"></span><span class="k">Raio-X Animal</span><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span></button>
+        <div class="cap"><b>Gato e cachorro juntos</b><span>40 mil views</span></div>
       </div>
-      <div class="vid" data-cat="loja" data-yt="QsqudqVPMrE" data-href="">
-        <button class="thumb" aria-label="Demos da ResolveAí"><span class="bg" style="background:linear-gradient(150deg,#0f7a5c,#05261c 75%)"></span><span class="k">Loja</span><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span><span class="t">Demos ResolveAí</span></button>
-        <div class="cap"><b>Demos da ResolveAí</b><span>Vídeos de produto</span></div>
+      <div class="vid" data-cat="video" data-yt="aT-F4QUx6QU" data-href="">
+        <button class="thumb" aria-label="Por que seu gato enfia a bunda na sua cara"><span class="bg" style="background:#151515"></span><span class="k">Raio-X Animal</span><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span></button>
+        <div class="cap"><b>O gato e as 6 da manhã</b><span>39 mil views</span></div>
+      </div>
+      <div class="vid" data-cat="video" data-yt="VOEUTK5XUwY" data-href="">
+        <button class="thumb" aria-label="Se uma caranguejeira subir na sua mão"><span class="bg" style="background:#151515"></span><span class="k">Raio-X Animal</span><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span></button>
+        <div class="cap"><b>A caranguejeira na mão</b><span>27 mil views</span></div>
+      </div>
+      <div class="vid" data-cat="video" data-mp4="infynix3d/media/blox-heroi-despertado.mp4" data-poster="infynix3d/media/blox-heroi-despertado.jpg" data-href="">
+        <button class="thumb" aria-label="Nasci Level 1 e meu pai, o Rei, me jogou fora"><span class="bg" style="background:#151515"></span><span class="k">Drama Roblox · INFYNIX3D</span><span class="pl"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg></span></button>
+        <div class="cap"><b>O pai Rei e o filho Level 1</b><span>Feito no INFYNIX3D</span></div>
       </div>
     </div>
   <div class="i3h-grid i3h-in" id="infynix3d">
@@ -1198,21 +1217,21 @@ main>section:has(+ section.cont){padding-bottom:36px!important}
   <div class="wrap">
     <div class="head">
       <div><span class="tag rv">Calculadora</span><h2 class="disp h2 rv d1">Quanto custa <span class="ac">não responder?</span></h2></div>
-      <p class="lead rv d2">Coloque os números do seu negócio. A conta é feita só com o que você informar.</p>
+      <p class="lead rv d2">Toda mensagem que fica sem resposta é um cliente que pode comprar de outro. Arraste as barras com os números do seu negócio e veja quanto isso pode custar por mês.</p>
     </div>
     <div class="calc">
       <div class="calc-in rv">
-        <div class="field"><label for="cMsg">Mensagens e comentários por dia <b id="vMsg">20</b></label><input type="range" id="cMsg" min="1" max="200" value="20"></div>
-        <div class="field"><label for="cSem">Quantos ficam sem resposta rápida <b id="vSem">40%</b></label><input type="range" id="cSem" min="0" max="100" value="40"></div>
-        <div class="field"><label for="cConv">De cada 10 que você responde, quantos compram <b id="vConv">2</b></label><input type="range" id="cConv" min="0" max="10" value="2"></div>
-        <div class="field"><label for="cTic">Valor médio de uma venda <b id="vTic">R$ 150</b></label><input type="range" id="cTic" min="10" max="2000" step="10" value="150"></div>
+        <div class="field"><label for="cMsg">1. Quantas mensagens você recebe por dia? <b id="vMsg">20</b></label><input type="range" id="cMsg" min="1" max="200" value="20"></div>
+        <div class="field"><label for="cSem">2. Quantas ficam sem resposta ou demoram demais? <b id="vSem">40%</b></label><input type="range" id="cSem" min="0" max="100" value="40"></div>
+        <div class="field"><label for="cConv">3. De cada 10 pessoas que você atende, quantas compram? <b id="vConv">2</b></label><input type="range" id="cConv" min="0" max="10" value="2"></div>
+        <div class="field"><label for="cTic">4. Quanto vale uma venda, em média? <b id="vTic">R$ 150</b></label><input type="range" id="cTic" min="10" max="2000" step="10" value="150"></div>
       </div>
       <div class="calc-out rv d1" aria-live="polite">
-        <span class="k">Pode estar deixando na mesa por mês</span>
+        <span class="k">Você pode estar perdendo por mês</span>
         <div class="big" id="oVal">R$ 0<small>estimativa com os seus números</small></div>
-        <div class="row"><div><b id="oMsg">0</b><span>conversas sem resposta/mês</span></div><div><b id="oCli">0</b><span>vendas possíveis/mês</span></div></div>
+        <div class="row"><div><b id="oMsg">0</b><span>pessoas sem resposta no mês</span></div><div><b id="oCli">0</b><span>dessas poderiam ter comprado</span></div></div>
         <a class="btn" id="cWa" href="#" target="_blank" rel="noopener">Quero parar de perder cliente <span class="ar">↗</span></a>
-        <p class="note">Conta: mensagens por dia × 30 × % sem resposta × taxa de compra × valor médio. É uma estimativa, não uma promessa de resultado.</p>
+        <p class="note" id="oExp"></p>
       </div>
     </div>
   </div>
@@ -1373,10 +1392,12 @@ main>section:has(+ section.cont){padding-bottom:36px!important}
 
   // vídeos: capa no HTML, iframe só no clique
   document.querySelectorAll('.vid').forEach(function(v){
-    var id=v.dataset.yt,href=v.dataset.href,btn=v.querySelector('.thumb');
-    if(id){var img=document.createElement('img');img.loading='lazy';img.alt='';img.src='https://i.ytimg.com/vi/'+id+'/hqdefault.jpg';btn.insertBefore(img,btn.querySelector('.k'))}
+    var id=v.dataset.yt,href=v.dataset.href,mp4=v.dataset.mp4,btn=v.querySelector('.thumb');
+    var cap=id?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':v.dataset.poster;
+    if(cap){var img=document.createElement('img');img.loading='lazy';img.alt='';img.src=cap;btn.insertBefore(img,btn.querySelector('.k'))}
     btn.addEventListener('click',function(){
-      if(id){btn.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" title="'+btn.getAttribute('aria-label')+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'}
+      if(mp4){btn.innerHTML='<video src="'+mp4+'" controls autoplay playsinline></video>'}
+      else if(id){btn.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" title="'+btn.getAttribute('aria-label')+'" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>'}
       else if(href){window.open(href,'_blank','noopener')}
       else{btn.querySelector('.k').textContent='Em breve no ar'}
     });
@@ -1701,6 +1722,8 @@ main>section:has(+ section.cont){padding-bottom:36px!important}
       var sem=m*30*s/100,cli=sem*c/10,val=cli*t;
       oMsg.textContent=Math.round(sem).toLocaleString('pt-BR');oCli.textContent=Math.round(cli).toLocaleString('pt-BR');
       oVal.firstChild.nodeValue=fmt(val);
+      var n=function(x){return Math.round(x).toLocaleString('pt-BR')};
+      oExp.textContent='Como chegamos nisso: '+n(m)+' mensagens por dia são '+n(m*30)+' no mês. '+s+'% ficam sem resposta: '+n(sem)+' pessoas. Se '+c+' de cada 10 comprariam, são '+n(cli)+' vendas de '+fmt(t)+'. É uma estimativa com os seus números, não uma promessa.';
       cWa.href=wa('Olá! Fiz a conta no site da InfynixHub.: recebo cerca de '+m+' mensagens por dia e quero parar de deixar cliente sem resposta.');
     }
     ids.forEach(function(id){document.getElementById(id).addEventListener('input',calc)});calc();
