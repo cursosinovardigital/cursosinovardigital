@@ -2085,8 +2085,9 @@ async function salvarProdutoCompleto() {
 
 // ── ALUNOS ──
 async function carregarAlunos() {
-  const { data: assinaturas } = await _supabase.from('assinaturas').select('*').eq('produto_id', produtoId);
-  const total = assinaturas?.length || 0;
+  const { data: lista } = await _supabase.rpc('alunos_do_produto', { p_produto: produtoId });
+  const assinaturas = (lista || []).map(x => ({ id: x.assinatura_id, user_id: x.user_id, nome: x.nome, email: x.email, status: x.status, created_at: x.criado_em }));
+  const total = assinaturas.length;
   document.getElementById('kpi-alunos').innerText = total;
   document.getElementById('hero-stat-alunos').innerText = total;
   const cfg = getTipoConfig(tipoProdutoAtual);
@@ -2100,9 +2101,9 @@ async function carregarAlunos() {
 
   tbody.innerHTML = '';
   for (const a of assinaturas) {
-    const { data: perfil } = await _supabase.from('perfis').select('*').eq('id', a.user_id || a.afiliado_id).single();
-    const nome = perfil?.nome_completo || a.user_id || 'Cliente';
-    const email = perfil?.email || '—';
+    const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    const nome = esc(a.nome || 'Cliente');
+    const email = esc(a.email || '—');
     const data_mat = a.created_at ? new Date(a.created_at).toLocaleDateString('pt-BR') : '—';
     tbody.innerHTML += `<tr>
       <td><div style="font-weight:700;color:var(--text);">${nome}</div></td>
@@ -2119,9 +2120,9 @@ async function carregarAlunos() {
 async function adicionarAluno() {
   const email = document.getElementById('aluno-email-input').value;
   if (!email) { toast('Digite o e-mail do cliente', 'error'); return; }
-  const { data: perfil } = await _supabase.from('perfis').select('*').eq('email', email).single();
-  if (!perfil) { toast('Usuário não encontrado com esse e-mail', 'error'); return; }
-  const { error } = await _supabase.from('assinaturas').insert([{ user_id: perfil.id, produto_id: produtoId, status: 'ativo' }]);
+  const { data: uid } = await _supabase.rpc('usuario_por_email', { p_email: email, p_produto: produtoId });
+  if (!uid) { toast('Não achei conta com esse e-mail. A pessoa precisa criar a conta na InfynixHub primeiro.', 'error'); return; }
+  const { error } = await _supabase.from('assinaturas').insert([{ user_id: uid, produto_id: produtoId, status: 'ativa', ativo: true }]);
   if (error) { toast('Erro ao adicionar: ' + error.message, 'error'); return; }
   toast('Acesso liberado com sucesso! 🎉');
   closeModal('modalAluno');
