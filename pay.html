@@ -357,6 +357,7 @@ async function carregar(){
   if(!produto||String(produto.status).toLowerCase()!=='ativo'){mostrar('v-indisponivel');return}
 
   document.title=produto.nome+' | Checkout Seguro';
+  rastreio();
   const capa=produto.capa_url?`<img src="${esc(produto.capa_url)}" alt="">`:'';
   $('r-capa').innerHTML=capa; $('s-capa').innerHTML=capa;
   $('r-nome').textContent=produto.nome; $('s-nome').textContent=produto.nome;
@@ -438,7 +439,7 @@ $('m-pix').onclick=()=>metodo('pix'); $('m-cartao').onclick=()=>metodo('cartao')
 
 /* ---------- Pix ---------- */
 $('btn-pix').onclick=async()=>{
-  const d=dados(); if(!d)return;
+  const d=dados(); if(!d)return; trkInicio('pix');
   const b=$('btn-pix'); b.disabled=true; b.innerHTML='<span class="spin"></span>Gerando seu Pix…';
   try{
     const r=await fetch(`${SUPABASE_URL}/functions/v1/create-payment`,{method:'POST',headers:H,body:JSON.stringify({produto_id:produto.id,nome:d.nome,email:d.email,afiliado_id:afiliado,endereco:d.endereco,telefone:d.telefone})});
@@ -488,7 +489,7 @@ async function criarBrick(){
       onError:e=>console.error(e),
       onSubmit:(f)=>new Promise((ok,falha)=>{
         $('erro-cartao').classList.remove('on');
-        const d=dados(); if(!d){falha();return}
+        const d=dados(); if(!d){falha();return} trkInicio('cartao');
         fetch(`${SUPABASE_URL}/functions/v1/create-card-payment`,{method:'POST',headers:H,body:JSON.stringify({
           produto_id:produto.id,nome:d.nome,token:f.token,issuer_id:f.issuer_id,payment_method_id:f.payment_method_id,
           installments:f.installments,afiliado_id:afiliado,endereco:d.endereco,telefone:d.telefone,payer:{email:d.email,identification:f.payer&&f.payer.identification}})})
@@ -511,10 +512,42 @@ function motivo(d){return({
   cc_rejected_high_risk:'Pagamento recusado pelo antifraude. Tente pagar com Pix.'
 })[d]||'Pagamento recusado. Tente outro cartão ou pague com Pix.'}
 
+
+/* ---------- rastreio do produtor (Meta Pixel / GA4), configurado em Apps & Integrações ---------- */
+const TRK={fb:false,ga:false};
+async function rastreio(){
+  try{
+    const r=await fetch(`${SUPABASE_URL}/rest/v1/rpc/rastreio_publico`,{method:'POST',headers:H,body:JSON.stringify({p_produto:produto.id})});
+    const c=await r.json(); if(!c)return;
+    if(c.pixel_id&&/^\d{10,20}$/.test(c.pixel_id)){
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init',c.pixel_id); fbq('track','PageView'); fbq('track','ViewContent',{content_ids:[produto.id],content_name:produto.nome,content_type:'product',value:Number(produto.preco),currency:'BRL'}); TRK.fb=true;
+    }
+    if(c.ga_id&&/^G-[A-Z0-9]{4,15}$/.test(c.ga_id)){
+      const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+c.ga_id;document.head.appendChild(s);
+      window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',c.ga_id);
+      gtag('event','view_item',{currency:'BRL',value:Number(produto.preco),items:[{item_id:produto.id,item_name:produto.nome,price:Number(produto.preco)}]}); TRK.ga=true;
+    }
+  }catch(e){}
+}
+function trkInicio(metodo){
+  if(TRK.iniciou)return; TRK.iniciou=true;
+  const v=Number(produto.total||produto.preco);
+  try{if(TRK.fb)fbq('track','InitiateCheckout',{content_ids:[produto.id],value:v,currency:'BRL',num_items:1})}catch(e){}
+  try{if(TRK.ga)gtag('event','begin_checkout',{currency:'BRL',value:v,payment_type:metodo,items:[{item_id:produto.id,item_name:produto.nome,price:v}]})}catch(e){}
+}
+function trkCompra(){
+  const ant=lido()||{}; const id=String(ant.payment_id||''); if(!id)return;
+  const k='infx_trk_'+id; try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}catch(e){}
+  const v=Number(produto&&(produto.total||produto.preco)||0);
+  try{if(TRK.fb)fbq('track','Purchase',{content_ids:[produto.id],content_type:'product',value:v,currency:'BRL'},{eventID:id})}catch(e){}
+  try{if(TRK.ga)gtag('event','purchase',{transaction_id:id,currency:'BRL',value:v,items:[{item_id:produto.id,item_name:produto.nome,price:v}]})}catch(e){}
+}
+
 /* ---------- sucesso ---------- */
 function sucesso(entrega){
   const ant=lido()||{};
-  etapa(3); mostrar('v-sucesso');
+  etapa(3); mostrar('v-sucesso'); try{trkCompra()}catch(e){}
   $('s-email').textContent=ant.email?'Compra registrada no e-mail '+ant.email:'';
   const servico=(produto&&produto.tipo_produto)==='servico';
   const a=$('s-acesso'), url=servico?('portal.html?aba=briefing&produto='+encodeURIComponent(produtoId)):((entrega&&entrega.tipo!=='area_membros'&&entrega.url)||'portal.html?aba=compras');

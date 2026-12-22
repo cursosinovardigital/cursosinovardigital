@@ -758,6 +758,19 @@ html[data-tema="escuro"] .brand-word{color:var(--text)!important}
 .kpi-icon.px svg{width:52%;height:52%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(var(--k),.55))}
 .kpi-icon.px.k-orange{--k:255,106,48}.kpi-icon.px.k-violet{--k:139,124,255}.kpi-icon.px.k-blue{--k:94,166,255}.kpi-icon.px.k-green{--k:52,211,153}.kpi-icon.px.k-amber{--k:251,191,36}.kpi-icon.px.k-cyan{--k:34,211,238}
 </style>
+<style id="apps-css">
+.apps-intro{margin:-6px 0 18px;font-size:13.5px;color:var(--text-2)}
+.app-card.on{border-color:rgba(22,199,132,.35)}
+.app-card.breve{opacity:.6}
+.apps-log{margin-top:20px;padding:18px 20px}
+.apps-log-item{display:grid;grid-template-columns:12px 130px 110px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--border)}
+.apps-log-item:first-child{border-top:0}
+.apps-log-dot{width:8px;height:8px;border-radius:50%;background:var(--green)}.apps-log-dot.erro{background:var(--red)}
+.apps-log-msg{color:var(--text-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.apps-log-item time{color:var(--text-3);font-size:12px;white-space:nowrap}
+@media(max-width:720px){.apps-log-item{grid-template-columns:12px 1fr auto}.apps-log-item>span:nth-of-type(2),.apps-log-msg{display:none}}
+#app-config-modal-ajuda code{font-size:11.5px;background:var(--surface-2);padding:1px 5px;border-radius:4px;border:1px solid var(--border)}
+</style>
 </head>
 <body>
 
@@ -1513,26 +1526,11 @@ html[data-tema="escuro"] .brand-word{color:var(--text)!important}
                     <p class="page-subtitle">Conecte suas ferramentas favoritas e automatize sua operação.</p>
                 </div>
             </div>
-            <div class="apps-grid">
-                <div class="app-card glass-card"><div class="app-icon" style="color:#FFE01B;"><i class="fab fa-mailchimp"></i></div><div style="font-weight:800;font-size:18px;margin-bottom:6px;">Mailchimp</div><div style="font-size:12.5px;color:var(--text-2);line-height:1.65;margin-bottom:14px;text-align:center;padding:0 8px;">Automatize e-mails, campanhas e funis para seus alunos.</div><div class="app-status"><div class="app-status-dot"></div>Integração disponível</div><button class="btn-app-config" onclick="abrirConfigApp('mailchimp')">Conectar</button></div>
-                <div class="app-card glass-card"><div class="app-icon" style="color:#FF6600;"><i class="fas fa-bolt"></i></div><div style="font-weight:800;font-size:18px;margin-bottom:6px;">Zapier</div><div style="font-size:12.5px;color:var(--text-2);line-height:1.65;margin-bottom:14px;text-align:center;padding:0 8px;">Automatize processos conectando milhares de aplicativos.</div><div class="app-status"><div class="app-status-dot"></div>Integração disponível</div><button class="btn-app-config" onclick="abrirConfigApp('zapier')">Conectar</button></div>
-                <div class="app-card glass-card"><div class="app-icon" style="color:var(--green);"><i class="fas fa-link"></i></div><div style="font-weight:800;font-size:18px;margin-bottom:6px;">Webhooks</div><div style="font-size:12.5px;color:var(--text-2);line-height:1.65;margin-bottom:14px;text-align:center;padding:0 8px;">Receba eventos da plataforma em tempo real via webhook.</div><div class="app-status"><div class="app-status-dot"></div>Integração disponível</div><button class="btn-app-config" onclick="abrirConfigApp('webhooks')">Configurar</button></div>
-                <div class="app-card glass-card"><div class="app-icon" style="color:#10A37F;"><i class="fas fa-robot"></i></div><div style="font-weight:800;font-size:18px;margin-bottom:6px;">OpenAI</div><div style="font-size:12.5px;color:var(--text-2);line-height:1.65;margin-bottom:14px;text-align:center;padding:0 8px;">Use IA para automações, conteúdos e respostas inteligentes.</div><div class="app-status"><div class="app-status-dot"></div>Integração disponível</div><button class="btn-app-config" onclick="abrirConfigApp('openai')">Conectar</button></div>
-                <div class="app-card glass-card"><div class="app-icon" style="color:#1877F2;"><i class="fab fa-facebook"></i></div><div style="font-weight:800;font-size:18px;margin-bottom:6px;">Meta Pixel</div><div style="font-size:12.5px;color:var(--text-2);line-height:1.65;margin-bottom:14px;text-align:center;padding:0 8px;">Monitore conversões e campanhas do Facebook Ads.</div><div class="app-status"><div class="app-status-dot"></div>Integração disponível</div><button class="btn-app-config" onclick="abrirConfigApp('meta_pixel')">Configurar</button></div>
-                <div class="app-card glass-card"><div class="app-icon" style="color:#4285F4;"><i class="fab fa-google"></i></div><div style="font-weight:800;font-size:18px;margin-bottom:6px;">Google Analytics</div><div style="font-size:12.5px;color:var(--text-2);line-height:1.65;margin-bottom:14px;text-align:center;padding:0 8px;">Analise visitas, vendas e comportamento dos usuários.</div><div class="app-status"><div class="app-status-dot"></div>Integração disponível</div><button class="btn-app-config" onclick="abrirConfigApp('google_analytics')">Configurar</button></div>
-                <div class="app-card glass-card mp-card" style="position:relative;">
-                    <div style="position:absolute;top:12px;right:12px;"><span class="app-status-badge connected" style="font-size:9.5px;padding:3px 8px;"><span class="conn-dot green"></span> Ativo</span></div>
-                    <div class="app-icon" style="color:#009EE3;background:#E8F6FD;"><i class="fas fa-credit-card"></i></div>
-                    <div style="font-weight:800;font-size:18px;margin-bottom:6px;">Mercado Pago</div>
-                    <div style="font-size:12.5px;color:var(--text-2);line-height:1.65;margin-bottom:14px;text-align:center;padding:0 8px;">Gateway de pagamento ativo. PIX, cartão e boleto integrados.</div>
-                    <div class="app-status"><div class="app-status-dot"></div>Integração ativa</div>
-                    <button class="btn-app-config" onclick="abrirConfigApp('mercado_pago')" style="border-color:#009EE3;color:#009EE3;">Ver configuração</button>
-                </div>
-            </div>
-            <div style="margin-top:20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:18px 22px;display:flex;align-items:center;gap:16px;box-shadow:var(--shadow-xs);">
-                <div style="width:38px;height:38px;border-radius:10px;background:#FFF4EE;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fas fa-webhook" style="color:var(--orange);font-size:16px;"></i></div>
-                <div style="flex:1;"><div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:2px;">Webhook Mercado Pago ativo</div><div style="font-size:12px;color:var(--text-3);">Pipedream: <code style="font-size:11px;background:var(--surface-2);padding:2px 6px;border-radius:4px;border:1px solid var(--border);">https://eocjru8dwwdolhx.m.pipedream.net</code></div></div>
-                <span class="app-status-badge connected"><span class="conn-dot green"></span> Online</span>
+            <div class="apps-intro">Tudo aqui fica salvo na sua conta e vale para <b>todos os seus produtos</b>. Os eventos disparam quando uma venda é <b>aprovada</b>.</div>
+            <div class="apps-grid" id="apps-grid"></div>
+            <div class="apps-log glass-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;"><div style="font-weight:800;font-size:15px;">Últimos envios</div><button class="btn-primary btn-light" style="height:34px;padding:0 12px;font-size:12px;" onclick="carregarLogApps()"><i class="fas fa-rotate"></i> Atualizar</button></div>
+                <div id="apps-log-lista" style="font-size:13px;color:var(--text-2);">Nada enviado ainda.</div>
             </div>
         </section>
 
@@ -1553,10 +1551,13 @@ html[data-tema="escuro"] .brand-word{color:var(--text)!important}
         <div class="modal-body" style="padding:24px 28px;">
             <p id="app-config-modal-desc" style="font-size:13px;color:var(--text-2);line-height:1.65;margin-bottom:20px;padding:12px 14px;background:var(--surface-2);border-radius:var(--radius-md);border:1px solid var(--border);"></p>
             <div id="app-config-modal-fields" class="app-config-body"></div>
+            <div id="app-config-modal-ajuda" style="margin-top:14px;font-size:12.5px;color:var(--text-3);line-height:1.6;"></div>
+            <div id="app-config-modal-teste" style="margin-top:12px;font-size:13px;font-weight:600;"></div>
         </div>
         <div class="modal-footer" style="gap:10px;justify-content:flex-end;">
-            <button class="btn-primary btn-light" onclick="fecharAppConfigModal()">Cancelar</button>
-            <button class="btn-primary" id="app-config-modal-save"><i class="fas fa-save"></i> Salvar configuração</button>
+            <button class="btn-primary btn-light" id="app-config-modal-desligar" style="margin-right:auto;display:none;">Desconectar</button>
+            <button class="btn-primary btn-light" id="app-config-modal-testar"><i class="fas fa-vial"></i> Testar</button>
+            <button class="btn-primary" id="app-config-modal-save"><i class="fas fa-save"></i> Salvar</button>
         </div>
     </div>
 </div>
@@ -2484,43 +2485,129 @@ const BASE = new URL('./', location.href).href;
         if (fav.classList.contains('active')) { icon.classList.remove('far'); icon.classList.add('fas'); } else { icon.classList.remove('fas'); icon.classList.add('far'); }
     });
 
+    // ===== Apps & Integrações (tabela apps_integracoes, por produtor) =====
     const APPS_CONFIG = {
-        mailchimp: { nome: 'Mailchimp', icon: 'fab fa-mailchimp', cor: '#FFE01B', desc: 'Conecte seu Mailchimp para automatizar e-mails e campanhas para seus alunos e clientes.', campos: [{ id: 'mc_api_key', label: 'API Key', type: 'password', placeholder: 'sua-api-key-mailchimp' }, { id: 'mc_audience', label: 'Audience ID (Lista)', type: 'text', placeholder: 'abc123def' }] },
-        zapier: { nome: 'Zapier', icon: 'fas fa-bolt', cor: '#FF6600', desc: 'Use o Webhook do Zapier para disparar automações quando vendas são aprovadas na plataforma.', campos: [{ id: 'zapier_webhook', label: 'Webhook URL do Zapier', type: 'text', placeholder: 'https://hooks.zapier.com/...' }] },
-        webhooks: { nome: 'Webhooks', icon: 'fas fa-link', cor: '#16C784', desc: 'Receba eventos em tempo real. A plataforma enviará notificações POST para sua URL.', campos: [{ id: 'wh_url', label: 'URL de destino', type: 'text', placeholder: 'https://meusite.com/webhook' }, { id: 'wh_secret', label: 'Secret (opcional)', type: 'password', placeholder: 'chave-secreta' }] },
-        openai: { nome: 'OpenAI', icon: 'fas fa-robot', cor: '#10A37F', desc: 'Conecte sua chave da OpenAI para habilitar recursos de IA dentro da plataforma.', campos: [{ id: 'oai_key', label: 'API Key OpenAI', type: 'password', placeholder: 'sk-...' }, { id: 'oai_model', label: 'Modelo padrão', type: 'select', options: ['gpt-4o', 'gpt-4-turbo', 'gpt-3.5-turbo'] }] },
-        meta_pixel: { nome: 'Meta Pixel', icon: 'fab fa-facebook', cor: '#1877F2', desc: 'Adicione seu Pixel ID para rastrear conversões, eventos de compra e otimizar campanhas.', campos: [{ id: 'meta_pixel_id', label: 'Pixel ID', type: 'text', placeholder: '123456789012345' }, { id: 'meta_token', label: 'Conversions API Token (opcional)', type: 'password', placeholder: 'EAAG...' }] },
-        google_analytics: { nome: 'Google Analytics', icon: 'fab fa-google', cor: '#4285F4', desc: 'Conecte seu GA4 para rastrear visitantes, conversões e comportamento na plataforma.', campos: [{ id: 'ga_measurement_id', label: 'Measurement ID (GA4)', type: 'text', placeholder: 'G-XXXXXXXXXX' }] },
-        mercado_pago: { nome: 'Mercado Pago', icon: 'fas fa-credit-card', cor: '#009EE3', desc: 'Integração ativa. Processa pagamentos via PIX, cartão e boleto diretamente na plataforma.', campos: [{ id: 'mp_public_key', label: 'Public Key', type: 'text', placeholder: 'APP_USR-...' }, { id: 'mp_access_token', label: 'Access Token', type: 'password', placeholder: 'APP_USR-...' }, { id: 'mp_webhook', label: 'Webhook (Pipedream)', type: 'text', placeholder: 'https://eoc...' }] }
+        webhooks: { nome: 'Webhooks', icon: 'fas fa-link', cor: '#16C784', resumo: 'Envie cada venda aprovada para o seu sistema em tempo real.',
+            desc: 'A cada venda aprovada, enviamos um POST em JSON para a sua URL com dados da venda, do comprador e do produto.',
+            campos: [{ id: 'url', label: 'URL de destino (https)', type: 'url', placeholder: 'https://meusite.com/webhook' }, { id: 'secret', label: 'Chave secreta (opcional)', type: 'password', placeholder: 'para conferir a assinatura' }],
+            ajuda: 'Com chave secreta, cada envio leva o cabeçalho <code>X-Infynix-Assinatura: sha256=…</code> (HMAC do corpo). Use "Testar" para receber um exemplo.' },
+        zapier: { nome: 'Zapier', icon: 'fas fa-bolt', cor: '#FF6600', resumo: 'Dispare Zaps a cada venda aprovada e conecte milhares de apps.',
+            desc: 'No Zapier, crie um Zap com o gatilho "Webhooks by Zapier → Catch Hook", copie a URL e cole aqui.',
+            campos: [{ id: 'url', label: 'URL do Catch Hook', type: 'url', placeholder: 'https://hooks.zapier.com/hooks/catch/...' }],
+            ajuda: 'Depois de salvar, clique em "Testar" para o Zapier receber uma venda de exemplo e mapear os campos.' },
+        mailchimp: { nome: 'Mailchimp', icon: 'fab fa-mailchimp', cor: '#FFE01B', resumo: 'Coloque cada comprador na sua lista, com a tag do produto.',
+            desc: 'Cada comprador aprovado entra na sua audiência do Mailchimp com a tag do nome do produto, pronto para suas automações.',
+            campos: [{ id: 'api_key', label: 'API Key', type: 'password', placeholder: 'xxxxxxxx-us21' }, { id: 'audience_id', label: 'Audience ID', type: 'text', placeholder: 'abc123def4' }],
+            ajuda: 'API Key: Mailchimp → Perfil → Extras → API keys. Audience ID: Audience → Settings → "Audience name and defaults".' },
+        meta_pixel: { nome: 'Meta Pixel', icon: 'fab fa-facebook', cor: '#1877F2', resumo: 'Rastreie PageView, InitiateCheckout e Purchase no seu checkout.',
+            desc: 'O Pixel roda no checkout dos seus produtos. Com o token da API de Conversões, a compra também é enviada pelo servidor (mais precisa, sem bloqueadores).',
+            campos: [{ id: 'pixel_id', label: 'Pixel ID', type: 'text', placeholder: '123456789012345' }, { id: 'capi_token', label: 'Token da API de Conversões (opcional)', type: 'password', placeholder: 'EAAG...' }],
+            ajuda: 'Pixel ID e token ficam no Gerenciador de Eventos da Meta → seu Pixel → Configurações. O evento Purchase do navegador e do servidor usa o mesmo ID, então a Meta não conta duas vezes.' },
+        google_analytics: { nome: 'Google Analytics', icon: 'fab fa-google', cor: '#4285F4', resumo: 'Meça visitas e compras do checkout no GA4.',
+            desc: 'O GA4 roda no checkout dos seus produtos e registra page_view, begin_checkout e purchase.',
+            campos: [{ id: 'measurement_id', label: 'ID de métricas (GA4)', type: 'text', placeholder: 'G-XXXXXXXXXX' }],
+            ajuda: 'No GA4: Administrador → Fluxos de dados → seu site → "ID da métrica" (começa com G-).' },
+        openai: { nome: 'OpenAI', icon: 'fas fa-robot', cor: '#10A37F', resumo: 'Recursos de IA dentro da plataforma.', embreve: true },
+        mercado_pago: { nome: 'Mercado Pago', icon: 'fas fa-credit-card', cor: '#009EE3', resumo: 'Pix e cartão processados pela InfynixHub. Você não precisa configurar nada.', fixo: true }
     };
+    let APPS_SALVOS = {};
+    const escH = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+    async function carregarApps() {
+        try {
+            const { data: { user } } = await _supabase.auth.getUser();
+            if (!user) return;
+            const { data } = await _supabase.from('apps_integracoes').select('app_nome,config,ativo,updated_at').eq('user_id', user.id);
+            APPS_SALVOS = {}; (data || []).forEach((r) => { APPS_SALVOS[r.app_nome] = r; });
+        } catch (e) { console.warn(e); }
+        renderApps(); carregarLogApps();
+    }
+    function renderApps() {
+        const g = document.getElementById('apps-grid'); if (!g) return;
+        g.innerHTML = Object.entries(APPS_CONFIG).map(([k, c]) => {
+            const s = APPS_SALVOS[k], on = s && s.ativo;
+            const status = c.fixo ? '<div class="app-status"><div class="app-status-dot"></div>Ativo na plataforma</div>'
+                : c.embreve ? '<div class="app-status" style="color:var(--text-3)"><div class="app-status-dot" style="background:var(--text-3);box-shadow:none"></div>Em breve</div>'
+                : on ? '<div class="app-status"><div class="app-status-dot"></div>Conectado</div>'
+                : '<div class="app-status" style="color:var(--text-3)"><div class="app-status-dot" style="background:var(--text-3);box-shadow:none"></div>Não conectado</div>';
+            const btn = c.fixo || c.embreve ? '' : `<button class="btn-app-config" onclick="abrirConfigApp('${k}')">${on ? 'Configurar' : 'Conectar'}</button>`;
+            return `<div class="app-card glass-card${on ? ' on' : ''}${c.embreve ? ' breve' : ''}"><div class="app-icon" style="color:${c.cor};"><i class="${c.icon}"></i></div><div style="font-weight:800;font-size:18px;margin-bottom:6px;">${c.nome}</div><div style="font-size:12.5px;color:var(--text-2);line-height:1.65;margin-bottom:14px;text-align:center;padding:0 8px;">${c.resumo}</div>${status}${btn}</div>`;
+        }).join('');
+    }
+    async function carregarLogApps() {
+        const el = document.getElementById('apps-log-lista'); if (!el) return;
+        const { data } = await _supabase.from('integracoes_log').select('app,evento,ok,detalhe,created_at').order('created_at', { ascending: false }).limit(12);
+        if (!data || !data.length) { el.textContent = 'Nada enviado ainda. Use "Testar" em uma integração ou aguarde a próxima venda aprovada.'; return; }
+        el.innerHTML = data.map((r) => `<div class="apps-log-item"><span class="apps-log-dot ${r.ok ? 'ok' : 'erro'}"></span><b>${escH((APPS_CONFIG[r.app] || {}).nome || r.app)}</b><span>${r.evento === 'teste' ? 'teste' : 'venda aprovada'}</span><span class="apps-log-msg">${escH(r.detalhe || '')}</span><time>${new Date(r.created_at).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })}</time></div>`).join('');
+    }
 
     function abrirConfigApp(app) {
         const cfg = APPS_CONFIG[app];
-        if (!cfg) { alert('Configuração não encontrada.'); return; }
-        const camposHTML = cfg.campos.map(c => { if (c.type === 'select') { return `<div class="app-config-field"><label>${c.label}</label><select id="appcfg_${c.id}">${c.options.map(o => `<option value="${o}">${o}</option>`).join('')}</select></div>`; } return `<div class="app-config-field"><label>${c.label}</label><input type="${c.type}" id="appcfg_${c.id}" placeholder="${c.placeholder || ''}"></div>`; }).join('');
-        const saved = JSON.parse(localStorage.getItem('app_cfg_' + app) || '{}');
+        if (!cfg || cfg.fixo || cfg.embreve) return;
+        const saved = (APPS_SALVOS[app] && APPS_SALVOS[app].config) || {};
         document.getElementById('app-config-modal-title').innerText = cfg.nome;
         document.getElementById('app-config-modal-icon').innerHTML = `<i class="${cfg.icon}" style="color:${cfg.cor};font-size:22px;"></i>`;
         document.getElementById('app-config-modal-desc').innerText = cfg.desc;
-        document.getElementById('app-config-modal-fields').innerHTML = camposHTML;
+        document.getElementById('app-config-modal-ajuda').innerHTML = cfg.ajuda || '';
+        document.getElementById('app-config-modal-teste').innerHTML = '';
+        document.getElementById('app-config-modal-fields').innerHTML = cfg.campos.map((c) => `<div class="app-config-field"><label>${c.label}</label><input type="${c.type}" id="appcfg_${c.id}" placeholder="${c.placeholder || ''}" value="${escH(saved[c.id] || '')}" autocomplete="off"></div>`).join('');
+        const on = APPS_SALVOS[app] && APPS_SALVOS[app].ativo;
+        document.getElementById('app-config-modal-status').innerHTML = on ? `<span class="app-status-badge connected"><span class="conn-dot green"></span> Conectado</span>` : `<span class="app-status-badge disconnected"><span class="conn-dot red"></span> Não conectado</span>`;
         document.getElementById('app-config-modal-save').onclick = () => salvarConfigApp(app, cfg.campos);
-        setTimeout(() => { cfg.campos.forEach(c => { const el = document.getElementById('appcfg_' + c.id); if (el && saved[c.id]) el.value = saved[c.id]; }); }, 50);
-        const statusEl = document.getElementById('app-config-modal-status');
-        const isSaved = Object.keys(saved).length > 0;
-        statusEl.innerHTML = isSaved ? `<span class="app-status-badge connected"><span class="conn-dot green"></span> Conectado</span>` : `<span class="app-status-badge disconnected"><span class="conn-dot red"></span> Não configurado</span>`;
+        document.getElementById('app-config-modal-testar').onclick = () => testarApp(app, cfg.campos);
+        const des = document.getElementById('app-config-modal-desligar'); des.style.display = on ? '' : 'none'; des.onclick = () => desligarApp(app);
         document.getElementById('modalAppConfig').classList.add('active');
     }
-
-    function salvarConfigApp(app, campos) {
-        const dados = {};
-        campos.forEach(c => { const el = document.getElementById('appcfg_' + c.id); if (el) dados[c.id] = el.value; });
-        localStorage.setItem('app_cfg_' + app, JSON.stringify(dados));
-        const btn = document.getElementById('app-config-modal-save');
-        const original = btn.innerHTML;
-        btn.innerHTML = '<i class="fas fa-check"></i> Salvo!';
-        btn.style.background = 'linear-gradient(135deg, #16C784, #34D399)';
-        setTimeout(() => { btn.innerHTML = original; btn.style.background = ''; document.getElementById('modalAppConfig').classList.remove('active'); }, 1500);
+    function validarApp(app, d) {
+        if ((app === 'webhooks' || app === 'zapier') && !/^https:\/\/[^\s]+\.[^\s]+/.test(d.url || '')) return 'Use uma URL que comece com https://';
+        if (app === 'zapier' && !/hooks\.zapier\.com/.test(d.url || '')) return 'A URL do Zapier começa com https://hooks.zapier.com/';
+        if (app === 'mailchimp' && (!/-us\d+$/.test((d.api_key || '').trim()) || !(d.audience_id || '').trim())) return 'A API Key termina em -usXX e o Audience ID é obrigatório.';
+        if (app === 'meta_pixel' && (d.pixel_id || '').replace(/\D/g, '').length < 10) return 'O Pixel ID tem 15 ou 16 números.';
+        if (app === 'google_analytics' && !/^G-[A-Z0-9]{4,15}$/i.test((d.measurement_id || '').trim())) return 'O ID do GA4 começa com G- (ex.: G-AB12CD34EF).';
+        return '';
     }
+    async function salvarConfigApp(app, campos, silencioso) {
+        const dados = {};
+        campos.forEach((c) => { const el = document.getElementById('appcfg_' + c.id); if (el) dados[c.id] = el.value.trim(); });
+        if (app === 'google_analytics') dados.measurement_id = (dados.measurement_id || '').toUpperCase();
+        if (app === 'meta_pixel') dados.pixel_id = (dados.pixel_id || '').replace(/\D/g, '');
+        const erro = validarApp(app, dados), msg = document.getElementById('app-config-modal-teste');
+        if (erro) { msg.innerHTML = `<span style="color:var(--red)">${erro}</span>`; return false; }
+        const btn = document.getElementById('app-config-modal-save'); const orig = btn.innerHTML;
+        btn.disabled = true; btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Salvando…';
+        try {
+            const { data: { user } } = await _supabase.auth.getUser();
+            const { error } = await _supabase.from('apps_integracoes').upsert({ user_id: user.id, app_nome: app, config: dados, webhook_url: dados.url || null, ativo: true, status: 'conectado', updated_at: new Date().toISOString() }, { onConflict: 'user_id,app_nome' });
+            if (error) throw error;
+            APPS_SALVOS[app] = { app_nome: app, config: dados, ativo: true };
+            renderApps();
+            document.getElementById('app-config-modal-status').innerHTML = `<span class="app-status-badge connected"><span class="conn-dot green"></span> Conectado</span>`;
+            document.getElementById('app-config-modal-desligar').style.display = '';
+            if (!silencioso) msg.innerHTML = '<span style="color:var(--green)">Salvo ✓ Use "Testar" para conferir.</span>';
+            return true;
+        } catch (e) { msg.innerHTML = `<span style="color:var(--red)">Não foi possível salvar: ${escH(e.message)}</span>`; return false; }
+        finally { btn.disabled = false; btn.innerHTML = orig; }
+    }
+    async function testarApp(app, campos) {
+        const msg = document.getElementById('app-config-modal-teste');
+        if (!(await salvarConfigApp(app, campos, true))) return;
+        msg.innerHTML = '<span style="color:var(--text-3)"><i class="fas fa-spinner fa-spin"></i> Testando…</span>';
+        try {
+            const { data: { session } } = await _supabase.auth.getSession();
+            const r = await fetch(SUPABASE_URL + '/functions/v1/integracoes', { method: 'POST', headers: { Authorization: 'Bearer ' + session.access_token, apikey: SUPABASE_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ acao: 'teste', app }) });
+            const j = await r.json().catch(() => ({}));
+            msg.innerHTML = j.ok ? `<span style="color:var(--green)">✓ ${escH(j.msg)}</span>` : `<span style="color:var(--red)">✗ ${escH(j.msg || j.error || 'Falhou.')}</span>`;
+            carregarLogApps();
+        } catch (e) { msg.innerHTML = `<span style="color:var(--red)">✗ ${escH(e.message)}</span>`; }
+    }
+    async function desligarApp(app) {
+        if (!confirm('Desconectar ' + APPS_CONFIG[app].nome + '? A configuração é apagada.')) return;
+        const { data: { user } } = await _supabase.auth.getUser();
+        const { error } = await _supabase.from('apps_integracoes').delete().eq('user_id', user.id).eq('app_nome', app);
+        if (error) { alert('Não foi possível desconectar: ' + error.message); return; }
+        delete APPS_SALVOS[app]; renderApps(); fecharAppConfigModal();
+    }
+    document.addEventListener('DOMContentLoaded', () => setTimeout(carregarApps, 600));
 
     function fecharAppConfigModal() { document.getElementById('modalAppConfig').classList.remove('active'); }
 
