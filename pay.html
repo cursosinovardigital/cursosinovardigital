@@ -183,6 +183,13 @@ footer,.rodape{color:var(--cinza)}
 #entrega .ent-t{margin:18px 0 10px;padding-top:16px;border-top:1px solid var(--linha);font-weight:800;color:var(--tinta)}
 .ent-g{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 .linha-frete{display:flex;justify-content:space-between}
+.cupom{margin:14px 0 4px}
+.cupom-abrir{background:none;border:0;color:var(--laranja,#FF5A1F);font:600 14px inherit;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
+.cupom-campo{display:flex;gap:8px}
+.cupom-campo input{flex:1;min-width:0;padding:11px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.25);color:inherit;font:600 14px inherit;text-transform:uppercase;letter-spacing:.06em}
+.cupom-campo button{padding:11px 16px;border-radius:10px;border:0;background:#FF5A1F;color:#fff;font:700 14px inherit;cursor:pointer}
+.cupom-msg{font-size:13px;margin-top:6px;min-height:0}
+.cupom-msg.ok{color:#2fd27a}.cupom-msg.err{color:#ff6b6b}
 </style>
 <link rel="icon" type="image/png" href="brand/infynix-icon-64.png"><link rel="apple-touch-icon" href="brand/infynix-icon-512.png">
 </head>
@@ -222,7 +229,13 @@ footer,.rodape{color:var(--cinza)}
         </div>
         <div class="valores">
           <div><span>Subtotal</span><span id="r-sub"></span></div>
+          <div id="linha-desc" hidden style="display:flex;justify-content:space-between;color:var(--ok,#2fd27a)"><span id="desc-rot">Cupom</span><span id="r-desc-v"></span></div>
           <div class="total"><span>Total</span><span id="r-total"></span></div>
+        </div>
+        <div class="cupom" id="cupom-box">
+          <button type="button" class="cupom-abrir" id="cupom-abrir">Tem um cupom de desconto?</button>
+          <div class="cupom-campo" id="cupom-campo" hidden><input id="cupom-in" type="text" maxlength="30" placeholder="Digite o cupom" aria-label="Cupom de desconto" autocomplete="off"><button type="button" id="cupom-ok">Aplicar</button></div>
+          <p class="cupom-msg" id="cupom-msg" aria-live="polite"></p>
         </div>
         <ul class="inclui" id="r-inclui"></ul>
         <div class="garantia">
@@ -338,7 +351,7 @@ const H={apikey:ANON,Authorization:'Bearer '+ANON,'Content-Type':'application/js
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
 const produtoId=params.get('id'), afiliado=params.get('ref')||null;
-let produto=null, polling=null, brickPronto=false;
+let produto=null, polling=null, brickPronto=false, CUPOM=null, BRICK=null;
 const CHAVE='infx_pgto_'+produtoId;
 
 const brl=v=>Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
@@ -368,6 +381,8 @@ async function carregar(){
   $('r-sub').textContent=brl(produto.preco); $('r-total').textContent=brl(produto.total);
   if(FIS){$('entrega').hidden=false;const lf=document.createElement('div');lf.className='linha-frete';lf.innerHTML='<span>Frete</span><span>'+(FRETE?brl(FRETE):'Grátis')+'</span>';$('r-sub').parentNode.after(lf)}
   $('btn-pix-txt').textContent='Gerar Pix de '+brl(produto.total);
+  produto.base=produto.total;
+  const cq=params.get('cupom'); if(cq){$('cupom-campo').hidden=false;$('cupom-abrir').hidden=true;$('cupom-in').value=cq;aplicarCupom();}
   const tipo=produto.tipo_produto||'curso';
   const prazoF=((produto.config||{}).fisico||{}).prazo;
   const itens=(produto.tipo_produto==='fisico')
@@ -438,12 +453,36 @@ function metodo(m){
 }
 $('m-pix').onclick=()=>metodo('pix'); $('m-cartao').onclick=()=>metodo('cartao');
 
+/* ---------- Cupom ---------- */
+$('cupom-abrir').onclick=()=>{$('cupom-campo').hidden=false;$('cupom-abrir').hidden=true;$('cupom-in').focus()};
+$('cupom-in').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();aplicarCupom()}});
+$('cupom-ok').onclick=()=>aplicarCupom();
+async function aplicarCupom(){
+  const cod=($('cupom-in').value||'').trim().toUpperCase(); const msg=$('cupom-msg');
+  if(!cod){msg.className='cupom-msg err';msg.textContent='Digite o cupom.';return}
+  $('cupom-ok').disabled=true; msg.className='cupom-msg'; msg.textContent='Conferindo…';
+  try{
+    const r=await fetch(`${SUPABASE_URL}/rest/v1/rpc/validar_cupom`,{method:'POST',headers:H,body:JSON.stringify({p_produto:produto.id,p_codigo:cod})});
+    const j=await r.json();
+    if(!j||!j.ok){CUPOM=null;atualizarTotal(0);msg.className='cupom-msg err';msg.textContent='Cupom inválido ou expirado.';return}
+    CUPOM=j.codigo; atualizarTotal(Number(j.desconto)||0,j);
+    msg.className='cupom-msg ok'; msg.textContent='Cupom '+j.codigo+' aplicado: '+(j.tipo==='percentual'?Number(j.valor).toLocaleString('pt-BR')+'% de desconto':brl(Number(j.desconto))+' de desconto')+'.';
+  }catch(e){msg.className='cupom-msg err';msg.textContent='Não foi possível conferir o cupom agora.'}
+  finally{$('cupom-ok').disabled=false}
+}
+async function atualizarTotal(desc){
+  produto.total=Math.round((produto.base-desc)*100)/100;
+  $('linha-desc').hidden=!(desc>0); $('r-desc-v').textContent='− '+brl(desc); $('desc-rot').textContent='Cupom '+(CUPOM||'');
+  $('r-total').textContent=brl(produto.total); $('btn-pix-txt').textContent='Gerar Pix de '+brl(produto.total);
+  if(brickPronto){try{if(BRICK)await BRICK.unmount()}catch(e){} brickPronto=false; BRICK=null; if(!$('p-cartao').hidden)criarBrick();}
+}
+
 /* ---------- Pix ---------- */
 $('btn-pix').onclick=async()=>{
   const d=dados(); if(!d)return; trkInicio('pix');
   const b=$('btn-pix'); b.disabled=true; b.innerHTML='<span class="spin"></span>Gerando seu Pix…';
   try{
-    const r=await fetch(`${SUPABASE_URL}/functions/v1/create-payment`,{method:'POST',headers:H,body:JSON.stringify({produto_id:produto.id,nome:d.nome,email:d.email,afiliado_id:afiliado,endereco:d.endereco,telefone:d.telefone})});
+    const r=await fetch(`${SUPABASE_URL}/functions/v1/create-payment`,{method:'POST',headers:H,body:JSON.stringify({produto_id:produto.id,nome:d.nome,email:d.email,afiliado_id:afiliado,endereco:d.endereco,telefone:d.telefone,cupom:CUPOM})});
     const j=await r.json();
     if(!r.ok||!j.qr_code)throw new Error(j.error||'Não foi possível gerar o Pix.');
     const pix={qr:j.qr_code,img:j.qr_code_base64};
@@ -482,7 +521,7 @@ async function verificar(id,primeira){
 async function criarBrick(){
   brickPronto=true;
   const mp=new MercadoPago(MP_PUBLIC,{locale:'pt-BR'});
-  await mp.bricks().create('cardPayment','cardBrick',{
+  BRICK=await mp.bricks().create('cardPayment','cardBrick',{
     initialization:Object.assign({amount:Number(produto.total||produto.preco)},/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(($('email').value||'').trim())?{payer:{email:$('email').value.trim()}}:{}),
     customization:{paymentMethods:{maxInstallments:12},visual:{style:{theme:'dark',customVariables:{baseColor:'#FF5A1F',baseColorFirstVariant:'#ff7a45',baseColorSecondVariant:'#e94e15',formBackgroundColor:'#111114',inputBackgroundColor:'#0c0c0f',outlinePrimaryColor:'#26262d',textPrimaryColor:'#FAFAFA',textSecondaryColor:'#9a9aa3',buttonTextColor:'#0a0300',borderRadiusSmall:'10px',borderRadiusMedium:'12px',borderRadiusLarge:'14px',fontSizeMedium:'15px'}},texts:{formSubmit:'Pagar '+brl(produto.total||produto.preco)}}},
     callbacks:{
@@ -493,7 +532,7 @@ async function criarBrick(){
         const d=dados(); if(!d){falha();return} trkInicio('cartao');
         fetch(`${SUPABASE_URL}/functions/v1/create-card-payment`,{method:'POST',headers:H,body:JSON.stringify({
           produto_id:produto.id,nome:d.nome,token:f.token,issuer_id:f.issuer_id,payment_method_id:f.payment_method_id,
-          installments:f.installments,afiliado_id:afiliado,endereco:d.endereco,telefone:d.telefone,payer:{email:d.email,identification:f.payer&&f.payer.identification}})})
+          installments:f.installments,afiliado_id:afiliado,endereco:d.endereco,telefone:d.telefone,cupom:CUPOM,payer:{email:d.email,identification:f.payer&&f.payer.identification}})})
         .then(r=>r.json()).then(j=>{
           if(j.status==='approved'){salvar({payment_id:j.id,nome:d.nome,email:d.email});ok();verificar(j.id);return}
           if(j.status==='in_process'||j.status==='pending'){salvar({payment_id:j.id,nome:d.nome,email:d.email});ok();

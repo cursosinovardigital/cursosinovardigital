@@ -445,6 +445,20 @@ input:checked + .slider:before { transform: translateX(18px); }
 <style id="ihub-css">.ihub{display:inline;white-space:nowrap;background-image:linear-gradient(100deg,currentColor 0 40%,#FF5A1F 50%,currentColor 60% 100%);background-size:260% 100%;background-position:130% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:ihub 6s linear infinite}.ihub b{font-weight:inherit;color:#FF5A1F;background-image:linear-gradient(100deg,#FF5A1F 0 40%,#fff 50%,#FF5A1F 60% 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:ihub 6s linear infinite}@keyframes ihub{0%{background-position:130% 0}45%,100%{background-position:-30% 0}}@media(prefers-reduced-motion:reduce){.ihub,.ihub b{animation:none;background-position:50% 0}}</style>
 <style id="resp-fix">html,body{overflow-x:clip}.logo-top span.ihub,.logo span.ihub,.logo-text span.ihub{color:var(--text,#111)!important}@media(max-width:760px){header.top-bar{padding:0 12px;gap:8px}.top-center{display:none!important}.top-actions{gap:6px}.top-actions .btn{font-size:0;padding:9px 10px}.top-actions .btn i{font-size:14px;margin:0}.studio-tabs{overflow-x:auto;padding:0 10px;scrollbar-width:none}.studio-tab{white-space:nowrap;flex:none}}@media(max-width:420px){.logo-top .brand-word{font-size:16px}.logo-icon.lg img{width:40px;height:auto}}</style>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style id="cupons-css">.cup-grid{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:18px;align-items:start}
+@media(max-width:860px){.cup-grid{grid-template-columns:1fr}}
+.cup-form{display:flex;flex-direction:column;gap:12px;padding:18px}
+.cup-form label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--text-2)}
+.cup-form small{font-weight:400;color:var(--text-3)}
+.cup-form input,.cup-form select{padding:10px 12px;border-radius:10px;border:1px solid var(--border,rgba(255,255,255,.12));background:rgba(0,0,0,.25);color:var(--text-1,#fff);font:inherit}
+#cup-codigo{text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.cup-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cup-chk{flex-direction:row!important;align-items:center;gap:8px!important;font-weight:500!important}
+.cup-dica{font-size:12px;color:var(--text-3);margin:0}
+.cup-cod{font-weight:800;letter-spacing:.05em}
+.cup-off{opacity:.5}
+.cup-acts{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+</style>
 <style id="estudio-dark">
 :root{--orange:#FF5A1F;--orange-light:#ff7a45;--orange-glow:rgba(255,90,31,.18);--bg:#0a0a0c;--surface:#121216;--surface-2:#18181d;--text:#f4f4f6;--text-2:#b4b4bd;--text-3:#73737d;--border:rgba(255,255,255,.09);--border-focus:rgba(255,90,31,.5);--green:#2fd27a;--green-bg:rgba(47,210,122,.12);--purple:#FF5A1F;--purple-bg:rgba(255,90,31,.12);--red:#ff4d4f;--red-bg:rgba(255,77,79,.12);--yellow:#ffc53d;--yellow-bg:rgba(255,197,61,.12);--shadow-xs:none;--shadow-sm:0 8px 24px -12px rgba(0,0,0,.7);--shadow-md:0 16px 40px -18px rgba(0,0,0,.8);--shadow-lg:0 24px 60px -20px rgba(0,0,0,.85);--shadow-xl:0 30px 80px -24px rgba(0,0,0,.9);--font-body:'Inter Tight',Inter,system-ui,sans-serif;--font-display:'Inter Tight',Inter,system-ui,sans-serif;--radius-md:14px;--radius-lg:18px}
 body{background:radial-gradient(60% 40% at 85% -10%,rgba(255,90,31,.10),transparent 70%),var(--bg);background-attachment:fixed;color:var(--text)}
@@ -571,6 +585,9 @@ h1,h2,h3,.section-title,.hero-title{letter-spacing:-.02em}
   </div>
   <div class="studio-tab" onclick="switchTab('alunos', this)">
     <i class="fas fa-users"></i> Clientes
+  </div>
+  <div class="studio-tab" onclick="switchTab('cupons', this)">
+    <i class="fas fa-ticket"></i> Cupons
   </div>
   <div class="studio-tab" onclick="switchTab('integracoes', this)">
     <i class="fas fa-puzzle-piece"></i> Integrações
@@ -1143,6 +1160,39 @@ h1,h2,h3,.section-title,.hero-title{letter-spacing:-.02em}
       </div>
     </div>
 
+    <!-- TAB: CUPONS -->
+    <div id="tab-cupons" class="tab-pane">
+      <div class="section-header">
+        <div class="section-bar"></div>
+        <div>
+          <div class="section-title">Cupons de desconto</div>
+          <div class="section-sub">Crie um código e mande para quem você quiser. O desconto é calculado no servidor, no Pix e no cartão.</div>
+        </div>
+      </div>
+      <div class="cup-grid">
+        <form class="cup-form card" id="cup-form" onsubmit="criarCupom(event)">
+          <label>Código<input id="cup-codigo" maxlength="30" placeholder="NATAL20" required autocomplete="off"></label>
+          <div class="cup-row">
+            <label>Tipo<select id="cup-tipo"><option value="percentual">% de desconto</option><option value="valor">R$ de desconto</option></select></label>
+            <label>Valor<input id="cup-valor" type="number" min="0.01" step="0.01" placeholder="20" required></label>
+          </div>
+          <div class="cup-row">
+            <label>Limite de usos <small>(opcional)</small><input id="cup-max" type="number" min="1" step="1" placeholder="Sem limite"></label>
+            <label>Vale até <small>(opcional)</small><input id="cup-expira" type="date"></label>
+          </div>
+          <label class="cup-chk"><input type="checkbox" id="cup-todos"> Vale para todos os meus produtos</label>
+          <button class="btn btn-primary" type="submit" id="cup-btn"><i class="fas fa-plus"></i> Criar cupom</button>
+          <p class="cup-dica">Use o botão "Link" para mandar um link em que o cupom já chega aplicado.</p>
+        </form>
+        <div class="table-container">
+          <table>
+            <thead><tr><th>Código</th><th>Desconto</th><th>Usos</th><th>Validade</th><th style="text-align:right;">Ações</th></tr></thead>
+            <tbody id="cup-body"><tr><td colspan="5" style="text-align:center;padding:36px;color:var(--text-3);">Carregando...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
     <!-- TAB: INTEGRAÇÕES -->
     <div id="tab-integracoes" class="tab-pane">
       <div class="section-header">
@@ -1421,7 +1471,46 @@ function toast(msg, type = 'success') {
   setTimeout(() => el.classList.remove('show'), 3500);
 }
 
+/* ---------- Cupons ---------- */
+const brlC = v => Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+async function carregarCupons(){
+  const tb=document.getElementById('cup-body'); if(!tb) return;
+  const { data:{ user } } = await _supabase.auth.getUser(); if(!user) return;
+  const { data, error } = await _supabase.from('cupons').select('*').eq('produtor_id', user.id).or(`produto_id.eq.${produtoId},produto_id.is.null`).order('criado_em',{ascending:false});
+  if(error){ tb.innerHTML='<tr><td colspan="5" style="text-align:center;padding:30px;color:var(--text-3);">Não foi possível carregar os cupons.</td></tr>'; return; }
+  const { data: vs } = await _supabase.from('vendas').select('cupom,status').eq('produtor_id', user.id).not('cupom','is',null);
+  const usos={}; (vs||[]).forEach(v=>{ const st=String(v.status).toLowerCase(); if(['approved','aprovado','aprovada','paga','pago'].includes(st)) usos[v.cupom]=(usos[v.cupom]||0)+1; });
+  if(!data.length){ tb.innerHTML='<tr><td colspan="5" style="text-align:center;padding:36px;color:var(--text-3);">Nenhum cupom ainda. Crie o primeiro ao lado.</td></tr>'; return; }
+  const hoje=new Date();
+  tb.innerHTML=data.map(c=>{
+    const venc=c.expira_em&&new Date(c.expira_em)<hoje, esgot=c.max_usos&&(usos[c.codigo]||0)>=c.max_usos;
+    const st=!c.ativo?'Pausado':venc?'Vencido':esgot?'Esgotado':'Ativo';
+    const desc=c.tipo==='percentual'?Number(c.valor).toLocaleString('pt-BR')+'%':brlC(c.valor);
+    return `<tr class="${st==='Ativo'?'':'cup-off'}"><td><span class="cup-cod">${c.codigo}</span><br><small style="color:var(--text-3)">${c.produto_id?'Este produto':'Todos os produtos'} · ${st}</small></td><td>${desc}</td><td>${usos[c.codigo]||0}${c.max_usos?' / '+c.max_usos:''}</td><td>${c.expira_em?new Date(c.expira_em).toLocaleDateString('pt-BR'):'Sem prazo'}</td><td><div class="cup-acts"><button class="btn btn-light btn-sm" onclick="copiarLinkCupom('${c.codigo}')"><i class="fas fa-link"></i> Link</button><button class="btn btn-light btn-sm" onclick="alternarCupom('${c.id}',${!c.ativo})">${c.ativo?'Pausar':'Ativar'}</button><button class="btn btn-light btn-sm" onclick="apagarCupom('${c.id}','${c.codigo}')" aria-label="Apagar"><i class="fas fa-trash"></i></button></div></td></tr>`;
+  }).join('');
+}
+async function criarCupom(e){
+  e.preventDefault();
+  const codigo=document.getElementById('cup-codigo').value.trim().toUpperCase();
+  const tipo=document.getElementById('cup-tipo').value, valor=Number(document.getElementById('cup-valor').value);
+  const max=document.getElementById('cup-max').value, exp=document.getElementById('cup-expira').value;
+  if(!/^[A-Z0-9_-]{3,30}$/.test(codigo)) return toast('Use de 3 a 30 letras, números, - ou _ no código.','error');
+  if(!(valor>0)) return toast('Informe o valor do desconto.','error');
+  if(tipo==='percentual'&&valor>90) return toast('O desconto máximo é 90%.','error');
+  if(tipo==='valor'&&produtoData&&valor>=Number(produtoData.preco)) return toast('O desconto precisa ser menor que o preço do produto.','error');
+  const { data:{ user } } = await _supabase.auth.getUser();
+  const b=document.getElementById('cup-btn'); b.disabled=true;
+  const { error } = await _supabase.from('cupons').insert({ produtor_id:user.id, produto_id:document.getElementById('cup-todos').checked?null:produtoId, codigo, tipo, valor, max_usos:max?Number(max):null, expira_em:exp?new Date(exp+'T23:59:59-03:00').toISOString():null });
+  b.disabled=false;
+  if(error) return toast(String(error.code)==='23505'?'Você já tem um cupom com esse código.':'Não foi possível criar o cupom.','error');
+  document.getElementById('cup-form').reset(); toast('Cupom '+codigo+' criado.'); carregarCupons();
+}
+async function alternarCupom(id, ativo){ const { error } = await _supabase.from('cupons').update({ ativo }).eq('id', id); if(error) return toast('Não foi possível atualizar.','error'); carregarCupons(); }
+async function apagarCupom(id, cod){ if(!confirm('Apagar o cupom '+cod+'? Quem tiver o código não vai mais conseguir usar.')) return; const { error } = await _supabase.from('cupons').delete().eq('id', id); if(error) return toast('Não foi possível apagar.','error'); toast('Cupom apagado.'); carregarCupons(); }
+function copiarLinkCupom(cod){ const url=location.origin+location.pathname.replace(/[^/]*$/,'')+'pay.html?id='+produtoId+'&cupom='+encodeURIComponent(cod); navigator.clipboard.writeText(url).then(()=>toast('Link com o cupom copiado.'),()=>prompt('Copie o link:',url)); }
+
 function switchTab(id, el) {
+  if (id === 'cupons') carregarCupons();
   document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.studio-tab').forEach(t => t.classList.remove('active'));
   document.getElementById('tab-' + id).classList.add('active');
