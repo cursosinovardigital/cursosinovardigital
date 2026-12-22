@@ -925,6 +925,7 @@ main>section:has(+ section.cont){padding-bottom:36px!important}
 @media(max-width:760px){.rec-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.rec-grid{grid-template-columns:1fr}}
 </style>
+
 <style id="lang-css">.lang{display:inline-flex;align-items:center;gap:2px;margin-right:10px;padding:3px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.25)}.lang a{white-space:nowrap;font:700 11px/1 var(--fb,system-ui);letter-spacing:.06em;padding:6px 8px;border-radius:999px;color:rgba(255,255,255,.6);text-decoration:none}.lang a:hover{color:#fff}.lang a[aria-current]{background:#fff;color:#0a0a0c}@media(max-width:560px){.lang{position:relative;margin-right:6px}.lang a{padding:6px 8px;font-size:10px}.lang a:not([aria-current]){display:none}.lang a[aria-current]::after{content:" ▾"}.lang.open{flex-direction:column;position:absolute;top:52px;right:12px;z-index:60;background:#111116}.lang.open a{display:block}}@media(max-width:430px){.nav .logo img{width:46px;height:auto}.nav .logo-name{font-size:17px!important;margin-left:6px!important}.nav .nav-r .btn-sm{padding:9px 12px;font-size:12.5px}.nav .nav-r .btn-sm .ar{display:none}.lang{margin-right:4px}.lang a{padding:5px 7px}}@media(max-width:340px){.nav .logo-name{display:none}}</style><script>document.addEventListener("click",function(e){var l=e.target.closest(".lang");if(!l||innerWidth>560)return;var a=e.target.closest("a");if(a&&a.hasAttribute("aria-current")){e.preventDefault();l.classList.toggle("open")}})</script>
 <link rel="alternate" hreflang="pt-BR" href="https://infynixhub.com.br/">
 <link rel="alternate" hreflang="en" href="https://infynixhub.com.br/en/">
@@ -1068,12 +1069,13 @@ main>section:has(+ section.cont){padding-bottom:36px!important}
         <div><label for="simNome">Nome do seu negócio</label><input id="simNome" maxlength="40" placeholder="Ex.: Studio Bella" required></div>
         <div><label for="simRamo">Ramo</label>
           <select id="simRamo">
-            <option value="academia">Academia / estúdio</option>
-            <option value="clinica">Clínica / consultório</option>
-            <option value="restaurante">Restaurante / delivery</option>
-            <option value="loja">Loja</option>
-            <option value="salao">Salão / barbearia</option>
-            <option value="servico">Prestador de serviço</option>
+            <optgroup label="Saúde e bem-estar"><option value="academia">Academia / estúdio</option><option value="crossfit">CrossFit / funcional</option><option value="pilates">Pilates / yoga</option><option value="clinica">Clínica / consultório</option><option value="dentista">Dentista / odontologia</option><option value="psicologo">Psicólogo / terapia</option><option value="nutricionista">Nutricionista</option><option value="fisioterapia">Fisioterapia</option><option value="farmacia">Farmácia</option><option value="petshop">Pet shop / veterinário</option></optgroup>
+            <optgroup label="Beleza e estética"><option value="salao">Salão / barbearia</option><option value="estetica">Clínica de estética</option><option value="unhas">Manicure / nail designer</option><option value="sobrancelha">Sobrancelha / cílios</option><option value="tatuagem">Estúdio de tatuagem</option></optgroup>
+            <optgroup label="Alimentação"><option value="restaurante">Restaurante / delivery</option><option value="pizzaria">Pizzaria / hamburgueria</option><option value="cafeteria">Cafeteria / padaria</option><option value="doceria">Confeitaria / doces</option><option value="marmita">Marmitaria / fit</option></optgroup>
+            <optgroup label="Lojas e varejo"><option value="loja">Loja</option><option value="moda">Moda / roupas</option><option value="calcados">Calçados</option><option value="cosmeticos">Cosméticos / perfumaria</option><option value="eletronicos">Eletrônicos / celulares</option><option value="moveis">Móveis / decoração</option><option value="otica">Ótica</option><option value="mercado">Mercado / hortifruti</option></optgroup>
+            <optgroup label="Serviços"><option value="servico">Prestador de serviço</option><option value="imobiliaria">Imobiliária / corretor</option><option value="advocacia">Advocacia</option><option value="contabilidade">Contabilidade</option><option value="oficina">Oficina mecânica / auto</option><option value="lavajato">Lava-jato / estética automotiva</option><option value="reformas">Reformas / construção</option><option value="limpeza">Limpeza / diarista</option><option value="fotografia">Fotografia / filmagem</option><option value="eventos">Eventos / buffet / festas</option><option value="turismo">Turismo / agência de viagens</option><option value="hotel">Hotel / pousada</option></optgroup>
+            <optgroup label="Educação e digital"><option value="escola">Escola / curso livre</option><option value="autoescola">Autoescola</option><option value="infoprodutor">Infoprodutor / cursos online</option><option value="mentoria">Mentoria / coaching</option><option value="influencer">Criador de conteúdo / influencer</option><option value="agencia">Agência / marketing</option><option value="tecnologia">Tecnologia / software</option></optgroup>
+            <optgroup label="Outros"><option value="igreja">Igreja / comunidade</option><option value="ong">ONG / projeto social</option><option value="outro">Outro ramo</option></optgroup>
           </select></div>
         <button class="btn btn-ac" type="submit">Ver acontecer <span class="ar">↗</span></button>
       </form>
@@ -1643,11 +1645,55 @@ main>section:has(+ section.cont){padding-bottom:36px!important}
   // simulador
   var T={
     academia:{q:'Vocês têm aula experimental? Quanto é o plano?',a:'Oi! Temos sim 💪 Te chamei no direct com os horários e os valores dos planos.'},
+    crossfit:{q:'Iniciante consegue acompanhar as aulas?',a:'Consegue sim! As aulas são adaptadas. Te mandei os horários da turma de iniciantes 🔥'},
+    pilates:{q:'Como funciona a aula experimental de pilates?',a:'É uma aula avaliativa, sem compromisso 🧘 Te mandei os horários livres no direct.'},
     clinica:{q:'Vocês atendem por convênio? Tem horário essa semana?',a:'Oi! Te mandei no direct os convênios aceitos e os horários livres desta semana 😊'},
-    restaurante:{q:'Vocês entregam no meu bairro? Qual o cardápio de hoje?',a:'Entregamos sim! Te mandei o cardápio do dia e o link do pedido no direct 🍽️'},
-    loja:{q:'Ainda tem esse em outra cor? Faz entrega?',a:'Tem sim! Te mandei as cores disponíveis e o prazo de entrega no direct 🛍️'},
+    dentista:{q:'Quanto custa uma limpeza? Tem horário à noite?',a:'Temos horário à noite sim 🦷 Te mandei o valor da limpeza e as opções de agenda no direct.'},
+    psicologo:{q:'Vocês atendem online? Como marco a primeira sessão?',a:'Atendemos online e presencial 💬 Te mandei no direct como funciona a primeira sessão e os horários.'},
+    nutricionista:{q:'A consulta inclui o plano alimentar? Qual o valor?',a:'Inclui sim, com retorno em 30 dias 🥗 Te mandei os valores e a agenda no direct.'},
+    fisioterapia:{q:'Atendem dor nas costas? Precisa de pedido médico?',a:'Atendemos sim, e você pode começar com uma avaliação 💙 Te expliquei tudo no direct.'},
+    farmacia:{q:'Vocês têm esse remédio? Fazem entrega?',a:'Te respondi no direct sobre a disponibilidade e o prazo de entrega no seu endereço 💊'},
+    petshop:{q:'Tem horário pra banho e tosa amanhã?',a:'Tem sim! 🐶 Te mandei os horários de amanhã e os valores pelo porte no direct.'},
     salao:{q:'Tem horário sábado pra corte e escova?',a:'Oi! Tenho sábado de manhã e à tarde. Te mandei as opções no direct pra você escolher ✂️'},
-    servico:{q:'Vocês atendem na minha região? Como funciona o orçamento?',a:'Atendemos sim! Te chamei no direct pra entender o que você precisa e passar o orçamento 🙂'}
+    estetica:{q:'Quanto custa a limpeza de pele? Parcela?',a:'Parcela sim ✨ Te mandei o valor, as formas de pagamento e os horários no direct.'},
+    unhas:{q:'Faz alongamento em gel? Tem vaga essa semana?',a:'Faço sim 💅 Te mandei as fotos dos modelos e os horários desta semana no direct.'},
+    sobrancelha:{q:'Quanto tempo dura a extensão de cílios?',a:'Dura em média 3 semanas 👁️ Te mandei os valores da aplicação e da manutenção no direct.'},
+    tatuagem:{q:'Quanto fica uma tatuagem pequena no braço?',a:'Depende do desenho e do tamanho 🖋️ Me manda a referência no direct que já te passo o orçamento.'},
+    restaurante:{q:'Vocês entregam no meu bairro? Qual o cardápio de hoje?',a:'Entregamos sim! Te mandei o cardápio do dia e o link do pedido no direct 🍽️'},
+    pizzaria:{q:'Qual a promoção de hoje? Quanto tempo pra entregar?',a:'Hoje tem combo especial 🍕 Te mandei a promoção e o tempo de entrega pro seu endereço no direct.'},
+    cafeteria:{q:'Vocês fazem encomenda de bolo pra sábado?',a:'Fazemos sim 🎂 Te mandei os sabores, tamanhos e o prazo pra encomenda no direct.'},
+    doceria:{q:'Quanto custa o cento de docinhos pra festa?',a:'Te mandei a tabela com os sabores e o valor do cento no direct 🍬 Dá pra montar o mix!'},
+    marmita:{q:'Tem plano semanal de marmitas fit?',a:'Temos sim 🥦 Te mandei o cardápio da semana e os planos no direct.'},
+    loja:{q:'Ainda tem esse em outra cor? Faz entrega?',a:'Tem sim! Te mandei as cores disponíveis e o prazo de entrega no direct 🛍️'},
+    moda:{q:'Tem esse vestido no tamanho M?',a:'Tem sim! 👗 Te mandei as medidas e o link pra comprar no direct.'},
+    calcados:{q:'Esse tênis tem no 38?',a:'Tem no 38 sim 👟 Te mandei as fotos reais e o prazo de entrega no direct.'},
+    cosmeticos:{q:'Esse perfume é original? Qual o valor?',a:'É original, com nota fiscal ✨ Te mandei o valor e as formas de pagamento no direct.'},
+    eletronicos:{q:'Vocês têm o modelo novo? Parcela em 12x?',a:'Temos em estoque 📱 Te mandei as cores, o valor e as condições de parcelamento no direct.'},
+    moveis:{q:'Fazem móvel sob medida? Entregam montado?',a:'Fazemos e entregamos montado 🛋️ Me manda as medidas no direct que preparo o orçamento.'},
+    otica:{q:'Vocês fazem exame de vista? Aceitam receita?',a:'Fazemos e aceitamos receita 👓 Te mandei os horários e os modelos de armação no direct.'},
+    mercado:{q:'Vocês fazem entrega de compras pelo WhatsApp?',a:'Fazemos sim 🛒 Te mandei como fazer o pedido e o valor da entrega no direct.'},
+    servico:{q:'Vocês atendem na minha região? Como funciona o orçamento?',a:'Atendemos sim! Te chamei no direct pra entender o que você precisa e passar o orçamento 🙂'},
+    imobiliaria:{q:'Esse apartamento ainda está disponível? Posso visitar?',a:'Está disponível 🏠 Te mandei mais fotos e os horários de visita no direct.'},
+    advocacia:{q:'Vocês fazem consulta trabalhista? Quanto custa?',a:'Fazemos sim ⚖️ Te mandei no direct como funciona a primeira consulta e os horários.'},
+    contabilidade:{q:'Vocês abrem MEI e fazem a contabilidade mensal?',a:'Fazemos as duas coisas 📊 Te mandei os planos e o que está incluso no direct.'},
+    oficina:{q:'Quanto fica a revisão do meu carro? Tem horário amanhã?',a:'Tem horário amanhã 🔧 Me manda o modelo e o ano no direct que passo o valor da revisão.'},
+    lavajato:{q:'Quanto custa a lavagem completa com cera?',a:'Te mandei a tabela por tamanho de carro e os horários livres no direct 🚗✨'},
+    reformas:{q:'Vocês fazem reforma de banheiro? Como é o orçamento?',a:'Fazemos sim 🛠️ Te chamei no direct pra marcar a visita técnica sem custo.'},
+    limpeza:{q:'Vocês fazem faxina pós-obra? Qual o valor?',a:'Fazemos sim 🧽 Me manda o tamanho do imóvel no direct que te passo o valor e as datas.'},
+    fotografia:{q:'Vocês fazem ensaio de gestante? Quanto custa?',a:'Fazemos sim 📸 Te mandei o portfólio e os pacotes no direct.'},
+    eventos:{q:'Vocês têm data livre em março pra festa de 15 anos?',a:'Temos algumas datas 🎉 Te mandei as opções livres e os pacotes no direct.'},
+    turismo:{q:'Tem pacote pra Porto Seguro em janeiro?',a:'Temos sim ✈️ Te mandei as opções de pacote com aéreo e hotel no direct.'},
+    hotel:{q:'Tem quarto livre pro feriado? Aceita pet?',a:'Temos quarto e aceitamos pet 🐾 Te mandei os valores e o link de reserva no direct.'},
+    escola:{q:'Vocês têm turma de inglês à noite?',a:'Temos sim 📚 Te mandei os horários das turmas e o valor da matrícula no direct.'},
+    autoescola:{q:'Quanto custa tirar a habilitação de carro?',a:'Te mandei os pacotes e as formas de pagamento no direct 🚦 Dá pra parcelar!'},
+    infoprodutor:{q:'O curso tem certificado? Por quanto tempo tenho acesso?',a:'Tem sim 🎓 Te mandei tudo que está incluso e o link com o desconto de hoje no direct.'},
+    mentoria:{q:'Como funciona a mentoria? É individual?',a:'É individual 🚀 Te chamei no direct pra marcar uma conversa rápida e entender seu momento.'},
+    influencer:{q:'Você faz publi? Qual o valor do pacote?',a:'Faço sim 🤝 Te mandei o mídia kit com os pacotes no direct.'},
+    agencia:{q:'Vocês cuidam de tráfego pago e redes sociais?',a:'Cuidamos dos dois 📈 Te chamei no direct pra entender seu negócio e montar a proposta.'},
+    tecnologia:{q:'Vocês fazem sistema sob medida? Quanto tempo leva?',a:'Fazemos sim 💻 Te chamei no direct pra entender o projeto e te passar prazo e orçamento.'},
+    igreja:{q:'Qual o horário dos cultos no domingo?',a:'Seja bem-vindo 🙏 Te mandei os horários e o endereço no direct.'},
+    ong:{q:'Como faço pra ser voluntário ou doar?',a:'Que bom! 💛 Te mandei no direct as formas de ajudar e como se cadastrar.'},
+    outro:{q:'Vocês atendem hoje? Como funciona?',a:'Atendemos sim! Te chamei no direct pra entender o que você precisa 🙂'}
   };
   var DEMOS=[['Studio Bella','salao'],['Academia Força Total','academia'],['Sabor da Vila','restaurante'],['Clínica Sorrir','clinica'],['Casa & Cia','loja']];
   var f=document.getElementById('simForm');

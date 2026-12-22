@@ -926,6 +926,7 @@ main>section:has(+ section.cont){padding-bottom:36px!important}
 @media(max-width:760px){.rec-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.rec-grid{grid-template-columns:1fr}}
 </style>
+
 <style id="lang-css">.lang{display:inline-flex;align-items:center;gap:2px;margin-right:10px;padding:3px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.25)}.lang a{white-space:nowrap;font:700 11px/1 var(--fb,system-ui);letter-spacing:.06em;padding:6px 8px;border-radius:999px;color:rgba(255,255,255,.6);text-decoration:none}.lang a:hover{color:#fff}.lang a[aria-current]{background:#fff;color:#0a0a0c}@media(max-width:560px){.lang{position:relative;margin-right:6px}.lang a{padding:6px 8px;font-size:10px}.lang a:not([aria-current]){display:none}.lang a[aria-current]::after{content:" ▾"}.lang.open{flex-direction:column;position:absolute;top:52px;right:12px;z-index:60;background:#111116}.lang.open a{display:block}}@media(max-width:430px){.nav .logo img{width:46px;height:auto}.nav .logo-name{font-size:17px!important;margin-left:6px!important}.nav .nav-r .btn-sm{padding:9px 12px;font-size:12.5px}.nav .nav-r .btn-sm .ar{display:none}.lang{margin-right:4px}.lang a{padding:5px 7px}}@media(max-width:340px){.nav .logo-name{display:none}}</style><script>document.addEventListener("click",function(e){var l=e.target.closest(".lang");if(!l||innerWidth>560)return;var a=e.target.closest("a");if(a&&a.hasAttribute("aria-current")){e.preventDefault();l.classList.toggle("open")}})</script>
 <link rel="alternate" hreflang="pt-BR" href="https://infynixhub.com.br/">
 <link rel="alternate" hreflang="en" href="https://infynixhub.com.br/en/">
@@ -1070,12 +1071,13 @@ main>section:has(+ section.cont){padding-bottom:36px!important}
         <div><label for="simNome">Your business name</label><input id="simNome" maxlength="40" placeholder="E.g.: Studio Bella" required></div>
         <div><label for="simRamo">Industry</label>
           <select id="simRamo">
-            <option value="academia">Gym / studio</option>
-            <option value="clinica">Clinic / practice</option>
-            <option value="restaurante">Restaurant / delivery</option>
-            <option value="loja">Store</option>
-            <option value="salao">Salon / barbershop</option>
-            <option value="servico">Service provider</option>
+            <optgroup label="Health and wellness"><option value="academia">Gym / studio</option><option value="crossfit">CrossFit / functional training</option><option value="pilates">Pilates / yoga</option><option value="clinica">Clinic / practice</option><option value="dentista">Dentist</option><option value="psicologo">Psychologist / therapy</option><option value="nutricionista">Nutritionist</option><option value="fisioterapia">Physical therapy</option><option value="farmacia">Pharmacy</option><option value="petshop">Pet shop / vet</option></optgroup>
+            <optgroup label="Beauty and aesthetics"><option value="salao">Salon / barbershop</option><option value="estetica">Aesthetic clinic</option><option value="unhas">Nail salon</option><option value="sobrancelha">Brows / lashes</option><option value="tatuagem">Tattoo studio</option></optgroup>
+            <optgroup label="Food and drink"><option value="restaurante">Restaurant / delivery</option><option value="pizzaria">Pizzeria / burger joint</option><option value="cafeteria">Café / bakery</option><option value="doceria">Sweets / confectionery</option><option value="marmita">Meal prep / healthy meals</option></optgroup>
+            <optgroup label="Shops and retail"><option value="loja">Store</option><option value="moda">Fashion / clothing</option><option value="calcados">Shoes</option><option value="cosmeticos">Cosmetics / perfume</option><option value="eletronicos">Electronics / phones</option><option value="moveis">Furniture / home decor</option><option value="otica">Optician</option><option value="mercado">Grocery / produce</option></optgroup>
+            <optgroup label="Services"><option value="servico">Service provider</option><option value="imobiliaria">Real estate agent</option><option value="advocacia">Law firm</option><option value="contabilidade">Accounting</option><option value="oficina">Auto repair shop</option><option value="lavajato">Car wash / detailing</option><option value="reformas">Renovation / construction</option><option value="limpeza">Cleaning service</option><option value="fotografia">Photography / video</option><option value="eventos">Events / catering / parties</option><option value="turismo">Travel agency</option><option value="hotel">Hotel / inn</option></optgroup>
+            <optgroup label="Education and digital"><option value="escola">School / training center</option><option value="autoescola">Driving school</option><option value="infoprodutor">Online course creator</option><option value="mentoria">Mentoring / coaching</option><option value="influencer">Content creator / influencer</option><option value="agencia">Agency / marketing</option><option value="tecnologia">Tech / software</option></optgroup>
+            <optgroup label="Other"><option value="igreja">Church / community</option><option value="ong">Nonprofit / social project</option><option value="outro">Other business</option></optgroup>
           </select></div>
         <button class="btn btn-ac" type="submit">Watch it happen <span class="ar">↗</span></button>
       </form>
@@ -1645,11 +1647,55 @@ main>section:has(+ section.cont){padding-bottom:36px!important}
   // simulador
   var T={
     academia:{q:'Do you offer a trial class? How much is the plan?',a:'Hi! We sure do 💪 I sent you a DM with the schedule and plan prices.'},
+    crossfit:{q:'Can beginners keep up with the classes?',a:'Absolutely! Classes are scaled. I sent you the beginner class times 🔥'},
+    pilates:{q:'How does the pilates trial class work?',a:'It is an assessment class, no commitment 🧘 I sent you the open slots by DM.'},
     clinica:{q:'Do you take insurance? Any openings this week?',a:'Hi! I sent you a DM with the accepted insurance plans and this week\'s openings 😊'},
-    restaurante:{q:'Do you deliver to my area? What\'s on the menu today?',a:'We do! I sent you today\'s menu and the order link by DM 🍽️'},
-    loja:{q:'Do you still have this in another color? Do you deliver?',a:'We do! I sent you the available colors and delivery time by DM 🛍️'},
+    dentista:{q:'How much is a cleaning? Any evening slots?',a:'We do have evening slots 🦷 I sent you the cleaning price and the open times by DM.'},
+    psicologo:{q:'Do you offer online sessions? How do I book the first one?',a:'We offer online and in-person sessions 💬 I sent you how the first session works and the times by DM.'},
+    nutricionista:{q:'Does the consultation include a meal plan? How much is it?',a:'Yes, with a follow-up in 30 days 🥗 I sent you the prices and calendar by DM.'},
+    fisioterapia:{q:'Do you treat back pain? Do I need a referral?',a:'We do, and you can start with an assessment 💙 I explained everything by DM.'},
+    farmacia:{q:'Do you have this medicine? Do you deliver?',a:'I replied by DM with availability and the delivery time to your address 💊'},
+    petshop:{q:'Any grooming slots tomorrow?',a:'Yes! 🐶 I sent you tomorrow\'s times and prices by size by DM.'},
     salao:{q:'Any openings on Saturday for a cut and blow-dry?',a:'Hi! I have Saturday morning and afternoon. I sent you the options by DM so you can choose ✂️'},
-    servico:{q:'Do you serve my area? How does the quote work?',a:'We do! I sent you a DM to understand what you need and send a quote 🙂'}
+    estetica:{q:'How much is a facial? Can I pay in installments?',a:'Yes, you can ✨ I sent you the price, payment options and times by DM.'},
+    unhas:{q:'Do you do gel extensions? Any openings this week?',a:'I do 💅 I sent you photos of the styles and this week\'s times by DM.'},
+    sobrancelha:{q:'How long do lash extensions last?',a:'Around 3 weeks on average 👁️ I sent you the application and refill prices by DM.'},
+    tatuagem:{q:'How much for a small arm tattoo?',a:'It depends on the design and size 🖋️ Send me your reference by DM and I will quote it.'},
+    restaurante:{q:'Do you deliver to my area? What\'s on the menu today?',a:'We do! I sent you today\'s menu and the order link by DM 🍽️'},
+    pizzaria:{q:'What is today\'s deal? How long for delivery?',a:'There is a special combo today 🍕 I sent you the deal and delivery time to your address by DM.'},
+    cafeteria:{q:'Do you take cake orders for Saturday?',a:'We do 🎂 I sent you the flavors, sizes and order deadline by DM.'},
+    doceria:{q:'How much for 100 party sweets?',a:'I sent you the flavor list and the price per hundred by DM 🍬 You can mix and match!'},
+    marmita:{q:'Do you have a weekly healthy meal plan?',a:'We do 🥦 I sent you this week\'s menu and the plans by DM.'},
+    loja:{q:'Do you still have this in another color? Do you deliver?',a:'We do! I sent you the available colors and delivery time by DM 🛍️'},
+    moda:{q:'Do you have this dress in size M?',a:'Yes! 👗 I sent you the measurements and the buy link by DM.'},
+    calcados:{q:'Do you have these sneakers in size 38?',a:'Yes, in 38 👟 I sent you real photos and the delivery time by DM.'},
+    cosmeticos:{q:'Is this perfume original? How much is it?',a:'It is original, with a receipt ✨ I sent you the price and payment options by DM.'},
+    eletronicos:{q:'Do you have the new model? 12 installments?',a:'We have it in stock 📱 I sent you the colors, price and installment options by DM.'},
+    moveis:{q:'Do you make custom furniture? Delivered assembled?',a:'We do, delivered assembled 🛋️ Send me the measurements by DM and I will prepare a quote.'},
+    otica:{q:'Do you do eye exams? Do you accept prescriptions?',a:'We do, and we accept prescriptions 👓 I sent you the times and frame styles by DM.'},
+    mercado:{q:'Do you deliver groceries ordered by WhatsApp?',a:'We do 🛒 I sent you how to order and the delivery fee by DM.'},
+    servico:{q:'Do you serve my area? How does the quote work?',a:'We do! I sent you a DM to understand what you need and send a quote 🙂'},
+    imobiliaria:{q:'Is this apartment still available? Can I visit?',a:'It is available 🏠 I sent you more photos and visit times by DM.'},
+    advocacia:{q:'Do you handle employment cases? How much is a consultation?',a:'We do ⚖️ I sent you how the first consultation works and the times by DM.'},
+    contabilidade:{q:'Can you register my small business and do monthly bookkeeping?',a:'We do both 📊 I sent you the plans and what is included by DM.'},
+    oficina:{q:'How much is my car service? Any slot tomorrow?',a:'We have a slot tomorrow 🔧 Send me the model and year by DM and I will quote the service.'},
+    lavajato:{q:'How much for a full wash with wax?',a:'I sent you the price list by car size and the open times by DM 🚗✨'},
+    reformas:{q:'Do you renovate bathrooms? How does the quote work?',a:'We do 🛠️ I messaged you to book a free on-site visit.'},
+    limpeza:{q:'Do you do post-construction cleaning? How much?',a:'We do 🧽 Send me the property size by DM and I will send the price and dates.'},
+    fotografia:{q:'Do you do maternity shoots? How much?',a:'We do 📸 I sent you the portfolio and packages by DM.'},
+    eventos:{q:'Any free dates in March for a sweet-15 party?',a:'We have a few dates 🎉 I sent you the open options and packages by DM.'},
+    turismo:{q:'Any packages to the beach in January?',a:'We do ✈️ I sent you package options with flights and hotel by DM.'},
+    hotel:{q:'Any rooms free for the holiday? Pets allowed?',a:'We have rooms and allow pets 🐾 I sent you the rates and booking link by DM.'},
+    escola:{q:'Do you have evening English classes?',a:'We do 📚 I sent you the class times and enrollment fee by DM.'},
+    autoescola:{q:'How much does it cost to get a driver\'s license?',a:'I sent you the packages and payment options by DM 🚦 You can pay in installments!'},
+    infoprodutor:{q:'Does the course include a certificate? How long is access?',a:'It does 🎓 I sent you everything included and the link with today\'s discount by DM.'},
+    mentoria:{q:'How does the mentoring work? Is it one-on-one?',a:'It is one-on-one 🚀 I messaged you to book a quick call and understand where you are.'},
+    influencer:{q:'Do you do sponsored posts? How much is a package?',a:'I do 🤝 I sent you the media kit with packages by DM.'},
+    agencia:{q:'Do you manage paid ads and social media?',a:'We handle both 📈 I messaged you to understand your business and build a proposal.'},
+    tecnologia:{q:'Do you build custom software? How long does it take?',a:'We do 💻 I messaged you to understand the project and send a timeline and quote.'},
+    igreja:{q:'What time are the Sunday services?',a:'You are welcome 🙏 I sent you the times and address by DM.'},
+    ong:{q:'How can I volunteer or donate?',a:'Wonderful! 💛 I sent you the ways to help and how to sign up by DM.'},
+    outro:{q:'Are you open today? How does it work?',a:'We are! I messaged you to understand what you need 🙂'}
   };
   var DEMOS=[['Studio Bella','salao'],['Total Strength Gym','academia'],['Village Flavors','restaurante'],['Smile Clinic','clinica'],['Home & Co','loja']];
   var f=document.getElementById('simForm');
