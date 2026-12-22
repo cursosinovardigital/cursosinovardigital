@@ -1,1334 +1,227 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-
+<html lang="pt-BR">
 <head>
-
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Produto | InfynixHub</title>
-
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
-rel="stylesheet">
-
-<style>
-
-:root{
---primary:#FF6B00;
---primary-soft:#FFF4EC;
---bg:#F4F7FB;
---card:#FFFFFF;
---text:#0F172A;
---text2:#64748B;
---border:#E2E8F0;
---success:#10B981;
-}
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-}
-
-body{
-font-family:'Inter',sans-serif;
-background:linear-gradient(to bottom,#F8FAFC,#EEF2F7);
-color:var(--text);
-}
-
-.topbar{
-width:100%;
-height:82px;
-background:rgba(255,255,255,.78);
-backdrop-filter:blur(18px);
-border-bottom:1px solid rgba(255,255,255,.7);
-
-display:flex;
-align-items:center;
-justify-content:center;
-
-position:sticky;
-top:0;
-z-index:999;
-}
-
-.topbar-content{
-width:92%;
-max-width:1280px;
-
-display:flex;
-align-items:center;
-justify-content:space-between;
-}
-
-.logo{
-font-size:30px;
-font-weight:900;
-letter-spacing:-1px;
-}
-
-.logo span{
-color:var(--primary);
-}
-
-.marketplace-badge{
-background:white;
-border:1px solid var(--border);
-
-padding:12px 18px;
-
-border-radius:999px;
-
-font-size:13px;
-font-weight:800;
-
-box-shadow:0 4px 12px rgba(0,0,0,.04);
-}
-
-.container{
-width:92%;
-max-width:1280px;
-
-margin:40px auto;
-
-display:grid;
-grid-template-columns:1.15fr .85fr;
-
-gap:32px;
-}
-
-.left{
-display:flex;
-flex-direction:column;
-gap:28px;
-}
-
-.card{
-background:rgba(255,255,255,.88);
-
-backdrop-filter:blur(12px);
-
-border-radius:32px;
-
-padding:34px;
-
-border:1px solid rgba(255,255,255,.7);
-
-box-shadow:
-0 10px 40px rgba(15,23,42,.05),
-0 2px 10px rgba(15,23,42,.04);
-}
- .hero{
-display:grid;
-grid-template-columns:320px 1fr;
-gap:32px;
-align-items:center;
-}
-
-.product-cover{
-width:100%;
-height:420px;
-
-border-radius:30px;
-
-overflow:hidden;
-
-background:#E5E7EB;
-
-box-shadow:
-0 25px 50px rgba(15,23,42,.12),
-0 10px 25px rgba(15,23,42,.08);
-
-transition:.35s;
-}
-
-.product-cover:hover{
-transform:translateY(-4px) scale(1.01);
-}
-
-.product-cover img{
-width:100%;
-height:100%;
-object-fit:cover;
-}
-
-.product-tag{
-display:inline-flex;
-align-items:center;
-gap:10px;
-
-background:var(--primary-soft);
-color:var(--primary);
-
-padding:12px 16px;
-
-border-radius:999px;
-
-font-size:13px;
-font-weight:800;
-
-margin-bottom:18px;
-}
-
-.hero h1{
-font-size:54px;
-line-height:1;
-
-letter-spacing:-2px;
-
-margin-bottom:18px;
-}
-
-.hero-description{
-font-size:16px;
-line-height:1.8;
-
-color:var(--text2);
-
-margin-bottom:28px;
-}
-
-.stats{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:16px;
-}
-
-.stat{
-background:#F8FAFC;
-border:1px solid var(--border);
-
-border-radius:24px;
-
-padding:22px;
-}
-
-.stat-label{
-font-size:13px;
-color:var(--text2);
-
-margin-bottom:10px;
-
-font-weight:700;
-}
-
-.stat-value{
-font-size:26px;
-font-weight:900;
-
-letter-spacing:-1px;
-}
-
-.right{
-position:sticky;
-top:110px;
-height:fit-content;
-}
-
-.offer-card{
-display:flex;
-flex-direction:column;
-gap:22px;
-}
-
-.price{
-font-size:56px;
-font-weight:900;
-letter-spacing:-3px;
-line-height:1;
-}
-
-.price-desc{
-color:var(--text2);
-line-height:1.6;
-}
-
-.commission-box{
-background:#F8FAFC;
-border:1px solid var(--border);
-
-border-radius:24px;
-
-padding:24px;
-}
-
-.commission-label{
-font-size:13px;
-font-weight:700;
-
-color:var(--text2);
-
-margin-bottom:10px;
-}
-
-.commission-value{
-font-size:42px;
-font-weight:900;
-
-letter-spacing:-2px;
-
-color:var(--success);
-}
-
-.action-btn{
-width:100%;
-height:64px;
-
-border:none;
-
-border-radius:20px;
-
-font-size:16px;
-font-weight:800;
-
-cursor:pointer;
-
-transition:.3s;
-}
-
-.primary-btn{
-background:linear-gradient(135deg,#111827,#1E293B);
-color:white;
-
-box-shadow:
-0 14px 30px rgba(15,23,42,.18);
-}
-
-.primary-btn:hover{
-transform:translateY(-3px);
-}
-
-.secondary-btn{
-background:white;
-border:1px solid var(--border);
-}
-
-.creator-card{
-display:flex;
-align-items:center;
-gap:18px;
-}
-
-.creator-avatar{
-width:70px;
-height:70px;
-
-border-radius:50%;
-
-overflow:hidden;
-
-background:#E5E7EB;
-}
-
-.creator-avatar img{
-width:100%;
-height:100%;
-object-fit:cover;
-}
-
-.creator-name{
-font-size:18px;
-font-weight:800;
-}
-
-.creator-role{
-font-size:14px;
-color:var(--text2);
-margin-top:4px;
-}
-
-.section-title{
-font-size:34px;
-font-weight:900;
-
-letter-spacing:-1px;
-
-margin-bottom:26px;
-}
-
-.benefits{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:18px;
-}
-
-.benefit{
-background:#F8FAFC;
-border:1px solid var(--border);
-
-border-radius:26px;
-
-padding:26px;
-
-transition:.3s;
-}
-
-.benefit:hover{
-transform:translateY(-4px);
-box-shadow:
-0 20px 40px rgba(15,23,42,.06);
-}
-
-.benefit-icon{
-width:58px;
-height:58px;
-
-border-radius:18px;
-
-display:flex;
-align-items:center;
-justify-content:center;
-
-background:var(--primary-soft);
-
-margin-bottom:18px;
-}
-
-.benefit-icon i{
-font-size:22px;
-color:var(--primary);
-}
-
-.benefit-title{
-font-size:20px;
-font-weight:800;
-
-margin-bottom:12px;
-}
-
-.benefit-text{
-color:var(--text2);
-line-height:1.7;
-font-size:15px;
-}
-
-.modules{
-display:flex;
-flex-direction:column;
-gap:18px;
-}
-
-.module{
-background:#F8FAFC;
-border:1px solid var(--border);
-
-border-radius:26px;
-
-padding:26px;
-
-transition:.3s;
-}
-
-.module:hover{
-transform:translateY(-4px);
-box-shadow:
-0 20px 40px rgba(15,23,42,.06);
-}
-
-.module-top{
-display:flex;
-align-items:center;
-justify-content:space-between;
-
-margin-bottom:18px;
-}
-
-.module-title{
-font-size:20px;
-font-weight:800;
-}
-
-.module-time{
-background:white;
-border:1px solid var(--border);
-
-padding:10px 14px;
-
-border-radius:999px;
-
-font-size:13px;
-font-weight:700;
-
-color:var(--text2);
-}
-
-.module-description{
-color:var(--text2);
-line-height:1.8;
-font-size:15px;
-}
-
-@media(max-width:980px){
-
-.benefits{
-grid-template-columns:1fr;
-}
-
-}
-
-@media(max-width:980px){
-
-.hero{
-grid-template-columns:1fr;
-}
-
-.product-cover{
-height:340px;
-}
-
-.hero h1{
-font-size:38px;
-}
-
-.stats{
-grid-template-columns:1fr;
-}
-
-}
-
-@media(max-width:980px){
-
-.container{
-grid-template-columns:1fr;
-}
-
-}
-
-</style>
-
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="brand/infynix-icon-64.png"><link rel="apple-touch-icon" href="brand/infynix-icon-512.png">
-<style id="ihub-css">.ihub{display:inline;white-space:nowrap;background-image:linear-gradient(100deg,currentColor 0 40%,#FF5A1F 50%,currentColor 60% 100%);background-size:260% 100%;background-position:130% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:ihub 6s linear infinite}.ihub b{font-weight:inherit;color:#FF5A1F;background-image:linear-gradient(100deg,#FF5A1F 0 40%,#fff 50%,#FF5A1F 60% 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:ihub 6s linear infinite}@keyframes ihub{0%{background-position:130% 0}45%,100%{background-position:-30% 0}}@media(prefers-reduced-motion:reduce){.ihub,.ihub b{animation:none;background-position:50% 0}}</style>
-<style id="resp-fix">html,body{overflow-x:clip}.logo-top span.ihub,.logo span.ihub,.logo-text span.ihub{color:var(--text,#111)!important}</style>
+<style>
+:root{--bg:#0a0a0c;--s1:#121216;--s2:#18181d;--line:rgba(255,255,255,.09);--ink:#f4f4f6;--mut:#a1a1ab;--dim:#6f6f79;--ac:#FF5A1F;--ok:#2fd27a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+body{font-family:'Inter Tight',Inter,system-ui,sans-serif;background:radial-gradient(70% 45% at 85% -10%,rgba(255,90,31,.12),transparent 70%),var(--bg);background-attachment:fixed;color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:20;background:rgba(10,10,12,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1160px;margin:0 auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Anton,Impact,sans-serif;font-size:1.35rem;letter-spacing:.04em}
+.top nav a{font-size:14px;color:var(--mut);text-decoration:none;margin-left:18px}.top nav a:hover{color:var(--ink)}
+.wrap{max-width:1160px;margin:0 auto;padding:34px 22px 80px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;align-items:start}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));border:1px solid var(--line);border-radius:18px}
+.hero{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;padding:26px}
+.capa{aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:linear-gradient(150deg,#ff7a3d,#3a1305 80%);display:grid;place-items:center;position:relative}
+.capa img{width:100%;height:100%;object-fit:cover;display:block}
+.capa .ph{font-family:Anton,Impact,sans-serif;font-size:2rem;letter-spacing:.04em;color:rgba(255,255,255,.9);padding:20px;text-align:center;line-height:1.05}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tag{font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.tag.a{color:var(--ac);border-color:rgba(255,90,31,.35);background:rgba(255,90,31,.08)}
+h1{font-weight:800;font-size:clamp(28px,3.4vw,42px);line-height:1.08;letter-spacing:-.03em;margin-bottom:14px;overflow-wrap:anywhere}
+.resumo{color:var(--mut);font-size:16px;margin-bottom:20px;white-space:pre-line}
+.prod{display:flex;align-items:center;gap:12px;padding-top:18px;border-top:1px solid var(--line)}
+.prod .av{width:42px;height:42px;border-radius:50%;background:#26262d;display:grid;place-items:center;font-weight:700;overflow:hidden;flex:none}
+.prod .av img{width:100%;height:100%;object-fit:cover}
+.prod small{display:block;color:var(--dim);font-size:12px}
+.sec{padding:26px;margin-top:22px}
+.sec h2{font-size:20px;font-weight:700;margin-bottom:14px;letter-spacing:-.01em}
+.desc{color:#c9c9d1;white-space:pre-line}
+.mods{display:flex;flex-direction:column;gap:10px}
+.mod{border:1px solid var(--line);border-radius:12px;background:var(--s1)}
+.mod summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:12px;padding:14px 16px;font-weight:600}
+.mod summary::-webkit-details-marker{display:none}
+.mod summary span{color:var(--dim);font-weight:500;font-size:13px;white-space:nowrap}
+.mod ol{padding:0 16px 14px 36px;color:var(--mut);font-size:14.5px}
+.mod li{padding:3px 0}
+.buy{position:sticky;top:84px;padding:24px}
+.price{font-weight:800;font-size:40px;letter-spacing:-.03em;line-height:1}
+.price small{display:block;font-size:13px;font-weight:500;color:var(--dim);letter-spacing:0;margin-top:8px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:12px;padding:15px 18px;font:700 15.5px 'Inter Tight',sans-serif;cursor:pointer;text-decoration:none;transition:transform .2s,filter .2s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.btn-p{background:var(--ac);color:#fff;margin-top:22px;box-shadow:0 10px 30px -10px rgba(255,90,31,.6)}
+.btn-s{background:transparent;color:var(--ink);border:1px solid var(--line);margin-top:10px}
+.ticks{list-style:none;margin-top:20px;display:flex;flex-direction:column;gap:9px;font-size:14px;color:var(--mut)}
+.ticks li::before{content:"✓";color:var(--ok);font-weight:700;margin-right:9px}
+.afi{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.afi .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:700}
+.afi .v{font-size:26px;font-weight:800;color:var(--ok);margin:4px 0 2px}
+.afi p{font-size:13px;color:var(--dim)}
+.linkbox{display:none;margin-top:12px}
+.linkbox input{width:100%;background:var(--s1);border:1px solid var(--line);border-radius:10px;color:var(--ink);padding:11px 12px;font:500 13px 'Inter Tight',sans-serif}
+.msg{font-size:13px;margin-top:8px;color:var(--mut);min-height:18px}
+.state{max-width:560px;margin:80px auto;text-align:center;padding:40px 26px}
+.state h1{font-size:28px}.state p{color:var(--mut);margin-bottom:22px}
+.state .btn{display:inline-flex;width:auto}
+.skel{background:linear-gradient(90deg,#16161b,#1d1d23,#16161b);background-size:200% 100%;animation:sk 1.2s infinite;border-radius:10px}
+@keyframes sk{to{background-position:-200% 0}}
+footer{text-align:center;color:var(--dim);font-size:13px;padding:30px 20px;border-top:1px solid var(--line)}
+@media(max-width:960px){.grid{grid-template-columns:1fr}.buy{position:static}}
+@media(max-width:640px){.hero{grid-template-columns:1fr;padding:20px}.capa{max-width:240px}.top nav{display:none}.wrap{padding:22px 16px 60px}.sec{padding:20px}}
+</style>
 </head>
-
 <body>
+<header class="top"><div class="in">
+  <a class="logo" href="./" aria-label="InfynixHub, página inicial"><img src="brand/infynix-logo-static.svg" alt="" width="52" height="32"><span>InfynixHub</span></a>
+  <nav><a href="vitrine.html">Vitrine</a><a href="portal.html">Minha área</a></nav>
+</div></header>
+
+<main class="wrap" id="app">
+  <div class="grid">
+    <div class="card hero"><div class="capa skel"></div><div><div class="skel" style="height:22px;width:40%;margin-bottom:16px"></div><div class="skel" style="height:44px;margin-bottom:12px"></div><div class="skel" style="height:80px"></div></div></div>
+    <div class="card buy"><div class="skel" style="height:44px;width:60%"></div><div class="skel" style="height:50px;margin-top:22px"></div></div>
+  </div>
+</main>
+
+<footer>InfynixHub · Plataforma para vender cursos, infoprodutos e produtos físicos</footer>
 
-<div class="topbar">
-
-<div class="topbar-content">
-
-<div class="logo">
-<span class="brand-word ihub" style="display:inline;white-space:nowrap;letter-spacing:.02em">INFYNIX<b>HUB</b></span>
-</div>
-
-<div class="marketplace-badge">
-<i class="fas fa-fire"></i>
- Produto em alta
-</div>
-
-</div>
-
-</div>
-
-<div class="container">
-
-<div class="left">
-
-<div class="card hero">
-
-<div class="product-cover">
-
-<img id="produto_capa"
-src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop">
-
-</div>
-
-<div>
-
-<div class="product-tag">
-
-<i class="fas fa-chart-line"></i>
-
-Produto premium
-
-</div>
-
-<h1 id="produto_nome">
-Carregando...
-</h1>
-
-<div class="hero-description">
-
-Aprenda estratégias modernas de vendas,
-tráfego e escala com um método validado
-por especialistas do mercado digital.
-
-</div>
-
-<div class="stats">
-
-<div class="stat">
-
-<div class="stat-label">
-Conversão
-</div>
-
-<div class="stat-value">
-8.7%
-</div>
-
-</div>
-
-<div class="stat">
-
-<div class="stat-label">
-EPC
-</div>
-
-<div class="stat-value">
-R$ 4,92
-</div>
-
-</div>
-
-<div class="stat">
-
-<div class="stat-label">
-Comissão
-</div>
-
-<div class="stat-value" id="produto_comissao">
-R$ 0
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-<div class="card">
-
-<h2 class="section-title">
-
-O que este produto entrega
-
-</h2>
-
-<div class="benefits">
-
-<div class="benefit">
-
-<div class="benefit-icon">
-<i class="fas fa-video"></i>
-</div>
-
-<div class="benefit-title">
-Aulas completas
-</div>
-
-<div class="benefit-text">
-
-Conteúdo estruturado passo a passo,
-do básico ao avançado.
-
-</div>
-
-</div>
-
-<div class="benefit">
-
-<div class="benefit-icon">
-<i class="fas fa-chart-line"></i>
-</div>
-
-<div class="benefit-title">
-Estratégias validadas
-</div>
-
-<div class="benefit-text">
-
-Métodos usados por profissionais
-do mercado digital atual.
-
-</div>
-
-</div>
-
-<div class="benefit">
-
-<div class="benefit-icon">
-<i class="fas fa-layer-group"></i>
-</div>
-
-<div class="benefit-title">
-Materiais bônus
-</div>
-
-<div class="benefit-text">
-
-Templates, criativos, funis e
-materiais extras inclusos.
-
-</div>
-
-</div>
-
-<div class="benefit">
-
-<div class="benefit-icon">
-<i class="fas fa-headset"></i>
-</div>
-
-<div class="benefit-title">
-Suporte especializado
-</div>
-
-<div class="benefit-text">
-
-Comunidade exclusiva e suporte
-para alunos e afiliados.
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-<div class="card">
-
-<h2 class="section-title">
-
-Conteúdo do produto
-
-</h2>
-
-<div class="modules">
-
-<div class="module">
-
-<div class="module-top">
-
-<div class="module-title">
-Módulo 1 — Fundamentos
-</div>
-
-<div class="module-time">
-2h 14min
-</div>
-
-</div>
-
-<div class="module-description">
-
-Introdução completa ao mercado,
-mentalidade estratégica e estruturação inicial.
-
-</div>
-
-</div>
-
-<div class="module">
-
-<div class="module-top">
-
-<div class="module-title">
-Módulo 2 — Estratégias
-</div>
-
-<div class="module-time">
-4h 32min
-</div>
-
-</div>
-
-<div class="module-description">
-
-Métodos modernos de vendas,
-escala, anúncios e aquisição de clientes.
-
-</div>
-
-</div>
-
-<div class="module">
-
-<div class="module-top">
-
-<div class="module-title">
-Módulo 3 — Escala
-</div>
-
-<div class="module-time">
-3h 48min
-</div>
-
-</div>
-
-<div class="module-description">
-
-Estratégias avançadas para crescimento,
-otimização e aumento de conversão.
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-<div class="right">
-
-<div class="card offer-card">
-
-<div class="price" id="produto_preco">
-R$ 0,00
-</div>
-
-<div class="price-desc">
-
-Pagamento único com acesso imediato,
-materiais completos e suporte incluso.
-
-</div>
-
-<div class="commission-box">
-
-<div class="commission-label">
-Sua comissão por venda
-</div>
-
-<div class="commission-value" id="produto_comissao_sidebar">
-R$ 0
-</div>
-
-</div>
-
-<button
-class="action-btn primary-btn"
-onclick="afiliarProduto()"
->
-
-Quero me afiliar
-
-</button>
-
-<div
-id="affiliateLinkBox"
-style="
-display:none;
-margin-top:18px;
-background:#F8FAFC;
-border:1px solid #E2E8F0;
-padding:18px;
-border-radius:18px;
-"
->
-
-<div style="
-font-size:13px;
-font-weight:700;
-margin-bottom:10px;
-">
-
-Seu link de afiliado
-
-</div>
-
-<input
-id="affiliateLinkInput"
-readonly
-style="
-width:100%;
-height:52px;
-border:1px solid #E2E8F0;
-border-radius:14px;
-padding:0 16px;
-font-size:14px;
-outline:none;
-background:white;
-"
-/>
-
-<button
-onclick="copiarLinkAfiliado()"
-style="
-margin-top:12px;
-width:100%;
-height:50px;
-border:none;
-border-radius:14px;
-background:#111827;
-color:white;
-font-weight:800;
-cursor:pointer;
-"
->
-
-Copiar link
-
-</button>
-
-</div>
-
-<button
-class="action-btn secondary-btn"
-onclick="irCheckout()"
->
-
-Ir para checkout
-
-</button>
-
-<div class="creator-card">
-
-<div class="creator-avatar">
-
-<img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=600&auto=format&fit=crop">
-
-</div>
-
-<div>
-
-<div class="creator-name">
-Lucas Andrade
-</div>
-
-<div class="creator-role">
-Especialista em marketing digital
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-</div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
-
 <script>
 const BASE = new URL('./', location.href).href;
-
-const SUPABASE_URL =
-'https://onsbuazkqfehkudhladt.supabase.co';
-
-const SUPABASE_KEY =
-'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9uc2J1YXprcWZlaGt1ZGhsYWR0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgzNTI5OTgsImV4cCI6MjA5MzkyODk5OH0.ZypL6LHbPC_z971EDCTh6pVoA7g4qM6hWSWfWVO9a-M';
-
-const _supabase = supabase.createClient(
-SUPABASE_URL,
-SUPABASE_KEY
-);
-
-async function carregarProduto(){
-
-const params =
-new URLSearchParams(window.location.search);
-
-const id = params.get('id');
-
-if(!id){
-
-alert('Produto não encontrado');
-return;
-
-}
-
-
-const { data,error } = await _supabase
-.from('produtos')
-.select('*')
-.eq('id',id)
-.single();
-
-if(error || !data){
-
-alert('Produto não encontrado');
-return;
-
-}
-
-// produto com página de vendas própria: leva para ela (mantém o código de afiliado)
-if(data.url_pagina){
-const ref = params.get('ref') || params.get('af');
-const destino = new URL(data.url_pagina, window.location.href);
-if(ref) destino.searchParams.set('ref', ref);
-window.location.replace(destino.href);
-return;
-}
-
-document.getElementById(
-'produto_nome'
-).innerText = data.nome;
-
-document.getElementById(
-'produto_preco'
-).innerText =
-`R$ ${Number(data.preco)
-.toFixed(2)
-.replace('.',',')}`;
-
-const comissao =
-(Number(data.preco) * 0.65);
-
-document.getElementById(
-'produto_comissao'
-).innerText =
-`R$ ${comissao.toFixed(2).replace('.',',')}`;
-
-document.getElementById(
-'produto_comissao_sidebar'
-).innerText =
-`R$ ${comissao.toFixed(2).replace('.',',')}`;
-
-if(data.capa_url){
-
-document.getElementById(
-'produto_capa'
-).src = data.capa_url;
-
-}
-
-}
-
-async function abrirProdutoMarketplace(id){
-console.log('MODAL ABRIU');
-
-const modal =
-document.getElementById('marketplaceModal');
-
-modal.style.display = 'flex';
-
-const { data: produto, error } = await _supabase
-.from('produtos')
-.select('*')
-.eq('id', id)
-.single();
-
-  console.log(produto);
-
-if(error || !produto){
-
-alert('Produto não encontrado');
-return;
-
-}
-
-document.getElementById(
-'marketplaceModalBody'
-).innerHTML = `
-
-<div style="
-width:100%;
-max-width:950px;
-background:#FFF;
-border-radius:28px;
-overflow:hidden;
-display:grid;
-grid-template-columns:320px 1fr;
-box-shadow:0 30px 80px rgba(0,0,0,.18);
-animation:modalShow .25s ease;
-">
-
-<div style="
-padding:24px;
-background:
-linear-gradient(
-180deg,
-rgba(255,255,255,.75),
-rgba(255,255,255,.55)
-);
-
-backdrop-filter:blur(18px);
-
-display:flex;
-align-items:flex-start;
-justify-content:center;
-">
-
-<img
-src="${produto.capa_url || ''}"
-
-style="
-width:100%;
-height:260px;
-object-fit:cover;
-border-radius:24px;
-transform:scale(1.03);
-box-shadow:0 20px 40px rgba(0,0,0,.12);
-"
-/>
-
-</div>
-
-<div style="
-padding:34px;
-display:flex;
-flex-direction:column;
-justify-content:space-between;
-">
-
-<div>
-
-<div style="
-display:flex;
-gap:10px;
-margin-bottom:18px;
-">
-
-<div style="
-background:#EEF2FF;
-color:#5B5FF7;
-padding:8px 14px;
-border-radius:999px;
-font-size:12px;
-font-weight:800;
-">
-Marketplace
-</div>
-
-<div style="
-background:#FFF7ED;
-color:#EA580C;
-padding:8px 14px;
-border-radius:999px;
-font-size:12px;
-font-weight:800;
-">
-🔥 Produto em alta
-</div>
-
-</div>
-
-<h2 style="
-font-size:38px;
-font-weight:900;
-line-height:1.1;
-margin-bottom:18px;
-color:#0F172A;
-">
-${produto.nome || 'Produto'}
-</h2>
-
-<p style="
-font-size:16px;
-line-height:1.8;
-color:#64748B;
-margin-bottom:32px;
-min-height:120px;
-">
-${produto.descricao || 'Descrição do produto ainda não cadastrada.'}
-</p>
-
-<div style="
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:18px;
-">
-
-<div style="
-background:#F8FAFC;
-padding:22px;
-border-radius:20px;
-">
-
-<div style="
-font-size:13px;
-color:#64748B;
-margin-bottom:8px;
-">
-Comissão
-</div>
-
-<div style="
-font-size:30px;
-font-weight:900;
-color:#16A34A;
-">
-R$ ${Number(produto.comissao_afiliado || 0)
-.toFixed(2)
-.replace('.',',')}
-</div>
-
-</div>
-
-<div style="
-background:#F8FAFC;
-padding:22px;
-border-radius:20px;
-">
-
-<div style="
-font-size:13px;
-color:#64748B;
-margin-bottom:8px;
-">
-Preço
-</div>
-
-<div style="
-font-size:30px;
-font-weight:900;
-color:#0F172A;
-">
-R$ ${Number(produto.preco || 0)
-.toFixed(2)
-.replace('.',',')}
-</div>
-
-</div>
-
-</div>
-
-</div>
-
-<div style="
-margin-top:30px;
-display:flex;
-gap:14px;
-">
-
-<button
-onclick="fecharMarketplaceModal()"
-
-style="
-flex:1;
-height:58px;
-border:none;
-border-radius:18px;
-font-weight:800;
-font-size:15px;
-background:#E2E8F0;
-cursor:pointer;
-"
->
-
-Fechar
-
-</button>
-
-<button
-onclick="window.location.href='produto.html?id=${produto.id}'"
-
-style="
-flex:2;
-height:58px;
-border:none;
-border-radius:18px;
-font-weight:900;
-font-size:16px;
-background:linear-gradient(135deg,#FF6B00,#FF8A00);
-color:#FFF;
-cursor:pointer;
-box-shadow:0 15px 35px rgba(255,107,0,.28);
-"
->
-
-🚀 Afiliar-se agora
-
-</button>
-
-</div>
-
-</div>
-
-</div>
-
-`;
-
-}
-
-function fecharMarketplaceModal(){
-
-document.getElementById(
-'marketplaceModal'
-).style.display = 'none';
-
-}
-
-function irCheckout(){
-
-const params =
-new URLSearchParams(window.location.search);
-
-const id = params.get('id');
-
-window.location.href =
-`pay.html?id=${id}`;
-
-}
-
-async function afiliarProduto(){
-
-const {
-data:{ user }
-} = await _supabase.auth.getUser();
-
-if(!user){
-
-alert('Faça login para se afiliar');
-return;
-
-}
-
-const params =
-new URLSearchParams(window.location.search);
-
+const SUPABASE_URL = 'https://onsbuazkqfehkudhladt.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9uc2J1YXprcWZlaGt1ZGhsYWR0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgzNTI5OTgsImV4cCI6MjA5MzkyODk5OH0.ZypL6LHbPC_z971EDCTh6pVoA7g4qM6hWSWfWVO9a-M';
+const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const params = new URLSearchParams(location.search);
 const produtoId = params.get('id');
+const ref = params.get('ref');
+const app = document.getElementById('app');
 
-const { error } = await _supabase
-.from('afiliacoes')
-.insert({
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SIMB = {BRL:'R$', USD:'US$', EUR:'€'};
+const dinheiro = (v, moeda) => {
+  const m = (moeda || 'BRL').toUpperCase();
+  try { return Number(v || 0).toLocaleString(m === 'BRL' ? 'pt-BR' : 'en-US', {style:'currency', currency:m}); }
+  catch { return (SIMB[m] || m) + ' ' + Number(v || 0).toFixed(2); }
+};
+const TIPOS = {curso:'Curso online', ebook:'E-book', software:'Programa', servico:'Serviço', fisico:'Produto físico', mentoria:'Mentoria', assinatura:'Assinatura', comunidade:'Comunidade'};
+const ENTREGA = {
+  curso:['Acesso na área do aluno logo após a aprovação','Assista quando e onde quiser'],
+  ebook:['Download liberado logo após a aprovação','Leia no celular, tablet ou computador'],
+  software:['Download liberado logo após a aprovação','Instruções de instalação inclusas'],
+  servico:['Depois da compra, você envia o briefing na sua área','Acompanhamento pelo WhatsApp'],
+  fisico:['Enviado com código de rastreio','Frete calculado no checkout']
+};
 
-user_id:user.id,
-produto_id:produtoId
-
-});
-
-if(error){
-
-console.log(error);
-
-alert('Você já está afiliado ou ocorreu um erro');
-return;
-
+function estado(titulo, texto) {
+  document.title = titulo + ' | InfynixHub';
+  app.innerHTML = `<div class="card state"><h1>${esc(titulo)}</h1><p>${esc(texto)}</p><a class="btn btn-p" href="vitrine.html">Ver outros produtos</a></div>`;
 }
 
-const link =
-`${BASE}pay.html?id=${produtoId}&ref=${user.id}`;
+async function carregar() {
+  if (!produtoId || !/^[0-9a-f-]{36}$/i.test(produtoId)) return estado('Produto não encontrado', 'O link está incompleto ou incorreto.');
+  const { data: p, error } = await _supabase.from('produtos').select('*').eq('id', produtoId).maybeSingle();
+  if (error || !p) return estado('Produto não encontrado', 'O link está incompleto ou incorreto.');
 
-document.getElementById(
-'affiliateLinkInput'
-).value = link;
+  if (p.url_pagina) {
+    const destino = new URL(p.url_pagina, location.href);
+    if (ref) destino.searchParams.set('ref', ref);
+    location.replace(destino.href); return;
+  }
+  if (p.status !== 'Ativo') return estado('Produto indisponível', 'Este produto não está à venda no momento.');
 
-document.getElementById(
-'affiliateLinkBox'
-).style.display = 'block';
+  let conteudo = null;
+  try { const r = await _supabase.rpc('conteudo_publico', { p_produto: produtoId }); conteudo = r.data; } catch (e) {}
 
-alert('Afiliado com sucesso 😭🔥');
+  const tipo = String(p.tipo_produto || '').toLowerCase();
+  const pct = Number(p.comissao_afiliado || 0);
+  const comissao = Number(p.preco || 0) * pct / 100;
+  const nomeProdutor = conteudo?.produtor || 'Produtor InfynixHub';
+  const modulos = Array.isArray(conteudo?.modulos) ? conteudo.modulos.filter(m => m && m.titulo) : [];
+  const totalAulas = Number(conteudo?.total_aulas || 0);
+  const resumo = p.descricao_vitrine || '';
+  const descricao = p.descricao && p.descricao !== resumo ? p.descricao : '';
+  const ticks = (ENTREGA[tipo] || ['Acesso liberado logo após a aprovação']).concat(['Pagamento por Pix ou cartão', 'Garantia de 7 dias']);
 
+  document.title = p.nome + ' | InfynixHub';
+  const capa = p.capa_url
+    ? `<img src="${esc(p.capa_url)}" alt="Capa de ${esc(p.nome)}">`
+    : `<div class="ph">${esc(p.nome).slice(0, 60)}</div>`;
+  const av = conteudo?.foto ? `<img src="${esc(conteudo.foto)}" alt="">` : esc(nomeProdutor.trim()[0] || 'P').toUpperCase();
+
+  const modsHtml = modulos.length ? `
+    <div class="card sec"><h2>Conteúdo${totalAulas ? ` · ${totalAulas} aula${totalAulas > 1 ? 's' : ''}` : ''}</h2><div class="mods">
+      ${modulos.map((m, i) => {
+        const aulas = Array.isArray(m.aulas) ? m.aulas : [];
+        return `<details class="mod"${i === 0 ? ' open' : ''}><summary>${esc(m.titulo)}<span>${aulas.length} aula${aulas.length === 1 ? '' : 's'}</span></summary>${aulas.length ? `<ol>${aulas.map(a => `<li>${esc(a)}</li>`).join('')}</ol>` : ''}</details>`;
+      }).join('')}
+    </div></div>` : '';
+
+  const afiHtml = pct > 0 ? `
+    <div class="afi">
+      <div class="k">Para afiliados</div>
+      <div class="v">${dinheiro(comissao, p.moeda)}</div>
+      <p>de comissão por venda (${pct.toLocaleString('pt-BR')}% do preço)</p>
+      <button class="btn btn-s" id="bAfi" type="button">Quero me afiliar</button>
+      <div class="linkbox" id="linkBox"><input id="linkAfi" readonly aria-label="Seu link de afiliado"><button class="btn btn-s" id="bCopiar" type="button">Copiar meu link</button></div>
+      <div class="msg" id="msgAfi" aria-live="polite"></div>
+    </div>` : '';
+
+  app.innerHTML = `
+  <div class="grid">
+    <div>
+      <section class="card hero">
+        <div class="capa">${capa}</div>
+        <div>
+          <div class="tags">${TIPOS[tipo] ? `<span class="tag a">${TIPOS[tipo]}</span>` : ''}${p.categoria ? `<span class="tag">${esc(p.categoria)}</span>` : ''}${p.subcategoria ? `<span class="tag">${esc(p.subcategoria)}</span>` : ''}</div>
+          <h1>${esc(p.nome)}</h1>
+          ${resumo ? `<p class="resumo">${esc(resumo)}</p>` : ''}
+          <div class="prod"><div class="av">${av}</div><div><small>Produtor</small><b>${esc(nomeProdutor)}</b></div></div>
+        </div>
+      </section>
+      ${descricao ? `<div class="card sec"><h2>Sobre o produto</h2><p class="desc">${esc(descricao)}</p></div>` : ''}
+      ${modsHtml}
+      ${p.email_suporte ? `<div class="card sec"><h2>Suporte</h2><p class="desc">Dúvidas sobre o produto: <a href="mailto:${esc(p.email_suporte)}">${esc(p.email_suporte)}</a></p></div>` : ''}
+    </div>
+    <aside class="card buy">
+      <div class="price">${dinheiro(p.preco, p.moeda)}<small>${tipo === 'assinatura' ? 'por mês' : 'pagamento único'}</small></div>
+      <a class="btn btn-p" href="pay.html?id=${encodeURIComponent(p.id)}${ref ? '&ref=' + encodeURIComponent(ref) : ''}">Comprar agora</a>
+      <ul class="ticks">${ticks.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+      ${afiHtml}
+    </aside>
+  </div>`;
+
+  const bAfi = document.getElementById('bAfi');
+  if (bAfi) bAfi.addEventListener('click', () => afiliar(p.id));
+  const bCop = document.getElementById('bCopiar');
+  if (bCop) bCop.addEventListener('click', async () => {
+    const i = document.getElementById('linkAfi');
+    try { await navigator.clipboard.writeText(i.value); } catch { i.select(); document.execCommand('copy'); }
+    document.getElementById('msgAfi').textContent = 'Link copiado.';
+  });
 }
 
-function copiarLinkAfiliado(){
-
-const input =
-document.getElementById(
-'affiliateLinkInput'
-);
-
-navigator.clipboard.writeText(
-input.value
-);
-
-alert('Link copiado 😭🔥');
-
+async function afiliar(id) {
+  const msg = document.getElementById('msgAfi');
+  const { data: { user } } = await _supabase.auth.getUser();
+  if (!user) {
+    location.href = 'login.html?volta=' + encodeURIComponent('produto.html?id=' + id);
+    return;
+  }
+  const link = `${BASE}pay.html?id=${id}&ref=${user.id}`;
+  const { error } = await _supabase.from('afiliacoes').insert({ user_id: user.id, produto_id: id });
+  if (error && !/duplicate|unique|23505/i.test(error.message + (error.code || ''))) {
+    msg.textContent = 'Não foi possível concluir a afiliação. Tente de novo em instantes.';
+    return;
+  }
+  document.getElementById('linkAfi').value = link;
+  document.getElementById('linkBox').style.display = 'block';
+  document.getElementById('bAfi').style.display = 'none';
+  msg.textContent = error ? 'Você já é afiliado deste produto. Aqui está o seu link.' : 'Pronto! Você é afiliado. Divulgue o link abaixo.';
 }
 
-window.onload = carregarProduto;
-
+carregar();
 </script>
+<script src="/assets/pixel.js" defer></script>
 </body>
 </html>
