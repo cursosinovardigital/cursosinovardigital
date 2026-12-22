@@ -137,6 +137,7 @@ main{display:flex!important;flex-direction:column;align-items:center;justify-con
     $('troca').textContent=criando?'Entrar':'Criar conta grátis';
     $('esqueci').hidden=criando; $('senha').autocomplete=criando?'new-password':'current-password'; msg(''); });
 
+  if(!recuperando && new URLSearchParams(location.search).get('criar')==='1'){ $('troca').click(); if(/^produtor\.html/.test(destino)) $('subt').textContent='Crie sua conta grátis e cadastre seu primeiro produto.'; }
   $('btnGoogle').addEventListener('click', async ()=>{
     const { error } = await sb.auth.signInWithOAuth({ provider:'google', options:{ redirectTo: new URL(destino, location.href).href } });
     if(error) msg('Não foi possível entrar com o Google. Tente de novo.');
