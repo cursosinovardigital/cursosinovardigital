@@ -248,7 +248,7 @@ async function carregar() {
   facts.push(['shield','Garantía de 7 días']);
   const precoTxt = dinheiro(p.preco, p.moeda);
   const sufixo = tipo === 'assinatura' ? 'por mes' : 'pago único';
-  const checkout = `pay.html?id=${encodeURIComponent(p.id)}${ref ? '&ref=' + encodeURIComponent(ref) : ''}`;
+  const checkout = `es/pay.html?id=${encodeURIComponent(p.id)}${ref ? '&ref=' + encodeURIComponent(ref) : ''}`;
   const capaGrande = p.capa_url ? `<img src="${esc(p.capa_url)}" alt="Portada de ${esc(p.nome)}">` : `<div class="ph"><img src="brand/infynix-logo-static.svg" alt=""><span>${esc(TIPOS[tipo] || 'Producto digital')}</span><b>${esc(p.nome).slice(0,70)}</b></div>`;
   const faq = [
     ['¿Cómo recibo el acceso?', tipo==='curso' ? 'Apenas se aprueba el pago, entra en InfynixHub con el mismo e-mail de la compra y abre "Mis compras". El curso aparece habilitado en el área del alumno.' : tipo==='fisico' ? 'Después de la aprobación, el productor despacha el pedido y recibes el código de seguimiento.' : tipo==='servico' ? 'Después de la aprobación, completas el briefing en tu cuenta y el productor se pone en contacto.' : 'Apenas se aprueba el pago, entra en InfynixHub con el mismo e-mail de la compra y abre "Mis compras" para descargar.'],

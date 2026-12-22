@@ -1978,13 +1978,11 @@ const BASE = new URL('./', location.href).href;
                 if (statusLimpo === 'paga' || statusLimpo === 'pago' || statusLimpo === 'approved') {
                     totalLiquidoPago += Number(v.valor_liquido || v.valor_total) || 0;
                     if (v.afiliado_id && v.comissao_paga === false) {
-                        const prod = (produtos || []).find(p => String(p.id).trim() === String(v.produto_id).trim());
-                        const perc = prod ? (Number(prod.comissao_afiliado) || 0) : 0;
-                        totalComissoesAfiliadosPendente += (valorTotal * perc / 100);
+                        totalComissoesAfiliadosPendente += Number(v.comissao_afiliado || 0);
                     }
                 }
             });
-            const lucroRealDono = totalLiquidoPago - totalComissoesAfiliadosPendente;
+            const lucroRealDono = totalLiquidoPago; // valor_liquido já vem sem a taxa e sem a comissão do afiliado
             const ticketMedio = vendas.length > 0 ? totalBruto / vendas.length : 0;
             let totalGeral = 0;
             (vendasTotais || []).forEach(v => { totalGeral += Number(v.valor_total || 0); });
@@ -2006,23 +2004,23 @@ const BASE = new URL('./', location.href).href;
         } catch (e) { console.error("Erro no dashboard:", e); }
     }
 
+const brlF = v => 'R$ ' + Number(v||0).toFixed(2).replace('.', ',');
     async function carregarFinanceiro() {
         try {
-            const { data: vendas } = await _supabase.from('vendas').select('*').in('status', ['Paga','paga','approved']);
-            const { data: saques } = await _supabase.from('saques').select('*');
-            let totalLiquido = 0, totalPendente = 0, totalSacado = 0;
-            (vendas || []).forEach(v => { totalLiquido += Number(v.valor_liquido || v.valor_total || 0); });
-            (saques || []).forEach(s => { const valor = Number(s.valor || 0); if (String(s.status || '').toLowerCase() === 'pendente') totalPendente += valor; else totalSacado += valor; });
-            const saldoDisponivel = totalLiquido - totalSacado - totalPendente;
-            const saldoEl = document.getElementById('finan-saldo'); if (saldoEl) saldoEl.innerText = `R$ ${saldoDisponivel.toFixed(2).replace('.', ',')}`;
-            const vendasEl = document.getElementById('finan-vendas'); if (vendasEl) vendasEl.innerText = vendas?.length || 0;
-            const saquesEl = document.getElementById('finan-saques'); if (saquesEl) saquesEl.innerText = `R$ ${totalSacado.toFixed(2).replace('.', ',')}`;
-            const pendenteEl = document.getElementById('finan-pendente'); if (pendenteEl) pendenteEl.innerText = `R$ ${totalPendente.toFixed(2).replace('.', ',')}`;
-            const totalEl = document.getElementById('finan-total'); if (totalEl) totalEl.innerText = `R$ ${totalLiquido.toFixed(2).replace('.', ',')}`;
+            const { data: { session } } = await _supabase.auth.getSession(); const uid = session?.user?.id; if (!uid) return;
+            const { data: sd } = await _supabase.rpc('saldo_usuario');
+            const s = sd || {};
+            const set = (id, t) => { const el = document.getElementById(id); if (el) el.innerText = t; };
+            set('finan-saldo', brlF(s.disponivel)); set('finan-vendas', (s.vendas_qtd || 0) + (s.comissoes_qtd || 0));
+            set('finan-saques', brlF(s.sacado)); set('finan-pendente', brlF(s.pendente)); set('finan-total', brlF(Number(s.vendas || 0) + Number(s.comissoes || 0)));
+            const APR = ['approved','paga','pago','aprovada','aprovado'];
+            const { data: vendas } = await _supabase.from('vendas').select('created_at,valor_total,valor_liquido,comissao_afiliado,produtor_id,afiliado_id,status').or(`produtor_id.eq.${uid},afiliado_id.eq.${uid}`).order('created_at', { ascending: false }).limit(50);
+            const mov = (vendas || []).filter(v => APR.includes(String(v.status).toLowerCase())).slice(0, 10);
             const extratoBody = document.getElementById('financeiro-extrato-body');
-            if (extratoBody) { extratoBody.innerHTML = (vendas || []).slice(0, 10).map(v => `<tr><td style="padding:14px;">Venda</td><td style="padding:14px;">Venda aprovada</td><td style="padding:14px;"><span class="badge badge-success">${v.status}</span></td><td style="padding:14px;">${new Date(v.created_at).toLocaleDateString('pt-BR')}</td><td style="padding:14px;text-align:right;font-weight:800;color:var(--green);">R$ ${Number(v.valor_total || 0).toFixed(2).replace('.', ',')}</td></tr>`).join(''); }
+            if (extratoBody) extratoBody.innerHTML = mov.length ? mov.map(v => { const af = v.afiliado_id === uid && v.produtor_id !== uid; const val = af ? v.comissao_afiliado : v.valor_liquido; return `<tr><td style="padding:14px;">${af ? 'Comissão' : 'Venda'}</td><td style="padding:14px;">${af ? 'Comissão de afiliado' : 'Venda aprovada'}</td><td style="padding:14px;"><span class="badge badge-success">Aprovada</span></td><td style="padding:14px;">${new Date(v.created_at).toLocaleDateString('pt-BR')}</td><td style="padding:14px;text-align:right;font-weight:700;">${brlF(val)}</td></tr>`; }).join('') : `<tr><td colspan="5" style="padding:24px;text-align:center;color:var(--text-3);">Nenhuma venda aprovada ainda.</td></tr>`;
+            const { data: saques } = await _supabase.from('saques').select('*').eq('user_id', uid).order('created_at', { ascending: false });
             const saquesBody = document.getElementById('financeiro-saques-body');
-            if (saquesBody) { if (!saques || saques.length === 0) { saquesBody.innerHTML = `<tr><td colspan="4" style="padding:24px;text-align:center;color:var(--text-3);">Nenhum saque encontrado.</td></tr>`; } else { saquesBody.innerHTML = saques.slice(0, 10).map(s => `<tr><td style="padding:14px;">R$ ${Number(s.valor || 0).toFixed(2).replace('.', ',')}</td><td style="padding:14px;">${s.chave_pix || '-'}</td><td style="padding:14px;">${s.status || 'Pendente'}</td><td style="padding:14px;">${new Date(s.created_at).toLocaleDateString('pt-BR')}</td></tr>`).join(''); } }
+            if (saquesBody) saquesBody.innerHTML = (saques && saques.length) ? saques.map(q => `<tr><td style="padding:14px;font-weight:700;">${brlF(q.valor)}</td><td style="padding:14px;">${q.chave_pix ? String(q.chave_pix).replace(/</g,'&lt;') : '—'}</td><td style="padding:14px;"><span class="badge ${String(q.status).toLowerCase() === 'pendente' ? 'badge-warning' : 'badge-success'}">${String(q.status || '').replace(/</g,'&lt;')}</span></td><td style="padding:14px;">${new Date(q.created_at).toLocaleDateString('pt-BR')}</td></tr>`).join('') : `<tr><td colspan="4" style="padding:24px;text-align:center;color:var(--text-3);">Nenhum saque encontrado.</td></tr>`;
         } catch (e) { console.log('Erro financeiro:', e); }
     }
 
@@ -2069,17 +2067,24 @@ const BASE = new URL('./', location.href).href;
 
     async function solicitarSaque() {
         try {
-            const valor = prompt('Digite o valor do saque:');
-            if (!valor) return;
             const { data: { session } } = await _supabase.auth.getSession();
-            const user = session?.user;
-            if (!user) { alert('Usuário não encontrado.'); return; }
-            const { data: banco } = await _supabase.from('dados_bancarios').select('*').eq('user_id', user.id).single();
-            const chavePix = banco?.chave_pix || '';
-            const { error } = await _supabase.from('saques').insert([{ user_id: user.id, valor: Number(valor), chave_pix: chavePix, status: 'Pendente' }]);
-            if (error) { alert('Erro ao solicitar saque.'); return; }
-            alert('Solicitação enviada com sucesso!');
-        } catch (e) { alert('Erro ao solicitar saque.'); }
+            const user = session?.user; if (!user) { alert('Faça login de novo.'); return; }
+            const { data: sd } = await _supabase.rpc('saldo_usuario');
+            const disp = Number(sd?.disponivel || 0);
+            if (disp <= 0) { alert('Você ainda não tem saldo disponível para saque.'); return; }
+            const { data: pf } = await _supabase.from('perfis').select('chave_pix').eq('id', user.id).maybeSingle();
+            const chavePix = (pf?.chave_pix || '').trim();
+            if (!chavePix) { alert('Cadastre sua chave Pix no seu perfil antes de pedir o saque.'); return; }
+            const txt = prompt(`Saldo disponível: ${brlF(disp)}\nQuanto você quer sacar?`, disp.toFixed(2).replace('.', ','));
+            if (!txt) return;
+            const valor = Math.round(Number(String(txt).replace(/\./g, '').replace(',', '.')) * 100) / 100;
+            if (!(valor > 0)) { alert('Digite um valor válido.'); return; }
+            if (valor > disp) { alert(`O valor passa do seu saldo disponível (${brlF(disp)}).`); return; }
+            const { error } = await _supabase.from('saques').insert([{ user_id: user.id, valor, chave_pix: chavePix }]);
+            if (error) { alert(error.message && /Saldo|inválido/.test(error.message) ? error.message : 'Não foi possível pedir o saque agora.'); return; }
+            alert('Saque solicitado! Ele aparece como pendente até o pagamento.');
+            carregarFinanceiro();
+        } catch (e) { alert('Não foi possível pedir o saque agora.'); }
     }
 
     async function editProduct(id) {
@@ -2168,44 +2173,36 @@ const BASE = new URL('./', location.href).href;
     }
 
     async function carregarAfiliados() {
-        const { data: perfis } = await _supabase.from('perfis').select('*');
-        const { data: vendas } = await _supabase.from('vendas').select('*');
-        const { data: produtos } = await _supabase.from('produtos').select('id, comissao_afiliado');
-        const tbody = document.getElementById('lista-afiliados-body');
-        if (!tbody || !perfis) return;
-        const html = perfis.map(af => {
-            const vendasDoAfiliado = (vendas || []).filter(v => String(v.afiliado_id || '').trim().toLowerCase() === String(af.username || '').trim().toLowerCase() && String(v.status).toLowerCase() === 'paga' && v.comissao_paga === false);
-            if (vendasDoAfiliado.length === 0) return '';
-            const totalGerado = vendasDoAfiliado.reduce((sum, v) => sum + (Number(v.valor_total) || 0), 0);
-            const comissaoDevida = vendasDoAfiliado.reduce((sum, v) => { const prod = (produtos || []).find(p => p.id === v.produto_id); const perc = prod ? (Number(prod.comissao_afiliado) || 0) : 0; return sum + (Number(v.valor_total) * perc / 100); }, 0);
-            const fotoAfiliado = af.foto_url ? `<img src="${af.foto_url}" style="width:34px;height:34px;border-radius:50%;object-fit:cover;border:1px solid var(--border);" onerror="this.onerror=null;this.style.display='none'">` : `<div style="width:34px;height:34px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;color:white;font-weight:800;font-size:13px;">${(af.nome_completo || af.afiliado_id || 'A')[0].toUpperCase()}</div>`;
-            return `<tr><td><div style="display:flex;align-items:center;gap:10px;">${fotoAfiliado}<div><div style="font-weight:700;color:var(--text)">${af.nome_completo || af.afiliado_id}</div><div style="font-size:10px;color:var(--text-3)">${af.afiliado_id}</div></div></div></td><td style="font-weight:600">${vendasDoAfiliado.length}</td><td style="font-weight:600">R$ ${totalGerado.toFixed(2).replace('.', ',')}</td><td style="font-weight:800;color:var(--orange)">R$ ${comissaoDevida.toFixed(2).replace('.', ',')}</td><td></td><td style="text-align:right"><button class="btn-primary btn-green" style="padding:6px 12px;font-size:11px;" onclick="confirmarPagamento('${af.afiliado_id}', ${comissaoDevida})">PAGAR VIA PIX</button></td></tr>`;
+        const APR = ['approved','paga','pago','aprovada','aprovado'];
+        const { data: vendas } = await _supabase.from('vendas').select('afiliado_id,valor_total,comissao_afiliado,comissao_paga,status').not('afiliado_id', 'is', null);
+        const aprov = (vendas || []).filter(v => APR.includes(String(v.status).toLowerCase()));
+        const ids = [...new Set(aprov.map(v => v.afiliado_id))];
+        const { data: perfis } = ids.length ? await _supabase.from('perfis').select('id,nome_completo,foto_url,chave_pix,email').in('id', ids) : { data: [] };
+        const tbody = document.getElementById('lista-afiliados-body'); if (!tbody) return;
+        const e = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        let pendTotal = 0;
+        const linhas = ids.map(id => {
+            const vs = aprov.filter(v => v.afiliado_id === id), pend = vs.filter(v => !v.comissao_paga);
+            const gerado = vs.reduce((a, v) => a + Number(v.valor_total || 0), 0), devido = pend.reduce((a, v) => a + Number(v.comissao_afiliado || 0), 0);
+            pendTotal += devido;
+            const pf = (perfis || []).find(p => p.id === id) || {};
+            const foto = pf.foto_url ? `<img src="${e(pf.foto_url)}" alt="" style="width:34px;height:34px;border-radius:50%;object-fit:cover;border:1px solid var(--border);" onerror="this.style.display='none'">` : '';
+            return `<tr><td><div style="display:flex;align-items:center;gap:10px;">${foto}<div><div style="font-weight:700;color:var(--text)">${e(pf.nome_completo || pf.email || 'Afiliado')}</div><div style="font-size:11px;color:var(--text-3)">Pix: ${e(pf.chave_pix || 'não cadastrado')}</div></div></div></td><td>${vs.length}</td><td>${brlF(gerado)}</td><td style="font-weight:700;">${brlF(devido)}</td><td>${devido > 0 ? '<span class="badge badge-warning">A pagar</span>' : '<span class="badge badge-success">Em dia</span>'}</td><td style="text-align:right;">${devido > 0 ? `<button class="btn btn-primary btn-sm" onclick="confirmarPagamento('${id}', ${devido.toFixed(2)})">Marcar como pago</button>` : ''}</td></tr>`;
         }).join('');
-        document.getElementById('kpi-afiliados-total').innerText = perfis.length;
-        document.getElementById('afiliados-ativos-total').innerText = perfis.length;
-        const totalVendasAfiliadas = (vendas || []).filter(v => v.afiliado_id && String(v.status).toLowerCase() === 'paga').length;
-        document.getElementById('kpi-afiliados-vendas').innerText = totalVendasAfiliadas;
-        const totalComissaoPendente = perfis.reduce((total, af) => { const vendasDoAfiliado = (vendas || []).filter(v => String(v.afiliado_id || '').trim().toLowerCase() === String(af.afiliado_id || '').trim().toLowerCase() && String(v.status).toLowerCase() === 'paga' && v.comissao_paga === false); const totalAf = vendasDoAfiliado.reduce((sum, v) => { const prod = (produtos || []).find(p => p.id === v.produto_id); const perc = prod ? (Number(prod.comissao_afiliado) || 0) : 0; return sum + ((Number(v.valor_total) || 0) * perc / 100); }, 0); return total + totalAf; }, 0);
-        document.getElementById('kpi-afiliados-comissao').innerText = 'R$ ' + totalComissaoPendente.toFixed(2).replace('.', ',');
-        const payoutMedio = totalVendasAfiliadas > 0 ? totalComissaoPendente / totalVendasAfiliadas : 0;
-        document.getElementById('kpi-afiliados-ticket').innerText = 'R$ ' + payoutMedio.toFixed(2).replace('.', ',');
-        tbody.innerHTML = html || `<tr><td colspan="6" style="text-align:center;padding:40px;color:var(--text-3);">Nenhum pagamento pendente no momento.</td></tr>`;
+        const set = (id, t) => { const el = document.getElementById(id); if (el) el.innerText = t; };
+        set('kpi-afiliados-total', ids.length); set('afiliados-ativos-total', ids.length);
+        set('kpi-afiliados-vendas', aprov.length); set('kpi-afiliados-comissao', brlF(pendTotal));
+        set('kpi-afiliados-ticket', brlF(aprov.length ? aprov.reduce((a, v) => a + Number(v.comissao_afiliado || 0), 0) / aprov.length : 0));
+        tbody.innerHTML = linhas || `<tr><td colspan="6" style="text-align:center;padding:40px;color:var(--text-3);">Nenhuma venda por afiliado ainda.</td></tr>`;
     }
 
     async function confirmarPagamento(idAfiliado, valor) {
-        const confirmacao = confirm(`Confirmar que você já enviou o PIX de R$ ${valor.toFixed(2).replace('.', ',')} para ${idAfiliado}?\n\nIsso marcará todas as vendas pendentes dele como pagas.`);
-        if (!confirmacao) return;
-        try {
-            const { error } = await _supabase.from('vendas').update({ comissao_paga: true }).eq('afiliado_id', idAfiliado).eq('comissao_paga', false).ilike('status', 'paga');
-            if (error) throw error;
-            alert("Baixa de pagamento registrada!");
-            await carregarAfiliados();
-            if (typeof carregarDadosDashboard === "function") await carregarDadosDashboard();
-        } catch (error) { console.error(error); alert("Erro ao registrar no banco: " + (error.message || "Erro desconhecido")); }
+        if (!confirm(`Confirmar que você já enviou o Pix de ${brlF(valor)} para este afiliado?\n\nAs comissões pendentes dele serão marcadas como pagas.`)) return;
+        const { error } = await _supabase.from('vendas').update({ comissao_paga: true }).eq('afiliado_id', idAfiliado).eq('comissao_paga', false).in('status', ['approved','paga','pago','aprovada','aprovado']);
+        if (error) { alert('Não foi possível registrar: ' + (error.message || 'erro')); return; }
+        alert('Pagamento registrado!');
+        await carregarAfiliados();
     }
-
-    function abrirModalAfiliado() { document.getElementById('modal-afiliado').classList.add('active'); carregarProdutosAfiliado(); }
-    function fecharModalAfiliado() { document.getElementById('modal-afiliado').classList.remove('active'); }
 
     async function carregarProdutosAfiliado() {
         const select = document.getElementById('afiliado-produto');

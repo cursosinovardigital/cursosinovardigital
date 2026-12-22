@@ -248,7 +248,7 @@ async function carregar() {
   facts.push(['shield','7-day guarantee']);
   const precoTxt = dinheiro(p.preco, p.moeda);
   const sufixo = tipo === 'assinatura' ? 'per month' : 'one-time payment';
-  const checkout = `pay.html?id=${encodeURIComponent(p.id)}${ref ? '&ref=' + encodeURIComponent(ref) : ''}`;
+  const checkout = `en/pay.html?id=${encodeURIComponent(p.id)}${ref ? '&ref=' + encodeURIComponent(ref) : ''}`;
   const capaGrande = p.capa_url ? `<img src="${esc(p.capa_url)}" alt="Cover of ${esc(p.nome)}">` : `<div class="ph"><img src="brand/infynix-logo-static.svg" alt=""><span>${esc(TIPOS[tipo] || 'Digital product')}</span><b>${esc(p.nome).slice(0,70)}</b></div>`;
   const faq = [
     ['How do I get access?', tipo==='curso' ? 'As soon as payment is approved, log in to InfynixHub with the same email used for the purchase and open "My purchases". The course shows up unlocked in the student area.' : tipo==='fisico' ? 'After approval, the creator ships the order and you get the tracking code.' : tipo==='servico' ? 'After approval, you fill in the brief in your account and the creator gets in touch.' : 'As soon as payment is approved, log in to InfynixHub with the same email used for the purchase and open "My purchases" to download.'],

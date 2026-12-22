@@ -402,6 +402,7 @@ async function carregar(){
   const ant=lido();
   if(ant&&ant.payment_id){
     if(ant.nome)$('nome').value=ant.nome; if(ant.email)$('email').value=ant.email;
+    if(ant.cupom&&Number(ant.valor)>0){CUPOM=ant.cupom;$('cupom-campo').hidden=false;$('cupom-abrir').hidden=true;$('cupom-in').value=ant.cupom;atualizarTotal(Math.max(0,Math.round((produto.base-Number(ant.valor))*100)/100));$('cupom-msg').className='cupom-msg ok';$('cupom-msg').textContent='Cupom '+ant.cupom+' aplicado.'}
     if(ant.pix){exibirPix(ant.pix)}
     verificar(ant.payment_id,true);
   }
@@ -464,7 +465,7 @@ async function aplicarCupom(){
   try{
     const r=await fetch(`${SUPABASE_URL}/rest/v1/rpc/validar_cupom`,{method:'POST',headers:H,body:JSON.stringify({p_produto:produto.id,p_codigo:cod})});
     const j=await r.json();
-    if(!j||!j.ok){CUPOM=null;atualizarTotal(0);msg.className='cupom-msg err';msg.textContent='Cupom inválido ou expirado.';return}
+    if(!j||!j.ok){CUPOM=null;atualizarTotal(0);msg.className='cupom-msg err';msg.textContent=j&&j.bloqueado?'Muitas tentativas. Espere alguns minutos e tente de novo.':'Cupom inválido ou expirado.';return}
     CUPOM=j.codigo; atualizarTotal(Number(j.desconto)||0,j);
     msg.className='cupom-msg ok'; msg.textContent='Cupom '+j.codigo+' aplicado: '+(j.tipo==='percentual'?Number(j.valor).toLocaleString('pt-BR')+'% de desconto':brl(Number(j.desconto))+' de desconto')+'.';
   }catch(e){msg.className='cupom-msg err';msg.textContent='Não foi possível conferir o cupom agora.'}
@@ -486,7 +487,7 @@ $('btn-pix').onclick=async()=>{
     const j=await r.json();
     if(!r.ok||!j.qr_code)throw new Error(j.error||'Não foi possível gerar o Pix.');
     const pix={qr:j.qr_code,img:j.qr_code_base64};
-    salvar({payment_id:j.payment_id,nome:d.nome,email:d.email,pix});
+    salvar({payment_id:j.payment_id,nome:d.nome,email:d.email,pix,cupom:CUPOM,valor:j.valor});
     exibirPix(pix); iniciarPolling(j.payment_id);
   }catch(e){
     $('erro-dados').textContent=e.message;$('erro-dados').classList.add('on');

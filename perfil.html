@@ -75,7 +75,7 @@ input.bad{border-color:var(--err)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .toast.ok{border-color:rgba(61,220,132,.5)}.toast.err{border-color:rgba(255,107,107,.6)}
 .carregando{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;color:var(--mut);font-weight:600}
-@media (max-width:860px){.grid{grid-template-columns:1fr}.nav{position:static;flex-direction:row;overflow-x:auto;padding:6px}.nav a{white-space:nowrap;padding:9px 12px}.nav hr{display:none}.nav a.on{box-shadow:inset 0 -2px 0 var(--ac)}}
+@media (max-width:860px){.grid{grid-template-columns:1fr}.nav{position:static;flex-direction:row;flex-wrap:wrap;overflow:visible;padding:6px}.nav hr{display:none}.nav a{white-space:nowrap;padding:9px 12px}.nav hr{display:none}.nav a.on{box-shadow:inset 0 -2px 0 var(--ac)}}
 @media (max-width:560px){.hero{flex-direction:column;text-align:center;padding:22px 16px}.prog{justify-content:center}.c4,.c3,.c2{grid-column:span 6}.card{padding:18px}.top .pill{padding:8px 12px;font-size:13px}.logo span{font-size:19px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -123,6 +123,7 @@ input.bad{border-color:var(--err)}
           <label class="c3"><span>E-mail <em>(da conta)</em></span><input id="email" readonly></label>
           <label class="c3"><span>WhatsApp</span><input id="whatsapp" inputmode="tel" autocomplete="tel" placeholder="(11) 99999-9999"><small class="hint" id="hWhats"></small></label>
           <label class="c6"><span>CPF ou CNPJ <em>(só você e a InfynixHub veem)</em></span><input id="documento" inputmode="numeric" placeholder="000.000.000-00"><small class="hint" id="hDoc"></small></label>
+          <label class="c6"><span>Chave Pix para receber <em>(vendas e comissões)</em></span><input id="pix" maxlength="120" autocomplete="off" placeholder="CPF, e-mail, celular ou chave aleatória"></label>
           <label class="c6"><span>Sobre você <em>(opcional, aparece para seus alunos)</em></span><textarea id="bio" maxlength="400" placeholder="Conte em poucas linhas quem você é e o que ensina ou vende."></textarea><small class="hint" id="hBio"></small></label>
         </div>
       </section>
@@ -167,7 +168,7 @@ const SUPABASE_URL = 'https://onsbuazkqfehkudhladt.supabase.co';
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9uc2J1YXprcWZlaGt1ZGhsYWR0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgzNTI5OTgsImV4cCI6MjA5MzkyODk5OH0.ZypL6LHbPC_z971EDCTh6pVoA7g4qM6hWSWfWVO9a-M';
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
 const $ = (id) => document.getElementById(id);
-const CAMPOS = ['nome','whatsapp','documento','bio','pais','cep','estado','rua','numero','complemento','bairro','cidade'];
+const CAMPOS = ['nome','whatsapp','documento','pix','bio','pais','cep','estado','rua','numero','complemento','bairro','cidade'];
 let user = null, original = {};
 
 function toast(t, tipo) { const el = $('toast'); el.textContent = t; el.className = 'toast on ' + (tipo || ''); clearTimeout(el._t); el._t = setTimeout(() => el.className = 'toast', 3200); }
@@ -214,7 +215,7 @@ async function carregar() {
   user = session.user;
   const meta = user.user_metadata || {};
   const [p, d] = await Promise.all([
-    sb.from('perfis').select('nome_completo,foto_url,bio').eq('id', user.id).maybeSingle(),
+    sb.from('perfis').select('nome_completo,foto_url,bio,chave_pix').eq('id', user.id).maybeSingle(),
     sb.from('perfil_dados').select('*').eq('id', user.id).maybeSingle()
   ]);
   const P = p.data || {}, D = d.data || {};
@@ -223,6 +224,7 @@ async function carregar() {
     whatsapp: D.whatsapp || meta.whatsapp || '',
     documento: D.documento || meta.documento || '',
     bio: P.bio || '',
+    pix: P.chave_pix || '',
     pais: D.pais || 'Brasil',
     cep: D.cep || '', estado: D.estado || meta.estado || '', rua: D.rua || meta.rua || '', numero: D.numero || '',
     complemento: D.complemento || '', bairro: D.bairro || '', cidade: D.cidade || meta.cidade || ''
@@ -246,7 +248,7 @@ async function salvar() {
   const v = valores(), btn = $('salvar');
   btn.disabled = true; btn.textContent = 'Salvando…';
   try {
-    const r1 = await sb.from('perfis').upsert({ id: user.id, nome_completo: v.nome || null, bio: v.bio || null, updated_at: new Date().toISOString() }, { onConflict: 'id' });
+    const r1 = await sb.from('perfis').upsert({ id: user.id, nome_completo: v.nome || null, bio: v.bio || null, chave_pix: (v.pix || '').trim() || null, updated_at: new Date().toISOString() }, { onConflict: 'id' });
     if (r1.error) throw r1.error;
     const r2 = await sb.from('perfil_dados').upsert({ id: user.id, whatsapp: so(v.whatsapp) || null, documento: so(v.documento) || null, pais: v.pais || 'Brasil', cep: (v.pais === 'Brasil' ? so(v.cep) : v.cep) || null, estado: v.estado || null, rua: v.rua || null, numero: v.numero || null, complemento: v.complemento || null, bairro: v.bairro || null, cidade: v.cidade || null, updated_at: new Date().toISOString() }, { onConflict: 'id' });
     if (r2.error) throw r2.error;

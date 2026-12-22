@@ -27,3 +27,7 @@ footer.ft a{color:var(--mut)}
 .lng a{font:700 11px/1 'Inter Tight',system-ui,sans-serif!important;letter-spacing:.06em;padding:6px 8px!important;border-radius:999px;color:var(--mut,#a1a1ab)!important;text-decoration:none;background:none!important;box-shadow:none!important}
 .lng a[aria-current]{background:#fff!important;color:#0a0a0c!important}
 @media(max-width:640px){.top nav .lng{display:inline-flex}.top nav .lng a{display:inline-block!important}}
+@media(max-width:640px){.top .in{padding:12px 14px;gap:10px}.top nav{gap:8px;flex-shrink:0}.top nav a.cta{white-space:nowrap;padding:8px 12px;font-size:13px}.top .in>a:first-child img,.top .logo img{max-width:118px;height:auto}}
+@media(max-width:380px){.lng a{padding:5px 6px!important}.top nav a.cta{padding:8px 10px;font-size:12px}}
+@media(max-width:640px){.logo{gap:7px;font-size:1.1rem;min-width:0}.logo img{width:38px;height:auto}}
+@media(max-width:400px){.logo span{display:none}}

@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<base href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>Pago seguro | InfynixHub</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://sdk.mercadopago.com/js/v2"></script>
+<style>
+:root{
+  --laranja:#FF6B00;--laranja-esc:#E55F00;--laranja-claro:#FFF4EC;
+  --tinta:#0F172A;--texto:#334155;--cinza:#64748B;--linha:#E2E8F0;--fundo:#F6F7F9;--branco:#fff;
+  --verde:#059669;--verde-claro:#ECFDF5;--vermelho:#DC2626;--raio:16px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--fundo);color:var(--texto);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer}
+svg{flex:none}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* topo */
+.topo{background:var(--branco);border-bottom:1px solid var(--linha)}
+.topo .in{max-width:1080px;margin:0 auto;padding:0 18px;height:60px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:800;font-size:1.12rem;color:var(--tinta);letter-spacing:-.02em}
+.logo span{color:var(--laranja)}
+.seguro{display:flex;align-items:center;gap:7px;font-size:.8rem;font-weight:600;color:var(--verde)}
+.seguro svg{width:16px;height:16px}
+
+/* etapas */
+.etapas{max-width:1080px;margin:20px auto 0;padding:0 18px;display:flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;color:var(--cinza)}
+.etapa{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.etapa i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:.72rem;font-weight:800;background:var(--linha);color:var(--cinza);transition:.25s}
+.etapa.on{color:var(--tinta)} .etapa.on i{background:var(--laranja);color:#fff}
+.etapa.ok i{background:var(--verde);color:#fff}
+.etapas .tr{flex:1;height:2px;background:var(--linha);border-radius:2px;min-width:14px}
+
+/* layout */
+.grade{max-width:1080px;margin:18px auto 48px;padding:0 18px;display:grid;gap:18px;grid-template-areas:"resumo" "form"}
+.form{grid-area:form}.resumo{grid-area:resumo}
+.card{background:var(--branco);border:1px solid var(--linha);border-radius:var(--raio);padding:22px 20px}
+.card+.card{margin-top:16px}
+.card h2{font-size:1.08rem;font-weight:800;color:var(--tinta);letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.card h2 b{width:26px;height:26px;border-radius:8px;background:var(--laranja-claro);color:var(--laranja);display:grid;place-items:center;font-size:.8rem}
+.card .sub{font-size:.88rem;color:var(--cinza);margin:4px 0 16px}
+
+/* resumo do pedido */
+.prod{display:flex;gap:14px;align-items:flex-start}
+.prod .capa{width:74px;flex:none;aspect-ratio:3/4;border-radius:8px;overflow:hidden;background:var(--fundo);box-shadow:0 6px 16px -8px rgba(15,23,42,.35)}
+.prod .capa img{width:100%;height:100%;object-fit:cover}
+.capa-ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px;text-align:center;background:linear-gradient(150deg,#ff7a3d,#3a1305 80%)}.capa-ph img{width:60%!important;height:auto!important;object-fit:contain!important}.capa-ph span{font:800 10px/1.15 "Inter Tight",sans-serif;color:#fff;text-transform:uppercase;letter-spacing:.04em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.prod h1{font-size:1rem;font-weight:800;color:var(--tinta);line-height:1.3;letter-spacing:-.01em}
+.prod p{font-size:.84rem;color:var(--cinza);margin-top:4px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.valores{margin-top:18px;padding-top:16px;border-top:1px dashed var(--linha);display:grid;gap:8px;font-size:.9rem}
+.valores div{display:flex;justify-content:space-between}
+.valores .total{font-size:1.02rem;font-weight:800;color:var(--tinta);padding-top:8px;border-top:1px solid var(--linha);margin-top:4px;align-items:baseline}
+.valores .total span:last-child{font-size:1.6rem;letter-spacing:-.03em}
+.inclui{list-style:none;margin-top:16px;display:grid;gap:9px;font-size:.86rem}
+.inclui li{display:flex;gap:9px;align-items:flex-start}
+.inclui svg{width:18px;height:18px;color:var(--verde);margin-top:1px}
+.garantia{margin-top:16px;display:flex;gap:12px;align-items:center;background:var(--verde-claro);border-radius:12px;padding:12px 14px;font-size:.82rem;color:#065F46}
+.garantia .sel{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--verde);display:grid;place-items:center;text-align:center;font-size:.56rem;font-weight:800;line-height:1;color:var(--verde)}
+.garantia .sel b{display:block;font-size:1rem}
+.garantia strong{color:#064E3B}
+.selos{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;margin-top:14px;font-size:.74rem;color:var(--cinza);font-weight:600}
+.selos span{display:flex;align-items:center;gap:5px}
+.selos svg{width:14px;height:14px}
+
+/* campos */
+.campo{margin-bottom:14px}
+.campo label{display:block;font-size:.8rem;font-weight:700;color:var(--tinta);margin-bottom:6px}
+.campo input{width:100%;height:52px;border:1.5px solid var(--linha);border-radius:12px;padding:0 14px;font:inherit;font-size:1rem;color:var(--tinta);background:#fff;transition:border-color .15s,box-shadow .15s}
+.campo input:focus{outline:none;border-color:var(--laranja);box-shadow:0 0 0 4px rgba(255,107,0,.12)}
+.campo input.erro{border-color:var(--vermelho)}
+.campo .dica{font-size:.8rem;color:var(--cinza);margin-top:6px}
+.campo .dica button{background:none;border:0;color:var(--laranja);font-weight:700;text-decoration:underline;padding:0}
+.msg-erro{display:none;color:var(--vermelho);font-size:.84rem;font-weight:600;margin-top:-4px;margin-bottom:12px}
+.msg-erro.on{display:block}
+
+/* métodos */
+.metodos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.metodo{position:relative;border:1.5px solid var(--linha);border-radius:12px;background:#fff;padding:14px 12px;text-align:left;display:flex;flex-direction:column;gap:3px;transition:.15s}
+.metodo strong{font-size:.95rem;color:var(--tinta);display:flex;align-items:center;gap:8px}
+.metodo strong svg{width:20px;height:20px}
+.metodo span{font-size:.76rem;color:var(--cinza)}
+.metodo.on{border-color:var(--laranja);background:var(--laranja-claro);box-shadow:0 0 0 3px rgba(255,107,0,.1)}
+.metodo .tag{position:absolute;top:-9px;right:10px;background:var(--verde);color:#fff;font-size:.62rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:6px}
+.painel[hidden]{display:none}
+
+.btn{width:100%;min-height:58px;border:0;border-radius:14px;background:var(--laranja);color:#fff;font-weight:800;font-size:1.05rem;letter-spacing:.005em;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 12px 24px -12px rgba(255,107,0,.8);transition:transform .15s,background .15s}
+.btn:hover{background:var(--laranja-esc);transform:translateY(-1px)}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.75;cursor:wait;transform:none}
+.btn svg{width:20px;height:20px}
+.btn.verde{background:var(--verde);box-shadow:0 12px 24px -12px rgba(5,150,105,.7)}
+.spin{width:20px;height:20px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:gira .8s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.nota{font-size:.76rem;color:var(--cinza);text-align:center;margin-top:10px}
+
+/* Pix gerado */
+.pix-ok{text-align:center}
+.pix-ok .qr{width:220px;height:220px;margin:4px auto 14px;border:1px solid var(--linha);border-radius:12px;padding:8px;background:#fff}
+.pix-ok .qr img{width:100%;height:100%;image-rendering:pixelated}
+.copia{display:flex;gap:8px;margin:12px 0}
+.copia input{flex:1;min-width:0;height:48px;border:1.5px dashed var(--linha);border-radius:10px;padding:0 12px;font:inherit;font-size:.8rem;color:var(--cinza);background:var(--fundo)}
+.copia button{flex:none;border:0;border-radius:10px;background:var(--tinta);color:#fff;font-weight:700;padding:0 16px;font-size:.88rem}
+.copia button.ok{background:var(--verde)}
+.passos{list-style:none;text-align:left;display:grid;gap:8px;margin:16px 0 4px;font-size:.86rem;counter-reset:p}
+.passos li{counter-increment:p;display:flex;gap:10px;align-items:flex-start}
+.passos li::before{content:counter(p);flex:none;width:22px;height:22px;border-radius:50%;background:var(--laranja-claro);color:var(--laranja);font-weight:800;font-size:.74rem;display:grid;place-items:center}
+.aguardando{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:16px;padding:12px;border-radius:12px;background:var(--fundo);font-size:.86rem;font-weight:600;color:var(--tinta)}
+.pulso{width:10px;height:10px;border-radius:50%;background:var(--laranja);animation:pulso 1.4s ease-in-out infinite}
+@keyframes pulso{0%,100%{box-shadow:0 0 0 0 rgba(255,107,0,.5)}50%{box-shadow:0 0 0 8px rgba(255,107,0,0)}}
+.voltar{background:none;border:0;color:var(--cinza);font-size:.82rem;text-decoration:underline;margin-top:12px}
+
+/* sucesso */
+.sucesso{max-width:560px;margin:40px auto 64px;padding:0 18px;text-align:center}
+.sucesso .check{width:76px;height:76px;margin:0 auto 18px;border-radius:50%;background:var(--verde-claro);display:grid;place-items:center;animation:surge .5s cubic-bezier(.2,1.4,.4,1)}
+.sucesso .check svg{width:40px;height:40px;color:var(--verde)}
+@keyframes surge{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
+.sucesso>h1{font-size:1.7rem;font-weight:800;color:var(--tinta);letter-spacing:-.02em}
+.sucesso>p{color:var(--cinza);margin:8px 0 24px}
+.sucesso .card{text-align:left}
+.sucesso .aviso{font-size:.82rem;color:var(--cinza);margin-top:14px}
+
+/* indisponível / carregando */
+.estado{max-width:520px;margin:80px auto;padding:0 18px;text-align:center;color:var(--cinza)}
+.estado h1{color:var(--tinta);font-size:1.3rem;margin-bottom:8px}
+.esq{background:linear-gradient(90deg,#eef0f3 25%,#f6f7f9 50%,#eef0f3 75%);background-size:200% 100%;animation:esq 1.2s infinite;border-radius:8px}
+@keyframes esq{to{background-position:-200% 0}}
+
+footer{text-align:center;font-size:.76rem;color:var(--cinza);padding:0 18px 40px}
+
+@media(min-width:880px){
+  .grade{grid-template-columns:1fr 380px;grid-template-areas:"form resumo";gap:24px;align-items:start}
+  .resumo{position:sticky;top:20px}
+  .card{padding:28px}
+  .prod .capa{width:92px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== tema InfynixHub (escuro) ===== */
+:root{--laranja:#FF5A1F;--laranja-esc:#e94e15;--laranja-claro:rgba(255,90,31,.10);--tinta:#FAFAFA;--texto:#c9c9d1;--cinza:#9a9aa3;--linha:#26262d;--fundo:#08080A;--branco:#111114;--verde:#3DDC97;--verde-claro:rgba(61,220,151,.08);--vermelho:#ff5c5c}
+body{font-family:'Inter Tight',Inter,system-ui,sans-serif;background:radial-gradient(70% 50% at 85% -10%,rgba(255,90,31,.13),transparent 70%),var(--fundo);background-attachment:fixed}
+.topo{background:rgba(8,8,10,.8);backdrop-filter:blur(14px);border-bottom-color:var(--linha);position:sticky;top:0;z-index:20}
+.topo .in,.etapas,.grade{max-width:1120px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:1.35rem;letter-spacing:.04em;color:var(--tinta)}
+.logo img{width:46px;height:auto}.logo span{color:var(--tinta)}
+.seguro{color:var(--verde)}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01)),var(--branco);border-color:var(--linha);box-shadow:0 30px 60px -40px rgba(0,0,0,.9)}
+.resumo .card{position:relative;overflow:hidden}
+.resumo .card::before{content:"";position:absolute;left:0;top:0;height:2px;width:90px;background:var(--laranja)}
+.card h2 b{background:rgba(255,90,31,.14);color:var(--laranja)}
+.etapa i{background:#1b1b20;color:var(--cinza)}
+.etapa.on i{background:var(--laranja);color:#0a0300}
+.etapa.ok i{background:var(--verde);color:#0a0300}
+.campo input{background:#0c0c0f;border-color:var(--linha);color:var(--tinta)}
+.campo input::placeholder{color:#5f5f68}
+.campo input:focus{box-shadow:0 0 0 4px rgba(255,90,31,.16)}
+.metodo{background:#0c0c0f;border-color:var(--linha);color:var(--texto)}
+.metodo strong{color:var(--tinta)}
+.metodo.on{box-shadow:0 0 0 3px rgba(255,90,31,.14)}
+.metodo .tag{color:#0a0300}
+.btn{color:#0a0300;box-shadow:0 14px 30px -14px rgba(255,90,31,.8)}
+.btn:hover{background:#fff;color:#0a0300}
+.btn.verde{color:#0a0300}
+.spin{border-color:rgba(10,3,0,.3);border-top-color:#0a0300}
+.copia button{background:var(--laranja);color:#0a0300}
+.garantia{color:#b9f3d9;border:1px solid rgba(61,220,151,.2)}
+.garantia strong{color:#fff}
+.prod .capa{box-shadow:0 10px 24px -10px rgba(0,0,0,.9);border:1px solid var(--linha)}
+.esq{background:linear-gradient(90deg,#17171b 25%,#1f1f25 50%,#17171b 75%);background-size:200% 100%}
+.pix-ok .qr{background:#fff}
+#v-carregando,.grade{align-items:start}
+@media(min-width:900px){.grade{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)!important}.resumo{position:sticky;top:84px}}
+footer,.rodape{color:var(--cinza)}
+.upsell{margin-top:16px;display:grid;gap:4px;padding:14px 16px;border-radius:12px;border:1px dashed rgba(255,90,31,.45);background:rgba(255,90,31,.08);font-size:.9rem}.upsell b{color:var(--laranja)}.upsell span{color:var(--texto)}
+#entrega .ent-t{margin:18px 0 10px;padding-top:16px;border-top:1px solid var(--linha);font-weight:800;color:var(--tinta)}
+.ent-g{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.linha-frete{display:flex;justify-content:space-between}
+.cupom{margin:14px 0 4px}
+.cupom-abrir{background:none;border:0;color:var(--laranja,#FF5A1F);font:600 14px inherit;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
+.cupom-campo{display:flex;gap:8px}
+.cupom-campo input{flex:1;min-width:0;padding:11px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.25);color:inherit;font:600 14px inherit;text-transform:uppercase;letter-spacing:.06em}
+.cupom-campo button{padding:11px 16px;border-radius:10px;border:0;background:#FF5A1F;color:#fff;font:700 14px inherit;cursor:pointer}
+.cupom-msg{font-size:13px;margin-top:6px;min-height:0}
+.cupom-msg.ok{color:#2fd27a}.cupom-msg.err{color:#ff6b6b}
+</style>
+<link rel="icon" type="image/png" href="brand/infynix-icon-64.png"><link rel="apple-touch-icon" href="brand/infynix-icon-512.png">
+</head>
+<body>
+
+<header class="topo"><div class="in">
+  <a class="logo" href="es/" aria-label="InfynixHub, página de inicio"><img src="brand/infynix-logo-static.svg" alt="" width="52" height="32"><span>InfynixHub</span></a>
+  <div class="seguro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Pago 100% seguro</div>
+</div></header>
+
+<!-- carregando -->
+<div id="v-carregando" class="grade" aria-busy="true">
+  <div class="form"><div class="card"><div class="esq" style="height:22px;width:50%"></div><div class="esq" style="height:52px;margin-top:20px"></div><div class="esq" style="height:52px;margin-top:14px"></div></div></div>
+  <div class="resumo"><div class="card"><div class="esq" style="height:120px"></div></div></div>
+</div>
+
+<!-- indisponível -->
+<div id="v-indisponivel" class="estado" hidden>
+  <h1>Producto no disponible</h1>
+  <p>Este producto no está a la venta en este momento o el enlace es incorrecto.</p>
+</div>
+
+<!-- checkout -->
+<div id="v-checkout" hidden>
+  <nav class="etapas" aria-label="Pasos de la compra">
+    <span class="etapa on" id="e1"><i>1</i>Tus datos</span><span class="tr"></span>
+    <span class="etapa" id="e2"><i>2</i>Pago</span><span class="tr"></span>
+    <span class="etapa" id="e3"><i>3</i>Acceso</span>
+  </nav>
+
+  <main class="grade">
+    <aside class="resumo">
+      <div class="card">
+        <div class="prod">
+          <div class="capa" id="r-capa"></div>
+          <div><h1 id="r-nome"></h1><p id="r-desc"></p></div>
+        </div>
+        <div class="valores">
+          <div><span>Subtotal</span><span id="r-sub"></span></div>
+          <div id="linha-desc" hidden style="display:flex;justify-content:space-between;color:var(--ok,#2fd27a)"><span id="desc-rot">Cupón</span><span id="r-desc-v"></span></div>
+          <div class="total"><span>Total</span><span id="r-total"></span></div>
+        </div>
+        <div class="cupom" id="cupom-box">
+          <button type="button" class="cupom-abrir" id="cupom-abrir">¿Tienes un cupón de descuento?</button>
+          <div class="cupom-campo" id="cupom-campo" hidden><input id="cupom-in" type="text" maxlength="30" placeholder="Escribe el cupón" aria-label="Cupón de descuento" autocomplete="off"><button type="button" id="cupom-ok">Aplicar</button></div>
+          <p class="cupom-msg" id="cupom-msg" aria-live="polite"></p>
+        </div>
+        <ul class="inclui" id="r-inclui"></ul>
+        <div class="garantia">
+          <div class="sel"><span><b>7</b>DÍAS</span></div>
+          <div><strong>Garantía de 7 días.</strong> Si no te gusta, pides el reembolso del 100% dentro del plazo.</div>
+        </div>
+      </div>
+      <div class="selos">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Datos protegidos</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Conexión cifrada</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>Acceso inmediato</span>
+      </div>
+    </aside>
+
+    <section class="form">
+      <div class="card">
+        <h2><b>1</b>Tus datos</h2>
+        <p class="sub">Usamos estos datos solo para identificar tu compra.</p>
+        <div class="campo"><label for="nome">Nombre completo</label>
+          <input id="nome" autocomplete="name" placeholder="Como aparece en tu documento"></div>
+        <div class="campo"><label for="email">E-mail</label>
+          <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="tu@email.com">
+          <div class="dica" id="dica-email" hidden></div></div>
+        <div id="entrega" hidden>
+          <div class="ent-t">Entrega</div>
+          <div class="campo"><label for="tel">Teléfono / WhatsApp</label><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000"></div>
+          <div class="ent-g">
+            <div class="campo"><label for="cep">CEP</label><input id="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9"></div>
+            <div class="campo"><label for="numero">Número</label><input id="numero" autocomplete="address-line2" placeholder="123"></div>
+          </div>
+          <div class="campo"><label for="rua">Calle</label><input id="rua" autocomplete="address-line1" placeholder="Calle, avenida..."></div>
+          <div class="campo"><label for="complemento">Complemento (opcional)</label><input id="complemento" placeholder="Depto, bloque..."></div>
+          <div class="ent-g">
+            <div class="campo"><label for="bairro">Barrio</label><input id="bairro" autocomplete="address-level3"></div>
+            <div class="campo"><label for="cidade">Ciudad</label><input id="cidade" autocomplete="address-level2"></div>
+          </div>
+          <div class="campo" style="max-width:120px"><label for="uf">Estado</label><input id="uf" maxlength="2" autocomplete="address-level1" placeholder="SP"></div>
+        </div>
+        <p class="msg-erro" id="erro-dados" role="alert"></p>
+      </div>
+
+      <div class="card">
+        <h2><b>2</b>Pago</h2>
+        <p class="sub">Elige cómo prefieres pagar.</p>
+        <div class="metodos" role="tablist">
+          <button class="metodo on" id="m-pix" role="tab" aria-selected="true" type="button">
+            <span class="tag">Al instante</span>
+            <strong><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 16.9a2.9 2.9 0 0 1-2-.8l-2.9-2.9a.6.6 0 0 0-.8 0l-2.9 2.9a2.9 2.9 0 0 1-2 .8h-.6l3.7 3.7a2.9 2.9 0 0 0 4.2 0l3.7-3.7h-.4zM7 7.1a2.9 2.9 0 0 1 2 .8l2.9 2.9a.6.6 0 0 0 .8 0l2.9-2.9a2.9 2.9 0 0 1 2-.8h.4l-3.7-3.7a2.9 2.9 0 0 0-4.2 0L6.5 7.1H7zm13.5 2.8-2.2-2.2h-.7a2 2 0 0 0-1.4.6l-2.9 2.9a1.4 1.4 0 0 1-2 0L8.4 8.3A2 2 0 0 0 7 7.7h-.9L3.9 9.9a2.9 2.9 0 0 0 0 4.2l2.2 2.2H7a2 2 0 0 0 1.4-.6l2.9-2.9a1.4 1.4 0 0 1 2 0l2.9 2.9a2 2 0 0 0 1.4.6h.7l2.2-2.2a2.9 2.9 0 0 0 0-4.2z"/></svg>Pix</strong>
+            <span>Aprobación inmediata</span>
+          </button>
+          <button class="metodo" id="m-cartao" role="tab" aria-selected="false" type="button">
+            <strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg>Tarjeta</strong>
+            <span>Crédito, hasta 12 cuotas</span>
+          </button>
+        </div>
+
+        <div class="painel" id="p-pix">
+          <div id="pix-gerar">
+            <button class="btn" id="btn-pix" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+              <span id="btn-pix-txt">Generar Pix</span>
+            </button>
+            <p class="nota">El código aparece aquí mismo. El acceso se libera en cuanto se acredita el pago.</p>
+          </div>
+          <div class="pix-ok" id="pix-ok" hidden>
+            <div class="qr"><img id="pix-qr" alt="QR Code do Pix"></div>
+            <p style="font-size:.9rem;color:var(--tinta);font-weight:700">Escanea el código QR o copia el código</p>
+            <div class="copia"><label class="sr" for="pix-codigo">Código Pix para copiar y pegar</label>
+              <input id="pix-codigo" readonly><button type="button" id="btn-copiar">Copiar</button></div>
+            <ol class="passos">
+              <li><span>Abre la app de tu banco y entra en el área Pix.</span></li>
+              <li><span>Elige <b>Pix copiar y pegar</b> (o <b>leer código QR</b>) y pega el código.</span></li>
+              <li><span>Confirma el pago. Listo: el acceso se abre en esta pantalla automáticamente.</span></li>
+            </ol>
+            <div class="aguardando" role="status"><span class="pulso"></span>Esperando el pago…</div>
+            <button class="voltar" type="button" id="btn-pix-novo">Generar un código nuevo</button>
+          </div>
+        </div>
+
+        <div class="painel" id="p-cartao" hidden>
+          <div id="cardBrick"></div>
+          <p class="msg-erro" id="erro-cartao" role="alert"></p>
+        </div>
+      </div>
+      <p class="nota">Pago procesado por Mercado Pago. Los datos de tu tarjeta no pasan por nuestros servidores.</p>
+    </section>
+  </main>
+</div>
+
+<!-- sucesso -->
+<div id="v-sucesso" class="sucesso" hidden>
+  <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
+  <h1>¡Pago aprobado!</h1>
+  <p>Gracias por tu compra. Tu acceso ya está liberado.</p>
+  <div class="card">
+    <div class="prod"><div class="capa" id="s-capa"></div><div><h1 id="s-nome"></h1><p id="s-email"></p></div></div>
+    <a class="btn verde" id="s-acesso" style="margin-top:20px;text-decoration:none" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14"/></svg>
+      <span id="s-acesso-txt">Descargar ahora</span>
+    </a>
+    <p class="aviso" id="s-aviso"></p>
+  </div>
+</div>
+
+<footer>InfynixHub • Pago procesado de forma segura por Mercado Pago</footer>
+
+<script>
+(function(){
+const SUPABASE_URL='https://onsbuazkqfehkudhladt.supabase.co';
+const ANON='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9uc2J1YXprcWZlaGt1ZGhsYWR0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgzNTI5OTgsImV4cCI6MjA5MzkyODk5OH0.ZypL6LHbPC_z971EDCTh6pVoA7g4qM6hWSWfWVO9a-M';
+const MP_PUBLIC='APP_USR-50665ab5-8c5c-4b1b-9f9b-2e708b8fbb50';
+const H={apikey:ANON,Authorization:'Bearer '+ANON,'Content-Type':'application/json'};
+const $=id=>document.getElementById(id);
+const params=new URLSearchParams(location.search);
+const produtoId=params.get('id'), afiliado=params.get('ref')||null;
+let produto=null, polling=null, brickPronto=false, CUPOM=null, BRICK=null;
+const CHAVE='infx_pgto_'+produtoId;
+
+const brl=v=>Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function mostrar(v){['v-carregando','v-indisponivel','v-checkout','v-sucesso'].forEach(x=>$(x).hidden=(x!==v));window.scrollTo(0,0)}
+function etapa(n){[1,2,3].forEach(i=>{const e=$('e'+i);e.classList.toggle('on',i===n);e.classList.toggle('ok',i<n)})}
+function salvar(o){try{localStorage.setItem(CHAVE,JSON.stringify(o))}catch(e){}}
+function lido(){try{return JSON.parse(localStorage.getItem(CHAVE)||'null')}catch(e){return null}}
+
+/* ---------- produto ---------- */
+async function carregar(){
+  if(!produtoId){mostrar('v-indisponivel');return}
+  try{
+    const r=await fetch(`${SUPABASE_URL}/rest/v1/produtos?id=eq.${encodeURIComponent(produtoId)}&select=id,nome,preco,capa_url,descricao_vitrine,descricao,tipo_produto,status,config`,{headers:H});
+    produto=(await r.json())[0];
+  }catch(e){}
+  if(!produto||String(produto.status).toLowerCase()!=='ativo'){mostrar('v-indisponivel');return}
+
+  document.title=produto.nome+' | Pago seguro';
+  rastreio();
+  const capa=produto.capa_url?`<img src="${esc(produto.capa_url)}" alt="">`:`<div class="capa-ph"><img src="brand/infynix-logo-static.svg" alt=""><span>${esc(String(produto.nome||'').split(/\s+/).slice(0,3).join(' '))}</span></div>`;
+  $('r-capa').innerHTML=capa; $('s-capa').innerHTML=capa;
+  $('r-nome').textContent=produto.nome; $('s-nome').textContent=produto.nome;
+  $('r-desc').textContent=produto.descricao_vitrine||produto.descricao||'';
+  const FIS=(produto.tipo_produto||'')==='fisico', FRETE=FIS?Math.max(0,Number(((produto.config||{}).fisico||{}).frete_valor)||0):0;
+  produto.total=Math.round((Number(produto.preco)+FRETE)*100)/100; produto.fisico=FIS;
+  $('r-sub').textContent=brl(produto.preco); $('r-total').textContent=brl(produto.total);
+  if(FIS){$('entrega').hidden=false;const lf=document.createElement('div');lf.className='linha-frete';lf.innerHTML='<span>Envío</span><span>'+(FRETE?brl(FRETE):'Gratis')+'</span>';$('r-sub').parentNode.after(lf)}
+  $('btn-pix-txt').textContent='Generar Pix de '+brl(produto.total);
+  produto.base=produto.total;
+  const cq=params.get('cupom'); if(cq){$('cupom-campo').hidden=false;$('cupom-abrir').hidden=true;$('cupom-in').value=cq;aplicarCupom();}
+  const tipo=produto.tipo_produto||'curso';
+  const prazoF=((produto.config||{}).fisico||{}).prazo;
+  const itens=(produto.tipo_produto==='fisico')
+    ?['Enviado a tu dirección'+(prazoF?' en hasta '+prazoF+' días hábiles':''),'Código de seguimiento por correo','Pago seguro con Pix o tarjeta']
+    :produtoId==='5d6f6e08-ab12-471e-84fd-716ca8a6597a'
+    ?['Pago único, sin mensualidad','Entrega en hasta 3 días hábiles después del briefing y los materiales','1.er mes de administración del sitio gratis','Apruebas la vista previa antes de publicar']
+    :tipo==='servico'
+    ?['Después del pago, envías el briefing con logo, fotos y redes','Apruebas la vista previa antes de cualquier publicación','Atención directa del equipo por WhatsApp']
+    :tipo==='ebook'
+    ?['Descarga del PDF al instante','Lee en el celular, tablet o computadora','Pago único, sin mensualidad']
+    :['Acceso liberado justo después de la aprobación','Mira cuando y donde quieras','Pago único, sin mensualidad'];
+  const ok='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+  $('r-inclui').innerHTML=itens.map(t=>`<li>${ok}<span>${t}</span></li>`).join('');
+  mostrar('v-checkout');
+
+  // compra já iniciada nesta página? retoma (útil se a pessoa fechou a aba depois de pagar)
+  const ant=lido();
+  if(ant&&ant.payment_id){
+    if(ant.nome)$('nome').value=ant.nome; if(ant.email)$('email').value=ant.email;
+    if(ant.cupom&&Number(ant.valor)>0){CUPOM=ant.cupom;$('cupom-campo').hidden=false;$('cupom-abrir').hidden=true;$('cupom-in').value=ant.cupom;atualizarTotal(Math.max(0,Math.round((produto.base-Number(ant.valor))*100)/100));$('cupom-msg').className='cupom-msg ok';$('cupom-msg').textContent='Cupón '+ant.cupom+' aplicado.'}
+    if(ant.pix){exibirPix(ant.pix)}
+    verificar(ant.payment_id,true);
+  }
+}
+
+/* ---------- dados ---------- */
+const dominios=['gmail.com','hotmail.com','outlook.com','yahoo.com.br','yahoo.com','icloud.com','live.com','uol.com.br','bol.com.br'];
+function sugestao(email){
+  const m=email.match(/^([^@\s]+)@([^@\s]+)$/); if(!m)return null;
+  const d=m[2].toLowerCase(); if(dominios.includes(d))return null;
+  const dist=(a,b)=>{const t=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=t[0];t[0]=i;for(let j=1;j<=b.length;j++){const q=t[j];t[j]=Math.min(t[j]+1,t[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=q}}return t[b.length]};
+  const melhor=dominios.map(x=>[x,dist(d,x)]).sort((a,b)=>a[1]-b[1])[0];
+  return melhor&&melhor[1]>0&&melhor[1]<=2?m[1]+'@'+melhor[0]:null;
+}
+$('email').addEventListener('blur',()=>{
+  const s=sugestao($('email').value.trim()),d=$('dica-email');
+  if(s){d.innerHTML=`¿Quisiste decir <button type="button">${esc(s)}</button>?`;d.hidden=false;d.querySelector('button').onclick=()=>{$('email').value=s;d.hidden=true}}else d.hidden=true;
+});
+['nome','email'].forEach(id=>$(id).addEventListener('input',()=>{$(id).classList.remove('erro');$('erro-dados').classList.remove('on');
+  if($('nome').value.trim().length>2&&/\S+@\S+\.\S{2,}/.test($('email').value))etapa(2);else etapa(1)}));
+function dados(){
+  const nome=$('nome').value.trim(), email=$('email').value.trim().toLowerCase();
+  let erro='';
+  if(nome.split(/\s+/).length<2||nome.length<5){erro='Escribe tu nombre completo.';$('nome').classList.add('erro')}
+  else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){erro='Revisa tu correo.';$('email').classList.add('erro')}
+  if(erro){$('erro-dados').textContent=erro;$('erro-dados').classList.add('on');$($('nome').classList.contains('erro')?'nome':'email').focus();
+    $('nome').scrollIntoView({behavior:'smooth',block:'center'});return null}
+  if(produto&&produto.fisico){
+    const g=id=>$(id).value.trim();
+    const end={cep:g('cep').replace(/\D/g,''),rua:g('rua'),numero:g('numero'),complemento:g('complemento'),bairro:g('bairro'),cidade:g('cidade'),uf:g('uf').toUpperCase()};
+    const tel=g('tel');
+    const falta=(tel.replace(/\D/g,'').length<10&&'tel')||(end.cep.length!==8&&'cep')||(!end.rua&&'rua')||(!end.numero&&'numero')||(!end.bairro&&'bairro')||(!end.cidade&&'cidade')||(!/^[A-Z]{2}$/.test(end.uf)&&'uf');
+    if(falta){$(falta).classList.add('erro');$('erro-dados').textContent='Completa la dirección de entrega.';$('erro-dados').classList.add('on');$(falta).focus();return null}
+    return {nome,email,endereco:end,telefone:tel};
+  }
+  return {nome,email};
+}
+// CEP: preenche o endereço automaticamente (ViaCEP)
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='cep'){let v=e.target.value.replace(/\D/g,'').slice(0,8);e.target.value=v.length>5?v.slice(0,5)+'-'+v.slice(5):v;
+  if(v.length===8)fetch('https://viacep.com.br/ws/'+v+'/json/').then(r=>r.json()).then(j=>{if(j&&!j.erro){if(!$('rua').value)$('rua').value=j.logradouro||'';if(!$('bairro').value)$('bairro').value=j.bairro||'';$('cidade').value=j.localidade||'';$('uf').value=j.uf||'';$('numero').focus()}}).catch(()=>{})}});
+
+/* ---------- método ---------- */
+function metodo(m){
+  const pix=m==='pix';
+  $('m-pix').classList.toggle('on',pix);$('m-cartao').classList.toggle('on',!pix);
+  $('m-pix').setAttribute('aria-selected',pix);$('m-cartao').setAttribute('aria-selected',!pix);
+  $('p-pix').hidden=!pix;$('p-cartao').hidden=pix;
+  if(!pix&&!brickPronto)criarBrick();
+}
+$('m-pix').onclick=()=>metodo('pix'); $('m-cartao').onclick=()=>metodo('cartao');
+
+/* ---------- Cupom ---------- */
+$('cupom-abrir').onclick=()=>{$('cupom-campo').hidden=false;$('cupom-abrir').hidden=true;$('cupom-in').focus()};
+$('cupom-in').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();aplicarCupom()}});
+$('cupom-ok').onclick=()=>aplicarCupom();
+async function aplicarCupom(){
+  const cod=($('cupom-in').value||'').trim().toUpperCase(); const msg=$('cupom-msg');
+  if(!cod){msg.className='cupom-msg err';msg.textContent='Escribe el cupón.';return}
+  $('cupom-ok').disabled=true; msg.className='cupom-msg'; msg.textContent='Verificando…';
+  try{
+    const r=await fetch(`${SUPABASE_URL}/rest/v1/rpc/validar_cupom`,{method:'POST',headers:H,body:JSON.stringify({p_produto:produto.id,p_codigo:cod})});
+    const j=await r.json();
+    if(!j||!j.ok){CUPOM=null;atualizarTotal(0);msg.className='cupom-msg err';msg.textContent=j&&j.bloqueado?'Demasiados intentos. Espera unos minutos y vuelve a intentarlo.':'Cupón inválido o vencido.';return}
+    CUPOM=j.codigo; atualizarTotal(Number(j.desconto)||0,j);
+    msg.className='cupom-msg ok'; msg.textContent='Cupón '+j.codigo+' aplicado: '+(j.tipo==='percentual'?Number(j.valor).toLocaleString('pt-BR')+'% de descuento':brl(Number(j.desconto))+' de descuento')+'.';
+  }catch(e){msg.className='cupom-msg err';msg.textContent='No se pudo verificar el cupón ahora.'}
+  finally{$('cupom-ok').disabled=false}
+}
+async function atualizarTotal(desc){
+  produto.total=Math.round((produto.base-desc)*100)/100;
+  $('linha-desc').hidden=!(desc>0); $('r-desc-v').textContent='− '+brl(desc); $('desc-rot').textContent='Cupón '+(CUPOM||'');
+  $('r-total').textContent=brl(produto.total); $('btn-pix-txt').textContent='Generar Pix de '+brl(produto.total);
+  if(brickPronto){try{if(BRICK)await BRICK.unmount()}catch(e){} brickPronto=false; BRICK=null; if(!$('p-cartao').hidden)criarBrick();}
+}
+
+/* ---------- Pix ---------- */
+$('btn-pix').onclick=async()=>{
+  const d=dados(); if(!d)return; trkInicio('pix');
+  const b=$('btn-pix'); b.disabled=true; b.innerHTML='<span class="spin"></span>Generando tu Pix…';
+  try{
+    const r=await fetch(`${SUPABASE_URL}/functions/v1/create-payment`,{method:'POST',headers:H,body:JSON.stringify({produto_id:produto.id,nome:d.nome,email:d.email,afiliado_id:afiliado,endereco:d.endereco,telefone:d.telefone,cupom:CUPOM})});
+    const j=await r.json();
+    if(!r.ok||!j.qr_code)throw new Error(j.error||'No se pudo generar el Pix.');
+    const pix={qr:j.qr_code,img:j.qr_code_base64};
+    salvar({payment_id:j.payment_id,nome:d.nome,email:d.email,pix,cupom:CUPOM,valor:j.valor});
+    exibirPix(pix); iniciarPolling(j.payment_id);
+  }catch(e){
+    $('erro-dados').textContent=e.message;$('erro-dados').classList.add('on');
+  }finally{
+    b.disabled=false; b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><span id="btn-pix-txt">Gerar Pix de '+brl(produto.preco)+'</span>';
+  }
+};
+function exibirPix(p){
+  $('pix-gerar').hidden=true;$('pix-ok').hidden=false;metodo('pix');etapa(2);
+  $('pix-qr').src='data:image/png;base64,'+p.img; $('pix-codigo').value=p.qr;
+}
+$('btn-copiar').onclick=async()=>{
+  const c=$('pix-codigo'),b=$('btn-copiar');
+  try{await navigator.clipboard.writeText(c.value)}catch(e){c.select();document.execCommand('copy')}
+  b.textContent='¡Copiado!';b.classList.add('ok');setTimeout(()=>{b.textContent='Copiar';b.classList.remove('ok')},2500);
+};
+$('btn-pix-novo').onclick=()=>{clearInterval(polling);try{localStorage.removeItem(CHAVE)}catch(e){}$('pix-ok').hidden=true;$('pix-gerar').hidden=false};
+
+function iniciarPolling(id){clearInterval(polling);polling=setInterval(()=>verificar(id),4000)}
+async function verificar(id,primeira){
+  try{
+    const r=await fetch(`${SUPABASE_URL}/functions/v1/check-payment-status?id=${encodeURIComponent(id)}`,{headers:H});
+    const j=await r.json();
+    if(j.status==='approved'){clearInterval(polling);sucesso(j.entrega);return}
+    if(primeira&&['pending','in_process'].includes(j.status))iniciarPolling(id);
+    if(['rejected','cancelled','expired'].includes(j.status)){clearInterval(polling);try{localStorage.removeItem(CHAVE)}catch(e){}
+      if(!primeira){$('pix-ok').hidden=true;$('pix-gerar').hidden=false;$('erro-dados').textContent='Este Pix venció o fue cancelado. Genera un código nuevo.';$('erro-dados').classList.add('on')}}
+  }catch(e){}
+}
+
+/* ---------- Cartão (Mercado Pago Card Payment Brick) ---------- */
+async function criarBrick(){
+  brickPronto=true;
+  const mp=new MercadoPago(MP_PUBLIC,{locale:'es-AR'});
+  BRICK=await mp.bricks().create('cardPayment','cardBrick',{
+    initialization:Object.assign({amount:Number(produto.total||produto.preco)},/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(($('email').value||'').trim())?{payer:{email:$('email').value.trim()}}:{}),
+    customization:{paymentMethods:{maxInstallments:12},visual:{style:{theme:'dark',customVariables:{baseColor:'#FF5A1F',baseColorFirstVariant:'#ff7a45',baseColorSecondVariant:'#e94e15',formBackgroundColor:'#111114',inputBackgroundColor:'#0c0c0f',outlinePrimaryColor:'#26262d',textPrimaryColor:'#FAFAFA',textSecondaryColor:'#9a9aa3',buttonTextColor:'#0a0300',borderRadiusSmall:'10px',borderRadiusMedium:'12px',borderRadiusLarge:'14px',fontSizeMedium:'15px'}},texts:{formSubmit:'Pagar '+brl(produto.total||produto.preco)}}},
+    callbacks:{
+      onReady:()=>{},
+      onError:e=>console.error(e),
+      onSubmit:(f)=>new Promise((ok,falha)=>{
+        $('erro-cartao').classList.remove('on');
+        const d=dados(); if(!d){falha();return} trkInicio('cartao');
+        fetch(`${SUPABASE_URL}/functions/v1/create-card-payment`,{method:'POST',headers:H,body:JSON.stringify({
+          produto_id:produto.id,nome:d.nome,token:f.token,issuer_id:f.issuer_id,payment_method_id:f.payment_method_id,
+          installments:f.installments,afiliado_id:afiliado,endereco:d.endereco,telefone:d.telefone,cupom:CUPOM,payer:{email:d.email,identification:f.payer&&f.payer.identification}})})
+        .then(r=>r.json()).then(j=>{
+          if(j.status==='approved'){salvar({payment_id:j.id,nome:d.nome,email:d.email});ok();verificar(j.id);return}
+          if(j.status==='in_process'||j.status==='pending'){salvar({payment_id:j.id,nome:d.nome,email:d.email});ok();
+            $('erro-cartao').textContent='Tu pago está en revisión. En cuanto se apruebe, el acceso se abre en esta pantalla.';$('erro-cartao').classList.add('on');iniciarPolling(j.id);return}
+          throw new Error(motivo(j.status_detail));
+        }).catch(e=>{$('erro-cartao').textContent=e.message||'Pago rechazado.';$('erro-cartao').classList.add('on');falha()});
+      })
+    }
+  });
+}
+function motivo(d){return({
+  cc_rejected_insufficient_amount:'Saldo o límite insuficiente. Prueba otra tarjeta o paga con Pix.',
+  cc_rejected_bad_filled_security_code:'Código de seguridad (CVV) incorrecto.',
+  cc_rejected_bad_filled_date:'Fecha de vencimiento incorrecta.',
+  cc_rejected_bad_filled_other:'Revisa los datos de la tarjeta.',
+  cc_rejected_call_for_authorize:'El banco pidió autorización. Llama a tu banco o paga con Pix.',
+  cc_rejected_high_risk:'Pago rechazado por el antifraude. Intenta pagar con Pix.'
+})[d]||'Pago rechazado. Prueba otra tarjeta o paga con Pix.'}
+
+
+/* ---------- rastreio do produtor (Meta Pixel / GA4), configurado em Apps & Integrações ---------- */
+const TRK={fb:false,ga:false};
+async function rastreio(){
+  try{
+    const r=await fetch(`${SUPABASE_URL}/rest/v1/rpc/rastreio_publico`,{method:'POST',headers:H,body:JSON.stringify({p_produto:produto.id})});
+    const c=await r.json(); if(!c)return;
+    if(c.pixel_id&&/^\d{10,20}$/.test(c.pixel_id)){
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init',c.pixel_id); fbq('track','PageView'); fbq('track','ViewContent',{content_ids:[produto.id],content_name:produto.nome,content_type:'product',value:Number(produto.preco),currency:'BRL'}); TRK.fb=true;
+    }
+    if(c.ga_id&&/^G-[A-Z0-9]{4,15}$/.test(c.ga_id)){
+      const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+c.ga_id;document.head.appendChild(s);
+      window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',c.ga_id);
+      gtag('event','view_item',{currency:'BRL',value:Number(produto.preco),items:[{item_id:produto.id,item_name:produto.nome,price:Number(produto.preco)}]}); TRK.ga=true;
+    }
+  }catch(e){}
+}
+function trkInicio(metodo){
+  if(TRK.iniciou)return; TRK.iniciou=true;
+  const v=Number(produto.total||produto.preco);
+  try{if(TRK.fb)fbq('track','InitiateCheckout',{content_ids:[produto.id],value:v,currency:'BRL',num_items:1})}catch(e){}
+  try{if(TRK.ga)gtag('event','begin_checkout',{currency:'BRL',value:v,payment_type:metodo,items:[{item_id:produto.id,item_name:produto.nome,price:v}]})}catch(e){}
+}
+function trkCompra(){
+  const ant=lido()||{}; const id=String(ant.payment_id||''); if(!id)return;
+  const k='infx_trk_'+id; try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}catch(e){}
+  const v=Number(produto&&(produto.total||produto.preco)||0);
+  try{if(TRK.fb)fbq('track','Purchase',{content_ids:[produto.id],content_type:'product',value:v,currency:'BRL'},{eventID:id})}catch(e){}
+  try{if(TRK.ga)gtag('event','purchase',{transaction_id:id,currency:'BRL',value:v,items:[{item_id:produto.id,item_name:produto.nome,price:v}]})}catch(e){}
+}
+
+/* ---------- sucesso ---------- */
+function sucesso(entrega){
+  const ant=lido()||{};
+  etapa(3); mostrar('v-sucesso'); try{trkCompra()}catch(e){}
+  $('s-email').textContent=ant.email?'Compra registrada en el correo '+ant.email:'';
+  const servico=(produto&&produto.tipo_produto)==='servico';
+  const a=$('s-acesso'), url=servico?('portal.html?aba=briefing&produto='+encodeURIComponent(produtoId)):((entrega&&entrega.tipo!=='area_membros'&&entrega.url)||'portal.html?aba=compras');
+  a.href=url;
+  if(servico){
+    a.removeAttribute('target');$('s-acesso-txt').textContent='Enviar el briefing del proyecto';
+    if(produtoId==='5d6f6e08-ab12-471e-84fd-716ca8a6597a'){const box=document.createElement('div');box.className='upsell';box.innerHTML='<b>Seu 1º mês de administração do site é grátis</b><span>A equipe cuida das atualizações e do suporte do seu site. Depois do 1º mês, você continua por R$ 100/mês só se quiser. Não há cobrança automática: para continuar, é só contratar pela sua área.</span>';a.parentNode.appendChild(box)}
+    $('s-aviso').textContent='Entra o crea tu cuenta con el mismo correo de la compra. En tu área cuentas lo que esperas y envías logo, fotos y redes sociales. ¿Dudas? Habla con el equipo por WhatsApp: +55 11 91991-2900.';
+  }else if((produto&&produto.tipo_produto)==='software'){
+    a.removeAttribute('target');a.href='login.html?volta='+encodeURIComponent('portal.html?aba=compras');
+    $('s-acesso-txt').textContent='Entrar y descargar el programa';
+    $('s-aviso').textContent='Entra o crea tu cuenta con el mismo correo usado en la compra'+(ant.email?' ('+ant.email+')':'')+'. En Mis compras está la descarga del instalador para Windows, siempre disponible.';
+  }else if(entrega&&entrega.tipo==='arquivo'){
+    $('s-acesso-txt').textContent='Descargar ahora';
+    $('s-aviso').textContent='El enlace de descarga vale por 7 días. Guarda el archivo en tu celular o computadora. También queda en Mis compras: solo entra con el correo usado en la compra.';
+  }else{
+    a.removeAttribute('target');$('s-acesso-txt').textContent='Acceder a mi contenido';
+    $('s-aviso').textContent='Entra con el correo usado en la compra. Tu acceso queda guardado en Mis compras.';
+  }
+}
+
+carregar();
+})();
+</script>
+</body>
+</html>
