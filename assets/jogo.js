@@ -191,8 +191,10 @@
 
   function medir() {
     if (!cv) return;
-    const w = Math.min(cv.parentElement.clientWidth - 4, 640);
-    cs = Math.max(34, Math.floor(w / 9));
+    // cabe na largura E na altura da tela: tabuleiro + banco + loja visíveis sem rolar
+    const w = Math.min(cv.parentElement.clientWidth - 4, 600);
+    const livreH = Math.max(260, (innerHeight || 800) - 250);
+    cs = Math.max(28, Math.floor(Math.min(w / 9, livreH / (ROWS + 1.5))));
     ox = cs;
     const dpr = Math.min(devicePixelRatio || 1, 2);
     const W = cs * 9, H = cs * ROWS + Math.round(cs * .5) + cs;
