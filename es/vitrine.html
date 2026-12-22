@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<base href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitrina InfynixHub: cursos, e-books, mentorías y productos físicos | InfynixHub</title>
+<meta name="description" content="Conoce los cursos, infoproductos y productos físicos a la venta en InfynixHub. Los afiliados eligen un producto y generan su propio enlace de venta.">
+<link rel="canonical" href="https://infynixhub.com.br/es/vitrine.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="brand/infynix-icon-64.png"><link rel="apple-touch-icon" href="brand/infynix-icon-512.png">
+<link rel="stylesheet" href="assets/infx-page.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/categorias.js"></script>
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:44px;align-items:center;padding:16px 0 36px}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.pill{font-size:13.5px;font-weight:600;color:var(--mut);display:flex;align-items:center;gap:7px}
+.pill::before{content:"✓";color:var(--ok);font-weight:800}
+.dest{padding:18px;position:relative;overflow:hidden}
+.dest .tagd{position:absolute;top:28px;left:28px;z-index:2;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;background:var(--ac);color:#fff;padding:5px 10px;border-radius:999px}
+.dest .im{aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:radial-gradient(120% 80% at 20% 0%,#ff8a4d,#7a2208 55%,#1a0703);display:grid;place-items:center}
+.dest .im img{width:100%;height:100%;object-fit:cover}
+.dest h3{font-size:18px;margin:14px 0 4px;line-height:1.25}
+.dest p{color:var(--mut);font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dest .row{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px}
+.dest .row b{font-size:22px}
+.dest .row .btn{padding:11px 18px}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:36px}
+.path{padding:24px;display:flex;justify-content:space-between;align-items:center;gap:18px;text-decoration:none}
+.path:hover{border-color:rgba(255,90,31,.5)}
+.path h3{font-size:19px;margin-bottom:4px}.path p{color:var(--mut);font-size:14px}
+.path .go{width:44px;height:44px;border-radius:50%;background:rgba(255,90,31,.12);color:var(--ac);display:grid;place-items:center;flex:none;font-size:20px}
+.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.bar h2{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-right:auto}
+.srch{position:relative;flex:1 1 280px;max-width:420px}
+.srch svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--dim)}
+.srch input,.sel{width:100%;padding:12px 14px 12px 42px;border-radius:12px;border:1px solid var(--line);background:var(--s1);color:var(--ink);font:500 14.5px 'Inter Tight',sans-serif;outline:none}
+.sel{width:auto;padding:12px 14px;cursor:pointer}
+.srch input:focus,.sel:focus{border-color:rgba(255,90,31,.6)}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:20px;scrollbar-width:thin}
+.cat{flex:none;border:1px solid var(--line);background:var(--s1);color:var(--mut);border-radius:999px;padding:9px 15px;font:600 13.5px 'Inter Tight',sans-serif;cursor:pointer;white-space:nowrap}
+.cat span{opacity:.6;margin-left:6px}
+.cat.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.count{color:var(--dim);font-size:13.5px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.pc{display:flex;flex-direction:column;text-decoration:none;overflow:hidden;transition:transform .3s,border-color .3s}
+.pc:hover{transform:translateY(-4px);border-color:rgba(255,90,31,.45)}
+.pc .th{aspect-ratio:16/10;position:relative;background:radial-gradient(120% 80% at 20% 0%,#ff8a4d,#7a2208 55%,#1a0703);overflow:hidden}
+.pc .th img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.pc:hover .th img{transform:scale(1.05)}
+.pc .th .ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;gap:6px}
+.pc .th .ph img{position:absolute;top:14px;left:14px;width:46px;height:auto;transform:none!important}
+.pc .th .ph b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:1.25rem;line-height:1.05;color:#fff;text-transform:uppercase;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pc .tp{position:absolute;top:12px;right:12px;font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);color:#fff}
+.pc .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pc .ct{font-size:12px;font-weight:700;color:var(--ac);letter-spacing:.04em}
+.pc h3{font-size:16.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pc p{font-size:13.5px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pc .ft2{display:flex;justify-content:space-between;align-items:flex-end;margin-top:auto;padding-top:12px;gap:10px}
+.pc .pr b{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em}
+.pc .pr small{font-size:12px;color:var(--dim)}
+.pc .cm{font-size:12px;font-weight:700;color:var(--ok);background:rgba(47,210,122,.1);padding:5px 9px;border-radius:8px;white-space:nowrap}
+.sk{height:330px;border-radius:18px;background:linear-gradient(90deg,#16161b,#1d1d23,#16161b);background-size:200% 100%;animation:sk 1.2s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+.empty{grid-column:1/-1;text-align:center;padding:50px 20px;color:var(--mut)}
+.empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:6px}
+.cta-end{margin-top:46px;padding:32px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:linear-gradient(120deg,rgba(255,90,31,.14),rgba(255,255,255,.01))}
+.cta-end h3{font-size:24px;font-weight:800;letter-spacing:-.02em}.cta-end p{color:var(--mut)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.paths{grid-template-columns:1fr}}
+</style>
+<link rel="alternate" hreflang="pt-BR" href="https://infynixhub.com.br/vitrine.html">
+<link rel="alternate" hreflang="en" href="https://infynixhub.com.br/en/vitrine.html">
+<link rel="alternate" hreflang="es" href="https://infynixhub.com.br/es/vitrine.html">
+<link rel="alternate" hreflang="x-default" href="https://infynixhub.com.br/vitrine.html">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="es/" aria-label="InfynixHub, página de inicio"><img src="brand/infynix-logo-static.svg" alt="" width="52" height="32"><span>InfynixHub</span></a>
+  <nav><span class="lng" aria-label="Idioma"><a href="vitrine.html" hreflang="pt-BR">PT</a><a href="en/vitrine.html" hreflang="en">EN</a><a href="es/vitrine.html" hreflang="es" aria-current="true">ES</a></span><a href="infynix-hub/">Vender en el Hub</a><a href="es/ajuda.html">Ayuda</a><a class="cta" href="portal.html">Mi cuenta</a></nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <span class="kick">Vitrina InfynixHub</span>
+      <h1 class="big">Productos de quien <em>hace que pase.</em></h1>
+      <p class="lead">Cursos, e-books, programas, servicios y productos físicos de creadores independientes. Compra con Pix o tarjeta, o afíliate y gana comisión por venta.</p>
+      <div class="acts"><a class="btn btn-p" href="#produtos">Ver productos</a><a class="btn btn-s" href="login.html?criar=1&amp;volta=produtor.html">Quiero vender aquí</a></div>
+      <div class="pills"><span class="pill">Garantía de 7 días</span><span class="pill">Pix o tarjeta en 12 cuotas</span><span class="pill">Acceso en tu cuenta</span></div>
+    </div>
+    <a class="card dest" id="dest" href="#produtos" style="text-decoration:none;display:none"></a>
+  </section>
+
+  <div class="paths">
+    <a class="card path" href="#produtos"><div><h3>Quiero comprar</h3><p>Elige un producto y recibe el acceso al instante.</p></div><span class="go">→</span></a>
+    <a class="card path" href="#produtos" id="pathAfi"><div><h3>Quiero promocionar</h3><p>Abre un producto, haz clic en "Quiero afiliarme" y gana por venta.</p></div><span class="go">→</span></a>
+  </div>
+
+  <section id="produtos">
+    <div class="bar">
+      <h2>Todos los productos</h2>
+      <label class="srch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscar producto, tema o categoría" aria-label="Buscar productos"></label>
+      <select class="sel" id="ord" aria-label="Ordenar"><option value="rel">Más recientes</option><option value="asc">Menor precio</option><option value="desc">Mayor precio</option><option value="nome">Nombre (A–Z)</option><option value="com">Mayor comisión</option></select>
+    </div>
+    <div class="cats" id="cats"></div>
+    <div class="count" id="count"></div>
+    <div class="grid" id="grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+  </section>
+
+  <section class="card cta-end">
+    <div><h3>¿Tienes un producto? Véndelo en InfynixHub.</h3><p>Cuenta gratis, checkout con Pix y tarjeta, área de miembros y afiliados. Tarifa de 7,9% + R$ 1 por venta.</p></div>
+    <a class="btn btn-p" href="login.html?criar=1&amp;volta=produtor.html">Crear cuenta gratis</a>
+  </section>
+</main>
+
+<footer class="ft">InfynixHub · <a href="es/">Inicio</a> · <a href="infynix-hub/">Vender en el Hub</a> · <a href="es/ajuda.html">Centro de ayuda</a></footer>
+
+<script>
+const _sb=supabase.createClient('https://onsbuazkqfehkudhladt.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9uc2J1YXprcWZlaGt1ZGhsYWR0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgzNTI5OTgsImV4cCI6MjA5MzkyODk5OH0.ZypL6LHbPC_z971EDCTh6pVoA7g4qM6hWSWfWVO9a-M');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const din=(v,m)=>{m=(m||'BRL').toUpperCase();try{return Number(v||0).toLocaleString(m==='BRL'?'pt-BR':'es-ES',{style:'currency',currency:m})}catch{return 'R$ '+Number(v||0).toFixed(2)}};
+const TIPOS={curso:'Curso',ebook:'E-book',software:'Programa',servico:'Servicio',fisico:'Físico',mentoria:'Mentoría',assinatura:'Suscripción',comunidade:'Comunidad'};
+let todos=[],cat='todos',CAT={};
+const $=id=>document.getElementById(id);
+
+function capa(p,cls){
+  return p.capa_url?`<img src="${esc(p.capa_url)}" alt="" loading="lazy" onerror="this.outerHTML='<div class=&quot;ph&quot;><img src=&quot;brand/infynix-logo-static.svg&quot; alt=&quot;&quot;><b>${esc(p.nome).replace(/'/g,'&#39;')}</b></div>'">`:`<div class="ph"><img src="brand/infynix-logo-static.svg" alt=""><b>${esc(p.nome)}</b></div>`;
+}
+function card(p){
+  const t=String(p.tipo_produto||'').toLowerCase();
+  const pct=Number(p.comissao_afiliado||0);
+  const parc=Number(p.preco||0)>=20&&t!=='assinatura'?`o 12 cuotas de ${din(Number(p.preco)/12,p.moeda)}`:(t==='assinatura'?'por mes':'pago único');
+  return `<a class="card pc" href="es/produto.html?id=${encodeURIComponent(p.id)}">
+    <div class="th">${capa(p)}${TIPOS[t]?`<span class="tp">${TIPOS[t]}</span>`:''}</div>
+    <div class="bd">
+      <span class="ct">${esc((CAT[p.categoria]?.icone?CAT[p.categoria].icone+' ':'')+(p.categoria||'General'))}</span>
+      <h3>${esc(p.nome)}</h3>
+      ${p.descricao_vitrine||p.descricao?`<p>${esc(p.descricao_vitrine||p.descricao)}</p>`:''}
+      <div class="ft2"><div class="pr"><b>${din(p.preco,p.moeda)}</b><small>${parc}</small></div>${pct>0?`<span class="cm">${pct.toLocaleString('pt-BR')}% para afiliados</span>`:''}</div>
+    </div></a>`;
+}
+function filtrar(){
+  const q=norm($('q').value.trim()),o=$('ord').value;
+  let l=todos.filter(p=>(cat==='todos'||(p.categoria||'General')===cat)&&(!q||norm([p.nome,p.descricao_vitrine,p.categoria,p.subcategoria,TIPOS[String(p.tipo_produto||'').toLowerCase()]].join(' ')).includes(q)));
+  if(o==='asc')l.sort((a,b)=>a.preco-b.preco);else if(o==='desc')l.sort((a,b)=>b.preco-a.preco);else if(o==='nome')l.sort((a,b)=>(a.nome||'').localeCompare(b.nome||''));else if(o==='com')l.sort((a,b)=>Number(b.comissao_afiliado||0)-Number(a.comissao_afiliado||0));
+  $('count').textContent=l.length?(l.length===1?'1 producto':l.length+' productos'):'';
+  $('grid').innerHTML=l.length?l.map(card).join(''):`<div class="empty"><b>Ningún producto encontrado</b>Prueba otra búsqueda o categoría.</div>`;
+}
+function categorias(){
+  const c={};todos.forEach(p=>{const k=p.categoria||'Geral';c[k]=(c[k]||0)+1});
+  const ord=k=>CAT[k]?.ordem??9999;
+  $('cats').innerHTML=`<button class="cat on" data-c="todos">Todos<span>${todos.length}</span></button>`+Object.entries(c).sort((a,b)=>(b[1]-a[1])||(ord(a[0])-ord(b[0]))).map(([k,n])=>`<button class="cat" data-c="${esc(k)}">${esc((CAT[k]?.icone?CAT[k].icone+' ':'')+k)}<span>${n}</span></button>`).join('');
+}
+function destaque(){
+  const com=todos.filter(p=>p.capa_url&&String(p.tipo_produto||'').toLowerCase()!=='servico');const p=(com.length?com:todos)[0];if(!p)return;
+  const d=$('dest');d.href='es/produto.html?id='+encodeURIComponent(p.id);d.style.display='block';
+  d.innerHTML=`<span class="tagd">Destacado</span><div class="im">${p.capa_url?`<img src="${esc(p.capa_url)}" alt="">`:`<img src="brand/infynix-logo-static.svg" alt="" style="width:30%;height:auto">`}</div><h3>${esc(p.nome)}</h3>${p.descricao_vitrine?`<p>${esc(p.descricao_vitrine)}</p>`:''}<div class="row"><b>${din(p.preco,p.moeda)}</b><span class="btn btn-p">Ver producto</span></div>`;
+}
+$('cats').addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;cat=b.dataset.c;document.querySelectorAll('.cat').forEach(x=>x.classList.toggle('on',x===b));filtrar()});
+$('q').addEventListener('input',filtrar);$('ord').addEventListener('change',filtrar);
+(async()=>{
+  const {data,error}=await _sb.from('produtos').select('id,nome,preco,moeda,capa_url,categoria,subcategoria,tipo_produto,descricao_vitrine,descricao,comissao_afiliado,created_at').eq('status','Ativo').order('created_at',{ascending:false});
+  if(error||!data){$('grid').innerHTML=`<div class="empty"><b>No se pudieron cargar los productos</b>Actualiza la página en unos instantes.</div>`;return}
+  todos=data;
+  try{if(window.InfxCat){const d=await InfxCat.carregar(_sb);CAT=d.porNome||{}}}catch(e){}
+  categorias();destaque();filtrar();
+  const qs=new URLSearchParams(location.search).get('q');if(qs){$('q').value=qs;filtrar()}
+})();
+</script>
+<script src="/assets/pixel.js" defer></script>
+</body>
+</html>

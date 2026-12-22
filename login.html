@@ -117,7 +117,7 @@ main{display:flex!important;flex-direction:column;align-items:center;justify-con
 (function(){
   const sb = supabase.createClient('https://onsbuazkqfehkudhladt.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9uc2J1YXprcWZlaGt1ZGhsYWR0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgzNTI5OTgsImV4cCI6MjA5MzkyODk5OH0.ZypL6LHbPC_z971EDCTh6pVoA7g4qM6hWSWfWVO9a-M');
   const $ = id => document.getElementById(id);
-  const destino = (()=>{ const v = new URLSearchParams(location.search).get('volta')||''; return /^[a-z0-9_-]+\.html(\?[\w=&%-]*)?$/i.test(v) ? v : 'portal.html'; })();
+  const destino = (()=>{ const v = new URLSearchParams(location.search).get('volta')||''; return /^(?:(?:en|es)\/)?[a-z0-9_-]+\.html(\?[\w=&%-]*)?$/i.test(v) ? v : 'portal.html'; })();
   let criando = false, recuperando = /type=recovery/.test(location.hash);
 
   function msg(t, ok, alvo){ const m=$(alvo||'msg'); m.textContent=t||''; m.className='msg'+(ok?' ok':''); }

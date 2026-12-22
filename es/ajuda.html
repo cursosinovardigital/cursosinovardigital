@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<base href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Centro de Ayuda | InfynixHub</title>
+<meta name="description" content="Centro de ayuda de InfynixHub: dudas sobre compras, acceso a los cursos, pagos con Pix y tarjeta, afiliados y el panel del productor.">
+<link rel="canonical" href="https://infynixhub.com.br/es/ajuda.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="brand/infynix-icon-64.png"><link rel="apple-touch-icon" href="brand/infynix-icon-512.png">
+<link rel="stylesheet" href="assets/infx-page.css">
+<style>
+.hero{text-align:center;padding:30px 0 34px}
+.hero .lead{margin:0 auto}
+.busca{max-width:640px;margin:28px auto 0;position:relative}
+.busca svg{position:absolute;left:18px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--dim)}
+.busca input{width:100%;padding:17px 18px 17px 50px;border-radius:14px;border:1px solid var(--line);background:var(--s1);color:var(--ink);font:500 16px 'Inter Tight',sans-serif;outline:none}
+.busca input:focus{border-color:rgba(255,90,31,.6);box-shadow:0 0 0 4px rgba(255,90,31,.12)}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:10px 0 34px}
+.cat{padding:20px;text-align:left;cursor:pointer;color:inherit;font:inherit;transition:border-color .25s,transform .25s}
+.cat:hover,.cat.on{border-color:rgba(255,90,31,.55);transform:translateY(-2px)}
+.cat i{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(255,90,31,.12);color:var(--ac);margin-bottom:12px}
+.cat i svg{width:21px;height:21px}
+.cat b{display:block;font-size:16px}.cat span{font-size:13.5px;color:var(--mut)}
+.lista{padding:8px 26px}
+.lista h2{font-size:20px;margin:18px 0 6px}
+.q{border-bottom:1px solid var(--line)}
+.q:last-child{border-bottom:0}
+.q summary{list-style:none;cursor:pointer;padding:16px 0;font-weight:600;display:flex;justify-content:space-between;gap:14px}
+.q summary::-webkit-details-marker{display:none}
+.q summary::after{content:"+";color:var(--ac);font-size:20px;line-height:1}
+.q[open] summary::after{content:"−"}
+.q p{color:var(--mut);padding:0 0 16px;font-size:15px}
+.q small{display:block;color:var(--dim);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;margin-top:2px}
+.vazio{display:none;color:var(--mut);padding:24px 0;text-align:center}
+.contato{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:26px;margin-top:22px}
+.contato h3{font-size:20px}.contato p{color:var(--mut);font-size:14.5px}
+.contato .acts{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:820px){.cats{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.cats{grid-template-columns:1fr}.lista{padding:4px 18px}}
+</style>
+<link rel="alternate" hreflang="pt-BR" href="https://infynixhub.com.br/ajuda.html">
+<link rel="alternate" hreflang="en" href="https://infynixhub.com.br/en/ajuda.html">
+<link rel="alternate" hreflang="es" href="https://infynixhub.com.br/es/ajuda.html">
+<link rel="alternate" hreflang="x-default" href="https://infynixhub.com.br/ajuda.html">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="es/" aria-label="InfynixHub, página de inicio"><img src="brand/infynix-logo-static.svg" alt="" width="52" height="32"><span>InfynixHub</span></a>
+  <nav><span class="lng" aria-label="Idioma"><a href="ajuda.html" hreflang="pt-BR">PT</a><a href="en/ajuda.html" hreflang="en">EN</a><a href="es/ajuda.html" hreflang="es" aria-current="true">ES</a></span><a href="es/vitrine.html">Vitrina</a><a href="infynix-hub/">Vender en el Hub</a><a class="cta" href="portal.html">Mi cuenta</a></nav>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="kick">Centro de ayuda</span>
+    <h1 class="big">¿Cómo podemos <em>ayudarte?</em></h1>
+    <p class="lead">Respuestas rápidas sobre compras, acceso, pagos, afiliados y el panel de quien vende.</p>
+    <label class="busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Busca: acceso, Pix, reembolso, afiliado, retiro…" aria-label="Buscar en el centro de ayuda"></label>
+  </section>
+
+  <div class="cats" id="cats"></div>
+
+  <section class="card lista" id="lista" aria-live="polite"></section>
+  <p class="vazio" id="vazio">No encontramos nada. Prueba otra palabra o habla con nosotros abajo.</p>
+
+  <section class="card contato">
+    <div><h3>¿Todavía necesitas ayuda?</h3><p>Habla con el equipo de InfynixHub. Respondemos por WhatsApp y por e-mail.</p></div>
+    <div class="acts">
+      <a class="btn btn-p" href="https://wa.me/5511919912900?text=%C2%A1Hola!%20Necesito%20ayuda%20con%20InfynixHub." target="_blank" rel="noopener">Hablar por WhatsApp</a>
+      <a class="btn btn-s" href="mailto:infynixhub@outlook.com">infynixhub@outlook.com</a>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">InfynixHub · <a href="es/">Inicio</a> · <a href="es/vitrine.html">Vitrina</a> · <a href="infynix-hub/">Vender en el Hub</a></footer>
+
+<script>
+const I={
+  cart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h2l2.5 11h11L21 7H7"/></svg>',
+  play:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg>',
+  card:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>',
+  rocket:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2m-1-4 4 4m4-11a2 2 0 1 0 0 .01M12 19l-2-2m11-14s-6 0-10 4l-4 6 4 4 6-4c4-4 4-10 4-10z"/></svg>',
+  users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M1 21c0-4 4-6 8-6s8 2 8 6M17 4a4 4 0 0 1 0 8m6 9c0-3-2-5-5-5.5"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
+};
+const CATS=[
+ {id:'compras',ic:'cart',t:'Compras',d:'Cómo comprar, garantía y reembolso',
+  q:[['¿Cómo compro un producto?','Abre el producto en la Vitrina, haz clic en "Comprar ahora", completa nombre y e-mail y elige Pix o tarjeta. Usa un e-mail al que tengas acceso: así la compra queda vinculada a tu cuenta.'],
+     ['¿Tiene garantía?','Sí. Los productos vendidos en InfynixHub tienen garantía de 7 días. Si no te gusta, pide el reembolso dentro de ese plazo.'],
+     ['¿Cómo pido un reembolso?','Dentro de los 7 días, escribe al productor al e-mail de soporte de la página del producto, o a InfynixHub por WhatsApp. Indica el e-mail usado en la compra.'],
+     ['Compré pero no recibí e-mail. ¿Y ahora?','El acceso no depende del e-mail: entra en InfynixHub con el mismo e-mail de la compra y abre "Mis compras". Si aún no aparece, habla con nosotros.']]},
+ {id:'acesso',ic:'play',t:'Acceso y área del alumno',d:'Dónde están los cursos, archivos y enlaces',
+  q:[['¿Dónde encuentro lo que compré?','Entra en infynixhub.com.br con el mismo e-mail de la compra y abre "Mis compras". Los cursos se abren en el área del alumno; e-books y programas tienen botón de descarga.'],
+     ['¿Necesito crear una cuenta?','Sí, es gratis. Crea la cuenta con el mismo e-mail del pago y confírmalo. Así tus compras aparecen automáticamente.'],
+     ['¿Por cuánto tiempo tengo acceso?','El acceso queda en tu cuenta mientras el producto esté activo, salvo que el productor indique otro plazo en la página del producto.'],
+     ['¿Se guarda mi progreso?','Sí. En el área del alumno cada clase terminada queda marcada y sigues donde lo dejaste, en el celular o la computadora.']]},
+ {id:'pagamento',ic:'card',t:'Pagos',d:'Pix, tarjeta y aprobación',
+  q:[['¿Qué formas de pago se aceptan?','Pix, con aprobación inmediata, y tarjeta de crédito en hasta 12 cuotas. Los pagos los procesa Mercado Pago; los datos de la tarjeta no pasan por nuestros servidores.'],
+     ['Pagué con Pix, ¿cuánto tarda?','Normalmente la aprobación es inmediata. Si cierras la página antes, no pasa nada: en cuanto Mercado Pago confirma, la compra aparece en "Mis compras".'],
+     ['Rechazaron la tarjeta, ¿qué hago?','Revisa los datos y el límite, o prueba otra tarjeta. Los rechazos los decide el banco o Mercado Pago. Pix suele ser la opción más rápida.']]},
+ {id:'vender',ic:'rocket',t:'Vender en el Hub',d:'Registro de producto y tarifas',
+  q:[['¿Cómo empiezo a vender?','Crea tu cuenta gratis, abre el panel del productor y registra el producto: nombre, precio, portada, categoría y descripción. Para cursos, agrega módulos y clases. Cuando esté listo, cambia el estado a Activo.'],
+     ['¿Cuánto cobra InfynixHub?','7,9% + R$ 1,00 por venta aprobada. No hay mensualidad ni costo por registrar productos.'],
+     ['¿Qué tipos de productos puedo vender?','Cursos online, e-books, programas, mentorías, servicios y productos físicos con stock, envío y código de seguimiento.'],
+     ['¿Puedo conectar otras herramientas?','Sí. En "Apps e integraciones" conectas Webhooks, Zapier, Mailchimp, Meta Pixel y Google Analytics. Cada venta aprobada se envía automáticamente.']]},
+ {id:'afiliados',ic:'users',t:'Afiliados',d:'Comisiones y enlace de difusión',
+  q:[['¿Cómo me afilio a un producto?','Abre la página del producto y haz clic en "Quiero afiliarme". Recibes al instante tu propio enlace para difundir.'],
+     ['¿Cuánto gano por venta?','La comisión la define el productor y aparece en la página del producto, en reales y en porcentaje.'],
+     ['¿Cómo sigo mis ventas y retiros?','En el panel de tu cuenta, en afiliados y Finanzas, ves las ventas referidas, el saldo y puedes pedir retiros.']]},
+ {id:'conta',ic:'lock',t:'Cuenta y seguridad',d:'Contraseña, perfil y datos',
+  q:[['Olvidé mi contraseña.','En la pantalla de inicio de sesión, haz clic en "Olvidé mi contraseña" y sigue el enlace enviado a tu e-mail.'],
+     ['¿Cómo cambio mis datos?','Entra en tu cuenta y abre el Perfil. Ahí cambias nombre, foto, datos de contacto y contraseña.'],
+     ['¿InfynixHub pide mi contraseña por mensaje?','Nunca. Nadie del equipo pide contraseñas o códigos por WhatsApp o e-mail. Si recibes ese pedido, no respondas.']]}
+];
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+let atual=null;
+const cats=document.getElementById('cats'),lista=document.getElementById('lista'),vazio=document.getElementById('vazio'),q=document.getElementById('q');
+cats.innerHTML=CATS.map(c=>`<button class="card cat" data-id="${c.id}" type="button"><i>${I[c.ic]}</i><b>${c.t}</b><span>${c.d}</span></button>`).join('');
+function render(){
+  const termo=norm(q.value.trim());
+  let html='',n=0;
+  CATS.forEach(c=>{
+    if(atual&&!termo&&c.id!==atual)return;
+    const itens=c.q.filter(([p,r])=>!termo||norm(p+' '+r).includes(termo));
+    if(!itens.length)return;
+    n+=itens.length;
+    html+=`<h2>${c.t}</h2>`+itens.map(([p,r],i)=>`<details class="q"${termo||(atual&&i===0)?' open':''}><summary>${p}</summary><p>${r}</p></details>`).join('');
+  });
+  lista.innerHTML=html;lista.style.display=n?'':'none';vazio.style.display=n?'none':'block';
+  cats.querySelectorAll('.cat').forEach(b=>b.classList.toggle('on',b.dataset.id===atual&&!termo));
+}
+cats.addEventListener('click',e=>{const b=e.target.closest('.cat');if(!b)return;atual=atual===b.dataset.id?null:b.dataset.id;q.value='';render();lista.scrollIntoView({behavior:'smooth',block:'start'})});
+q.addEventListener('input',render);
+const h=location.hash.slice(1);if(CATS.some(c=>c.id===h))atual=h;
+render();
+</script>
+<script src="/assets/pixel.js" defer></script>
+</body>
+</html>

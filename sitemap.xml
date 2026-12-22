@@ -16,4 +16,8 @@
   <url><loc>https://infynixhub.com.br/en/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
   <url><loc>https://infynixhub.com.br/es/</loc><lastmod>2026-12-21</lastmod><priority>0.8</priority></url>
 <url><loc>https://infynixhub.com.br/infynix3d/licenca.html</loc></url>
+  <url><loc>https://infynixhub.com.br/en/vitrine.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://infynixhub.com.br/en/ajuda.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://infynixhub.com.br/es/vitrine.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://infynixhub.com.br/es/ajuda.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
 </urlset>
