@@ -123,7 +123,7 @@ let todos=[],cat='todos',CAT={};
 const $=id=>document.getElementById(id);
 
 function capa(p,cls){
-  return p.capa_url?`<img src="${esc(p.capa_url)}" alt="" loading="lazy">`:`<div class="ph"><img src="brand/infynix-logo-static.svg" alt=""><b>${esc(p.nome)}</b></div>`;
+  return p.capa_url?`<img src="${esc(p.capa_url)}" alt="" loading="lazy" onerror="this.outerHTML='<div class=&quot;ph&quot;><img src=&quot;brand/infynix-logo-static.svg&quot; alt=&quot;&quot;><b>${esc(p.nome).replace(/'/g,'&#39;')}</b></div>'">`:`<div class="ph"><img src="brand/infynix-logo-static.svg" alt=""><b>${esc(p.nome)}</b></div>`;
 }
 function card(p){
   const t=String(p.tipo_produto||'').toLowerCase();
@@ -151,7 +151,7 @@ function categorias(){
   $('cats').innerHTML=`<button class="cat on" data-c="todos">Todos<span>${todos.length}</span></button>`+Object.entries(c).sort((a,b)=>(b[1]-a[1])||(ord(a[0])-ord(b[0]))).map(([k,n])=>`<button class="cat" data-c="${esc(k)}">${esc((CAT[k]?.icone?CAT[k].icone+' ':'')+k)}<span>${n}</span></button>`).join('');
 }
 function destaque(){
-  const com=todos.filter(p=>p.capa_url);const p=(com.length?com:todos)[0];if(!p)return;
+  const com=todos.filter(p=>p.capa_url&&String(p.tipo_produto||'').toLowerCase()!=='servico');const p=(com.length?com:todos)[0];if(!p)return;
   const d=$('dest');d.href='produto.html?id='+encodeURIComponent(p.id);d.style.display='block';
   d.innerHTML=`<span class="tagd">Em destaque</span><div class="im">${p.capa_url?`<img src="${esc(p.capa_url)}" alt="">`:`<img src="brand/infynix-logo-static.svg" alt="" style="width:30%;height:auto">`}</div><h3>${esc(p.nome)}</h3>${p.descricao_vitrine?`<p>${esc(p.descricao_vitrine)}</p>`:''}<div class="row"><b>${din(p.preco,p.moeda)}</b><span class="btn btn-p">Ver produto</span></div>`;
 }
