@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>InfynixHub | Estúdio Maestro</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script src="assets/categorias.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -921,7 +922,7 @@ input:checked + .slider:before { transform: translateX(18px); }
           </div>
           <div class="form-group">
             <label class="form-label">Tipo do produto</label>
-            <select id="edit-tipo" class="form-input form-select" onchange="atualizarCategorias(); adaptarConteudoTipo()">
+            <select id="edit-tipo" class="form-input form-select" onchange="adaptarConteudoTipo()">
               <option value="curso">Curso Online</option>
               <option value="encapsulado">Encapsulado / Físico</option>
               <option value="ebook">E-book / PDF</option>
@@ -954,6 +955,10 @@ input:checked + .slider:before { transform: translateX(18px); }
           <div class="form-group">
             <label class="form-label">Categoria</label>
             <select id="edit-categoria" class="form-input form-select"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Subcategoria</label>
+            <select id="edit-subcategoria" class="form-input form-select" disabled><option value="">Escolha a categoria primeiro</option></select>
           </div>
           <div class="form-group">
             <label class="form-label">E-mail de suporte</label>
@@ -1602,8 +1607,7 @@ async function carregarProduto() {
   // Atualizar preço no hero
   document.getElementById('hero-preco').innerHTML = `<i class="fas fa-dollar-sign"></i> R$ ${Number(data.preco||0).toFixed(2).replace('.',',')}`;
 
-  atualizarCategorias();
-  document.getElementById('edit-categoria').value = data.categoria || '';
+  atualizarCategorias(data.categoria || '', data.subcategoria || '');
 
   // Adaptar conteúdo ao tipo
   adaptarConteudoTipo(tipoProdutoAtual);
@@ -1623,11 +1627,12 @@ const categoriasPorTipo = {
   "evento": ["Workshop Online","Webinar","Imersão","Masterclass","Bootcamp","Conferência"],
 };
 
-function atualizarCategorias() {
-  const tipo = document.getElementById('edit-tipo').value;
-  const sel = document.getElementById('edit-categoria');
-  sel.innerHTML = '<option value="">Selecione...</option>';
-  (categoriasPorTipo[tipo] || []).forEach(c => { sel.innerHTML += `<option value="${c}">${c}</option>`; });
+// Categorias vêm da tabela public.categorias (assets/categorias.js)
+function atualizarCategorias(cat, sub) {
+  const selCat = document.getElementById('edit-categoria'), selSub = document.getElementById('edit-subcategoria');
+  if (!window.InfxCat) return;
+  InfxCat.ligar(_supabase, selCat, selSub);
+  return InfxCat.definir(selCat, selSub, cat == null ? selCat.value : cat, sub == null ? selSub.value : sub);
 }
 
 // ── MÓDULOS — CORRIGIDO ──
@@ -2054,6 +2059,7 @@ async function salvarProdutoCompleto() {
     preco: preco,
     comissao_afiliado: Math.min(100, Math.max(0, comissao)),
     categoria: document.getElementById('edit-categoria').value,
+    subcategoria: document.getElementById('edit-subcategoria').value || null,
     email_suporte: document.getElementById('edit-email-suporte').value,
     url_obrigado: document.getElementById('edit-url-obrigado').value,
     descricao: document.getElementById('edit-descricao').value,

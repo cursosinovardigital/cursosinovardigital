@@ -12,6 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="assets/categorias.js"></script>
 
 <style>
 :root {
@@ -729,7 +730,8 @@ const CAT_COLOR={
   'Vendas':'#FF6600','default':'#FF6600'
 };
 
-function catEmoji(cat){return CAT_EMOJI[cat]||CAT_EMOJI.default;}
+let CAT_DB={};
+function catEmoji(cat){return (CAT_DB[cat]&&CAT_DB[cat].icone)||CAT_EMOJI[cat]||CAT_EMOJI.default;}
 function catColor(cat){return CAT_COLOR[cat]||CAT_COLOR.default;}
 
 function fmtMoney(n){
@@ -754,6 +756,7 @@ async function loadProducts(){
   const {data,error}=await _sb.from('produtos').select('*').eq('status','Ativo');
   if(error||!data){ renderEmpty(); return; }
   allProducts=data;
+  try{ if(window.InfxCat){ const d=await InfxCat.carregar(_sb); CAT_DB=d.porNome||{}; } }catch(e){}
   document.getElementById('stat-produtos').textContent=data.length;
   buildCategories(data);
   applyFilters();
@@ -765,7 +768,8 @@ function buildCategories(data){
   data.forEach(p=>{const c=p.categoria||'Geral';cats[c]=(cats[c]||0)+1;});
   document.getElementById('count-todos').textContent=data.length;
   const row=document.getElementById('cats-row');
-  Object.entries(cats).sort((a,b)=>b[1]-a[1]).forEach(([cat,count])=>{
+  const ordem=(c)=>CAT_DB[c]?CAT_DB[c].ordem:9999;
+  Object.entries(cats).sort((a,b)=>(b[1]-a[1])||(ordem(a[0])-ordem(b[0]))).forEach(([cat,count])=>{
     const pill=document.createElement('div');
     pill.className='cat-pill';
     pill.innerHTML=`${catEmoji(cat)} ${cat} <span class="count">${count}</span>`;
@@ -787,7 +791,7 @@ function applyFilters(){
 
   let filtered=allProducts.filter(p=>{
     const matchCat=currentCat==='todos'||(p.categoria||'Geral')===currentCat;
-    const matchQ=!q||(p.nome||'').toLowerCase().includes(q)||(p.descricao_vitrine||'').toLowerCase().includes(q)||(p.categoria||'').toLowerCase().includes(q);
+    const matchQ=!q||(p.subcategoria||'').toLowerCase().includes(q)||(p.nome||'').toLowerCase().includes(q)||(p.descricao_vitrine||'').toLowerCase().includes(q)||(p.categoria||'').toLowerCase().includes(q);
     return matchCat&&matchQ;
   });
 
