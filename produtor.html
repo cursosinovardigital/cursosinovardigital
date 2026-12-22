@@ -471,6 +471,41 @@ table td{border-color:var(--border)!important;color:var(--text-2)}
 h1,h2,h3,.section-title,.hero-title{letter-spacing:-.02em}
 ::-webkit-scrollbar-thumb{background:#2a2a31}
 </style>
+<style id="lanc-css">
+.lanc{margin:18px 0 22px;padding:22px;border-radius:20px;border:1px solid var(--border);background:linear-gradient(135deg,rgba(255,90,31,.10),rgba(255,255,255,.02) 55%),var(--surface);position:relative;overflow:hidden}
+.lanc::after{content:"";position:absolute;right:-80px;top:-80px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(255,90,31,.22),transparent 70%);pointer-events:none}
+.lanc-top{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;position:relative;z-index:1}
+.lanc-ring{position:relative;width:76px;height:76px}
+.lanc-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.lanc-ring circle{fill:none;stroke-width:4}
+.lanc-ring .bg{stroke:rgba(255,255,255,.08)}
+.lanc-ring .fg{stroke:var(--orange);stroke-linecap:round;stroke-dasharray:119.4;stroke-dashoffset:119.4;transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)}
+.lanc-ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:18px;font-weight:800}
+.lanc-k{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--orange)}
+.lanc-tx h3{font-size:20px;font-weight:800;margin:4px 0 4px;color:var(--text)}
+.lanc-tx p{font-size:13.5px;color:var(--text-2)}
+.lanc-cta{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.lanc-cta .btn{padding:13px 22px;font-size:14.5px;white-space:nowrap}
+.lanc-cta .btn[disabled]{opacity:.45;cursor:not-allowed;filter:grayscale(.4)}
+.lanc-ver{font-size:12.5px;color:var(--text-3);text-decoration:none}.lanc-ver:hover{color:var(--text)}
+.lanc-steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px;position:relative;z-index:1}
+.lanc-steps li{display:flex;gap:12px;align-items:center;padding:13px 14px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--border);cursor:pointer;transition:border-color .25s,transform .25s}
+.lanc-steps li:hover{border-color:rgba(255,90,31,.5);transform:translateY(-2px)}
+.lanc-steps li.ok{cursor:default;background:rgba(47,210,122,.06);border-color:rgba(47,210,122,.25)}
+.lanc-steps li.ok:hover{transform:none}
+.lanc-steps .ck{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;border:2px solid rgba(255,255,255,.18);font-size:13px;color:var(--text-3)}
+.lanc-steps li.ok .ck{background:var(--green);border-color:var(--green);color:#06140c;font-weight:900}
+.lanc-steps b{display:block;font-size:14px;color:var(--text)}
+.lanc-steps span{font-size:12px;color:var(--text-3)}
+.lanc-steps .xp{margin-left:auto;font-size:11px;font-weight:800;color:#ffc53d;background:rgba(255,197,61,.1);padding:4px 8px;border-radius:999px;white-space:nowrap}
+.lanc-game{position:relative;z-index:1;margin-top:14px;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:rgba(255,197,61,.06);border:1px dashed rgba(255,197,61,.3);font-size:13px;color:var(--text-2)}
+.lanc-game a{color:#ffc53d;font-weight:700;text-decoration:none;margin-left:auto;white-space:nowrap}
+.lanc-game button{background:none;border:0;color:var(--text-3);cursor:pointer;font-size:12px}
+.lanc-xp{position:fixed;left:50%;top:90px;transform:translate(-50%,-10px);z-index:3000;background:#18181d;border:1px solid rgba(255,197,61,.4);color:#ffc53d;font-weight:800;padding:10px 18px;border-radius:999px;opacity:0;transition:.4s;box-shadow:0 20px 40px -14px rgba(0,0,0,.8)}
+.lanc-xp.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.lanc-top{grid-template-columns:auto 1fr}.lanc-cta{grid-column:1/-1;align-items:stretch}.lanc-steps{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.lanc-steps{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
@@ -541,10 +576,10 @@ h1,h2,h3,.section-title,.hero-title{letter-spacing:-.02em}
           <input type="file" id="capa-file-hero" hidden accept="image/*">
         </div>
         <div class="hero-info">
-          <div class="hero-eyebrow">Estúdio Maestro — Produto Ativo</div>
+          <div class="hero-eyebrow" id="hero-eyebrow">Estúdio Maestro</div>
           <div class="hero-title" id="hero-nome">Produto</div>
           <div class="hero-pills">
-            <div class="hero-pill green"><i class="fas fa-circle" style="font-size:7px;"></i> Ativo</div>
+            <div class="hero-pill green" id="hero-status"><i class="fas fa-circle" style="font-size:7px;"></i> Ativo</div>
             <div class="hero-pill" id="hero-tipo"><i class="fas fa-tag"></i> Curso</div>
             <div class="hero-pill orange" id="hero-preco"><i class="fas fa-dollar-sign"></i> R$ 0,00</div>
           </div>
@@ -557,6 +592,15 @@ h1,h2,h3,.section-title,.hero-title{letter-spacing:-.02em}
         </div>
       </div>
 
+      <section class="lanc" id="lanc" aria-label="Pronto para vender">
+        <div class="lanc-top">
+          <div class="lanc-ring"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="19" class="bg"/><circle cx="22" cy="22" r="19" class="fg" id="lanc-arc"/></svg><b id="lanc-pct">0%</b></div>
+          <div class="lanc-tx"><span class="lanc-k" id="lanc-k">Checklist de lançamento</span><h3 id="lanc-h">Deixe seu produto pronto para vender</h3><p id="lanc-p">Complete os passos abaixo. Produtos completos vendem mais e aparecem melhor na vitrine.</p></div>
+          <div class="lanc-cta"><button class="btn btn-orange" id="lanc-pub" type="button"></button><a class="lanc-ver" id="lanc-ver" target="_blank" rel="noopener">Ver página do produto ↗</a></div>
+        </div>
+        <ol class="lanc-steps" id="lanc-steps"></ol>
+        <div class="lanc-game" id="lanc-game" hidden></div>
+      </section>
       <div class="kpi-grid">
         <div class="kpi-card">
           <div class="kpi-icon orange"><i class="fas fa-dollar-sign"></i></div>
@@ -1609,6 +1653,7 @@ async function carregarProduto() {
   const { data, error } = await _supabase.from('produtos').select('*').eq('id', produtoId).single();
   if (error || !data) { toast('Erro ao carregar produto', 'error'); return; }
   produtoData = data;
+  if (typeof agendarLancamento === 'function') agendarLancamento();
   tipoProdutoAtual = (data.tipo_produto === 'fisico' ? 'encapsulado' : data.tipo_produto) || 'curso';
 
   // Hero
@@ -1618,6 +1663,10 @@ async function carregarProduto() {
   document.getElementById('link-afiliado-sidebar').value = `${BASE}produto.html?id=${produtoId}`;
 
   if (data.capa_url) syncCapas(data.capa_url);
+  const _ativo = String(data.status || '').toLowerCase() === 'ativo';
+  const _sw = document.getElementById('sw-ativo'); if (_sw) _sw.checked = _ativo;
+  const _hs = document.getElementById('hero-status'); if (_hs) { _hs.className = 'hero-pill ' + (_ativo ? 'green' : 'orange'); _hs.innerHTML = '<i class="fas fa-circle" style="font-size:7px;"></i> ' + (_ativo ? 'À venda' : 'Rascunho'); }
+  const _he = document.getElementById('hero-eyebrow'); if (_he) _he.innerText = 'Estúdio Maestro — ' + (_ativo ? 'produto à venda' : 'rascunho');
 
   // Formulário produto
   document.getElementById('edit-nome').value = data.nome || '';
@@ -1718,6 +1767,7 @@ async function criarModulo() {
 
 // ── AULAS — CORRIGIDO ──
 async function carregarAulas() {
+  setTimeout(() => { if (typeof agendarLancamento === 'function') agendarLancamento(); }, 800);
   const { data, error } = await _supabase
     .from('aulas')
     .select('*')
@@ -2266,6 +2316,79 @@ function openIntegrationModal(app) {
   openModal('modalIntegracao');
 }
 
+
+// ── CHECKLIST DE LANÇAMENTO + ARENA (opcional) ──
+let _lancFeitos = null, _jogador = null, _lancT = null;
+function agendarLancamento() { clearTimeout(_lancT); _lancT = setTimeout(() => renderLancamento(), 300); }
+async function ehJogador() {
+  if (_jogador !== null) return _jogador;
+  try { const { data: { user } } = await _supabase.auth.getUser(); const { data } = await _supabase.from('jogo_perfis').select('user_id').eq('user_id', user.id).maybeSingle(); _jogador = !!data; }
+  catch (e) { _jogador = false; }
+  return _jogador;
+}
+function xpToast(t) { let el = document.querySelector('.lanc-xp'); if (!el) { el = document.createElement('div'); el.className = 'lanc-xp'; document.body.appendChild(el); } el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 2600); }
+async function sincronizarArena() {
+  try { const { data } = await _supabase.auth.getSession(); const tok = data?.session?.access_token; if (!tok) return; await fetch(SUPABASE_URL + '/functions/v1/jogo', { method: 'POST', headers: { Authorization: 'Bearer ' + tok, apikey: SUPABASE_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ acao: 'sync' }) }); } catch (e) {}
+}
+async function renderLancamento() {
+  const box = document.getElementById('lanc'); if (!box || !produtoData) return;
+  const p = produtoData;
+  const tipo = String(p.tipo_produto || '').toLowerCase();
+  const desc = String(p.descricao || p.descricao_vitrine || '').trim();
+  let conteudo = !!p.url_entrega;
+  if (!conteudo) { try { const { count } = await _supabase.from('produtos_entrega').select('produto_id', { count: 'exact', head: true }).eq('produto_id', produtoId); conteudo = (count || 0) > 0; } catch (e) {} }
+  if (!conteudo) conteudo = (aulasData || []).length > 0;
+  if (!conteudo && (tipo === 'servico' || tipo === 'fisico' || tipo === 'encapsulado')) conteudo = true;
+  const ativo = String(p.status || '').toLowerCase() === 'ativo';
+  const passos = [
+    { id: 'base', t: 'Nome e preço', d: 'O básico do produto', ok: !!p.nome && Number(p.preco) > 0, aba: 'produto', xp: 15 },
+    { id: 'capa', t: 'Capa', d: 'Imagem 800×600 px', ok: !!p.capa_url, aba: 'produto', xp: 10 },
+    { id: 'desc', t: 'Descrição', d: 'Pelo menos 40 caracteres', ok: desc.length >= 40, aba: 'produto', xp: 10 },
+    { id: 'cont', t: tipo === 'curso' ? 'Aulas' : 'Entrega', d: tipo === 'curso' ? 'Pelo menos 1 aula publicada' : 'Arquivo ou link de acesso', ok: conteudo, aba: 'conteudo', xp: 10 },
+    { id: 'afi', t: 'Afiliados', d: 'Comissão para quem divulga', ok: Number(p.comissao_afiliado) > 0, aba: 'produto', xp: 10 },
+    { id: 'pub', t: 'Publicar', d: 'Colocar à venda na vitrine', ok: ativo, aba: null, xp: 15 },
+  ];
+  const obrig = passos.filter(x => ['base', 'desc', 'cont'].includes(x.id));
+  const prontos = passos.filter(x => x.ok).length;
+  const pct = Math.round(prontos / passos.length * 100);
+  const jogador = await ehJogador();
+  document.getElementById('lanc-pct').textContent = pct + '%';
+  document.getElementById('lanc-arc').style.strokeDashoffset = String(119.4 * (1 - pct / 100));
+  const podePublicar = obrig.every(x => x.ok);
+  document.getElementById('lanc-k').textContent = ativo ? 'Produto à venda' : 'Checklist de lançamento';
+  document.getElementById('lanc-h').textContent = ativo ? (pct === 100 ? 'Tudo pronto. Agora é divulgar!' : 'No ar. Complete o que falta para vender mais') : (podePublicar ? 'Pronto para publicar' : 'Deixe seu produto pronto para vender');
+  document.getElementById('lanc-p').textContent = ativo ? 'Compartilhe o link do checkout ou da página do produto e acompanhe as vendas aqui.' : (podePublicar ? 'Os passos obrigatórios estão completos. Publique para aparecer na vitrine.' : 'Nome, preço, descrição e conteúdo são obrigatórios para publicar. Capa e afiliados ajudam a vender mais.');
+  const ver = document.getElementById('lanc-ver'); ver.href = 'produto.html?id=' + produtoId;
+  const pub = document.getElementById('lanc-pub');
+  pub.disabled = !ativo && !podePublicar;
+  pub.innerHTML = ativo ? '<i class="fas fa-pause"></i> Tirar da vitrine' : '<i class="fas fa-rocket"></i> Publicar produto';
+  pub.className = 'btn ' + (ativo ? 'btn-light' : 'btn-orange');
+  pub.onclick = () => alternarPublicacao(!ativo);
+  document.getElementById('lanc-steps').innerHTML = passos.map(x => `<li class="${x.ok ? 'ok' : ''}" data-aba="${x.aba || ''}" data-id="${x.id}"><span class="ck">${x.ok ? '✓' : ''}</span><div><b>${x.t}</b><span>${x.ok ? 'Concluído' : x.d}</span></div>${jogador && !x.ok ? `<em class="xp">+${x.xp} XP</em>` : ''}</li>`).join('');
+  document.querySelectorAll('#lanc-steps li:not(.ok)').forEach(li => li.onclick = () => {
+    if (li.dataset.id === 'pub') { if (podePublicar) alternarPublicacao(true); else toast('Complete nome, preço, descrição e conteúdo antes de publicar.', 'error'); return; }
+    const aba = li.dataset.aba; const tab = [...document.querySelectorAll('.studio-tab')].find(t => (t.getAttribute('onclick') || '').includes("'" + aba + "'")); if (tab) switchTab(aba, tab); window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  const g = document.getElementById('lanc-game');
+  let escondido = false; try { escondido = localStorage.getItem('infx_lanc_jogo_off') === '1'; } catch (e) {}
+  if (jogador) { g.hidden = false; g.innerHTML = '🎮 <span>Cada passo concluído vale XP e ouro na <b>Arena InfynixHub</b>.</span><a href="arena/" target="_blank" rel="noopener">Abrir a Arena →</a>'; }
+  else if (!escondido) { g.hidden = false; g.innerHTML = '🎮 <span>Opcional: transforme seus resultados em XP na <b>Arena InfynixHub</b>, o jogo dos produtores.</span><a href="arena/" target="_blank" rel="noopener">Conhecer →</a><button type="button" aria-label="Esconder">✕</button>'; g.querySelector('button').onclick = () => { try { localStorage.setItem('infx_lanc_jogo_off', '1'); } catch (e) {} g.hidden = true; }; }
+  else g.hidden = true;
+  const feitos = new Set(passos.filter(x => x.ok).map(x => x.id));
+  if (_lancFeitos && jogador) {
+    const novos = passos.filter(x => x.ok && !_lancFeitos.has(x.id));
+    if (novos.length) { xpToast('🎮 +' + novos.reduce((s, x) => s + x.xp, 0) + ' XP na Arena'); sincronizarArena(); }
+  }
+  _lancFeitos = feitos;
+}
+async function alternarPublicacao(publicar) {
+  const btn = document.getElementById('lanc-pub'); btn.disabled = true;
+  const { error } = await _supabase.from('produtos').update({ status: publicar ? 'Ativo' : 'Rascunho' }).eq('id', produtoId);
+  if (error) { toast('Não foi possível ' + (publicar ? 'publicar' : 'tirar da vitrine') + ': ' + error.message, 'error'); btn.disabled = false; return; }
+  toast(publicar ? 'Produto publicado! Já aparece na vitrine. 🚀' : 'Produto tirado da vitrine.');
+  await carregarProduto(); await renderLancamento();
+}
+
 // ── INIT ──
 window.onload = async function() {
   const { data: { session } } = await _supabase.auth.getSession();
@@ -2279,6 +2402,8 @@ window.onload = async function() {
   await carregarAulas();
   await carregarVendas();
   await carregarAlunos();
+  await renderLancamento();
+  if (new URLSearchParams(location.search).get('novo') === '1') toast('Produto criado como rascunho. Complete o checklist e publique quando estiver pronto.');
 };
 </script>
 </body>

@@ -47,8 +47,9 @@
     { tipo: 'produto_criado', ic: '📦', t: 'Crie seu primeiro produto', d: 'Cadastre um produto em Meus Produtos.', xp: '+15 XP · 2 ouro por produto' },
     { tipo: 'produto_imagem', ic: '🖼️', t: 'Coloque uma imagem', d: 'Adicione a capa do produto.', xp: '+10 XP · 1 ouro' },
     { tipo: 'produto_descricao', ic: '✍️', t: 'Escreva a descrição', d: 'Uma descrição com pelo menos 40 caracteres.', xp: '+10 XP · 1 ouro' },
-    { tipo: 'produto_entrega', ic: '🚚', t: 'Configure a entrega', d: 'Arquivo, link ou área de membros pronta.', xp: '+10 XP · 1 ouro' },
+    { tipo: 'produto_entrega', ic: '🚚', t: 'Configure a entrega', d: 'Arquivo, link ou pelo menos uma aula publicada.', xp: '+10 XP · 1 ouro' },
     { tipo: 'produto_afiliados', ic: '🤝', t: 'Abra para afiliados', d: 'Defina uma comissão para afiliados venderem.', xp: '+10 XP · 1 ouro' },
+    { tipo: 'produto_publicado', ic: '🚀', t: 'Publique na vitrine', d: 'Coloque o produto à venda no Estúdio.', xp: '+15 XP · 2 ouro' },
     { tipo: 'venda', ic: '💰', t: 'Faça uma venda', d: 'Cada venda aprovada é o que mais faz você evoluir.', xp: '+200 XP + 2 XP por real · 20 ouro' },
     { tipo: 'venda_afiliado', ic: '🔗', t: 'Venda como afiliado', d: 'Uma venda feita pelo seu link de afiliado.', xp: '+120 XP · 12 ouro' },
   ];
