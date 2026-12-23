@@ -150,9 +150,10 @@
         <div class="jg-xp"><div class="jg-xp-bar"><i id="jg-xpbar"></i></div><p id="jg-xptxt">Carregando...</p></div>
         <div class="jg-stats"><span class="jg-pill ouro">🪙 <span id="jg-ouro">0</span> ouro</span><span class="jg-pill">⚔️ Fase <span id="jg-fase">1</span></span><span class="jg-pill">🏆 <span id="jg-vd">0V · 0D</span></span><span class="jg-pill">👥 <span id="jg-lim">0/3</span> no tabuleiro</span></div>
       </div>
+      <div class="jg-obj" id="jg-obj"></div>
       <div class="jg-grid">
         <div class="jg-palco">
-          <div class="jg-palco-h"><div><h3>Fase <em id="jg-fase2">1</em> · <span id="jg-inimigo">Ronins da Névoa</span></h3><p>Clique num guerreiro e depois numa casa para mover. Os inimigos aparecem em cima.</p></div><button class="jg-btn" id="jg-lutar">⚔️ Lutar</button></div>
+          <div class="jg-palco-h"><div><h3>Fase <em id="jg-fase2">1</em> · <span id="jg-inimigo">Ronins da Névoa</span></h3><p><span id="jg-tema">Cenário</span> · Clique num guerreiro e depois numa casa para mover. Os inimigos aparecem em cima.</p></div><button class="jg-btn" id="jg-lutar">⚔️ Lutar</button></div>
           <canvas id="jg-cv"></canvas>
           <div class="jg-info" id="jg-info">Selecione um guerreiro para ver os detalhes.</div>
           <div class="jg-loja">
@@ -166,8 +167,10 @@
           <div class="jg-box"><h4>Como evoluir</h4><p style="margin:0;font-size:13px;color:#b9b9c3;line-height:1.5">Vendas dão o XP de verdade. Criar produto, imagem e descrição também ajudam, mas pouco. Subir de nível libera mais guerreiros no tabuleiro.</p><button class="jg-btn sec" id="jg-coletar" style="width:100%;margin-top:12px">🪙 Coletar ouro das tarefas</button></div>
         </div>
       </div>
-      <div class="jg-abas"><button class="on" data-p="missoes">Missões</button><button data-p="hist">Histórico de XP</button><button data-p="roster">Guerreiros</button><button data-p="adm" id="jg-aba-adm" hidden>Aprovar provas</button></div>
-      <div class="jg-painel on" id="jg-p-missoes"><div class="jg-missoes" id="jg-missoes"></div></div>
+      <div class="jg-abas"><button class="on" data-p="missoes">Missões</button><button data-p="heroi">🛡️ Herói</button><button data-p="itens">🛒 Loja de itens</button><button data-p="hist">Histórico de XP</button><button data-p="roster">Guerreiros</button><button data-p="adm" id="jg-aba-adm" hidden>Aprovar provas</button></div>
+      <div class="jg-painel on" id="jg-p-missoes"><div class="jg-box jg-diarias" id="jg-diarias"></div><div class="jg-missoes" id="jg-missoes"></div></div>
+      <div class="jg-painel" id="jg-p-heroi"><div class="jg-box" id="jg-heroi-p"></div></div>
+      <div class="jg-painel" id="jg-p-itens"><div class="jg-box" id="jg-itens-p"></div></div>
       <div class="jg-painel" id="jg-p-hist"><div class="jg-box"><ul class="jg-hist" id="jg-hist"></ul></div></div>
       <div class="jg-painel" id="jg-p-roster"><div class="jg-roster" id="jg-roster"></div></div>
       <div class="jg-painel" id="jg-p-adm"><div class="jg-adm" id="jg-adm"></div></div>
@@ -183,6 +186,8 @@
       raiz.querySelectorAll('.jg-abas button').forEach((x) => x.classList.toggle('on', x === b));
       raiz.querySelectorAll('.jg-painel').forEach((p) => p.classList.toggle('on', p.id === 'jg-p-' + b.dataset.p));
       if (b.dataset.p === 'adm') carregarAdm();
+      if (b.dataset.p === 'heroi') heroiPainel();
+      if (b.dataset.p === 'itens') lojaItens();
     });
     roster();
     addEventListener('resize', medir);
@@ -222,7 +227,7 @@
   function aplicarPerfil(p) {
     S.perfil = p; S.ouro = p.ouro; S.time = (p.time || []).filter(Boolean); S.banco = (p.banco || []).filter(Boolean);
   }
-  function atualizarTudo() { topo(); cartas(); sinergias(); missoes(); historico(); desenhar(); }
+  function atualizarTudo() { topo(); cartas(); sinergias(); missoes(); historico(); objetivo(); diarias(); heroiPainel(); lojaItens(); desenhar(); }
 
   function topo() {
     const p = S.perfil; if (!p) return;
@@ -236,8 +241,8 @@
     $('#jg-inimigo').textContent = INIMIGOS[(p.fase - 1) % INIMIGOS.length];
     $('#jg-vd').textContent = `${p.vitorias}V · ${p.derrotas}D`;
     $('#jg-lim').textContent = `${S.time.length}/${p.limite_time}`;
-    const nome = (document.querySelector('.user-name') || {}).textContent;
-    if (nome && nome.trim()) $('#jg-nome').textContent = nome.trim();
+    $('#jg-nome').textContent = nomeHeroi();
+    const tm = $('#jg-tema'); if (tm) tm.textContent = temaDaFase(p.fase).n;
     $('#jg-rolar').disabled = S.ouro < 2 || !!S.luta;
   }
 
@@ -251,7 +256,7 @@
       d.title = `${u.nome} · ${u.cla} / ${u.cl} · ${HAB[u.hab]}`;
       d.appendChild(miniatura(id, 48));
       d.insertAdjacentHTML('beforeend', `<span class="custo">${u.custo} 🪙</span><b>${u.nome}</b><small>${u.cla} · ${u.cl}</small>`);
-      d.onclick = () => comprar(i);
+      d.onclick = () => comprar(i, true);
       box.appendChild(d);
     });
   }
@@ -315,11 +320,16 @@
   }
 
   // ---------- ações da loja ----------
-  async function comprar(i) {
+  async function comprar(i, perguntar) {
     if (S.luta) return;
     const id = S.loja[i]; if (!id) return;
+    if (perguntar) {
+      const w = fichaGuerreiro(id, 1);
+      w.insertAdjacentHTML('beforeend', `<p class="jg-q-p">Recrutar <b>${U[id].nome}</b> por <b>${U[id].custo} 🪙</b>? Você tem ${S.ouro} 🪙.${S.ouro < U[id].custo ? ' <b style="color:#ff6a6a">Ouro insuficiente.</b>' : ''}</p>`);
+      if (!(await confirmar(w, `Sim, recrutar · ${U[id].custo} 🪙`, 'Não'))) return;
+    }
     if (S.ouro < U[id].custo) return toast('Ouro insuficiente.');
-    try { const j = await api('comprar', { id }); S.ouro = j.ouro; S.time = j.time; S.banco = j.banco; S.loja[i] = null; guardarLoja(); S.sel = null; atualizarTudo(); toast(`${U[id].nome} entrou no seu banco.`); }
+    try { const j = await api('comprar', { id }); S.ouro = j.ouro; S.time = j.time; S.banco = j.banco; if (j.diario) S.perfil.diario = j.diario; S.loja[i] = null; guardarLoja(); S.sel = null; atualizarTudo(); toast(j.fundiu ? `⭐ Três iguais! ${U[id].nome} subiu de estrela.` : `${U[id].nome} entrou no seu banco.`); }
     catch (e) { toast(e.message); }
   }
   async function rolar() {
@@ -327,6 +337,7 @@
     try { const j = await api('rolar'); S.ouro = j.ouro; lojaNova(); topo(); cartas(); } catch (e) { toast(e.message); }
   }
   async function vender() {
+    if (S.sel) { const uu = (S.sel.onde === 'time' ? S.time : S.banco)[S.sel.i]; if (uu && !(await confirmar(`<div class="jg-q"><h3>Vender ${U[uu.id].nome} ${estrelas(uu.e)}?</h3><p class="custo">Você recebe ${U[uu.id].custo * Math.pow(3, uu.e - 1)} 🪙.</p></div>`, 'Sim, vender', 'Não'))) return; }
     if (!S.sel || S.luta) return;
     const lista = S.sel.onde === 'time' ? S.time : S.banco, u = lista[S.sel.i];
     if (!u) return;
@@ -396,7 +407,8 @@
     const el = $('#jg-info'), vb = $('#jg-vender');
     if (!S.sel) { el.textContent = 'Selecione um guerreiro para ver os detalhes.'; vb.disabled = true; vb.textContent = 'Vender'; return; }
     const u = (S.sel.onde === 'time' ? S.time : S.banco)[S.sel.i], d = U[u.id], m = mult(u.e);
-    el.innerHTML = `<b>${d.nome} ${estrelas(u.e)}</b> · ${d.cla} / ${d.cl} · Vida ${Math.round(d.hp * m)} · Ataque ${Math.round(d.atk * m)} · ${HAB[d.hab]}. Clique numa casa para mover.`;
+    el.innerHTML = `<b>${d.nome} ${estrelas(u.e)}</b> <span class="jg-chip" style="--k:${CLAS[d.cla].cor}">${d.cla}</span><span class="jg-chip" style="--k:${CLASSES[d.cl].cor}">${d.cl}</span><span class="jg-chip">❤ ${Math.round(d.hp * m)}</span><span class="jg-chip">⚔ ${Math.round(d.atk * m)}</span><span class="jg-chip">⚡ ${d.as.toFixed(2).replace('.', ',')}/s</span><span class="jg-chip">🎯 ${d.rng}</span> <button class="jg-ver" id="jg-ver">Ver ficha</button><br><small>✦ ${HAB[d.hab]} · Clique numa casa para mover.</small>`;
+    const vf = $('#jg-ver'); if (vf) vf.onclick = () => confirmar(fichaGuerreiro(u.id, u.e), 'Fechar', 'Voltar');
     vb.disabled = false; vb.textContent = `Vender · +${d.custo * Math.pow(3, u.e - 1)} 🪙`;
   }
 
@@ -431,16 +443,17 @@
       as: [1, 1.2, 1.45][lv('Yumi')], cura: [0, 0.02, 0.04][lv('Hikari')], esq: [0, 0.15, 0.3][lv('Kage')],
       dano: [1, 1.12, 1.3][lv('Ryu')], mana: [0, 20, 40][lv('Kitsune')],
     };
+    const W = lado === 'a' ? bonusArma() : {};
     return lista.map((u) => {
       const d = U[u.id], m = mult(u.e);
       const r = lado === 'a' ? 4 + u.p.l : 3 - u.p.l;
       const temCla = (t) => d.cla === t || d.cl === t;
       return {
         id: u.id, e: u.e, lado, x: u.p.c + .5, y: r + .5,
-        max: Math.round(d.hp * m * hpMul), hp: Math.round(d.hp * m * hpMul), atk: d.atk * m * hpMul, as: d.as * (temCla('Yumi') ? b.as : 1), rng: d.rng, hab: d.hab,
-        arm: 15 + (temCla('Samurai') ? b.arm : 0), crit: temCla('Shinobi') ? b.crit : 0.05, amp: temCla('Onmyoji') ? b.amp : 1,
-        cura: temCla('Hikari') ? b.cura : 0, esq: temCla('Kage') ? b.esq : 0, dano: temCla('Ryu') ? b.dano : 1,
-        mana: temCla('Kitsune') ? b.mana : 0, cd: 0.3 + Math.random() * 0.3, vivo: true, alvo: null, flash: 0, lunge: 0, quadro: 0, qt: Math.random(),
+        max: Math.round(d.hp * m * hpMul * (1 + (W.hp || 0))), hp: Math.round(d.hp * m * hpMul * (1 + (W.hp || 0))), atk: d.atk * m * hpMul, as: d.as * (temCla('Yumi') ? b.as : 1) * (1 + (W.as || 0)), rng: d.rng, hab: d.hab,
+        arm: 15 + (temCla('Samurai') ? b.arm : 0), crit: (temCla('Shinobi') ? b.crit : 0.05) + (W.crit || 0), amp: (temCla('Onmyoji') ? b.amp : 1) * (1 + (W.amp || 0)),
+        cura: (temCla('Hikari') ? b.cura : 0) + (W.cura || 0), esq: temCla('Kage') ? b.esq : 0, dano: (temCla('Ryu') ? b.dano : 1) * (1 + (W.dano || 0)),
+        mana: Math.min(90, (temCla('Kitsune') ? b.mana : 0) + (W.mana || 0)), cd: 0.3 + Math.random() * 0.3, vivo: true, alvo: null, flash: 0, lunge: 0, quadro: 0, qt: Math.random(),
       };
     });
   }
@@ -534,7 +547,7 @@
       let texto = '';
       try {
         const j = await api('batalha', { fase: L.fase, venceu });
-        S.ouro = j.ouro; S.perfil.fase = j.fase; S.perfil.vitorias = j.vitorias; S.perfil.derrotas = j.derrotas;
+        S.ouro = j.ouro; S.perfil.fase = j.fase; S.perfil.vitorias = j.vitorias; S.perfil.derrotas = j.derrotas; if (j.diario) S.perfil.diario = j.diario;
         texto = venceu ? `+${j.ganho} ouro. Próxima: fase ${j.fase}.` : `+${j.ganho} ouro de consolo. Reorganize o time e tente de novo.`;
       } catch (e) { texto = e.message; }
       lojaNova();
@@ -543,7 +556,7 @@
       $('#jg-res-p').textContent = texto + ' A loja foi renovada de graça.';
       $('#jg-res').classList.add('on');
       $('#jg-lutar').disabled = false;
-      topo(); cartas();
+      topo(); cartas(); objetivo(); diarias();
     }, 900);
   }
 
@@ -558,14 +571,18 @@
 
   function desenhar() {
     if (!ctx) return;
-    const W = cs * 9, H = yBanco() + cs;
+    const W = cs * 9, H = yBanco() + cs, tt = performance.now() / 1000;
     ctx.clearRect(0, 0, W, H);
+    const tema = temaDaFase(S.luta ? S.luta.fase : (S.perfil ? S.perfil.fase : 1));
+    ctx.drawImage(fundo(tema, W, cs * ROWS), 0, 0, W, cs * ROWS);
+    particulas(tema, W, cs * ROWS, tt);
     // casas
     for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
       const { x, y } = celula(c, r), lado = r < 4;
-      ctx.fillStyle = (r + c) % 2 ? (lado ? 'rgba(255,70,70,.06)' : 'rgba(255,255,255,.05)') : (lado ? 'rgba(255,70,70,.03)' : 'rgba(255,255,255,.025)');
+      ctx.fillStyle = (r + c) % 2 ? (lado ? 'rgba(255,70,70,.10)' : 'rgba(255,255,255,.08)') : (lado ? 'rgba(255,70,70,.05)' : 'rgba(255,255,255,.04)');
       ctx.fillRect(x + 1, y + 1, cs - 2, cs - 2);
     }
+    if (S.perfil) desenharHeroi(tt);
     ctx.strokeStyle = 'rgba(255,90,31,.45)'; ctx.lineWidth = 2; ctx.setLineDash([6, 6]);
     ctx.beginPath(); ctx.moveTo(ox, cs * 4); ctx.lineTo(ox + cs * COLS, cs * 4); ctx.stroke(); ctx.setLineDash([]);
     // banco
@@ -612,10 +629,305 @@
     requestAnimationFrame(laco);
   }
 
+  // ---------- HERÓI: armas, visuais e auras ----------
+  const RAR = { comum: { n: 'Comum', c: '#B9BFCC' }, raro: { n: 'Raro', c: '#4FA8FF' }, epico: { n: 'Épico', c: '#B57BFF' }, lendario: { n: 'Lendário', c: '#FFB23C' }, mitico: { n: 'Mítico', c: '#FF4F7B' } };
+  const ITENS = {
+    espada_treino: { tipo: 'arma', nome: 'Espada de Treino', req: 1, preco: 3, rar: 'comum', forma: 'espada', cor: '#C9D1DC', b: { dano: .06 }, d: '+6% de dano no time' },
+    arco_curto: { tipo: 'arma', nome: 'Arco Curto', req: 1, preco: 3, rar: 'comum', forma: 'arco', cor: '#B07A45', b: { as: .08 }, d: '+8% de velocidade de ataque' },
+    cetro_aprendiz: { tipo: 'arma', nome: 'Cetro do Aprendiz', req: 2, preco: 4, rar: 'comum', forma: 'cetro', cor: '#7FD8FF', b: { amp: .12 }, d: '+12% de dano das habilidades' },
+    lanca_ferro: { tipo: 'arma', nome: 'Lança de Ferro', req: 3, preco: 8, rar: 'raro', forma: 'lanca', cor: '#AEB6C2', b: { hp: .10 }, d: '+10% de vida no time' },
+    katana_lua: { tipo: 'arma', nome: 'Katana da Lua', req: 4, preco: 10, rar: 'raro', forma: 'espada', cor: '#DDE6FF', b: { dano: .10, crit: .05 }, d: '+10% de dano e +5% de crítico' },
+    arco_tengu: { tipo: 'arma', nome: 'Arco do Tengu', req: 5, preco: 12, rar: 'raro', forma: 'arco', cor: '#5FD39A', b: { as: .15 }, d: '+15% de velocidade de ataque' },
+    cetro_lotus: { tipo: 'arma', nome: 'Cetro de Lótus', req: 6, preco: 18, rar: 'epico', forma: 'cetro', cor: '#FF8AD8', b: { cura: .01, amp: .10 }, d: 'Cura 1% da vida/s e +10% nas habilidades' },
+    odachi_trovao: { tipo: 'arma', nome: 'Odachi do Trovão', req: 7, preco: 22, rar: 'epico', forma: 'espada', cor: '#FFE45C', b: { dano: .18 }, d: '+18% de dano no time' },
+    leque_kitsune: { tipo: 'arma', nome: 'Leque da Kitsune', req: 9, preco: 35, rar: 'lendario', forma: 'leque', cor: '#FF7A2F', b: { mana: 30, dano: .10 }, d: '+30 de mana inicial e +10% de dano' },
+    lamina_mugen: { tipo: 'arma', nome: 'Lâmina Mugen', req: 10, preco: 60, rar: 'mitico', forma: 'espada', cor: '#FF4F7B', b: { dano: .20, hp: .12, crit: .08 }, d: '+20% de dano, +12% de vida e +8% de crítico' },
+    aco: { tipo: 'skin', nome: 'Aço', req: 1, preco: 0, rar: 'comum', p: { el: '#9AA4B2', ar: '#C0C7D1', sb: '#6B7280', cr: '#FF5A1F', ca: '#3B82F6', ol: '#5FF2FF' } },
+    bronze: { tipo: 'skin', nome: 'Bronze Antigo', req: 1, preco: 3, rar: 'comum', p: { el: '#B87333', ar: '#D49A5A', sb: '#7A4A22', cr: '#FFD27A', ca: '#7A2E1E', ol: '#FFE08A' } },
+    rubro: { tipo: 'skin', nome: 'Samurai Rubro', req: 2, preco: 5, rar: 'raro', p: { el: '#B23A3A', ar: '#E2E2E2', sb: '#6E1F24', cr: '#FFC93C', ca: '#1F1F28', ol: '#FFFFFF' } },
+    sombrio: { tipo: 'skin', nome: 'Ronin Sombrio', req: 3, preco: 6, rar: 'raro', p: { el: '#2C2A3A', ar: '#4A4560', sb: '#1A1826', cr: '#B57BFF', ca: '#5B2A86', ol: '#C9A8FF' } },
+    jade: { tipo: 'skin', nome: 'Guarda de Jade', req: 4, preco: 8, rar: 'raro', p: { el: '#2E8B6A', ar: '#6FD1A8', sb: '#1E5A45', cr: '#F2E6A0', ca: '#14453A', ol: '#E8FFF4' } },
+    sakura: { tipo: 'skin', nome: 'Sakura', req: 5, preco: 10, rar: 'epico', p: { el: '#F4A7C3', ar: '#FCE3EC', sb: '#C26A8E', cr: '#FFFFFF', ca: '#D9467A', ol: '#7A2E4A' } },
+    onix: { tipo: 'skin', nome: 'Ônix e Ouro', req: 7, preco: 15, rar: 'epico', p: { el: '#16161C', ar: '#2A2A33', sb: '#0B0B10', cr: '#FFC93C', ca: '#8A6A12', ol: '#FFC93C' } },
+    dragao: { tipo: 'skin', nome: 'Dragão Azul', req: 8, preco: 20, rar: 'lendario', p: { el: '#2457C5', ar: '#5FA0FF', sb: '#163A86', cr: '#3FD1C4', ca: '#0F2A66', ol: '#BFF6FF' } },
+    celeste: { tipo: 'skin', nome: 'Celestial', req: 10, preco: 30, rar: 'mitico', p: { el: '#F4F1E6', ar: '#FFFFFF', sb: '#C9C2A8', cr: '#FFD447', ca: '#8FD3FF', ol: '#FFD447' } },
+    brasa: { tipo: 'aura', nome: 'Aura de Brasa', req: 2, preco: 4, rar: 'comum', a: '#FF6A1F', a2: '#FFC27A' },
+    gelo: { tipo: 'aura', nome: 'Aura de Gelo', req: 3, preco: 6, rar: 'raro', a: '#7FD8FF', a2: '#E6FAFF' },
+    trovao: { tipo: 'aura', nome: 'Aura do Trovão', req: 5, preco: 10, rar: 'raro', a: '#FFE45C', a2: '#FFFFFF' },
+    petalas: { tipo: 'aura', nome: 'Aura de Pétalas', req: 6, preco: 12, rar: 'epico', a: '#FF8AD8', a2: '#FFE1F2' },
+    sombra: { tipo: 'aura', nome: 'Aura das Sombras', req: 7, preco: 14, rar: 'epico', a: '#8A5BFF', a2: '#2A1A55' },
+    dourada: { tipo: 'aura', nome: 'Aura Dourada', req: 9, preco: 25, rar: 'lendario', a: '#FFC93C', a2: '#FFF3C4' },
+    infinita: { tipo: 'aura', nome: 'Aura Infinita', req: 10, preco: 40, rar: 'mitico', a: '#FF4F7B', a2: '#5FE3FF' },
+  };
+  const ARMA_NV_MAX = 60;
+  const custoMelhoria = (nv) => 2 + Math.floor(nv * 0.6);
+  const escala = (nv) => 1 + (Math.max(1, nv) - 1) * 0.03;
+  const INV = () => (S.perfil && S.perfil.inventario) || { itens: { aco: { nv: 1 } }, equip: { skin: 'aco' } };
+  const nomeArma = (id) => { const i = INV().itens[id]; return (i && i.nome) || ITENS[id].nome; };
+  function bonusArma() {
+    const id = INV().equip.arma; if (!id || !ITENS[id]) return {};
+    const k = escala((INV().itens[id] || {}).nv || 1), b = ITENS[id].b, o = {};
+    for (const x in b) o[x] = x === 'mana' ? Math.round(b[x] * k) : b[x] * k;
+    return o;
+  }
+  function textoBonus(id, nv) {
+    const b = ITENS[id].b, k = escala(nv), p = (v) => Math.round(v * k * 100) + '%';
+    const t = [];
+    if (b.dano) t.push(`+${p(b.dano)} de dano`); if (b.as) t.push(`+${p(b.as)} vel. de ataque`); if (b.amp) t.push(`+${p(b.amp)} nas habilidades`);
+    if (b.hp) t.push(`+${p(b.hp)} de vida`); if (b.crit) t.push(`+${p(b.crit)} de crítico`); if (b.mana) t.push(`+${Math.round(b.mana * k)} de mana inicial`);
+    if (b.cura) t.push(`cura ${(b.cura * k * 100).toFixed(1).replace('.', ',')}% da vida/s`);
+    return t.join(' · ');
+  }
+
+  // sprite do Herói (16x16) com visual e arma
+  const HCACHE = {};
+  function heroiSprite(skin, arma, quadro) {
+    const k = skin + '|' + (arma || '') + '|' + quadro; if (HCACHE[k]) return HCACHE[k];
+    const P = (ITENS[skin] || ITENS.aco).p;
+    const cv2 = document.createElement('canvas'); cv2.width = 16; cv2.height = 16; const g = cv2.getContext('2d');
+    const px = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x, y, w, h); };
+    const A = arma && ITENS[arma] ? ITENS[arma] : null, ac = A ? A.cor : '#E8EEF5';
+    if (A && A.forma === 'arco') { px(1, 4, 1, 1, ac); px(0, 5, 1, 6, ac); px(1, 11, 1, 1, ac); px(1, 5, 1, 6, '#ddd'); }
+    if (A && A.forma === 'lanca') { px(13, 0, 1, 14, '#8B5A2B'); px(12, 0, 3, 1, ac); px(13, -1, 1, 2, '#fff'); }
+    if (A && A.forma === 'cetro') { px(13, 3, 1, 11, '#8B5A2B'); px(12, 1, 3, 2, ac); px(13, 0, 1, 1, '#fff'); }
+    px(1, 8, 2, 5, P.ca); px(1, 9, 1, 3, P.ca);                       // capa
+    const pa = quadro ? [3, 2] : [2, 3];
+    px(5, 12, 2, pa[0], '#4B5563'); px(9, 12, 2, pa[1], '#4B5563'); px(5, 12 + pa[0], 2, 1, '#1F2937'); px(9, 12 + pa[1], 2, 1, '#1F2937');
+    px(4, 8, 8, 4, P.ar); px(7, 8, 2, 4, P.cr); px(4, 11, 8, 1, P.sb); px(3, 8, 1, 3, P.el); px(12, 8, 1, 2, P.el);
+    px(4, 2, 8, 5, P.el); px(5, 3, 6, 3, '#20232c'); px(6, 4, 1, 1, P.ol); px(9, 4, 1, 1, P.ol); px(4, 7, 8, 1, P.sb);
+    px(5, 1, 6, 1, P.cr); px(7, 0, 2, 1, P.cr);
+    if (!A || A.forma === 'espada') { const c = A ? ac : '#E8EEF5'; px(13, 2, 1, 7, c); px(13, 1, 1, 1, '#fff'); px(12, 9, 3, 1, '#FFC93C'); px(13, 10, 1, 1, '#8B4513'); }
+    if (A && A.forma === 'leque') { px(12, 6, 4, 1, ac); px(12, 5, 3, 1, ac); px(13, 4, 2, 1, ac); px(13, 7, 1, 3, '#8B4513'); }
+    HCACHE[k] = cv2; return cv2;
+  }
+  function heroiCanvas(tam, quadro) {
+    const e = INV().equip, c = document.createElement('canvas'); c.width = tam; c.height = tam;
+    const g = c.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(heroiSprite(e.skin || 'aco', e.arma, quadro || 0), 0, 0, tam, tam); return c;
+  }
+  const auraCores = () => { const a = INV().equip.aura; return a && ITENS[a] ? [ITENS[a].a, ITENS[a].a2] : null; };
+  const nomeHeroi = () => INV().heroi_nome || ((document.querySelector('.user-name') || {}).textContent || '').trim().split(' ')[0] || 'Herói';
+
+  // ---------- cenários por fase ----------
+  const TEMAS = [
+    { n: 'Bambuzal da Névoa', c1: '#1d2a24', c2: '#0c1210', sil: '#0f1a15', fx: 'nevoa', p: 'rgba(210,230,220,.18)', deco: 'bambu' },
+    { n: 'Noite da Lua Rubra', c1: '#2a0d14', c2: '#0c0507', sil: '#1a070b', fx: 'brasa', p: '#ff6a6a', deco: 'lua', lua: '#ff4a4a' },
+    { n: 'Vale dos Onis', c1: '#3a2614', c2: '#120c08', sil: '#1c140b', fx: 'folha', p: '#d98a3a', deco: 'montes' },
+    { n: 'Fortaleza de Ferro', c1: '#22252c', c2: '#0b0c10', sil: '#14161b', fx: 'chuva', p: 'rgba(170,190,220,.45)', deco: 'muralha' },
+    { n: 'Telhados de Edo', c1: '#101a33', c2: '#05070f', sil: '#0a1022', fx: 'vagalume', p: '#ffd36a', deco: 'telhados' },
+    { n: 'Montanha dos Tengus', c1: '#2a3446', c2: '#0e1219', sil: '#1a2130', fx: 'neve', p: '#ffffff', deco: 'picos' },
+    { n: 'Pântano do Lótus Negro', c1: '#24143a', c2: '#0b0612', sil: '#160c24', fx: 'esporo', p: '#c08aff', deco: 'lotus' },
+    { n: 'Abismo dos Dragões', c1: '#2e0c06', c2: '#0a0302', sil: '#1a0603', fx: 'brasa', p: '#ff8a2a', deco: 'vulcao' },
+  ];
+  const temaDaFase = (f) => TEMAS[(Math.max(1, Number(f) || 1) - 1) % TEMAS.length];
+  const FUNDO = {};
+  function fundo(tema, W, H) {
+    const k = tema.n + W + 'x' + H; if (FUNDO[k]) return FUNDO[k];
+    const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+    const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, tema.c1); gr.addColorStop(1, tema.c2); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    const r = rnd(tema.n.length * 131);
+    g.fillStyle = tema.sil;
+    const topo = cs * 1.6;
+    if (tema.deco === 'lua') { g.fillStyle = tema.lua; g.globalAlpha = .85; g.beginPath(); g.arc(W * .78, cs * .8, cs * .45, 0, 7); g.fill(); g.globalAlpha = .18; g.beginPath(); g.arc(W * .78, cs * .8, cs * .9, 0, 7); g.fill(); g.globalAlpha = 1; g.fillStyle = tema.sil; }
+    if (tema.deco === 'bambu') for (let i = 0; i < 14; i++) { const x = r() * W; g.fillRect(x, 0, 3 + r() * 3, topo + r() * cs); }
+    if (tema.deco === 'montes' || tema.deco === 'picos' || tema.deco === 'vulcao') {
+      g.beginPath(); g.moveTo(0, topo); for (let x = 0; x <= W; x += W / 8) g.lineTo(x, topo - (tema.deco === 'picos' ? cs * (0.6 + r() * 0.9) : cs * (0.3 + r() * 0.7))); g.lineTo(W, topo); g.lineTo(W, 0); g.lineTo(0, 0); g.closePath();
+      g.save(); g.globalCompositeOperation = 'destination-over'; g.restore();
+      g.beginPath(); g.moveTo(0, topo + 4); let x = 0; while (x <= W) { g.lineTo(x, topo - cs * (0.25 + r() * (tema.deco === 'picos' ? 1.1 : 0.6))); x += W / 7; } g.lineTo(W, topo + 4); g.closePath(); g.fill();
+      if (tema.deco === 'picos') { g.fillStyle = 'rgba(255,255,255,.25)'; for (let i = 0; i < 7; i++) { const px2 = (i + .5) * W / 7; g.fillRect(px2 - 4, topo - cs * .9, 8, 3); } }
+      if (tema.deco === 'vulcao') { g.fillStyle = 'rgba(255,100,30,.35)'; g.fillRect(W * .45, topo - cs * 1.1, W * .1, 4); }
+    }
+    if (tema.deco === 'muralha') { g.fillRect(0, topo - cs * .7, W, cs * .7); for (let x = 0; x < W; x += cs * .6) g.fillRect(x, topo - cs * .95, cs * .35, cs * .3); }
+    if (tema.deco === 'telhados') for (let i = 0; i < 6; i++) { const x = i * W / 6 + r() * 10, w = W / 6 + 6, y = topo - cs * (0.4 + r() * 0.6); g.beginPath(); g.moveTo(x - 6, y + 10); g.quadraticCurveTo(x + w / 2, y - 14, x + w + 6, y + 10); g.lineTo(x + w, topo); g.lineTo(x, topo); g.closePath(); g.fill(); g.fillStyle = 'rgba(255,190,90,.6)'; g.fillRect(x + w * .4, y + 16, 4, 6); g.fillStyle = tema.sil; }
+    if (tema.deco === 'lotus') { for (let i = 0; i < 9; i++) { const x = r() * W, y = topo - r() * cs * .5; g.beginPath(); g.ellipse(x, y, cs * .35, cs * .1, 0, 0, 7); g.fill(); } g.fillStyle = 'rgba(190,130,255,.35)'; for (let i = 0; i < 5; i++) { const x = r() * W; g.beginPath(); g.arc(x, topo - 6, 4, 0, 7); g.fill(); } }
+    // chão
+    g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(0, topo, W, H - topo);
+    g.fillStyle = 'rgba(255,255,255,.025)'; for (let i = 0; i < 160; i++) g.fillRect(r() * W, topo + r() * (H - topo), 2, 2);
+    FUNDO[k] = c; return c;
+  }
+  const PART = [];
+  function particulas(tema, W, H, t) {
+    if (PART.length < 36) for (let i = 0; i < 36; i++) PART.push({ x: Math.random(), y: Math.random(), v: .3 + Math.random() * .7, s: Math.random() });
+    ctx.save();
+    for (const p of PART) {
+      let x = p.x * W, y = p.y * H;
+      const f = tema.fx;
+      if (f === 'neve') { y = ((p.y + t * .04 * p.v) % 1) * H; x += Math.sin(t + p.s * 6) * 8; ctx.fillStyle = tema.p; ctx.globalAlpha = .7; ctx.fillRect(x, y, 2, 2); }
+      else if (f === 'chuva') { y = ((p.y + t * .5 * p.v) % 1) * H; ctx.strokeStyle = tema.p; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 3, y + 9); ctx.stroke(); }
+      else if (f === 'brasa') { y = H - ((p.y + t * .06 * p.v) % 1) * H; x += Math.sin(t * 2 + p.s * 9) * 5; ctx.fillStyle = tema.p; ctx.globalAlpha = .5 + .5 * Math.sin(t * 4 + p.s * 9); ctx.fillRect(x, y, 2, 2); }
+      else if (f === 'folha') { y = ((p.y + t * .03 * p.v) % 1) * H; x = ((p.x + t * .02 * p.v) % 1) * W; ctx.fillStyle = tema.p; ctx.globalAlpha = .55; ctx.fillRect(x, y, 3, 2); }
+      else if (f === 'vagalume') { x += Math.sin(t * .7 + p.s * 9) * 18; y += Math.cos(t * .6 + p.s * 7) * 12; ctx.fillStyle = tema.p; ctx.globalAlpha = .35 + .65 * Math.max(0, Math.sin(t * 2 + p.s * 20)); ctx.shadowColor = tema.p; ctx.shadowBlur = 6; ctx.fillRect(x, y, 2, 2); ctx.shadowBlur = 0; }
+      else if (f === 'esporo') { y = H - ((p.y + t * .02 * p.v) % 1) * H; x += Math.sin(t + p.s * 9) * 10; ctx.fillStyle = tema.p; ctx.globalAlpha = .4; ctx.beginPath(); ctx.arc(x, y, 1.6, 0, 7); ctx.fill(); }
+      else if (f === 'nevoa') { x = ((p.x + t * .01 * p.v) % 1) * W; ctx.fillStyle = tema.p; ctx.globalAlpha = .25 * p.s; ctx.beginPath(); ctx.ellipse(x, y, 40, 8, 0, 0, 7); ctx.fill(); }
+    }
+    ctx.restore();
+  }
+  // Herói comandante na coluna esquerda do tabuleiro
+  function desenharHeroi(t) {
+    const x = ox / 2, y = cs * 6.6, tam = cs * .95;
+    const cores = auraCores();
+    if (cores) {
+      ctx.save(); ctx.translate(x, y + cs * .38); ctx.scale(1, .34);
+      for (let i = 0; i < 2; i++) { ctx.strokeStyle = cores[i]; ctx.lineWidth = 3; ctx.shadowColor = cores[0]; ctx.shadowBlur = 10; ctx.beginPath(); ctx.arc(0, 0, cs * .42, t * 2.4 + i * Math.PI, t * 2.4 + i * Math.PI + 1.6); ctx.stroke(); }
+      ctx.restore();
+    }
+    ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(x, y + cs * .38, cs * .28, cs * .08, 0, 0, 7); ctx.fill();
+    const e = INV().equip, q = Math.floor(t * 2.4) % 2;
+    ctx.drawImage(heroiSprite(e.skin || 'aco', e.arma, q), x - tam / 2, y - tam / 2 - (q ? 1 : 0), tam, tam);
+    ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.font = `700 ${Math.max(9, Math.round(cs * .16))}px Inter Tight, sans-serif`; ctx.textAlign = 'center';
+    ctx.fillText('HERÓI', x, y + cs * .62);
+  }
+
+  // ---------- janela de confirmação ----------
+  function confirmar(html, sim = 'Sim', nao = 'Não') {
+    return new Promise((res) => {
+      let m = $('.jg-modal'); if (m) m.remove();
+      m = document.createElement('div'); m.className = 'jg-modal';
+      m.innerHTML = `<div class="jg-modal-box" role="dialog" aria-modal="true"><div class="jg-modal-c"></div><div class="jg-modal-b"><button class="jg-btn sec" data-r="0">${nao}</button><button class="jg-btn" data-r="1">${sim}</button></div></div>`;
+      const c = m.querySelector('.jg-modal-c'); if (typeof html === 'string') c.innerHTML = html; else c.appendChild(html);
+      const fim = (v) => { m.remove(); removeEventListener('keydown', tecla); res(v); };
+      const tecla = (e) => { if (e.key === 'Escape') fim(false); if (e.key === 'Enter' && !(e.target && e.target.tagName === 'INPUT')) fim(true); };
+      m.addEventListener('click', (e) => { if (e.target === m) fim(false); const b = e.target.closest('[data-r]'); if (b) fim(b.dataset.r === '1'); });
+      addEventListener('keydown', tecla);
+      (document.querySelector('.jg') || document.body).appendChild(m);
+      m.querySelector('[data-r="1"]').focus();
+    });
+  }
+  function fichaGuerreiro(id, e = 1) {
+    const u = U[id], m = mult(e), cla = CLAS[u.cla], cl = CLASSES[u.cl];
+    const box = document.createElement('div'); box.className = 'jg-ficha';
+    const fig = document.createElement('div'); fig.className = 'jg-ficha-fig'; fig.style.setProperty('--k', cla.cor); fig.appendChild(miniatura(id, 96));
+    box.appendChild(fig);
+    box.insertAdjacentHTML('beforeend', `<div class="jg-ficha-t"><h3>${u.nome} <span class="est">${estrelas(e)}</span></h3>
+      <p class="tags"><span style="--k:${cla.cor}">${u.cla}</span><span style="--k:${cl.cor}">${u.cl}</span><span>${u.rng > 1 ? 'À distância' : 'Corpo a corpo'}</span></p>
+      <div class="jg-attr"><div><small>Vida</small><b>${Math.round(u.hp * m)}</b></div><div><small>Ataque</small><b>${Math.round(u.atk * m)}</b></div><div><small>Vel. ataque</small><b>${u.as.toFixed(2).replace('.', ',')}/s</b></div><div><small>Alcance</small><b>${u.rng} ${u.rng > 1 ? 'casas' : 'casa'}</b></div></div>
+      <p class="hab">✦ ${HAB[u.hab]}</p>
+      <p class="sin"><b style="color:${cla.cor}">${u.cla}:</b> ${cla.ef[0]} com 2 · ${cla.ef[1]} com 4<br><b style="color:${cl.cor}">${u.cl}:</b> ${cl.ef[0]} com 2 · ${cl.ef[1]} com 4</p></div>`);
+    return box;
+  }
+  function fichaItem(id) {
+    const it = ITENS[id], r = RAR[it.rar], box = document.createElement('div'); box.className = 'jg-ficha';
+    const fig = document.createElement('div'); fig.className = 'jg-ficha-fig'; fig.style.setProperty('--k', r.c);
+    fig.appendChild(previaItem(id, 96)); box.appendChild(fig);
+    const nv = (INV().itens[id] || {}).nv || 1;
+    const efeito = it.tipo === 'arma' ? textoBonus(id, nv) : it.tipo === 'skin' ? 'Novo visual para o seu Herói (só aparência)' : 'Aura girando em volta do seu Herói (só aparência)';
+    box.insertAdjacentHTML('beforeend', `<div class="jg-ficha-t"><h3>${esc(it.tipo === 'arma' ? nomeArma(id) : it.nome)}</h3><p class="tags"><span style="--k:${r.c}">${r.n}</span><span>${it.tipo === 'arma' ? 'Arma' : it.tipo === 'skin' ? 'Visual' : 'Aura'}</span><span>Nível ${it.req}+</span></p><p class="hab">${efeito}</p>${it.tipo === 'arma' ? `<p class="sin">Armas sobem até o nível ${ARMA_NV_MAX}: cada nível deixa o efeito 3% mais forte. Armas raras ou melhores ganham nome próprio no nível 50.</p>` : ''}</div>`);
+    return box;
+  }
+  function previaItem(id, tam) {
+    const it = ITENS[id], e = INV().equip;
+    const skin = it.tipo === 'skin' ? id : (e.skin || 'aco'), arma = it.tipo === 'arma' ? id : e.arma;
+    const w = document.createElement('div'); w.className = 'jg-prev'; w.style.width = w.style.height = tam + 'px';
+    if (it.tipo === 'aura') { w.classList.add('com-aura'); w.style.setProperty('--a', it.a); w.style.setProperty('--a2', it.a2); }
+    const c = document.createElement('canvas'); c.width = c.height = tam; const g = c.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(heroiSprite(skin, arma, 0), 0, 0, tam, tam);
+    w.appendChild(c); return w;
+  }
+
+  // ---------- objetivo e missões do dia ----------
+  const DIARIAS = [
+    { id: 'lutar3', campo: 'lutas', meta: 3, ouro: 3, t: 'Lute 3 vezes', ic: '⚔️' },
+    { id: 'vencer2', campo: 'vit', meta: 2, ouro: 5, t: 'Vença 2 batalhas', ic: '🏆' },
+    { id: 'comprar3', campo: 'compras', meta: 3, ouro: 3, t: 'Recrute 3 guerreiros', ic: '🛒' },
+    { id: 'fundir1', campo: 'fusoes', meta: 1, ouro: 4, t: 'Una 3 iguais (sobe estrela)', ic: '⭐' },
+    { id: 'melhorar1', campo: 'melhorias', meta: 1, ouro: 3, t: 'Melhore uma arma', ic: '🔨' },
+  ];
+  function objetivo() {
+    const el = $('#jg-obj'); if (!el || !S.perfil) return;
+    const p = S.perfil, tema = temaDaFase(p.fase), ini = inimigosDaFase(p.fase), premio = 4 + Math.floor(p.fase / 2);
+    const prox = Object.entries(ITENS).filter(([, i]) => i.req === p.nivel + 1).map(([, i]) => i.nome);
+    const d = p.diario || {}, ok = d.ok || [];
+    const pend = DIARIAS.filter((m) => !ok.includes(m.id));
+    const pronta = pend.find((m) => (d[m.campo] || 0) >= m.meta);
+    el.innerHTML = `<div class="obj-a"><span class="obj-k">🎯 Objetivo</span><b>Vença a Fase ${p.fase}: ${INIMIGOS[(p.fase - 1) % INIMIGOS.length]}</b><small>${tema.n} · ${ini.length} inimigo${ini.length > 1 ? 's' : ''} · prêmio +${premio} 🪙</small></div>
+      <div class="obj-b">${pronta ? `<button class="jg-btn obj-pegar" data-d="${pronta.id}">🎁 Pegar +${pronta.ouro} 🪙 · ${pronta.t}</button>` : pend.length ? `<span class="obj-k">📅 Missão do dia</span><b>${pend[0].ic} ${pend[0].t}</b><small>${Math.min(d[pend[0].campo] || 0, pend[0].meta)}/${pend[0].meta} · +${pend[0].ouro} 🪙</small>` : '<span class="obj-k">📅 Missões do dia</span><b>Todas feitas hoje ✓</b><small>Novas amanhã</small>'}</div>
+      <div class="obj-c">${prox.length ? `<span class="obj-k">🔓 Nível ${p.nivel + 1} libera</span><b>${prox.slice(0, 2).join(' · ')}</b><small>Venda para subir de nível</small>` : '<span class="obj-k">🔓 Desbloqueios</span><b>Tudo liberado no seu nível</b><small>Confira a loja de itens</small>'}</div>`;
+    const b = el.querySelector('.obj-pegar'); if (b) b.onclick = () => pegarDiaria(b.dataset.d);
+  }
+  async function pegarDiaria(id) {
+    try { const j = await api('resgatar_diaria', { id }); S.ouro = j.ouro; S.perfil.ouro = j.ouro; S.perfil.diario = j.diario; toast(`+${j.ganho} ouro! Missão do dia concluída.`); topo(); objetivo(); diarias(); }
+    catch (e) { toast(e.message); }
+  }
+  function diarias() {
+    const box = $('#jg-diarias'); if (!box || !S.perfil) return;
+    const d = S.perfil.diario || {}, ok = d.ok || [];
+    box.innerHTML = `<h4>📅 Missões do dia <small>renovam à meia-noite</small></h4><div class="jg-dlist">${DIARIAS.map((m) => {
+      const v = Math.min(d[m.campo] || 0, m.meta), feito = ok.includes(m.id), pronto = v >= m.meta && !feito;
+      return `<div class="jg-d${feito ? ' feita' : pronto ? ' pronta' : ''}"><span class="ic">${feito ? '✓' : m.ic}</span><div><b>${m.t}</b><div class="bar"><i style="width:${(v / m.meta) * 100}%"></i></div><small>${v}/${m.meta} · +${m.ouro} 🪙</small></div>${pronto ? `<button class="jg-btn" data-d="${m.id}">Pegar</button>` : ''}</div>`;
+    }).join('')}</div>`;
+    box.querySelectorAll('[data-d]').forEach((b) => b.onclick = () => pegarDiaria(b.dataset.d));
+  }
+
+  // ---------- painel do Herói (vestiário) ----------
+  function aplicarInv(j) { if (j.inventario) S.perfil.inventario = j.inventario; if (j.ouro != null) { S.ouro = j.ouro; S.perfil.ouro = j.ouro; } if (j.diario) S.perfil.diario = j.diario; Object.keys(HCACHE).forEach((k) => delete HCACHE[k]); topo(); heroiPainel(); lojaItens(); objetivo(); diarias(); }
+  function heroiPainel() {
+    const box = $('#jg-heroi-p'); if (!box || !S.perfil) return;
+    const I = INV(), e = I.equip, cores = auraCores();
+    const meus = (tipo) => Object.keys(I.itens).filter((id) => ITENS[id] && ITENS[id].tipo === tipo);
+    box.innerHTML = `<div class="jg-vest">
+      <div class="jg-vest-fig"><div class="jg-prev grande${cores ? ' com-aura' : ''}" id="jg-heroi-fig" ${cores ? `style="--a:${cores[0]};--a2:${cores[1]}"` : ''}></div>
+        <h3 id="jg-hnome">${esc(nomeHeroi())}</h3><button class="jg-btn sec" id="jg-hrenomear">✏️ Mudar nome do Herói</button>
+        <p class="jg-vest-b">${e.arma ? `<b>${esc(nomeArma(e.arma))}</b> Nv ${(I.itens[e.arma] || {}).nv || 1}<br>${textoBonus(e.arma, (I.itens[e.arma] || {}).nv || 1)} para todo o time` : 'Sem arma. Compre uma na Loja de itens: o bônus vale para o time inteiro.'}</p></div>
+      <div class="jg-vest-l">
+        <h4>⚔️ Armas</h4><div class="jg-inv">${meus('arma').map((id) => cartaoInv(id, e.arma === id)).join('') || '<p class="vazio">Nenhuma arma ainda.</p>'}</div>
+        <h4>🎽 Visuais</h4><div class="jg-inv">${meus('skin').map((id) => cartaoInv(id, e.skin === id)).join('')}</div>
+        <h4>✨ Auras</h4><div class="jg-inv">${meus('aura').map((id) => cartaoInv(id, e.aura === id)).join('') || '<p class="vazio">Nenhuma aura ainda.</p>'}</div>${e.aura ? '<button class="jg-btn sec mini" data-tirar="aura" style="margin-top:8px">Tirar aura</button>' : ''}
+      </div></div>`;
+    $('#jg-heroi-fig').appendChild(heroiCanvas(150));
+    $('#jg-hrenomear').onclick = renomearHeroi;
+    box.querySelectorAll('.jg-inv-c').forEach((c) => c.insertBefore(previaItem(c.dataset.id, 56), c.firstChild));
+    box.querySelectorAll('[data-eq]').forEach((b) => b.onclick = async () => { try { aplicarInv(await api('equipar', { slot: ITENS[b.dataset.eq].tipo, id: b.dataset.eq })); toast('Equipado!'); } catch (x) { toast(x.message); } });
+    box.querySelectorAll('[data-tirar]').forEach((b) => b.onclick = async () => { try { aplicarInv(await api('equipar', { slot: b.dataset.tirar, id: null })); } catch (x) { toast(x.message); } });
+    box.querySelectorAll('[data-up]').forEach((b) => b.onclick = () => melhorar(b.dataset.up));
+    box.querySelectorAll('[data-nome]').forEach((b) => b.onclick = () => renomearArma(b.dataset.nome));
+  }
+  function cartaoInv(id, eq) {
+    const it = ITENS[id], r = RAR[it.rar], nv = (INV().itens[id] || {}).nv || 1;
+    const extra = it.tipo === 'arma' ? `<small>Nv ${nv}/${ARMA_NV_MAX} · ${textoBonus(id, nv)}</small>
+      ${nv < ARMA_NV_MAX ? `<button class="jg-btn sec mini" data-up="${id}">🔨 Melhorar · ${custoMelhoria(nv)} 🪙</button>` : ''}
+      ${nv >= 50 && it.rar !== 'comum' ? `<button class="jg-btn sec mini" data-nome="${id}">✏️ Dar nome</button>` : ''}` : '';
+    return `<div class="jg-inv-c${eq ? ' eq' : ''}" data-id="${id}" style="--k:${r.c}"><b>${esc(it.tipo === 'arma' ? nomeArma(id) : it.nome)}</b><span class="rar">${r.n}</span>${extra}${eq ? '<span class="jg-tag ok">Equipado</span>' : `<button class="jg-btn mini" data-eq="${id}">Equipar</button>`}</div>`;
+  }
+  async function melhorar(id) {
+    const nv = (INV().itens[id] || {}).nv || 1, custo = custoMelhoria(nv);
+    if (S.ouro < custo) return toast('Ouro insuficiente.');
+    const ok = await confirmar(`<div class="jg-q"><h3>Melhorar ${esc(nomeArma(id))}?</h3><p>Nv ${nv} → <b>Nv ${nv + 1}</b></p><p>${textoBonus(id, nv)}<br>→ <b>${textoBonus(id, nv + 1)}</b></p><p class="custo">Custa ${custo} 🪙 · você tem ${S.ouro} 🪙</p></div>`, `Melhorar · ${custo} 🪙`, 'Cancelar');
+    if (!ok) return;
+    try { aplicarInv(await api('melhorar', { id })); toast('Arma melhorada!'); } catch (e) { toast(e.message); }
+  }
+  async function pedirTexto(titulo, atual, max) {
+    const w = document.createElement('div'); w.className = 'jg-q';
+    w.innerHTML = `<h3>${titulo}</h3><input class="jg-in" maxlength="${max}" value="${esc(atual)}"><p class="custo">De 2 a ${max} letras ou números.</p>`;
+    const p = confirmar(w, 'Salvar', 'Cancelar'); setTimeout(() => { const i = w.querySelector('input'); i.focus(); i.select(); i.onkeydown = (e) => { if (e.key === 'Enter') w.closest('.jg-modal').querySelector('[data-r="1"]').click(); }; }, 30);
+    return (await p) ? w.querySelector('input').value.trim() : null;
+  }
+  async function renomearHeroi() { const n = await pedirTexto('Nome do seu Herói', nomeHeroi(), 20); if (!n) return; try { aplicarInv(await api('heroi_nome', { nome: n })); toast('Nome salvo!'); } catch (e) { toast(e.message); } }
+  async function renomearArma(id) { const n = await pedirTexto('Nome da sua arma lendária', nomeArma(id), 24); if (!n) return; try { aplicarInv(await api('renomear', { id, nome: n })); toast('A arma ganhou um nome!'); } catch (e) { toast(e.message); } }
+
+  // ---------- loja de itens ----------
+  function lojaItens() {
+    const box = $('#jg-itens-p'); if (!box || !S.perfil) return;
+    const I = INV(), nv = S.perfil.nivel;
+    const sec = (tipo, titulo) => `<h4>${titulo}</h4><div class="jg-li">${Object.keys(ITENS).filter((id) => ITENS[id].tipo === tipo && ITENS[id].preco > 0).sort((a, b) => ITENS[a].req - ITENS[b].req || ITENS[a].preco - ITENS[b].preco).map((id) => {
+      const it = ITENS[id], r = RAR[it.rar], tem = !!I.itens[id], trava = nv < it.req;
+      return `<div class="jg-li-c${tem ? ' tem' : ''}${trava ? ' trava' : ''}" data-id="${id}" style="--k:${r.c}"><b>${it.nome}</b><span class="rar">${r.n}</span><small>${it.tipo === 'arma' ? it.d : it.tipo === 'skin' ? 'Visual do Herói' : 'Aura do Herói'}</small>${tem ? '<span class="jg-tag ok">Você tem</span>' : trava ? `<span class="jg-tag">🔒 Nível ${it.req}</span>` : `<button class="jg-btn mini" data-buy="${id}">${it.preco} 🪙</button>`}</div>`;
+    }).join('')}</div>`;
+    box.innerHTML = `<p class="jg-li-i">Seu nível: <b>${nv}</b> · Ouro: <b>${S.ouro} 🪙</b>. Itens novos liberam conforme você sobe de nível vendendo.</p>${sec('arma', '⚔️ Armas (bônus para o time todo)')}${sec('skin', '🎽 Visuais do Herói')}${sec('aura', '✨ Auras')}`;
+    box.querySelectorAll('.jg-li-c').forEach((c) => { c.insertBefore(previaItem(c.dataset.id, 56), c.firstChild); c.onclick = (e) => { if (!e.target.closest('[data-buy]')) verItem(c.dataset.id); }; });
+    box.querySelectorAll('[data-buy]').forEach((b) => b.onclick = () => comprarItem(b.dataset.buy));
+  }
+  function verItem(id) { confirmar(fichaItem(id), 'Fechar', 'Voltar'); }
+  async function comprarItem(id) {
+    const it = ITENS[id];
+    if (S.ouro < it.preco) return toast(`Ouro insuficiente: precisa de ${it.preco} 🪙.`);
+    const w = fichaItem(id); w.insertAdjacentHTML('beforeend', `<p class="jg-q-p">Comprar <b>${it.nome}</b> por <b>${it.preco} 🪙</b>? Você tem ${S.ouro} 🪙.</p>`);
+    if (!(await confirmar(w, `Sim, comprar · ${it.preco} 🪙`, 'Não'))) return;
+    try { aplicarInv(await api('comprar_item', { id })); toast(`${it.nome} comprado e equipado!`); } catch (e) { toast(e.message); }
+  }
+
   window.abrirArena = () => { const el = document.querySelector("[onclick*=\"nav('jogo'\"]"); if (typeof nav === 'function' && el) nav('jogo', el); scrollTo({ top: 0, behavior: 'smooth' }); };
   let _resumo = null;
   window.InfynixJogo = { abrir: carregar, _S: S, _inimigos: inimigosDaFase,
-    resumo: () => (_resumo = _resumo || api('sync').then((j) => j.perfil).catch(() => { _resumo = null; return null; })),
+    resumo: () => (_resumo = _resumo || api('sync').then((j) => { if (!S.perfil) S.perfil = j.perfil; return j.perfil; }).catch(() => { _resumo = null; return null; })),
+    heroi: (tam) => heroiCanvas(tam), aura: () => auraCores(), nomeHeroi: () => nomeHeroi(),
     mini: (id, tam) => (U[id] ? miniatura(id, tam) : null),
     nome: (id) => (U[id] ? U[id].nome : '') };
 })();
