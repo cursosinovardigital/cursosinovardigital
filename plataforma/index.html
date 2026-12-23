@@ -1008,6 +1008,12 @@ main>section:has(+ section.cont){padding-bottom:36px!important}
 @keyframes pfFloatF{0%,100%{transform:perspective(1600px) rotateX(4deg) translateY(0)}50%{transform:perspective(1600px) rotateX(4deg) translateY(-12px)}}
 @media(max-width:960px){@keyframes pfFloatF{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}}
 @media(prefers-reduced-motion:reduce){.pf-img img,.pf-frame{animation:none}}
+
+.pf-video{position:relative;aspect-ratio:16/9;background:#000}
+.pf-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.pf-frame{animation:pfFloatV 7s ease-in-out infinite!important;transform:none}
+@keyframes pfFloatV{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){.pf-frame{animation:none!important}}
 </style>
 </head>
 <body>
@@ -1081,8 +1087,8 @@ main>section:has(+ section.cont){padding-bottom:36px!important}
     <h2 class="disp h2 rv d1">Tudo o que você precisa <span class="ac">pra vender online.</span></h2>
     <p class="pf-lead rv d2">Do pagamento à entrega automática, num painel só. Você cadastra o produto, divulga o link e acompanha cada venda em tempo real.</p>
     <figure class="pf-frame rv d2">
-      <div class="pf-bar"><i></i><i></i><i></i><span>infynixhub.com.br/painel</span></div>
-      <img src="/brand/plataforma/painel.webp" alt="Painel do produtor do InfynixHub com vendas, ticket médio e gráfico dos últimos 30 dias" width="1600" height="1000" loading="lazy" decoding="async">
+      <div class="pf-bar"><i></i><i></i><i></i><span>infynixhub.com.br/plataforma</span></div>
+      <div class="pf-video"><iframe src="https://www.youtube-nocookie.com/embed/l-2PGBJxWdQ?rel=0&modestbranding=1&playsinline=1" title="Conheça a plataforma InfynixHub" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
     </figure>
     <p class="pf-note">Imagens da plataforma com dados de exemplo.</p>
   </div>
