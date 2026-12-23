@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baixe o app InfynixHub | Vendas e alertas no celular</title>
+<meta name="description" content="Instale o app da InfynixHub no Android ou iPhone e receba um alerta a cada venda aprovada, com seus produtos, vendas e afiliados na palma da mão.">
+<link rel="canonical" href="https://infynixhub.com.br/app/">
+<link rel="icon" type="image/png" href="/brand/infynix-icon-64.png">
+<link rel="apple-touch-icon" href="/brand/app/apple-touch-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#08080A">
+<meta property="og:title" content="Baixe o app InfynixHub">
+<meta property="og:description" content="Receba um alerta a cada venda aprovada, direto no celular.">
+<meta property="og:image" content="https://infynixhub.com.br/brand/app/icone-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/botoes.css?v=1">
+<style>
+:root{--ac:#FF5A1F;--bg:#08080A;--mut:#a3a3ad;--fb:'Inter Tight',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:#f4f4f6;font-family:var(--fb);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header{padding:22px 0}
+header .wrap{display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em}
+.logo b{color:var(--ac)}
+.back{font-size:14px;color:var(--mut)}
+.back:hover{color:#fff}
+.hero{padding:56px 0 80px;background:radial-gradient(60% 70% at 80% 30%,rgba(255,90,31,.18),transparent 70%)}
+.grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.k{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ac)}
+h1{font-family:Anton,sans-serif;font-weight:400;font-size:clamp(44px,6vw,78px);line-height:1;letter-spacing:.005em;margin:14px 0 18px;text-transform:uppercase}
+h1 span{color:var(--ac)}
+.sub{color:var(--mut);font-size:18px;max-width:46ch}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.dl{display:inline-flex;align-items:center;gap:12px;padding:16px 24px;border-radius:14px;font-weight:700;font-size:16px;border:1px solid #2a2a31;background:#111114;transition:border-color .25s,transform .25s}
+.dl:hover{border-color:var(--ac);transform:translateY(-2px)}
+.dl small{display:block;font-weight:500;font-size:12px;color:var(--mut)}
+.dl.pri{background:linear-gradient(180deg,#ff7a3a,#ff5a1f);color:#140600;border-color:transparent;box-shadow:0 12px 40px rgba(255,90,31,.3)}
+.dl.pri small{color:#3a1405}
+.dl svg{flex:none}
+.nota{font-size:13px;color:var(--mut);margin-top:14px;max-width:52ch}
+.phone{justify-self:center;width:300px;aspect-ratio:9/19;border-radius:44px;border:10px solid #1b1b20;background:#0d0d10;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 1px #2a2a31;position:relative;overflow:hidden;padding:56px 14px 14px}
+.phone:before{content:"";position:absolute;top:12px;left:50%;transform:translateX(-50%);width:90px;height:24px;border-radius:20px;background:#000}
+.clock{text-align:center;font-family:Anton,sans-serif;font-size:62px;line-height:1;color:#fff}
+.date{text-align:center;color:var(--mut);font-size:13px;margin-bottom:22px}
+.notif{display:flex;gap:10px;background:rgba(40,40,46,.85);backdrop-filter:blur(8px);border-radius:18px;padding:12px;margin-bottom:10px;animation:entra .8s cubic-bezier(.2,.8,.2,1) both}
+.notif:nth-child(4){animation-delay:.5s}.notif:nth-child(5){animation-delay:1s}
+.notif img{width:36px;height:36px;border-radius:9px;flex:none}
+.notif b{font-size:13px;display:block}
+.notif p{font-size:12.5px;color:#d6d6dc;line-height:1.35}
+.notif i{font-style:normal;font-size:11px;color:var(--mut);margin-left:auto;align-self:flex-start}
+@keyframes entra{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+.passos{padding:20px 0 90px}
+.passos h2{font-size:clamp(26px,3vw,36px);font-weight:800;letter-spacing:-.02em;margin-bottom:24px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{border:1px solid #232329;border-radius:20px;padding:26px;background:#0e0e11}
+.card h3{font-size:18px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.card ol{padding-left:18px;color:var(--mut);font-size:15px}
+.card li{margin-bottom:6px}
+.card li b{color:#eee}
+footer{border-top:1px solid #1d1d22;padding:28px 0;color:var(--mut);font-size:13px}
+[hidden]{display:none!important}
+button.dl{color:#f4f4f6;font-family:var(--fb);cursor:pointer;text-align:left}
+@media(max-width:880px){.grid{grid-template-columns:1fr}.phone{width:260px}.cards{grid-template-columns:1fr}.hero{padding-top:24px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="/"><img src="/brand/infynix-logo.svg" alt="" width="52" height="32"><span>INFYNIX<b>HUB</b></span></a>
+  <a class="back" href="/plataforma/">← Voltar para a plataforma</a>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap grid">
+  <div>
+    <span class="k">App InfynixHub</span>
+    <h1>Cada venda,<br><span>na hora</span>, no seu celular.</h1>
+    <p class="sub">Instale o app da InfynixHub e receba um alerta com a nossa logo a cada venda aprovada. Seus produtos, vendas e afiliados sempre à mão.</p>
+    <div class="acts">
+      <a class="dl pri" id="btnApk" href="/app/InfynixHub.apk" download hidden>
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 00-.66-.38l-1.86 3.22a11.4 11.4 0 00-9.84 0L5.22 5.92a.38.38 0 00-.66.38L6.4 9.48A10.8 10.8 0 001 18h22a10.8 10.8 0 00-5.4-8.52zM7 15.25a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5zm10 0a1.25 1.25 0 110-2.5 1.25 1.25 0 010 2.5z"/></svg>
+        <span>Baixar para Android<small>Arquivo APK · grátis</small></span>
+      </a>
+      <button class="dl" id="btnInstalar" type="button">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg>
+        <span>Instalar pelo navegador<small>Android, iPhone e computador</small></span>
+      </button>
+    </div>
+    <p class="nota" id="instalarMsg">Depois de instalar, entre na sua conta e toque em <b>Ativar alertas</b>.</p>
+  </div>
+  <div class="phone" aria-hidden="true">
+    <div class="clock">09:41</div>
+    <div class="date">quarta-feira, 23 de dezembro</div>
+    <div class="notif"><img src="/brand/app/icone-192.png" alt=""><div><b>💰 Venda aprovada!</b><p>R$ 297,00 · Curso Completo · Pix<br>Você recebe R$ 270,30</p></div><i>agora</i></div>
+    <div class="notif"><img src="/brand/app/icone-192.png" alt=""><div><b>💰 Venda aprovada!</b><p>R$ 97,00 · E-book · Cartão</p></div><i>2 min</i></div>
+    <div class="notif"><img src="/brand/app/icone-192.png" alt=""><div><b>🤝 Comissão de afiliado!</b><p>R$ 48,50 · Mentoria</p></div><i>9 min</i></div>
+  </div>
+</div></section>
+
+<section class="passos"><div class="wrap">
+  <h2>Como instalar</h2>
+  <div class="cards">
+    <div class="card"><h3>🤖 Android (APK)</h3><ol>
+      <li>Toque em <b>Baixar para Android</b>.</li>
+      <li>Abra o arquivo baixado. Se o celular pedir, permita <b>instalar apps desta fonte</b>.</li>
+      <li>Toque em <b>Instalar</b>, abra o app e entre na sua conta.</li>
+    </ol></div>
+    <div class="card"><h3>🌐 Android pelo Chrome</h3><ol>
+      <li>Toque em <b>Instalar pelo navegador</b>.</li>
+      <li>Ou no menu <b>⋮</b>, toque em <b>Instalar app</b>.</li>
+      <li>Abra pelo ícone e toque em <b>Ativar alertas</b>.</li>
+    </ol></div>
+    <div class="card"><h3>🍎 iPhone (iOS 16.4+)</h3><ol>
+      <li>Abra esta página no <b>Safari</b>.</li>
+      <li>Toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>.</li>
+      <li>Abra pelo ícone, entre e toque em <b>Ativar alertas</b>.</li>
+    </ol></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">© InfynixHub · <a href="/">infynixhub.com.br</a></div></footer>
+
+<script>
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(function(){});
+(function(){
+  var apk=document.getElementById('btnApk');
+  fetch('/app/InfynixHub.apk',{method:'HEAD'}).then(function(r){if(r.ok)apk.hidden=false}).catch(function(){});
+  var adiado=null,btn=document.getElementById('btnInstalar'),msg=document.getElementById('instalarMsg');
+  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var instalado=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  if(instalado){msg.innerHTML='Você já está usando o app. Entre na sua conta e toque em <b>Ativar alertas</b>.';}
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();adiado=e;});
+  btn.addEventListener('click',function(){
+    if(adiado){adiado.prompt();adiado.userChoice.then(function(c){if(c.outcome==='accepted'){msg.innerHTML='Pronto! Abra a InfynixHub pelo ícone, entre e toque em <b>Ativar alertas</b>.';}adiado=null;});return;}
+    if(ios){msg.innerHTML='No iPhone: toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>. Use o Safari (iOS 16.4 ou mais novo).';return;}
+    msg.innerHTML='No Chrome, abra o menu <b>⋮</b> e toque em <b>Instalar app</b> (ou <b>Adicionar à tela inicial</b>).';
+  });
+})();
+</script>
+</body>
+</html>
