@@ -866,13 +866,13 @@ html[data-tema="escuro"] .arena-card[data-tier="1"]{--auraT:#D5DEE8}html[data-te
 
         <div class="user-profile" onclick="document.getElementById('pDropdown').classList.toggle('active')">
             <div class="user-info">
-                <span class="user-name">Víctor Soati Ávila</span>
+                <span class="user-name"></span>
                 <span class="user-level">🥉 BRONZE</span>
             </div>
             <img id="minha_foto_gmail" src="" class="user-avatar"
                  onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2236%22 height=%2236%22 viewBox=%220 0 36 36%22%3E%3Ccircle cx=%2218%22 cy=%2218%22 r=%2218%22 fill=%22%23FF6600%22/%3E%3Ctext x=%2218%22 y=%2223%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2215%22 font-family=%22sans-serif%22%3EV%3C/text%3E%3C/svg%3E'" />
             <div class="profile-dropdown" id="pDropdown">
-                <div class="drop-header">inovardigital91@gmail.com</div>
+                <div class="drop-header"></div>
                 <a href="perfil.html" class="drop-link"><i class="far fa-user"></i> Meu perfil</a>
                 <a href="ajuda.html" target="_blank" class="drop-link"><i class="fas fa-life-ring"></i> Central de ajuda</a>
                 <a href="#" onclick="fazerLogout()" class="drop-link danger"><i class="fas fa-sign-out-alt"></i> Sair da conta</a>
@@ -1260,7 +1260,7 @@ html[data-tema="escuro"] .arena-card[data-tier="1"]{--auraT:#D5DEE8}html[data-te
                     <div class="bf-grid">
                         <label>Nome da empresa *<input name="empresa" required maxlength="120" placeholder="Ex.: Academia Força Total"></label>
                         <label>Segmento *<input name="segmento" required maxlength="120" placeholder="Ex.: academia, clínica, loja de roupas"></label>
-                        <label>Cidade / região<input name="cidade" maxlength="120" placeholder="Ex.: Guarulhos/SP"></label>
+                        <label>Cidade / região<input name="cidade" maxlength="120" placeholder="Ex.: São Paulo/SP"></label>
                         <label>WhatsApp para contato *<input name="whatsapp" required maxlength="30" inputmode="tel" placeholder="(11) 90000-0000"></label>
                     </div>
                 </div>
@@ -1678,7 +1678,7 @@ html[data-tema="escuro"] .arena-card[data-tier="1"]{--auraT:#D5DEE8}html[data-te
                         <div class="form-group"><label class="form-label">Categoria</label><select id="ipt_categoria" class="search-input"><option value="">Selecione uma categoria</option></select></div>
                         <div class="form-group"><label class="form-label">Subcategoria</label><select id="ipt_subcategoria" class="search-input" disabled><option value="">Escolha a categoria primeiro</option></select></div>
                         <div class="form-group"><label class="form-label">Capa do produto</label><input type="file" id="edit-prod-capa-file" accept="image/*" class="search-input" style="padding:11px 14px;"></div>
-                        <img id="preview-capa-produto" src="" style="width:100%;height:160px;object-fit:cover;border-radius:var(--radius-md);display:none;border:1px solid var(--border);margin-bottom:16px;">
+                        <img id="preview-capa-produto" style="width:100%;height:160px;object-fit:cover;border-radius:var(--radius-md);display:none;border:1px solid var(--border);margin-bottom:16px;">
                         <div class="form-group"><label class="form-label">E-mail de suporte</label><input type="email" id="ipt_email_suporte" class="search-input" placeholder="seu@email.com"></div>
                     </div>
                 </div>
@@ -1725,7 +1725,7 @@ html[data-tema="escuro"] .arena-card[data-tier="1"]{--auraT:#D5DEE8}html[data-te
         <div style="background:#0F1117;height:100%;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:36px 22px 22px;">
             <div style="position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(99,102,241,.16),transparent 70%);filter:blur(40px);animation:pulseGlow 5s infinite alternate;"></div>
             <div style="position:relative;z-index:2;width:100%;border-radius:20px;overflow:hidden;box-shadow:0 25px 60px rgba(0,0,0,.5);animation:floatCard 5s ease-in-out infinite;">
-                <img id="modalProdutoCapa" src="" style="width:100%;height:380px;object-fit:cover;display:block;">
+                <img id="modalProdutoCapa" style="width:100%;height:380px;object-fit:cover;display:block;">
             </div>
             <button id="btnAfiliarProduto" style="width:100%;height:48px;border:none;border-radius:var(--radius-md);background:linear-gradient(135deg,#16A34A,#22C55E);color:white;font-size:14px;font-weight:800;cursor:pointer;margin-top:22px;position:relative;z-index:2;box-shadow:0 10px 28px rgba(34,197,94,.22);transition:var(--transition);font-family:var(--font-body);" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">Afiliar-se agora</button>
         </div>
@@ -1753,7 +1753,7 @@ html[data-tema="escuro"] .arena-card[data-tier="1"]{--auraT:#D5DEE8}html[data-te
 <div id="modal-vitrine" style="display:none;position:fixed;inset:0;background:rgba(15,17,23,.78);backdrop-filter:blur(10px);z-index:999999;align-items:center;justify-content:center;padding:20px;overflow-y:auto;">
     <div class="modal-content" style="max-width:880px;width:100%;height:auto;border-radius:var(--radius-2xl);overflow:hidden;padding:0;margin:auto;">
         <div style="display:grid;grid-template-columns:1fr 1fr;min-height:500px;" class="vitrine-modal-grid">
-            <div style="background:#111827;position:relative;min-height:260px;"><img id="modal-vitrine-img" src="" style="width:100%;height:100%;object-fit:cover;display:block;min-height:260px;"></div>
+            <div style="background:#111827;position:relative;min-height:260px;"><img id="modal-vitrine-img" style="width:100%;height:100%;object-fit:cover;display:block;min-height:260px;"></div>
             <div style="padding:36px;display:flex;flex-direction:column;justify-content:center;">
                 <div id="modal-vitrine-categoria" style="font-size:10px;font-weight:900;color:var(--purple);margin-bottom:12px;letter-spacing:.5px;text-transform:uppercase;">MARKETING DIGITAL</div>
                 <h2 id="modal-vitrine-title" style="font-family:var(--font-display);font-size:28px;font-weight:800;line-height:1.15;letter-spacing:-1.5px;margin:0 0 16px 0;">Nome Produto</h2>
@@ -1807,7 +1807,17 @@ const BASE = new URL('./', location.href).href;
         auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
     });
 
-    _supabase.auth.onAuthStateChange(async (event, session) => { console.log('AUTH:', event, session); });
+    _supabase.auth.onAuthStateChange(async (event, session) => { if (session?.user) preencherUsuario(session.user); });
+
+    async function preencherUsuario(user) {
+        if (!user) return;
+        let nome = user.user_metadata?.full_name || user.user_metadata?.name || '';
+        try { const { data: pf } = await _supabase.from('perfis').select('nome_completo').eq('id', user.id).maybeSingle(); if (pf?.nome_completo) nome = pf.nome_completo; } catch (e) {}
+        if (!nome) nome = String(user.email || '').split('@')[0];
+        document.querySelectorAll('.user-name').forEach(el => { el.textContent = nome; });
+        document.querySelectorAll('.drop-header').forEach(el => { el.textContent = user.email || ''; });
+    }
+    _supabase.auth.getSession().then(({ data }) => { if (data?.session?.user) preencherUsuario(data.session.user); }).catch(() => {});
 
     function setProfilePhoto(url) {
         const img = document.getElementById('minha_foto_gmail');
@@ -2958,7 +2968,7 @@ document.querySelectorAll('.content-area').forEach(function(c){c.addEventListene
     if(nome&&nome.trim()) document.getElementById('ac-nome').textContent=nome.trim().split(' ')[0];
     if('IntersectionObserver' in window){ new IntersectionObserver(es=>es.forEach(e=>card.classList.toggle('pausa',!e.isIntersecting))).observe(card); }
     document.addEventListener('visibilitychange',()=>card.classList.toggle('pausa',document.hidden));
-    (window.requestIdleCallback||setTimeout)(heroi,1500);
+    if(window.requestIdleCallback) requestIdleCallback(heroi,{timeout:1500}); else setTimeout(heroi,1500);
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',iniciar); else iniciar();
 })();
