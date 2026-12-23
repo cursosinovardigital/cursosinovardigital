@@ -8,7 +8,7 @@
 
   function carregar(sb) {
     if (cache) return cache;
-    cache = sb.from('categorias').select('id,pai_id,nome,slug,icone,ordem').eq('ativo', true).order('ordem').then(({ data, error }) => {
+    cache = sb.from('categorias').select('id,pai_id,nome,slug,icone,ordem,tipos').eq('ativo', true).order('ordem').then(({ data, error }) => {
       if (error || !data) { cache = null; return { principais: [], porNome: {} }; }
       const principais = data.filter((c) => !c.pai_id).map((c) => ({ ...c, subs: [] }));
       const porId = {}; principais.forEach((c) => { porId[c.id] = c; });
@@ -29,9 +29,14 @@
     selSub.value = valor || '';
   }
 
-  async function definir(selCat, selSub, valorCat, valorSub) {
+  // tipo (opcional): mostra só as categorias que servem para esse tipo de produto (coluna tipos; vazia = serve para todos)
+  const normTipo = (t) => (t === 'encapsulado' ? 'fisico' : t);
+  const serve = (c, tipo) => { tipo = normTipo(tipo); return !tipo || !c.tipos || !c.tipos.length || c.tipos.includes(tipo); };
+  async function definir(selCat, selSub, valorCat, valorSub, tipo) {
     const sb = selCat._infxSb;
-    const d = await carregar(sb);
+    const d0 = await carregar(sb);
+    if (tipo === undefined && selCat._infxTipo) tipo = selCat._infxTipo.value;
+    const d = { principais: d0.principais.filter((c) => serve(c, tipo)), porNome: d0.porNome };
     const nomes = d.principais.map((c) => c.nome);
     let extra = '';
     if (valorCat && !nomes.includes(valorCat)) extra = `<option value="${esc(valorCat)}">${esc(valorCat)}</option>`;
@@ -41,9 +46,17 @@
     opcoesSub(selSub, d.porNome[valorCat], valorSub);
   }
 
-  function ligar(sb, selCat, selSub) {
+  function ligar(sb, selCat, selSub, selTipo) {
     if (!selCat) return;
     selCat._infxSb = sb;
+    if (selTipo && !selTipo._infxLigado) {
+      selTipo._infxLigado = true; selCat._infxTipo = selTipo;
+      selTipo.addEventListener('change', async () => {
+        const d = await carregar(sb), atual = d.porNome[selCat.value];
+        const manter = atual && serve(atual, selTipo.value);
+        definir(selCat, selSub, manter ? selCat.value : '', manter && selSub ? selSub.value : '', selTipo.value);
+      });
+    }
     if (!selCat._infxLigado) {
       selCat._infxLigado = true;
       selCat.addEventListener('change', async () => { const d = await carregar(sb); opcoesSub(selSub, d.porNome[selCat.value], ''); });

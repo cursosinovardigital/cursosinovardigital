@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>InfynixHub | Console Maestro</title>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
-    <script src="assets/categorias.js"></script>
+    <script src="assets/categorias.js?v=2"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>try{document.documentElement.dataset.tema=localStorage.getItem("infx_tema")||"escuro"}catch(e){document.documentElement.dataset.tema="escuro"}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -913,6 +913,9 @@ html[data-tema="escuro"] .arena-card[data-tier="1"]{--auraT:#D5DEE8}html[data-te
                 <i class="fas fa-chevron-down nav-arrow"></i>
             </div>
             <div class="nav-submenu">
+                <div class="nav-subitem" onclick="nav('novo', this)">
+                    <i class="fas fa-plus" style="font-size:9px;"></i> Novo Produto
+                </div>
                 <div class="nav-subitem" onclick="nav('prod', this)">
                     <i class="fas fa-circle" style="font-size:5px;"></i> Meus Produtos
                 </div>
@@ -1162,6 +1165,26 @@ html[data-tema="escuro"] .arena-card[data-tier="1"]{--auraT:#D5DEE8}html[data-te
         <!-- PRODUTOS -->
         <section id="aba-jogo" class="aba-section"><div id="jogo-raiz"></div></section>
 
+        <section id="aba-novo" class="aba-section">
+            <div class="page-header">
+                <div class="page-header-left">
+                    <div class="page-eyebrow">Maestro Studio</div>
+                    <h1 class="page-title">Novo Produto</h1>
+                    <p class="page-subtitle">Escolha o que você vai vender. Mostramos só os campos e as categorias que fazem sentido para cada tipo.</p>
+                </div>
+            </div>
+            <style>
+            .np-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+            .np-card{text-align:left;display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:var(--radius-lg,16px);border:1px solid var(--border);background:var(--surface,#111);color:var(--text);cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s;font:inherit}
+            .np-card:hover{transform:translateY(-3px);border-color:var(--orange,#FF5A1F);box-shadow:0 18px 40px -20px rgba(255,90,31,.6)}
+            .np-card i{font-size:28px;color:var(--orange,#FF5A1F)}
+            .np-card b{font-size:16px}
+            .np-card span{font-size:13px;color:var(--text-3);line-height:1.5;flex:1}
+            .np-card em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--orange,#FF5A1F)}
+            </style>
+            <div class="np-grid"><button type="button" class="np-card" onclick="novoProduto('curso')"><i class="ph ph-play-circle"></i><b>Curso online</b><span>Aulas em vídeo com módulos, área de membros e progresso do aluno.</span><em>Criar curso online →</em></button><button type="button" class="np-card" onclick="novoProduto('ebook')"><i class="ph ph-book-open"></i><b>E-book / PDF</b><span>Entrega automática do arquivo logo após a compra aprovada.</span><em>Criar e-book →</em></button><button type="button" class="np-card" onclick="novoProduto('fisico')"><i class="ph ph-package"></i><b>Produto físico</b><span>Estoque, peso, frete e prazo de envio. Para loja e produtos com entrega.</span><em>Criar produto físico →</em></button><button type="button" class="np-card" onclick="novoProduto('mentoria')"><i class="ph ph-chats-circle"></i><b>Mentoria</b><span>Sessões ao vivo, individuais ou em grupo, com agenda e link da chamada.</span><em>Criar mentoria →</em></button><button type="button" class="np-card" onclick="novoProduto('assinatura')"><i class="ph ph-arrows-clockwise"></i><b>Assinatura</b><span>Cobrança recorrente para comunidade, clube ou conteúdo mensal.</span><em>Criar assinatura →</em></button><button type="button" class="np-card" onclick="novoProduto('servico')"><i class="ph ph-briefcase"></i><b>Serviço</b><span>Projeto sob encomenda. O cliente envia o briefing depois da compra.</span><em>Criar serviço →</em></button><button type="button" class="np-card" onclick="novoProduto('template')"><i class="ph ph-squares-four"></i><b>Template / Planilha</b><span>Modelos prontos: Canva, Notion, planilhas, contratos e scripts.</span><em>Criar template →</em></button><button type="button" class="np-card" onclick="novoProduto('software')"><i class="ph ph-code"></i><b>Software / SaaS</b><span>Venda o acesso a uma ferramenta, aplicativo ou plugin.</span><em>Criar software →</em></button><button type="button" class="np-card" onclick="novoProduto('evento')"><i class="ph ph-calendar-star"></i><b>Evento / Workshop</b><span>Ingresso para aula ao vivo, imersão ou workshop com data marcada.</span><em>Criar evento →</em></button><button type="button" class="np-card" onclick="novoProduto('podcast')"><i class="ph ph-microphone"></i><b>Podcast Premium</b><span>Episódios exclusivos para quem compra ou assina.</span><em>Criar podcast premium →</em></button></div>
+        </section>
+
         <section id="aba-prod" class="aba-section">
             <div class="page-header">
                 <div class="page-header-left">
@@ -1173,7 +1196,7 @@ html[data-tema="escuro"] .arena-card[data-tier="1"]{--auraT:#D5DEE8}html[data-te
                     <button class="btn-primary btn-orange" style="height:46px;" onclick="if(document.getElementById('edit-prod-id').value){window.location.href='produtor.html?id='+document.getElementById('edit-prod-id').value}else{alert('Abra um produto primeiro.')}">
                         <i class="fas fa-clapperboard"></i> Estúdio
                     </button>
-                    <button class="btn-primary" style="height:46px;" onclick="openProductModal()">
+                    <button class="btn-primary" style="height:46px;" onclick="nav('novo', document.querySelector('.nav-subitem[onclick*=novo]'))">
                         <i class="fas fa-plus"></i> Criar Produto
                     </button>
                 </div>
@@ -1989,7 +2012,8 @@ const BASE = new URL('./', location.href).href;
     function ligarCategorias(cat, sub) {
         const selCat = document.getElementById('ipt_categoria'), selSub = document.getElementById('ipt_subcategoria');
         if (!window.InfxCat) return;
-        InfxCat.ligar(_supabase, selCat, selSub);
+        const selTipo = document.getElementById('ipt_tipo_produto');
+        InfxCat.ligar(_supabase, selCat, selSub, selTipo);
         return InfxCat.definir(selCat, selSub, cat || '', sub || '');
     }
 
@@ -2487,6 +2511,15 @@ const brlF = v => 'R$ ' + Number(v||0).toFixed(2).replace('.', ',');
         });
     }
 
+    function novoProduto(tipo) {
+        const m = document.getElementById('modalProduct'); if (!m) return;
+        document.getElementById('edit-prod-id').value = '';
+        m.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]), textarea').forEach(el => { if (el.type === 'file') el.value = ''; else el.value = ''; });
+        const prev = document.getElementById('preview-capa-produto'); if (prev) prev.style.display = 'none';
+        const sel = document.getElementById('ipt_tipo_produto'); if (sel) { sel.value = tipo; sel.dispatchEvent(new Event('change')); }
+        ligarCategorias('', '');
+        openProductModal();
+    }
     function openProductModal() { const novo = !document.getElementById('edit-prod-id').value; if (novo) ligarCategorias('', ''); const bd = document.getElementById('btn-del-prod'); if (bd) bd.style.display = novo ? 'none' : ''; document.getElementById('modalProduct').classList.add('active'); }
     function closeProductModal() { document.getElementById('modalProduct').classList.remove('active'); document.getElementById('edit-prod-id').value = ''; }
     async function deleteProductFromModal() {
