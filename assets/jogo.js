@@ -613,5 +613,9 @@
   }
 
   window.abrirArena = () => { const el = document.querySelector("[onclick*=\"nav('jogo'\"]"); if (typeof nav === 'function' && el) nav('jogo', el); scrollTo({ top: 0, behavior: 'smooth' }); };
-  window.InfynixJogo = { abrir: carregar, _S: S, _inimigos: inimigosDaFase };
+  let _resumo = null;
+  window.InfynixJogo = { abrir: carregar, _S: S, _inimigos: inimigosDaFase,
+    resumo: () => (_resumo = _resumo || api('sync').then((j) => j.perfil).catch(() => { _resumo = null; return null; })),
+    mini: (id, tam) => (U[id] ? miniatura(id, tam) : null),
+    nome: (id) => (U[id] ? U[id].nome : '') };
 })();

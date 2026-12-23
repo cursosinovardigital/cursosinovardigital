@@ -734,6 +734,56 @@ html[data-tema="escuro"] header.maestro-top-bar{background:rgba(10,10,13,.78);bo
 html[data-tema="escuro"] header.maestro-top-bar.rolou{background:rgba(10,10,13,.94);box-shadow:0 10px 30px -18px rgba(0,0,0,.8)}
 html[data-tema="escuro"] .goals-container{background:var(--surface-2);border-color:var(--border)}
 html[data-tema="escuro"] .brand-word{color:var(--text)!important}
+/* ===== cartão da Arena (cenário claro) ===== */
+.arena-card{--aura:#CD7F32;--aura2:#FFB873;--auraT:#CD7F32;position:relative;min-width:0;display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:var(--radius-lg);background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow-sm);overflow:hidden;color:var(--text)}
+.arena-card::before{content:'';position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(140deg,var(--aura),transparent 40%,transparent 60%,var(--aura2));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.8}
+.arena-card[data-tier="1"]{--aura:#B8C4D2;--aura2:#EEF3F9;--auraT:#7A889B}.arena-card[data-tier="2"]{--aura:#FFC93C;--aura2:#FFF0B3;--auraT:#E2A400}.arena-card[data-tier="3"]{--aura:#5FE3FF;--aura2:#D7A8FF;--auraT:#2FB8D9}
+html[data-tema="escuro"] .arena-card[data-tier="1"]{--auraT:#D5DEE8}html[data-tema="escuro"] .arena-card[data-tier="2"]{--auraT:#FFC93C}html[data-tema="escuro"] .arena-card[data-tier="3"]{--auraT:#5FE3FF}
+.ac-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.ac-badge{font-size:10px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;padding:5px 10px;border-radius:99px;background:rgba(255,90,31,.12);color:#FF5A1F;white-space:nowrap}
+.ac-lv{font-size:11px;font-weight:700;color:var(--text-2);white-space:nowrap}.ac-lv b{font-size:15px;color:var(--text);font-family:var(--font-display)}
+.ac-cena{position:relative;flex-shrink:0;height:168px;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#FFE7D1 0%,#FDF3E7 42%,#DCEBFB 100%);isolation:isolate}
+.ac-sol{position:absolute;top:14px;right:22px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,#FFF6D6 0 40%,#FFD58A 60%,rgba(255,213,138,0) 72%);animation:acSol 6s ease-in-out infinite}
+.ac-nuvem{position:absolute;height:14px;border-radius:99px;background:#fff;opacity:.85;filter:blur(.3px)}
+.ac-nuvem::before,.ac-nuvem::after{content:'';position:absolute;background:#fff;border-radius:50%}
+.ac-nuvem::before{width:22px;height:22px;left:10px;top:-11px}.ac-nuvem::after{width:16px;height:16px;left:28px;top:-7px}
+.ac-nuvem.n1{width:62px;top:30px;left:-70px;animation:acNuvem 38s linear infinite}
+.ac-nuvem.n2{width:46px;top:58px;left:-70px;opacity:.6;transform:scale(.8);animation:acNuvem 52s linear infinite -20s}
+.ac-montes{position:absolute;left:0;right:0;bottom:0;width:100%;height:58px}
+.ac-ilha{position:absolute;left:50%;bottom:4px;width:220px;height:150px;transform:translateX(-50%);animation:acFlutua 5s ease-in-out infinite}
+.ac-hex{position:absolute;left:0;bottom:0;width:220px;height:92px;filter:drop-shadow(0 10px 8px rgba(80,100,140,.25))}
+.ac-aura{position:absolute;left:50%;bottom:-12px;width:112px;height:112px;margin-left:-56px;transform:scaleY(.36);pointer-events:none}
+.ac-aura i{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 6%,var(--aura) 24%,transparent 40%,transparent 50%,var(--aura2) 74%,transparent 90%);-webkit-mask:radial-gradient(circle,transparent 50%,#000 53% 70%,transparent 73%);mask:radial-gradient(circle,transparent 50%,#000 53% 70%,transparent 73%);animation:acGira 3.2s linear infinite;filter:drop-shadow(0 0 4px var(--aura))}
+.ac-aura::after{content:'';position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle,var(--aura2) 0,transparent 70%);opacity:.55;animation:acPulso 2.4s ease-in-out infinite}
+.ac-heroi{position:absolute;left:50%;bottom:36px;width:64px;height:64px;margin-left:-32px;display:grid;place-items:center}
+.ac-heroi .px-hero,.ac-heroi canvas{width:64px;height:64px;image-rendering:pixelated;filter:drop-shadow(0 3px 0 rgba(60,70,90,.18)) drop-shadow(0 0 6px var(--aura2))}
+.ac-heroi canvas{animation:pxBob 1.2s steps(2) infinite}
+.ac-fx{position:absolute;bottom:48px;width:4px;height:4px;border-radius:1px;background:var(--aura);box-shadow:0 0 6px var(--aura);opacity:0;animation:acSobe 2.8s ease-out infinite}
+.ac-fx.f1{left:84px}.ac-fx.f2{left:104px;animation-delay:.6s}.ac-fx.f3{left:124px;animation-delay:1.2s}.ac-fx.f4{left:94px;animation-delay:1.8s;background:var(--aura2)}.ac-fx.f5{left:132px;animation-delay:2.3s;background:var(--aura2)}
+.ac-nome{position:absolute;left:10px;top:10px;max-width:58%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#5B4632;background:rgba(255,255,255,.7);padding:4px 8px;border-radius:99px}
+.ac-info{display:flex;flex-direction:column;gap:8px;min-width:0}
+.ac-tier{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ac-tier b{font-family:var(--font-display);font-size:20px;font-weight:800;color:var(--auraT);text-shadow:0 0 14px color-mix(in srgb,var(--aura) 35%,transparent)}
+.ac-tier span{font-size:12px;color:var(--text-2);line-height:1.4}
+.ac-ranks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.ac-ranks span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;font-size:9.5px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;padding:5px 2px;border-radius:7px;border:1px solid var(--border);color:var(--text-3);opacity:.7}
+.ac-ranks span.ok{opacity:1;color:var(--text-2);background:var(--surface-2)}
+.ac-ranks span.at{opacity:1;color:var(--text);border-color:var(--aura);background:color-mix(in srgb,var(--aura) 16%,transparent)}
+.ac-bar{height:8px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.ac-bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--aura),var(--aura2));transition:width 1.2s cubic-bezier(.2,.8,.2,1);position:relative}
+.ac-bar i::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);transform:translateX(-100%);animation:acBrilho 2.8s ease-in-out infinite}
+.ac-prog{font-size:11px;font-weight:700;color:var(--text-3)}
+.ac-btn{margin-top:2px;width:100%;border:0;border-radius:11px;padding:10px;background:#FF5A1F;color:#140600;font-weight:800;font-size:13px;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.ac-btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(255,90,31,.35)}
+@keyframes acGira{to{transform:rotate(360deg)}}
+@keyframes acPulso{0%,100%{opacity:.35;transform:scale(.9)}50%{opacity:.7;transform:scale(1.05)}}
+@keyframes acFlutua{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-4px)}}
+@keyframes acNuvem{to{transform:translateX(480px)}}
+@keyframes acSol{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes acSobe{0%{opacity:0;transform:translateY(0)}15%{opacity:1}100%{opacity:0;transform:translateY(-58px)}}
+@keyframes acBrilho{0%,40%{transform:translateX(-100%)}80%,100%{transform:translateX(100%)}}
+.arena-card.pausa *,.arena-card.pausa *::before,.arena-card.pausa *::after{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.arena-card *,.arena-card *::before,.arena-card *::after{animation:none!important}}
 /* herói em pixel art animado */
 .px-hero{width:48px;height:48px;image-rendering:pixelated;animation:pxBob 1.2s steps(2) infinite;filter:drop-shadow(0 0 6px rgba(255,200,0,.55))}
 .px-hero .fa{animation:pxA .6s steps(1) infinite}.px-hero .fb{animation:pxB .6s steps(1) infinite}
@@ -970,12 +1020,27 @@ html[data-tema="escuro"] .brand-word{color:var(--text)!important}
                     <div style="height:200px;width:100%;"><canvas id="salesChart"></canvas></div>
                 </div>
 
-                <div class="level-card">
-                    <div style="position:relative;z-index:2;">
-                        <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px;">
-                            <div class="level-badge">⚔️ Minha evolução</div>
-                            <div style="display:flex;flex-direction:column;align-items:center;gap:2px;">
-                                <svg class="px-hero" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-hidden="true">
+                <div class="arena-card" id="arena-card">
+                    <div class="ac-top">
+                        <span class="ac-badge">⚔️ Minha evolução</span>
+                        <span class="ac-lv" id="ac-lv" title="Nível na Arena">Nv <b>1</b></span>
+                    </div>
+                    <div class="ac-cena" aria-hidden="true">
+                        <div class="ac-sol"></div>
+                        <div class="ac-nuvem n1"></div><div class="ac-nuvem n2"></div>
+                        <svg class="ac-montes" viewBox="0 0 300 60" preserveAspectRatio="none"><path d="M0 60 L0 38 L40 18 L70 34 L110 8 L150 30 L190 14 L230 32 L262 20 L300 36 L300 60Z" fill="#BFD3EA"/><path d="M0 60 L0 46 L50 30 L95 44 L140 26 L185 42 L235 28 L300 44 L300 60Z" fill="#A9C4E2"/></svg>
+                        <div class="ac-ilha">
+                            <svg viewBox="0 0 220 92" class="ac-hex">
+                                <defs><linearGradient id="acTopo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8F3D8"/><stop offset="1" stop-color="#C7E0A8"/></linearGradient><linearGradient id="acLado" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9C6A5"/><stop offset="1" stop-color="#B09670"/></linearGradient></defs>
+                                <g class="ac-tiles">
+                                    <path d="M34 40 L60 27 L86 40 L86 52 L60 65 L34 52Z" fill="url(#acLado)"/><path d="M34 40 L60 27 L86 40 L60 53Z" fill="url(#acTopo)" stroke="#fff" stroke-opacity=".7"/>
+                                    <path d="M134 40 L160 27 L186 40 L186 52 L160 65 L134 52Z" fill="url(#acLado)"/><path d="M134 40 L160 27 L186 40 L160 53Z" fill="url(#acTopo)" stroke="#fff" stroke-opacity=".7"/>
+                                    <path d="M76 52 L110 35 L144 52 L144 68 L110 85 L76 68Z" fill="url(#acLado)"/><path d="M76 52 L110 35 L144 52 L110 69Z" fill="url(#acTopo)" stroke="#fff" stroke-opacity=".8"/>
+                                </g>
+                            </svg>
+                            <div class="ac-aura"><i></i></div>
+                            <div class="ac-heroi" id="ac-heroi">
+                                <svg class="px-hero" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
   <g class="sword"><rect x="12" y="3" width="1" height="6" fill="#E8EEF5"/><rect x="12" y="2" width="1" height="1" fill="#fff"/><rect x="11" y="9" width="3" height="1" fill="#FFC93C"/><rect x="12" y="10" width="1" height="1" fill="#8B4513"/></g>
   <rect x="5" y="1" width="6" height="1" fill="#FF5A1F"/><rect x="7" y="0" width="2" height="1" fill="#FF5A1F"/>
   <rect x="4" y="2" width="8" height="5" fill="#9AA4B2"/><rect x="5" y="3" width="6" height="3" fill="#2B2F3A"/>
@@ -987,27 +1052,19 @@ html[data-tema="escuro"] .brand-word{color:var(--text)!important}
   <g class="fa"><rect x="5" y="12" width="2" height="3" fill="#4B5563"/><rect x="9" y="12" width="2" height="2" fill="#4B5563"/><rect x="5" y="15" width="2" height="1" fill="#1F2937"/><rect x="9" y="14" width="2" height="1" fill="#1F2937"/></g>
   <g class="fb"><rect x="5" y="12" width="2" height="2" fill="#4B5563"/><rect x="9" y="12" width="2" height="3" fill="#4B5563"/><rect x="5" y="14" width="2" height="1" fill="#1F2937"/><rect x="9" y="15" width="2" height="1" fill="#1F2937"/></g>
 </svg>
-                                <span style="font-size:8px;opacity:.6;font-weight:700;letter-spacing:.5px;">HERÓI</span>
                             </div>
+                            <span class="ac-fx f1"></span><span class="ac-fx f2"></span><span class="ac-fx f3"></span><span class="ac-fx f4"></span><span class="ac-fx f5"></span>
                         </div>
-                        <div class="level-title">NÍVEL BRONZE</div>
-                        <div class="level-desc">Fature R$ 10 mil para desbloquear o Prata ✨</div>
-                        <div class="level-ranks">
-                            <div class="rank-step done" style="color:#CD7F32;">🥉 Bronze</div>
-                            <div class="rank-step atual" style="color:#CD7F32;">→ Prata</div>
-                            <div class="rank-step" style="color:#FFD700;">Ouro</div>
-                            <div class="rank-step" style="color:#B9F2FF;">💎 Diam.</div>
+                        <span class="ac-nome" id="ac-nome">Herói</span>
+                    </div>
+                    <div class="ac-info">
+                        <div class="ac-tier"><b id="ac-tier">Bronze</b><span id="ac-meta">Fature R$ 10 mil para chegar ao Prata</span></div>
+                        <div class="ac-ranks" id="ac-ranks">
+                            <span data-t="0">Bronze</span><span data-t="1">Prata</span><span data-t="2">Ouro</span><span data-t="3">Diamante</span>
                         </div>
-                        <div style="font-size:9px;opacity:.6;font-weight:700;letter-spacing:.5px;margin-bottom:5px;text-transform:uppercase;">Progresso XP</div>
-                        <div class="level-bar-bg"><div class="level-bar-fill"></div></div>
-                        <div class="level-progress-text" id="dash-level-progress">R$ 784 / R$ 10.000 — 12% concluído</div>
-                        <button type="button" onclick="abrirArena()" style="position:relative;z-index:2;margin:0 0 10px;width:100%;border:0;border-radius:10px;padding:9px;background:#FF5A1F;color:#120500;font-weight:800;cursor:pointer">⚔️ Abrir a Arena</button>
-                        <div class="xp-row">
-                            <div class="xp-pill earned">⭐ 1ª Venda</div>
-                            <div class="xp-pill earned">🔥 5 Vendas</div>
-                            <div class="xp-pill">🏆 50 Vendas</div>
-                            <div class="xp-pill">💰 R$50k</div>
-                        </div>
+                        <div class="ac-bar"><i id="ac-bar"></i></div>
+                        <div class="ac-prog" id="dash-level-progress">Carregando…</div>
+                        <button type="button" class="ac-btn" onclick="abrirArena()">⚔️ Abrir a Arena</button>
                     </div>
                 </div>
             </div>
@@ -1992,6 +2049,7 @@ const BASE = new URL('./', location.href).href;
             const textoMeta = document.getElementById('txt-meta');
             if (barraFill) barraFill.style.width = `${Math.min(progresso, 100)}%`;
             if (textoMeta) textoMeta.innerText = `R$ ${totalGeral.toFixed(0)} / R$ 10K`;
+            if (window.atualizarCartaoArena) window.atualizarCartaoArena(totalGeral);
             if (document.getElementById('dash-total-vendas')) document.getElementById('dash-total-vendas').innerText = `R$ ${totalBruto.toFixed(2).replace('.', ',')}`;
             if (document.getElementById('dash-valor-liquido')) document.getElementById('dash-valor-liquido').innerText = `R$ ${lucroRealDono.toFixed(2).replace('.', ',')}`;
             if (document.getElementById('dash-count-vendas')) document.getElementById('dash-count-vendas').innerText = vendas.length;
@@ -2794,7 +2852,47 @@ document.querySelectorAll('.content-area').forEach(function(c){c.addEventListene
 <script>
 (function(){var b=document.getElementById('temaBtn');if(!b)return;b.addEventListener('click',function(){var t=document.documentElement.dataset.tema==='escuro'?'claro':'escuro';document.documentElement.dataset.tema=t;try{localStorage.setItem('infx_tema',t)}catch(e){}});})();
 </script>
-<script src="assets/jogo.js?v=1"></script>
+<script src="assets/jogo.js?v=2"></script>
+<script>
+/* cartão da Arena: nível, faixa de faturamento e herói do time */
+(function(){
+  const TIERS=[{n:'Bronze',min:0},{n:'Prata',min:10000},{n:'Ouro',min:100000},{n:'Diamante',min:1000000}];
+  const brl=v=>'R$ '+Math.round(v).toLocaleString('pt-BR');
+  const curto=v=>v>=1e6?'R$ '+(v/1e6).toLocaleString('pt-BR')+' mi':'R$ '+(v/1e3).toLocaleString('pt-BR')+' mil';
+  window.atualizarCartaoArena=function(total){
+    const card=document.getElementById('arena-card'); if(!card) return;
+    total=Number(total)||0;
+    let t=0; TIERS.forEach((x,i)=>{ if(total>=x.min) t=i; });
+    card.dataset.tier=t;
+    document.getElementById('ac-tier').textContent=TIERS[t].n;
+    document.querySelectorAll('#ac-ranks span').forEach((s,i)=>{ s.className=i<t?'ok':i===t?'at':''; });
+    const prox=TIERS[t+1], base=TIERS[t].min;
+    const pct=prox?Math.max(0,Math.min(100,((total-base)/(prox.min-base))*100)):100;
+    document.getElementById('ac-bar').style.width=pct.toFixed(1)+'%';
+    document.getElementById('ac-meta').textContent=prox?`Fature ${curto(prox.min)} para chegar ao ${prox.n}`:'Faixa máxima alcançada';
+    document.getElementById('dash-level-progress').textContent=prox?`${brl(total)} / ${brl(prox.min)} · ${Math.floor(pct)}%`:`${brl(total)} faturados`;
+  };
+  async function heroi(){
+    const J=window.InfynixJogo; if(!J||!J.resumo) return;
+    try{
+      const p=await J.resumo(); if(!p) return;
+      const lv=document.querySelector('#ac-lv b'); if(lv) lv.textContent=p.nivel||1;
+      const lider=(p.time||[]).filter(Boolean)[0];
+      if(lider&&J.mini){ const box=document.getElementById('ac-heroi'); const c=J.mini(lider.id,64); if(c){ box.innerHTML=''; box.appendChild(c); } const nm=J.nome&&J.nome(lider.id); if(nm) document.getElementById('ac-nome').textContent=nm+' '+'★'.repeat(lider.e||1); }
+    }catch(e){}
+  }
+  function iniciar(){
+    const card=document.getElementById('arena-card'); if(!card) return;
+    const nome=(document.querySelector('.user-name')||{}).textContent;
+    if(nome&&nome.trim()) document.getElementById('ac-nome').textContent=nome.trim().split(' ')[0];
+    if('IntersectionObserver' in window){ new IntersectionObserver(es=>es.forEach(e=>card.classList.toggle('pausa',!e.isIntersecting))).observe(card); }
+    document.addEventListener('visibilitychange',()=>card.classList.toggle('pausa',document.hidden));
+    (window.requestIdleCallback||setTimeout)(heroi,1500);
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',iniciar); else iniciar();
+})();
+</script>
+
 
 <script id="kpi-premium-js">/* Ícones: Lucide (lucide.dev), licença ISC */
 (function(){
