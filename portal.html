@@ -8,7 +8,9 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
     <script src="assets/categorias.js?v=2"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script>try{document.documentElement.dataset.tema=localStorage.getItem("infx_tema")||"escuro"}catch(e){document.documentElement.dataset.tema="escuro"}</script>
+    <script>
+function fmtBRL(n){return Number(n||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
+try{document.documentElement.dataset.tema=localStorage.getItem("infx_tema")||"escuro"}catch(e){document.documentElement.dataset.tema="escuro"}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Sora:wght@400;600;700;800&family=Inter+Tight:wght@400;500;600;700;800&family=Anton&display=swap" rel="stylesheet">
@@ -31,7 +33,7 @@
             --border-focus:  rgba(255,102,0,.35);
             --green:         #16C784;
             --green-bg:      #ECFDF5;
-            --purple:        #5B5FF7;
+            --purple:        #FF7A3A;
             --purple-bg:     #EEF2FF;
             --red:           #EF4444;
             --radius-sm:  8px;
@@ -250,15 +252,15 @@
         @keyframes fadeUp { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
 
         .btn-primary {
-            background: linear-gradient(135deg, #5B5FF7, #7A7DFF);
+            background: linear-gradient(135deg, #FF7A3A, #FF9A66);
             color: #FFF; border: none; height: 44px; padding: 0 22px;
             border-radius: var(--radius-md); font-weight: 700; font-size: 13.5px;
             letter-spacing: .1px; cursor: pointer;
             display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-            transition: var(--transition); box-shadow: 0 4px 14px rgba(91,95,247,.22);
+            transition: var(--transition); box-shadow: 0 4px 14px rgba(255,122,58,.22);
             font-family: var(--font-body);
         }
-        .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(91,95,247,.3); filter: brightness(1.04); }
+        .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(255,122,58,.3); filter: brightness(1.04); }
         .btn-primary:active { transform: translateY(0); }
         .btn-orange { background: linear-gradient(135deg, #FF6600, #FF8A3D); box-shadow: 0 4px 14px rgba(255,102,0,.2); }
         .btn-orange:hover { box-shadow: 0 8px 22px rgba(255,102,0,.3); }
@@ -311,7 +313,7 @@
 
         .hero-dark { background: linear-gradient(135deg, #0F1117 0%, #1a1d2e 100%); border-radius: var(--radius-xl); padding: 32px; margin-bottom: 24px; position: relative; overflow: hidden; color: white; }
         .hero-dark::before { content: ''; position: absolute; top: -80px; right: -80px; width: 240px; height: 240px; background: radial-gradient(circle, rgba(255,102,0,.12), transparent 70%); pointer-events: none; }
-        .hero-dark::after { content: ''; position: absolute; bottom: -60px; left: -40px; width: 200px; height: 200px; background: radial-gradient(circle, rgba(91,95,247,.1), transparent 70%); pointer-events: none; }
+        .hero-dark::after { content: ''; position: absolute; bottom: -60px; left: -40px; width: 200px; height: 200px; background: radial-gradient(circle, rgba(255,122,58,.1), transparent 70%); pointer-events: none; }
 
         .hero-stat-pill { background: rgba(255,255,255,.1); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,.12); padding: 16px 22px; border-radius: var(--radius-lg); min-width: 140px; }
         .hero-stat-label { font-size: 10px; font-weight: 800; letter-spacing: .8px; text-transform: uppercase; opacity: .65; margin-bottom: 6px; }
@@ -615,7 +617,7 @@
         .section-title { font-family: var(--font-display); font-size: 18px; font-weight: 800; letter-spacing: -.4px; color: var(--text); }
         .section-subtitle { font-size: 13px; color: var(--text-2); margin-top: 3px; }
 
-        .afiliados-hero { background: linear-gradient(135deg, #5B5FF7, #7C4DFF); border-radius: var(--radius-xl); padding: 32px; position: relative; overflow: hidden; margin-bottom: 22px; color: white; }
+        .afiliados-hero { background: linear-gradient(135deg, #FF7A3A, #7C4DFF); border-radius: var(--radius-xl); padding: 32px; position: relative; overflow: hidden; margin-bottom: 22px; color: white; }
         .afiliados-hero::before { content: ''; position: absolute; right: -80px; top: -80px; width: 240px; height: 240px; background: radial-gradient(circle, rgba(255,255,255,.15), transparent 70%); }
 
         .assin-hero { background: linear-gradient(135deg, #0F1117, #1E293B); border-radius: var(--radius-xl); padding: 32px; position: relative; overflow: hidden; margin-bottom: 22px; color: white; }
@@ -625,7 +627,7 @@
 
         .vitrine-banner { background: linear-gradient(135deg, #0F1117 0%, #1a1d2e 60%, #1e1040 100%); border-radius: var(--radius-xl); padding: 36px 40px; margin-bottom: 28px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 24px; color: white; }
         .vitrine-banner::before { content: ''; position: absolute; top: -60px; right: -60px; width: 220px; height: 220px; background: radial-gradient(circle, rgba(255,102,0,.18), transparent 70%); pointer-events: none; }
-        .vitrine-banner::after { content: ''; position: absolute; bottom: -50px; left: 20%; width: 180px; height: 180px; background: radial-gradient(circle, rgba(91,95,247,.15), transparent 70%); pointer-events: none; }
+        .vitrine-banner::after { content: ''; position: absolute; bottom: -50px; left: 20%; width: 180px; height: 180px; background: radial-gradient(circle, rgba(255,122,58,.15), transparent 70%); pointer-events: none; }
         .vitrine-banner-text { position: relative; z-index: 2; }
         .vitrine-banner-eyebrow { font-size: 10px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; opacity: .65; margin-bottom: 10px; }
         .vitrine-banner-title { font-family: var(--font-display); font-size: 30px; font-weight: 800; line-height: 1.1; margin-bottom: 10px; letter-spacing: -1px; }
@@ -711,7 +713,7 @@
 html[data-tema="escuro"]{
   --bg:#08080A;--surface:#111114;--surface-2:#16161b;--white:#111114;
   --text:#FAFAFA;--text-2:#b4b4bd;--text-3:#7a7a85;--border:#23232a;
-  --green-bg:rgba(22,199,132,.12);--purple:#8b8ff9;--purple-bg:rgba(91,95,247,.14);
+  --green-bg:rgba(22,199,132,.12);--purple:#FF9A66;--purple-bg:rgba(255,122,58,.14);
   --shadow-xs:0 1px 3px rgba(0,0,0,.4);--shadow-sm:0 4px 14px rgba(0,0,0,.45);--shadow-md:0 10px 30px rgba(0,0,0,.5);--shadow-lg:0 18px 50px rgba(0,0,0,.55);--shadow-xl:0 26px 70px rgba(0,0,0,.6);
   color-scheme:dark}
 html[data-tema="escuro"] body{background:radial-gradient(60% 40% at 90% -10%,rgba(255,90,31,.10),transparent 70%),var(--bg);background-attachment:fixed}
@@ -729,7 +731,7 @@ html[data-tema="escuro"] .btn-light{background:var(--surface-2)!important;color:
 .tema-btn i{position:absolute;transition:transform .35s,opacity .35s}
 html[data-tema="escuro"] .tema-btn .fa-moon,html:not([data-tema="escuro"]) .tema-btn .fa-sun{opacity:0;transform:translateY(16px) rotate(40deg)}
 html[data-tema="escuro"] .tema-btn .fa-sun{color:#FFC93C}
-html:not([data-tema="escuro"]) .tema-btn .fa-moon{color:#5B5FF7}
+html:not([data-tema="escuro"]) .tema-btn .fa-moon{color:#FF7A3A}
 html[data-tema="escuro"] header.maestro-top-bar{background:rgba(10,10,13,.78);border-bottom-color:rgba(255,255,255,.06)}
 html[data-tema="escuro"] header.maestro-top-bar.rolou{background:rgba(10,10,13,.94);box-shadow:0 10px 30px -18px rgba(0,0,0,.8)}
 html[data-tema="escuro"] .goals-container{background:var(--surface-2);border-color:var(--border)}
@@ -842,6 +844,7 @@ html[data-tema="escuro"] .arena-card[data-tier="1"]{--auraT:#D5DEE8}html[data-te
 @media(max-width:720px){.apps-log-item{grid-template-columns:12px 1fr auto}.apps-log-item>span:nth-of-type(2),.apps-log-msg{display:none}}
 #app-config-modal-ajuda code{font-size:11.5px;background:var(--surface-2);padding:1px 5px;border-radius:4px;border:1px solid var(--border)}
 </style>
+<link rel="stylesheet" href="/assets/botoes.css?v=1">
 </head>
 <body>
 
@@ -1035,7 +1038,7 @@ html[data-tema="escuro"] .arena-card[data-tier="1"]{--auraT:#D5DEE8}html[data-te
                 </div>
             </div>
 
-            <div class="dashboard-main-grid com-arena" id="dash-grid">
+            <div class="dashboard-main-grid sem-arena" id="dash-grid">
                 <div class="chart-card">
                     <div class="chart-card-header">
                         <span class="chart-card-title">Vendas nas últimas 24h</span>
@@ -1877,7 +1880,7 @@ const BASE = new URL('./', location.href).href;
         const faturamentoTotal = aprovadas.reduce((sum, v) => sum + Number(v.valor_total || 0), 0);
         document.getElementById('kpi-produtos-total').innerText = totalProdutos;
         document.getElementById('kpi-produtos-vendas').innerText = totalVendas;
-        document.getElementById('kpi-produtos-faturamento').innerText = 'R$ ' + faturamentoTotal.toFixed(2).replace('.', ',');
+        document.getElementById('kpi-produtos-faturamento').innerText = 'R$ ' + fmtBRL(faturamentoTotal);
         document.getElementById('product-list-body').innerHTML = data.map(p => {
             const vendasProduto = todasVendas.filter(v => String(v.produto_id) === String(p.id));
             const totalVendasP = vendasProduto.length;
@@ -1889,9 +1892,9 @@ const BASE = new URL('./', location.href).href;
                         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;"><div style="font-family:var(--font-display);font-size:20px;font-weight:800;color:var(--text);">${p.nome || 'Produto sem nome'}</div><span class="badge badge-success">ATIVO</span></div>
                         <div style="color:var(--text-2);font-size:13px;line-height:1.6;margin-bottom:14px;">${p.descricao || 'Seu produto já está publicado e pronto para vendas.'}</div>
                         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                            <div style="background:var(--surface-2);padding:10px 14px;border-radius:var(--radius-md);border:1px solid var(--border);"><div style="font-size:9.5px;color:var(--text-3);font-weight:700;text-transform:uppercase;letter-spacing:.4px;">Preço</div><div style="font-size:16px;font-weight:800;margin-top:2px;">R$ ${Number(p.preco || 0).toFixed(2)}</div></div>
+                            <div style="background:var(--surface-2);padding:10px 14px;border-radius:var(--radius-md);border:1px solid var(--border);"><div style="font-size:9.5px;color:var(--text-3);font-weight:700;text-transform:uppercase;letter-spacing:.4px;">Preço</div><div style="font-size:16px;font-weight:800;margin-top:2px;">R$ ${fmtBRL(Number(p.preco || 0))}</div></div>
                             <div style="background:var(--surface-2);padding:10px 14px;border-radius:var(--radius-md);border:1px solid var(--border);"><div style="font-size:9.5px;color:var(--text-3);font-weight:700;text-transform:uppercase;letter-spacing:.4px;">Vendas</div><div style="font-size:16px;font-weight:800;margin-top:2px;">${totalVendasP}</div></div>
-                            <div style="background:var(--surface-2);padding:10px 14px;border-radius:var(--radius-md);border:1px solid var(--border);"><div style="font-size:9.5px;color:var(--text-3);font-weight:700;text-transform:uppercase;letter-spacing:.4px;">Faturamento</div><div style="font-size:16px;font-weight:800;margin-top:2px;color:var(--green);">R$ ${faturamento.toFixed(2)}</div></div>
+                            <div style="background:var(--surface-2);padding:10px 14px;border-radius:var(--radius-md);border:1px solid var(--border);"><div style="font-size:9.5px;color:var(--text-3);font-weight:700;text-transform:uppercase;letter-spacing:.4px;">Faturamento</div><div style="font-size:16px;font-weight:800;margin-top:2px;color:var(--green);">R$ ${fmtBRL(faturamento)}</div></div>
                         </div>
                     </div>
                 </div>
@@ -1907,7 +1910,7 @@ const BASE = new URL('./', location.href).href;
             <div class="market-thumb"><img src="${p.capa_url || 'https://placehold.co/600x800'}"></div>
             <div class="market-info">
                 <div class="market-title">${p.nome}</div>
-                <div class="market-commission"><span class="commission-label">Comissão de até</span><div class="commission-value">R$ ${Number(((p.preco || 0) * (p.comissao_afiliado || 0)) / 100).toFixed(2).replace('.', ',')}</div><div class="commission-max">Valor máximo: <strong>R$ ${Number(p.preco || 0).toFixed(2).replace('.', ',')}</strong></div></div>
+                <div class="market-commission"><span class="commission-label">Comissão de até</span><div class="commission-value">R$ ${fmtBRL(Number(((p.preco || 0) * (p.comissao_afiliado || 0)) / 100))}</div><div class="commission-max">Valor máximo: <strong>R$ ${fmtBRL(Number(p.preco || 0))}</strong></div></div>
                 <button class="btn-primary btn-orange" style="width:100%;margin-top:12px;" onclick="abrirProdutoMarketplace('${p.id}')">Ver detalhes</button>
             </div>
         </div>`).join('');
@@ -2102,12 +2105,12 @@ const BASE = new URL('./', location.href).href;
             const barraFill = document.getElementById('bar-meta-fill');
             const textoMeta = document.getElementById('txt-meta');
             if (barraFill) barraFill.style.width = `${Math.min(progresso, 100)}%`;
-            if (textoMeta) textoMeta.innerText = `R$ ${totalGeral.toFixed(0)} / R$ 10K`;
+            if (textoMeta) textoMeta.innerText = `R$ ${Math.round(totalGeral).toLocaleString('pt-BR')} / R$ 10 mil`;
             if (window.atualizarCartaoArena) window.atualizarCartaoArena(totalGeral);
-            if (document.getElementById('dash-total-vendas')) document.getElementById('dash-total-vendas').innerText = `R$ ${totalBruto.toFixed(2).replace('.', ',')}`;
-            if (document.getElementById('dash-valor-liquido')) document.getElementById('dash-valor-liquido').innerText = `R$ ${lucroRealDono.toFixed(2).replace('.', ',')}`;
+            if (document.getElementById('dash-total-vendas')) document.getElementById('dash-total-vendas').innerText = `R$ ${fmtBRL(totalBruto)}`;
+            if (document.getElementById('dash-valor-liquido')) document.getElementById('dash-valor-liquido').innerText = `R$ ${fmtBRL(lucroRealDono)}`;
             if (document.getElementById('dash-count-vendas')) document.getElementById('dash-count-vendas').innerText = vendas.length;
-            if (document.getElementById('dash-ticket-medio')) document.getElementById('dash-ticket-medio').innerText = `R$ ${ticketMedio.toFixed(2).replace('.', ',')}`;
+            if (document.getElementById('dash-ticket-medio')) document.getElementById('dash-ticket-medio').innerText = `R$ ${fmtBRL(ticketMedio)}`;
             if (salesChartInstance) {
                 const vendasParaGrafico = vendas.filter(v => { const s = String(v.status || '').toLowerCase().trim(); return s === 'paga' || s === 'pago' || s === 'approved'; }).slice(0, 7).reverse();
                 if (vendasParaGrafico.length === 0) { salesChartInstance.data.labels = ['V1','V2','V3','V4','V5','V6','V7']; salesChartInstance.data.datasets[0].data = [0,0,0,0,0,0,0]; } else { salesChartInstance.data.labels = vendasParaGrafico.map((_, i) => `V${i + 1}`); salesChartInstance.data.datasets[0].data = vendasParaGrafico.map(v => Number(v.valor_total || 0)); }
@@ -2116,7 +2119,7 @@ const BASE = new URL('./', location.href).href;
         } catch (e) { console.error("Erro no dashboard:", e); }
     }
 
-const brlF = v => 'R$ ' + Number(v||0).toFixed(2).replace('.', ',');
+const brlF = v => 'R$ ' + fmtBRL(Number(v||0));
     async function carregarFinanceiro() {
         try {
             const { data: { session } } = await _supabase.auth.getSession(); const uid = session?.user?.id; if (!uid) return;
@@ -2156,7 +2159,7 @@ const brlF = v => 'R$ ' + Number(v||0).toFixed(2).replace('.', ',');
         if (vendas && vendas.length > 0) {
             const resumo = vendas.reduce((acc, v) => { const nome = v.produtos?.nome || 'Produto Removido'; acc[nome] = (acc[nome] || 0) + Number(v.valor_total || 0); return acc; }, {});
             let resumoHTML = `<div id="resumo-vendas-dinamico" style="display:flex;gap:12px;margin-bottom:18px;flex-wrap:wrap;">`;
-            for (const [prod, total] of Object.entries(resumo)) { resumoHTML += `<div style="background:var(--surface);padding:12px 18px;border-radius:var(--radius-md);border:1px solid var(--border);box-shadow:var(--shadow-xs);"><small style="display:block;color:var(--orange);font-weight:800;font-size:9.5px;text-transform:uppercase;margin-bottom:3px;">${prod}</small><span style="font-weight:800;color:var(--text);font-size:15px;">R$ ${total.toFixed(2).replace('.', ',')}</span></div>`; }
+            for (const [prod, total] of Object.entries(resumo)) { resumoHTML += `<div style="background:var(--surface);padding:12px 18px;border-radius:var(--radius-md);border:1px solid var(--border);box-shadow:var(--shadow-xs);"><small style="display:block;color:var(--orange);font-weight:800;font-size:9.5px;text-transform:uppercase;margin-bottom:3px;">${prod}</small><span style="font-weight:800;color:var(--text);font-size:15px;">R$ ${fmtBRL(total)}</span></div>`; }
             resumoHTML += `</div>`;
             const containerTabela = document.querySelector('#aba-vendas .table-container');
             const divResumo = document.createElement('div');
@@ -2166,7 +2169,7 @@ const brlF = v => 'R$ ' + Number(v||0).toFixed(2).replace('.', ',');
         const tbodyVendas = document.getElementById('sales-list-body');
         if (tbodyVendas) {
             if (!vendas || vendas.length === 0) { tbodyVendas.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:36px;color:var(--text-3);">Nenhuma venda encontrada para o filtro selecionado.</td></tr>`; }
-            else { tbodyVendas.innerHTML = vendas.map(v => `<tr><td style="font-weight:700;color:var(--orange)">#${v.id.toString().slice(0,8)}</td><td>${v.produtos?.nome || 'Produto'}${v.endereco ? `<div style="font-size:12px;color:var(--text-3);margin-top:4px;line-height:1.45">📦 ${escB(v.nome_comprador||'')} · ${escB(v.telefone||'')}<br>${escB(v.endereco.rua)}, ${escB(v.endereco.numero)}${v.endereco.complemento?' - '+escB(v.endereco.complemento):''} · ${escB(v.endereco.bairro)} · ${escB(v.endereco.cidade)}/${escB(v.endereco.uf)} · CEP ${escB(v.endereco.cep)}</div>` : ''}</td><td style="font-weight:700">R$ ${Number(v.valor_total).toFixed(2).replace('.', ',')}</td><td>${new Date(v.created_at).toLocaleDateString('pt-BR')}</td><td><span class="badge ${String(v.status||'').toLowerCase() === 'paga' ? 'badge-success' : 'badge-warning'}">${v.status}</span></td></tr>`).join(''); }
+            else { tbodyVendas.innerHTML = vendas.map(v => `<tr><td style="font-weight:700;color:var(--orange)">#${v.id.toString().slice(0,8)}</td><td>${v.produtos?.nome || 'Produto'}${v.endereco ? `<div style="font-size:12px;color:var(--text-3);margin-top:4px;line-height:1.45">📦 ${escB(v.nome_comprador||'')} · ${escB(v.telefone||'')}<br>${escB(v.endereco.rua)}, ${escB(v.endereco.numero)}${v.endereco.complemento?' - '+escB(v.endereco.complemento):''} · ${escB(v.endereco.bairro)} · ${escB(v.endereco.cidade)}/${escB(v.endereco.uf)} · CEP ${escB(v.endereco.cep)}</div>` : ''}</td><td style="font-weight:700">R$ ${fmtBRL(Number(v.valor_total))}</td><td>${new Date(v.created_at).toLocaleDateString('pt-BR')}</td><td><span class="badge ${String(v.status||'').toLowerCase() === 'paga' ? 'badge-success' : 'badge-warning'}">${v.status}</span></td></tr>`).join(''); }
         }
     }
 
@@ -2214,7 +2217,7 @@ const brlF = v => 'R$ ' + Number(v||0).toFixed(2).replace('.', ',');
         document.getElementById('modal-product-title').innerText = "Editar produto";
         const linkCheckout = new URL("pay.html?id=" + encodeURIComponent(p.id), location.href).href;
         const linksTable = document.getElementById('prod-links-table');
-        if (linksTable) { linksTable.innerHTML = `<tr><td style="font-weight:600;font-size:13px;">Checkout Maestro</td><td><div style="display:flex;gap:6px;align-items:center;"><input type="text" readonly class="search-input" style="padding:8px;font-size:11px;width:220px;background:var(--surface-2);" value="${linkCheckout}"><button class="btn-primary" style="padding:7px 10px;font-size:10px;" onclick="copyToClipboard('${linkCheckout}')"><i class="far fa-copy"></i></button></div></td><td><span class="badge badge-info">Padrão</span></td><td>R$ ${p.preco.toFixed(2)}</td><td style="text-align:right"><i class="fas fa-external-link-alt" style="cursor:pointer;color:var(--text-3)" onclick="window.open('${linkCheckout}', '_blank')"></i></td></tr>`; }
+        if (linksTable) { linksTable.innerHTML = `<tr><td style="font-weight:600;font-size:13px;">Checkout Maestro</td><td><div style="display:flex;gap:6px;align-items:center;"><input type="text" readonly class="search-input" style="padding:8px;font-size:11px;width:220px;background:var(--surface-2);" value="${linkCheckout}"><button class="btn-primary" style="padding:7px 10px;font-size:10px;" onclick="copyToClipboard('${linkCheckout}')"><i class="far fa-copy"></i></button></div></td><td><span class="badge badge-info">Padrão</span></td><td>R$ ${fmtBRL(p.preco)}</td><td style="text-align:right"><i class="fas fa-external-link-alt" style="cursor:pointer;color:var(--text-3)" onclick="window.open('${linkCheckout}', '_blank')"></i></td></tr>`; }
         openProductModal();
     }
 
@@ -2506,7 +2509,7 @@ const brlF = v => 'R$ ' + Number(v||0).toFixed(2).replace('.', ',');
         if (salesChartInstance) salesChartInstance.destroy();
         salesChartInstance = new Chart(ctx, {
             type: 'line',
-            data: { labels: ['0h','4h','8h','12h','16h','20h','24h'], datasets: [{ label: 'Vendas', data: [0,0,0,0,0,0,0], borderColor: '#5B5FF7', backgroundColor: 'rgba(91,95,247,.08)', borderWidth: 2.5, tension: .4, fill: true, pointBackgroundColor: '#5B5FF7', pointRadius: 3 }] },
+            data: { labels: ['0h','4h','8h','12h','16h','20h','24h'], datasets: [{ label: 'Vendas', data: [0,0,0,0,0,0,0], borderColor: '#FF7A3A', backgroundColor: 'rgba(255,122,58,.08)', borderWidth: 2.5, tension: .4, fill: true, pointBackgroundColor: '#FF7A3A', pointRadius: 3 }] },
             options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,.04)' }, ticks: { color: '#94A3B8', font: { size: 11 } } }, x: { grid: { display: false }, ticks: { color: '#94A3B8', font: { size: 11 } } } } }
         });
     }
@@ -2540,13 +2543,13 @@ const brlF = v => 'R$ ' + Number(v||0).toFixed(2).replace('.', ',');
             const { data: produtos } = await _supabase.from('produtos').select('*');
             let receitaTotal = 0, vendasPendentes = 0;
             (vendas || []).forEach(v => { receitaTotal += Number(v.valor_total || 0); if (String(v.status || '').toLowerCase() === 'pendente') vendasPendentes++; });
-            const receitaEl = document.getElementById('relat-receita-total'); if (receitaEl) receitaEl.innerText = `R$ ${receitaTotal.toFixed(2).replace('.', ',')}`;
+            const receitaEl = document.getElementById('relat-receita-total'); if (receitaEl) receitaEl.innerText = `R$ ${fmtBRL(receitaTotal)}`;
             const pendentesEl = document.getElementById('relat-vendas-pendentes'); if (pendentesEl) pendentesEl.innerText = `${vendasPendentes}`;
             const topBody = document.getElementById('relatorios-top-produtos');
             if (topBody) {
                 const resumo = {};
                 (vendas || []).forEach(v => { const prod = (produtos || []).find(p => String(p.id) === String(v.produto_id)); const nome = prod?.nome || 'Produto'; if (!resumo[nome]) resumo[nome] = { vendas: 0, receita: 0 }; resumo[nome].vendas++; resumo[nome].receita += Number(v.valor_total || 0); });
-                topBody.innerHTML = Object.entries(resumo).sort((a,b) => b[1].receita - a[1].receita).slice(0, 5).map(([nome, dados]) => `<tr><td style="padding:14px;font-weight:600;">${nome}</td><td style="padding:14px;">${dados.vendas}</td><td style="padding:14px;">--</td><td style="padding:14px;text-align:right;font-weight:800;color:var(--green);">R$ ${dados.receita.toFixed(2).replace('.', ',')}</td></tr>`).join('');
+                topBody.innerHTML = Object.entries(resumo).sort((a,b) => b[1].receita - a[1].receita).slice(0, 5).map(([nome, dados]) => `<tr><td style="padding:14px;font-weight:600;">${nome}</td><td style="padding:14px;">${dados.vendas}</td><td style="padding:14px;">--</td><td style="padding:14px;text-align:right;font-weight:800;color:var(--green);">R$ ${fmtBRL(dados.receita)}</td></tr>`).join('');
             }
         } catch (e) { console.log('Erro relatórios:', e); }
     }
@@ -2574,7 +2577,7 @@ const brlF = v => 'R$ ' + Number(v||0).toFixed(2).replace('.', ',');
             const lista = document.getElementById('lista-planos-assinatura');
             if (!lista) return;
             if (!planos || planos.length === 0) { lista.innerHTML = `<div class="glass-card" style="padding:28px;border-radius:20px;text-align:center;color:var(--text-3);">Nenhum plano criado ainda.</div>`; return; }
-            lista.innerHTML = planos.map(p => `<div class="glass-card" style="padding:22px;border-radius:22px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:14px;"><div><div style="font-family:var(--font-display);font-size:22px;font-weight:800;margin-bottom:6px;">${p.nome}</div><div style="color:var(--text-2);font-size:13px;">${p.descricao || ''}</div></div><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;"><div style="background:var(--surface-2);border:1px solid var(--border);padding:12px 18px;border-radius:var(--radius-md);"><div style="font-size:9.5px;font-weight:700;color:var(--text-3);margin-bottom:4px;text-transform:uppercase;">VALOR</div><div style="font-family:var(--font-display);font-size:20px;font-weight:800;">R$ ${Number(p.preco || 0).toFixed(2).replace('.', ',')}</div></div><button class="btn-primary" onclick="gerenciarPlanoAssinatura()">Gerenciar</button></div></div>`).join('');
+            lista.innerHTML = planos.map(p => `<div class="glass-card" style="padding:22px;border-radius:22px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:14px;"><div><div style="font-family:var(--font-display);font-size:22px;font-weight:800;margin-bottom:6px;">${p.nome}</div><div style="color:var(--text-2);font-size:13px;">${p.descricao || ''}</div></div><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;"><div style="background:var(--surface-2);border:1px solid var(--border);padding:12px 18px;border-radius:var(--radius-md);"><div style="font-size:9.5px;font-weight:700;color:var(--text-3);margin-bottom:4px;text-transform:uppercase;">VALOR</div><div style="font-family:var(--font-display);font-size:20px;font-weight:800;">R$ ${fmtBRL(Number(p.preco || 0))}</div></div><button class="btn-primary" onclick="gerenciarPlanoAssinatura()">Gerenciar</button></div></div>`).join('');
         } catch (e) { console.log('Erro planos:', e); }
     }
 
@@ -2607,7 +2610,7 @@ const brlF = v => 'R$ ' + Number(v||0).toFixed(2).replace('.', ',');
         if (error || !produto) { alert('Produto não encontrado'); return; }
         document.getElementById('modalProdutoNome').innerText = produto.nome || 'Produto';
         document.getElementById('modalProdutoDescricao').innerText = produto.descricao || 'Sem descrição disponível.';
-        document.getElementById('modalProdutoComissao').innerText = 'R$ ' + Number(produto.comissao_afiliado || 0).toFixed(2).replace('.', ',');
+        document.getElementById('modalProdutoComissao').innerText = 'R$ ' + fmtBRL(Number(produto.comissao_afiliado || 0));
         document.getElementById('modalProdutoCapa').src = produto.capa_url || '';
         document.getElementById('btnAfiliarProduto').onclick = () => { window.location.href = `produto.html?id=${produto.id}`; };
     }
@@ -2619,7 +2622,7 @@ const brlF = v => 'R$ ' + Number(v||0).toFixed(2).replace('.', ',');
         if (error) return;
         grid.innerHTML = '';
         (produtos || []).forEach(produto => {
-            grid.innerHTML += `<div class="market-card" onclick='abrirModalVitrine(${JSON.stringify(produto)})' style="cursor:pointer"><div class="market-thumb"><img src="${produto.capa_url || ''}" style="width:100%;height:100%;object-fit:cover;"></div><div class="market-info"><div class="market-title">${produto.nome || 'Produto'}</div><div class="market-commission"><span class="commission-label">Investimento</span><div class="commission-value">R$ ${Number(produto.preco || 0).toFixed(2).replace('.', ',')}</div></div><div class="commission-max" style="margin-top:8px;">${(produto.descricao_vitrine || '').slice(0,120)}...</div><button class="btn-primary btn-orange" style="width:100%;margin-top:14px;" onclick="event.stopPropagation();abrirModalVitrine(${JSON.stringify(produto)})"><i class="fas fa-shopping-cart"></i> Ver produto</button></div></div>`;
+            grid.innerHTML += `<div class="market-card" onclick='abrirModalVitrine(${JSON.stringify(produto)})' style="cursor:pointer"><div class="market-thumb"><img src="${produto.capa_url || ''}" style="width:100%;height:100%;object-fit:cover;"></div><div class="market-info"><div class="market-title">${produto.nome || 'Produto'}</div><div class="market-commission"><span class="commission-label">Investimento</span><div class="commission-value">R$ ${fmtBRL(Number(produto.preco || 0))}</div></div><div class="commission-max" style="margin-top:8px;">${(produto.descricao_vitrine || '').slice(0,120)}...</div><button class="btn-primary btn-orange" style="width:100%;margin-top:14px;" onclick="event.stopPropagation();abrirModalVitrine(${JSON.stringify(produto)})"><i class="fas fa-shopping-cart"></i> Ver produto</button></div></div>`;
         });
     }
 
@@ -2841,7 +2844,7 @@ const brlF = v => 'R$ ' + Number(v||0).toFixed(2).replace('.', ',');
         if (!data || data.length === 0) { grid.innerHTML = '<p style="color:var(--text-3);">Nenhum produto encontrado.</p>'; return; }
         grid.innerHTML = '';
         data.forEach(prod => {
-            grid.innerHTML += `<div class="market-card" onclick='abrirModalVitrine(${JSON.stringify(prod)})' style="cursor:pointer"><div class="market-thumb"><img src="${prod.capa_url || 'https://placehold.co/600x400'}"></div><div class="market-info"><div class="market-title">${prod.nome}</div><div class="market-commission"><span class="commission-label">Investimento</span><div class="commission-value">R$ ${prod.preco || 0}</div></div><div class="commission-max" style="margin-top:8px;">${(prod.descricao_vitrine || '').slice(0,120)}...</div><button class="btn-primary btn-orange" style="width:100%;margin-top:14px;" onclick="event.stopPropagation();abrirModalVitrine(${JSON.stringify(prod)})"><i class="fas fa-shopping-cart"></i> Ver produto</button></div></div>`;
+            grid.innerHTML += `<div class="market-card" onclick='abrirModalVitrine(${JSON.stringify(prod)})' style="cursor:pointer"><div class="market-thumb"><img src="${prod.capa_url || 'https://placehold.co/600x400'}"></div><div class="market-info"><div class="market-title">${prod.nome}</div><div class="market-commission"><span class="commission-label">Investimento</span><div class="commission-value">R$ ${fmtBRL(prod.preco || 0)}</div></div><div class="commission-max" style="margin-top:8px;">${(prod.descricao_vitrine || '').slice(0,120)}...</div><button class="btn-primary btn-orange" style="width:100%;margin-top:14px;" onclick="event.stopPropagation();abrirModalVitrine(${JSON.stringify(prod)})"><i class="fas fa-shopping-cart"></i> Ver produto</button></div></div>`;
         });
     }
     async function carregarLinksAfiliado(){
@@ -2994,10 +2997,11 @@ document.querySelectorAll('.content-area').forEach(function(c){c.addEventListene
   window.alternarArena=function(mostrar){
     const g=document.getElementById('dash-grid'); if(!g) return;
     g.classList.toggle('sem-arena',!mostrar); g.classList.toggle('com-arena',!!mostrar);
-    try{ localStorage.setItem('ihub_arena_oculta',mostrar?'0':'1'); }catch(e){}
+    try{ localStorage.setItem('ihub_arena_mostrar',mostrar?'1':'0'); }catch(e){}
     setTimeout(()=>{ try{ if(typeof salesChartInstance!=='undefined'&&salesChartInstance) salesChartInstance.resize(); }catch(e){} },40);
   };
-  try{ if(localStorage.getItem('ihub_arena_oculta')==='1'){ const g=document.getElementById('dash-grid'); if(g){ g.classList.add('sem-arena'); g.classList.remove('com-arena'); } } }catch(e){}
+  /* a Arena começa recolhida: só aparece se a pessoa clicar no olho */
+  try{ if(localStorage.getItem('ihub_arena_mostrar')==='1'){ const g=document.getElementById('dash-grid'); if(g){ g.classList.add('com-arena'); g.classList.remove('sem-arena'); } } }catch(e){}
   function iniciar(){
     const card=document.getElementById('arena-card'); if(!card) return;
     const nome=(document.querySelector('.user-name')||{}).textContent;
