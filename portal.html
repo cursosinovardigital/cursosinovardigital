@@ -867,7 +867,7 @@ html[data-tema="escuro"] .arena-card[data-tier="1"]{--auraT:#D5DEE8}html[data-te
         <div class="user-profile" onclick="document.getElementById('pDropdown').classList.toggle('active')">
             <div class="user-info">
                 <span class="user-name"></span>
-                <span class="user-level">🥉 BRONZE</span>
+                <span class="user-level" id="user-level" style="visibility:hidden">🥉 BRONZE</span>
             </div>
             <img id="minha_foto_gmail" src="" class="user-avatar"
                  onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2236%22 height=%2236%22 viewBox=%220 0 36 36%22%3E%3Ccircle cx=%2218%22 cy=%2218%22 r=%2218%22 fill=%22%23FF6600%22/%3E%3Ctext x=%2218%22 y=%2223%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2215%22 font-family=%22sans-serif%22%3EV%3C/text%3E%3C/svg%3E'" />
@@ -2922,9 +2922,12 @@ document.querySelectorAll('.content-area').forEach(function(c){c.addEventListene
   const brl=v=>'R$ '+Math.round(v).toLocaleString('pt-BR');
   const curto=v=>v>=1e6?'R$ '+(v/1e6).toLocaleString('pt-BR')+' mi':'R$ '+(v/1e3).toLocaleString('pt-BR')+' mil';
   window.atualizarCartaoArena=function(total){
-    const card=document.getElementById('arena-card'); if(!card) return;
     total=Number(total)||0;
     let t=0; TIERS.forEach((x,i)=>{ if(total>=x.min) t=i; });
+    const sel=document.getElementById('user-level');
+    if(sel){ const B=[['🥉','BRONZE','#B45309,#D97706'],['🥈','PRATA','#6B7280,#9CA3AF'],['🥇','OURO','#B8860B,#EAB308'],['💎','DIAMANTE','#0E7490,#22D3EE']][t];
+      sel.textContent=B[0]+' '+B[1]; sel.style.background='linear-gradient(90deg,'+B[2]+')'; sel.style.visibility='visible'; }
+    const card=document.getElementById('arena-card'); if(!card) return;
     card.dataset.tier=t;
     document.getElementById('ac-tier').textContent=TIERS[t].n;
     document.querySelectorAll('#ac-ranks span').forEach((s,i)=>{ s.className=i<t?'ok':i===t?'at':''; });

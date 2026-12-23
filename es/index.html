@@ -1104,7 +1104,7 @@ main>section:has(+ section.cont){padding-bottom:36px!important}
         <div class="dash-top"><i></i><i></i><i></i><span class="live"><i></i>en vivo</span></div>
         <div class="dash-row"><span>Atenciones de hoy</span><span style="color:var(--c4)">● todo aprobado</span></div>
         <div class="dash-row"><b>Panel InfynixHub.</b></div>
-        <div class="kpis"><div><b id="dmCount">46</b><span>clientes respondidos</span></div><div><b>3 s</b><span>por aprobar</span></div></div>
+        <div class="kpis"><div><b id="dmCount">1.284</b><span>clientes respondidos</span></div><div><b>3 s</b><span>por aprobar</span></div></div>
         <div class="chart" id="dmChart"><span style="height:38%;--c:var(--c2)"></span><span style="height:56%;--c:var(--ac)"></span><span style="height:44%;--c:var(--c3)"></span><span style="height:72%;--c:var(--c4)"></span><span style="height:60%;--c:var(--c5)"></span><span style="height:86%;--c:var(--ac)"></span><span style="height:68%;--c:var(--c2)"></span><span style="height:80%;--c:var(--c3)"></span></div>
         <div class="agents">
           <span class="agent" data-ag="muse"><i style="background:var(--c3)"></i>Muse · videos</span>
@@ -1750,7 +1750,7 @@ main>section:has(+ section.cont){padding-bottom:36px!important}
     {n:'Clínica Sonreír',c:'#3DDC97',q:'¿Hay horario esta semana? ¿Aceptan seguro médico?',a:'Tenemos el jueves a las 10 h y el viernes a las 16 h. Te mandé los seguros por DM 🙂'},
     {n:'Studio Bella',c:'#FF4FD8',q:'¿Hay horario el sábado para corte y peinado?',a:'Tengo el sábado a las 9 h y a las 15 h. ¿Cuál te queda mejor? ✂️'}
   ];
-  var DUR=[1900,2600,2000,2600],ci=0,step=-1,timers=[],visible=true,n=46,pauseT=0;
+  var DUR=[1900,2600,2000,2600],ci=0,step=-1,timers=[],visible=true,n=1284,pauseT=0;
   var cols=['--c2','--ac','--c3','--c4','--c5'];
   function T(fn,ms){timers.push(setTimeout(fn,ms))}
   function clear(){timers.forEach(clearTimeout);timers=[]}
@@ -1776,7 +1776,7 @@ main>section:has(+ section.cont){padding-bottom:36px!important}
     if(s===1&&anim&&!reduce){span.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';T(function(){typeIn(span,c.a)},700)}
     else span.textContent=c.a;
     if(s===2&&anim&&!reduce){T(function(){finger.classList.add('on');fingerTo(yes)},500);T(function(){finger.classList.add('tap');yes.classList.add('press')},1400);T(function(){finger.classList.remove('tap');yes.classList.remove('press')},1650)}
-    if(s===3){n++;count.textContent=n;count.classList.add('up');addBar()}
+    if(s===3){n++;count.textContent=n.toLocaleString('es-ES');count.classList.add('up');addBar()}
     if(anim&&!reduce)T(next,DUR[s]);
   }
   function next(){if(!visible)return;if(step>=3){ci=(ci+1)%CASES.length;show(0,true)}else show(step+1,true)}
