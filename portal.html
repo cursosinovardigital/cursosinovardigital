@@ -2613,6 +2613,30 @@ const brlF = v => 'R$ ' + Number(v||0).toFixed(2).replace('.', ',');
             desc: 'O GA4 roda no checkout dos seus produtos e registra page_view, begin_checkout e purchase.',
             campos: [{ id: 'measurement_id', label: 'ID de métricas (GA4)', type: 'text', placeholder: 'G-XXXXXXXXXX' }],
             ajuda: 'No GA4: Administrador → Fluxos de dados → seu site → "ID da métrica" (começa com G-).' },
+        tiktok_pixel: { nome: 'TikTok Pixel', icon: 'fab fa-tiktok', cor: '#FE2C55', resumo: 'Rastreie visitas, início de compra e compras dos seus anúncios no TikTok.',
+            desc: 'O Pixel do TikTok roda no checkout dos seus produtos e registra ViewContent, InitiateCheckout e CompletePayment.',
+            campos: [{ id: 'pixel_id', label: 'Pixel ID do TikTok', type: 'text', placeholder: 'C1A2B3C4D5E6F7G8H9I0' }],
+            ajuda: 'No TikTok Ads Manager: Ferramentas → Eventos → Gerenciar → seu Pixel. O ID tem letras e números (cerca de 20 caracteres).' },
+        google_ads: { nome: 'Google Ads', icon: 'fab fa-google', cor: '#FBBC04', resumo: 'Envie as compras do checkout como conversões do Google Ads.',
+            desc: 'A tag do Google Ads roda no checkout e registra uma conversão a cada compra aprovada, com valor e ID da transação.',
+            campos: [{ id: 'conversion_id', label: 'ID de conversão', type: 'text', placeholder: 'AW-123456789' }, { id: 'conversion_label', label: 'Rótulo da conversão', type: 'text', placeholder: 'AbC-D_efG-h12_34-567' }],
+            ajuda: 'No Google Ads: Metas → Conversões → sua ação de compra → Configurar tag → "Usar a tag do Google". Copie o ID (AW-…) e o rótulo do evento.' },
+        gtm: { nome: 'Google Tag Manager', icon: 'fas fa-tags', cor: '#4285F4', resumo: 'Coloque seu contêiner do GTM no checkout e use qualquer tag.',
+            desc: 'O contêiner roda no checkout e recebe os eventos view_item, begin_checkout e purchase na camada de dados (dataLayer).',
+            campos: [{ id: 'container_id', label: 'ID do contêiner', type: 'text', placeholder: 'GTM-XXXXXXX' }],
+            ajuda: 'No Tag Manager, o ID aparece no topo do seu espaço de trabalho (começa com GTM-).' },
+        make: { nome: 'Make', icon: 'fas fa-diagram-project', cor: '#6D00CC', resumo: 'Dispare cenários do Make a cada venda aprovada.',
+            desc: 'No Make, crie um cenário com o módulo "Webhooks → Custom webhook", copie o endereço e cole aqui.',
+            campos: [{ id: 'url', label: 'Endereço do webhook do Make', type: 'url', placeholder: 'https://hook.us1.make.com/...' }],
+            ajuda: 'Depois de salvar, clique em "Testar" para o Make receber uma venda de exemplo e reconhecer os campos.' },
+        n8n: { nome: 'n8n', icon: 'fas fa-network-wired', cor: '#EA4B71', resumo: 'Envie cada venda aprovada para os seus fluxos no n8n.',
+            desc: 'No n8n, adicione um nó "Webhook" (método POST), copie a Production URL e cole aqui.',
+            campos: [{ id: 'url', label: 'Production URL do webhook', type: 'url', placeholder: 'https://seu-n8n.com/webhook/...' }],
+            ajuda: 'Ative o fluxo no n8n antes de testar. Depois de salvar, clique em "Testar" para receber uma venda de exemplo.' },
+        utmify: { nome: 'UTMify', icon: 'fas fa-chart-line', cor: '#22C55E', resumo: 'Mande cada venda com as UTMs do anúncio para a UTMify.',
+            desc: 'A cada venda aprovada, enviamos para a UTMify o pedido, o valor, a comissão e as UTMs (utm_source, utm_campaign, src, sck...) que estavam no link do checkout.',
+            campos: [{ id: 'api_token', label: 'API Token da UTMify', type: 'password', placeholder: 'cole a credencial aqui' }],
+            ajuda: 'Na UTMify: Integrações → Webhooks → Credenciais de API → Adicionar credencial → Criar. Copie o API Token. Use links de checkout com UTMs nos seus anúncios. O "Testar" valida o token sem salvar venda.' },
         openai: { nome: 'OpenAI', icon: 'fas fa-robot', cor: '#10A37F', resumo: 'Recursos de IA dentro da plataforma.', embreve: true },
         mercado_pago: { nome: 'Mercado Pago', icon: 'fas fa-credit-card', cor: '#009EE3', resumo: 'Pix e cartão processados pela InfynixHub. Você não precisa configurar nada.', fixo: true }
     };
@@ -2665,7 +2689,12 @@ const brlF = v => 'R$ ' + Number(v||0).toFixed(2).replace('.', ',');
         document.getElementById('modalAppConfig').classList.add('active');
     }
     function validarApp(app, d) {
-        if ((app === 'webhooks' || app === 'zapier') && !/^https:\/\/[^\s]+\.[^\s]+/.test(d.url || '')) return 'Use uma URL que comece com https://';
+        if (['webhooks', 'zapier', 'make', 'n8n'].includes(app) && !/^https:\/\/[^\s]+\.[^\s]+/.test(d.url || '')) return 'Use uma URL que comece com https://';
+        if (app === 'make' && !/\.make\.com\//.test(d.url || '')) return 'O endereço do Make tem make.com (ex.: https://hook.us1.make.com/...).';
+        if (app === 'tiktok_pixel' && !/^[A-Z0-9]{15,25}$/.test((d.pixel_id || '').trim())) return 'O Pixel ID do TikTok tem letras e números, sem espaços (cerca de 20).';
+        if (app === 'google_ads' && (!/^AW-\d{6,15}$/.test((d.conversion_id || '').trim()) || !/^[A-Za-z0-9_-]{4,40}$/.test((d.conversion_label || '').trim()))) return 'Use o ID AW-123456789 e o rótulo da conversão.';
+        if (app === 'utmify' && (d.api_token || '').trim().length < 10) return 'Cole o API Token da credencial da UTMify.';
+        if (app === 'gtm' && !/^GTM-[A-Z0-9]{4,12}$/.test((d.container_id || '').trim())) return 'O ID do contêiner começa com GTM- (ex.: GTM-AB12CD3).';
         if (app === 'zapier' && !/hooks\.zapier\.com/.test(d.url || '')) return 'A URL do Zapier começa com https://hooks.zapier.com/';
         if (app === 'mailchimp' && (!/-us\d+$/.test((d.api_key || '').trim()) || !(d.audience_id || '').trim())) return 'A API Key termina em -usXX e o Audience ID é obrigatório.';
         if (app === 'meta_pixel' && (d.pixel_id || '').replace(/\D/g, '').length < 10) return 'O Pixel ID tem 15 ou 16 números.';
@@ -2677,6 +2706,9 @@ const brlF = v => 'R$ ' + Number(v||0).toFixed(2).replace('.', ',');
         campos.forEach((c) => { const el = document.getElementById('appcfg_' + c.id); if (el) dados[c.id] = el.value.trim(); });
         if (app === 'google_analytics') dados.measurement_id = (dados.measurement_id || '').toUpperCase();
         if (app === 'meta_pixel') dados.pixel_id = (dados.pixel_id || '').replace(/\D/g, '');
+        if (app === 'tiktok_pixel') dados.pixel_id = (dados.pixel_id || '').replace(/\s/g, '').toUpperCase();
+        if (app === 'google_ads') dados.conversion_id = (dados.conversion_id || '').replace(/\s/g, '').toUpperCase();
+        if (app === 'gtm') dados.container_id = (dados.container_id || '').replace(/\s/g, '').toUpperCase();
         const erro = validarApp(app, dados), msg = document.getElementById('app-config-modal-teste');
         if (erro) { msg.innerHTML = `<span style="color:var(--red)">${erro}</span>`; return false; }
         const btn = document.getElementById('app-config-modal-save'); const orig = btn.innerHTML;

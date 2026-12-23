@@ -358,7 +358,11 @@ const brl=v=>Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function mostrar(v){['v-carregando','v-indisponivel','v-checkout','v-sucesso'].forEach(x=>$(x).hidden=(x!==v));window.scrollTo(0,0)}
 function etapa(n){[1,2,3].forEach(i=>{const e=$('e'+i);e.classList.toggle('on',i===n);e.classList.toggle('ok',i<n)})}
-function salvar(o){try{localStorage.setItem(CHAVE,JSON.stringify(o))}catch(e){}}
+const UTM=(()=>{const k=['src','sck','utm_source','utm_medium','utm_campaign','utm_content','utm_term'],q=new URLSearchParams(location.search),o={};k.forEach(x=>{const v=q.get(x);if(v)o[x]=v.slice(0,250)});
+  try{if(Object.keys(o).length)sessionStorage.setItem('infx_utm',JSON.stringify(o));else return JSON.parse(sessionStorage.getItem('infx_utm')||'{}')}catch(e){}return o})();
+function registrarUtm(id){if(!id||!Object.keys(UTM).length)return;const k='infx_utm_'+id;try{if(localStorage.getItem(k))return;localStorage.setItem(k,'1')}catch(e){}
+  fetch(`${SUPABASE_URL}/rest/v1/rpc/registrar_utm`,{method:'POST',headers:H,body:JSON.stringify({p_ref:String(id),p_params:UTM})}).catch(()=>{})}
+function salvar(o){try{localStorage.setItem(CHAVE,JSON.stringify(o))}catch(e){} try{if(o&&o.payment_id)registrarUtm(o.payment_id)}catch(e){}}
 function lido(){try{return JSON.parse(localStorage.getItem(CHAVE)||'null')}catch(e){return null}}
 
 /* ---------- produto ---------- */
@@ -555,7 +559,7 @@ function motivo(d){return({
 
 
 /* ---------- rastreio do produtor (Meta Pixel / GA4), configurado em Apps & Integrações ---------- */
-const TRK={fb:false,ga:false};
+const TRK={fb:false,ga:false,ads:'',tt:false,gtm:false};
 async function rastreio(){
   try{
     const r=await fetch(`${SUPABASE_URL}/rest/v1/rpc/rastreio_publico`,{method:'POST',headers:H,body:JSON.stringify({p_produto:produto.id})});
@@ -569,6 +573,20 @@ async function rastreio(){
       window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',c.ga_id);
       gtag('event','view_item',{currency:'BRL',value:Number(produto.preco),items:[{item_id:produto.id,item_name:produto.nome,price:Number(produto.preco)}]}); TRK.ga=true;
     }
+    const vp=Number(produto.preco), item={item_id:produto.id,item_name:produto.nome,price:vp};
+    if(c.gads_id&&/^AW-\d{6,15}$/.test(c.gads_id)&&c.gads_label&&/^[A-Za-z0-9_-]{4,40}$/.test(c.gads_label)){
+      if(!window.gtag){const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+c.gads_id;document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());}
+      gtag('config',c.gads_id); TRK.ads=c.gads_id+'/'+c.gads_label;
+    }
+    if(c.tiktok_id&&/^[A-Z0-9]{15,25}$/.test(c.tiktok_id)){
+      !function(w,d,t){w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"];ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e};ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{};ttq._i[e]=[];ttq._i[e]._u=i;ttq._t=ttq._t||{};ttq._t[e]=+new Date;ttq._o=ttq._o||{};ttq._o[e]=n||{};var o=d.createElement("script");o.type="text/javascript";o.async=!0;o.src=i+"?sdkid="+e+"&lib="+t;var a=d.getElementsByTagName("script")[0];a.parentNode.insertBefore(o,a)}}(window,document,'ttq');
+      ttq.load(c.tiktok_id); ttq.page(); ttq.track('ViewContent',{contents:[{content_id:produto.id,content_name:produto.nome,content_type:'product',price:vp,quantity:1}],value:vp,currency:'BRL'}); TRK.tt=true;
+    }
+    if(c.gtm_id&&/^GTM-[A-Z0-9]{4,12}$/.test(c.gtm_id)){
+      window.dataLayer=window.dataLayer||[]; dataLayer.push({'gtm.start':new Date().getTime(),event:'gtm.js'});
+      const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id='+c.gtm_id;document.head.appendChild(s);
+      dataLayer.push({ecommerce:null}); dataLayer.push({event:'view_item',ecommerce:{currency:'BRL',value:vp,items:[item]}}); TRK.gtm=true;
+    }
   }catch(e){}
 }
 function trkInicio(metodo){
@@ -576,6 +594,8 @@ function trkInicio(metodo){
   const v=Number(produto.total||produto.preco);
   try{if(TRK.fb)fbq('track','InitiateCheckout',{content_ids:[produto.id],value:v,currency:'BRL',num_items:1})}catch(e){}
   try{if(TRK.ga)gtag('event','begin_checkout',{currency:'BRL',value:v,payment_type:metodo,items:[{item_id:produto.id,item_name:produto.nome,price:v}]})}catch(e){}
+  try{if(TRK.tt)ttq.track('InitiateCheckout',{contents:[{content_id:produto.id,content_name:produto.nome,content_type:'product',price:v,quantity:1}],value:v,currency:'BRL'})}catch(e){}
+  try{if(TRK.gtm){dataLayer.push({ecommerce:null});dataLayer.push({event:'begin_checkout',ecommerce:{currency:'BRL',value:v,payment_type:metodo,items:[{item_id:produto.id,item_name:produto.nome,price:v}]}})}}catch(e){}
 }
 function trkCompra(){
   const ant=lido()||{}; const id=String(ant.payment_id||''); if(!id)return;
@@ -583,6 +603,9 @@ function trkCompra(){
   const v=Number(produto&&(produto.total||produto.preco)||0);
   try{if(TRK.fb)fbq('track','Purchase',{content_ids:[produto.id],content_type:'product',value:v,currency:'BRL'},{eventID:id})}catch(e){}
   try{if(TRK.ga)gtag('event','purchase',{transaction_id:id,currency:'BRL',value:v,items:[{item_id:produto.id,item_name:produto.nome,price:v}]})}catch(e){}
+  try{if(TRK.ads)gtag('event','conversion',{send_to:TRK.ads,value:v,currency:'BRL',transaction_id:id})}catch(e){}
+  try{if(TRK.tt)ttq.track('CompletePayment',{contents:[{content_id:produto.id,content_name:produto.nome,content_type:'product',price:v,quantity:1}],value:v,currency:'BRL'},{event_id:id})}catch(e){}
+  try{if(TRK.gtm){dataLayer.push({ecommerce:null});dataLayer.push({event:'purchase',ecommerce:{transaction_id:id,currency:'BRL',value:v,items:[{item_id:produto.id,item_name:produto.nome,price:v}]}})}}catch(e){}
 }
 
 /* ---------- sucesso ---------- */
