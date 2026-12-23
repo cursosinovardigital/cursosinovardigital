@@ -994,6 +994,20 @@ main>section:has(+ section.cont){padding-bottom:36px!important}
 .pf-bento{grid-template-columns:1fr}.pf-c-pay,.pf-c-mem,.pf-c-af,.pf-c-int{grid-column:auto}.pf-card{min-height:0}
 .pf-mini{grid-template-columns:1fr 1fr}.pf-tax-grid{grid-template-columns:1fr;gap:40px}.pf-ol{grid-template-columns:1fr 1fr}.pf-frame{transform:none}}
 @media(max-width:560px){.pf-mini,.pf-ol{grid-template-columns:1fr}.pf-txt{padding:24px 22px 0}.pf-img{padding:22px 22px 0}.pf-cmp{padding:22px}.pf-row b{font-size:17px}.pf-me b{font-size:20px}}
+.pf-c-mem .pf-img{padding-top:22px}.pf-c-mem .pf-img img{box-shadow:0 -10px 60px rgba(255,90,31,.18)}
+.pf-img{padding:24px 30px 30px}
+.pf-img img{border-radius:14px;border:1px solid rgba(255,255,255,.14);box-shadow:0 0 0 6px rgba(255,255,255,.025),0 24px 60px -20px rgba(0,0,0,.8)}
+.pf-phone img{width:auto;max-width:100%;height:460px;object-fit:cover;object-position:top;border-radius:30px;border:7px solid #1d1d22;outline:1px solid rgba(255,255,255,.14)}
+.pf-c-mem .pf-img img{box-shadow:0 0 0 6px rgba(255,255,255,.025),0 24px 70px -20px rgba(255,90,31,.25)}
+@media(max-width:560px){.pf-img{padding:20px 20px 22px}.pf-phone img{height:380px}}
+@keyframes pfFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.pf-img img{animation:pfFloat 6s ease-in-out infinite}
+.pf-c-mem .pf-img img{animation-delay:-1.5s}.pf-c-af .pf-img img{animation-delay:-3s}.pf-c-int .pf-img img{animation-delay:-4.5s}
+.pf-card:hover .pf-img img{transform:none}
+.pf-frame{animation:pfFloatF 7s ease-in-out infinite}
+@keyframes pfFloatF{0%,100%{transform:perspective(1600px) rotateX(4deg) translateY(0)}50%{transform:perspective(1600px) rotateX(4deg) translateY(-12px)}}
+@media(max-width:960px){@keyframes pfFloatF{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}}
+@media(prefers-reduced-motion:reduce){.pf-img img,.pf-frame{animation:none}}
 </style>
 </head>
 <body>
@@ -1084,7 +1098,7 @@ main>section:has(+ section.cont){padding-bottom:36px!important}
       </article>
       <article class="pf-card pf-c-mem rv d1">
         <div class="pf-txt"><span class="pf-k">Área de membros</span><h3>Seus alunos estudam num lugar bonito.</h3><p>Módulos, aulas em vídeo (upload, YouTube, Vimeo ou Panda), materiais e progresso de cada aluno.</p></div>
-        <div class="pf-img"><img src="/brand/plataforma/area-membros.webp" alt="Área de membros com módulos e aulas" width="1400" height="777" loading="lazy" decoding="async"></div>
+        <div class="pf-img"><img src="/brand/plataforma/area-membros.webp" alt="Área de membros com módulos, aulas e progresso do aluno" width="1400" height="937" loading="lazy" decoding="async"></div>
       </article>
       <article class="pf-card pf-c-af rv">
         <div class="pf-txt"><span class="pf-k">Afiliados</span><h3>Outras pessoas vendem por você.</h3><p>Cada afiliado gera o próprio link e acompanha vendas, comissões e saques no painel dele.</p></div>
