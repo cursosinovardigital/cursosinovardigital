@@ -178,13 +178,14 @@
           <div class="jg-box"><h4>Como funciona</h4><ul class="jg-como"><li><b>Loja:</b> “Nova loja” só troca os 5 guerreiros. Para aparecerem guerreiros mais fortes (2 a 5 🪙), suba o <b>nível da loja</b> com ouro.</li><li><b>3 iguais</b> viram 1 com mais estrelas (bem mais forte).</li><li><b>Herói:</b> luta junto e não ocupa vaga. A arma dele dá bônus ao time todo.</li><li><b>Vagas no tabuleiro</b> sobem com o seu nível de vendas.</li><li>Perdeu? Os inimigos daquela fase ficam 10% mais fracos a cada derrota (até 30%).</li></ul><button class="jg-btn sec" id="jg-coletar" style="width:100%;margin-top:12px">🪙 Coletar ouro das tarefas</button></div>
         </div>
       </div>
-      <div class="jg-abas"><button class="on" data-p="missoes">Missões</button><button data-p="heroi">🛡️ Herói</button><button data-p="itens">🛒 Loja de itens</button><button data-p="hist">Histórico de XP</button><button data-p="roster">Guerreiros</button><button data-p="adm" id="jg-aba-adm" hidden>Aprovar provas</button></div>
+      <div class="jg-abas"><button class="on" data-p="missoes">Missões</button><button data-p="heroi">🛡️ Herói</button><button data-p="itens">🛒 Loja de itens</button><button data-p="hist">Histórico de XP</button><button data-p="roster">Guerreiros</button><button data-p="adm" id="jg-aba-adm" hidden>Aprovar provas</button><button data-p="admjogo" id="jg-aba-admjogo" hidden>⚙️ Admin do jogo</button></div>
       <div class="jg-painel on" id="jg-p-missoes"><div class="jg-box jg-diarias" id="jg-diarias"></div><div class="jg-missoes" id="jg-missoes"></div></div>
       <div class="jg-painel" id="jg-p-heroi"><div class="jg-box" id="jg-heroi-p"></div></div>
       <div class="jg-painel" id="jg-p-itens"><div class="jg-box" id="jg-itens-p"></div></div>
       <div class="jg-painel" id="jg-p-hist"><div class="jg-box"><ul class="jg-hist" id="jg-hist"></ul></div></div>
       <div class="jg-painel" id="jg-p-roster"><div class="jg-roster" id="jg-roster"></div></div>
       <div class="jg-painel" id="jg-p-adm"><div class="jg-adm" id="jg-adm"></div></div>
+      <div class="jg-painel" id="jg-p-admjogo"><div class="jg-box" id="jg-admjogo"></div></div>
     </div>`;
     cv = $('#jg-cv'); ctx = cv.getContext('2d');
     cv.addEventListener('click', clique);
@@ -198,6 +199,7 @@
       raiz.querySelectorAll('.jg-abas button').forEach((x) => x.classList.toggle('on', x === b));
       raiz.querySelectorAll('.jg-painel').forEach((p) => p.classList.toggle('on', p.id === 'jg-p-' + b.dataset.p));
       if (b.dataset.p === 'adm') carregarAdm();
+      if (b.dataset.p === 'admjogo') painelAdmin();
       if (b.dataset.p === 'heroi') heroiPainel();
       if (b.dataset.p === 'itens') lojaItens();
     });
@@ -231,7 +233,7 @@
       aplicarPerfil(j.perfil); setTimeout(avisarPainel, 0);
       S.hist = j.historico || []; S.tipos = j.missoes || [];
       if (!lerLoja()) lojaNova();
-      if (S.uid === ADMIN) $('#jg-aba-adm').hidden = false;
+      if (S.uid === ADMIN) { $('#jg-aba-adm').hidden = false; $('#jg-aba-admjogo').hidden = false; }
       try { const r = await _supabase.from('jogo_provas').select('missao,status,link').eq('user_id', S.uid); S.provas = r.data || []; } catch (e) { S.provas = []; }
       atualizarTudo();
     } catch (e) { $('#jg-xptxt').textContent = e.message; toast(e.message); }
@@ -1019,6 +1021,39 @@
     const w = fichaItem(id); w.insertAdjacentHTML('beforeend', `<p class="jg-q-p">Comprar <b>${it.nome}</b> por <b>${it.preco} 🪙</b>? Você tem ${S.ouro} 🪙.</p>`);
     if (!(await confirmar(w, `Sim, comprar · ${it.preco} 🪙`, 'Não'))) return;
     try { aplicarInv(await api('comprar_item', { id })); toast(`${it.nome} comprado e equipado!`); } catch (e) { toast(e.message); }
+  }
+
+  // ---------- painel de administrador do jogo (só aparece para a conta ADMIN; o servidor também confere) ----------
+  async function recarregarJogo(msg) {
+    try { const j = await api('sync'); aplicarPerfil(j.perfil); S.hist = j.historico || []; S.tipos = j.missoes || []; lojaNova(); atualizarTudo(); painelAdmin(); avisarPainel(); if (msg) toast(msg); }
+    catch (e) { toast(e.message); }
+  }
+  async function adm(acao, extra, msg) { try { await api(acao, extra || {}); await recarregarJogo(msg); } catch (e) { toast(e.message); } }
+  function painelAdmin() {
+    const box = $('#jg-admjogo'); if (!box || S.uid !== ADMIN || !S.perfil) return;
+    const p = S.perfil;
+    const opcoes = Object.keys(ITENS).map((id) => `<option value="${id}">${({ arma: '⚔️', skin: '🎽', aura: '✨', titulo: '🏷️' })[ITENS[id].tipo]} ${esc(ITENS[id].nome)} (${RAR[ITENS[id].rar].n})</option>`).join('');
+    box.innerHTML = `<h4>⚙️ Admin do jogo <small style="font-weight:600;color:#9a9aa6;text-transform:none;letter-spacing:0">só você vê esta aba · mexe apenas na sua conta</small></h4>
+      <div class="jg-admg">
+        <div class="jg-admc"><b>Estado atual</b><p>Nível ${p.nivel} · ${p.xp} XP · Fase ${p.fase} · ${S.ouro} 🪙 · Loja Nv ${lojaNv()} · ${p.vitorias}V/${p.derrotas}D</p>
+          <button class="jg-btn" data-a="reset" style="background:#e04a5a;color:#fff">♻️ Resetar meu jogo do zero</button></div>
+        <div class="jg-admc"><b>Ouro</b><div class="jg-admr"><button class="jg-btn sec mini" data-ouro="10">+10</button><button class="jg-btn sec mini" data-ouro="50">+50</button><button class="jg-btn sec mini" data-ouro="200">+200</button><button class="jg-btn sec mini" data-ouro="-${S.ouro}">Zerar</button></div></div>
+        <div class="jg-admc"><b>Fase</b><div class="jg-admr"><input class="jg-in" id="adm-fase" type="number" min="1" max="99" value="${p.fase}" style="width:90px"><button class="jg-btn sec mini" data-a="fase">Ir para a fase</button></div></div>
+        <div class="jg-admc"><b>Nível da loja</b><div class="jg-admr">${[1, 2, 3, 4, 5].map((n) => `<button class="jg-btn ${n === lojaNv() ? '' : 'sec '}mini" data-loja="${n}">${n}</button>`).join('')}</div><small>O nível de vendas também libera loja; o maior dos dois vale.</small></div>
+        <div class="jg-admc"><b>XP de teste</b><div class="jg-admr"><button class="jg-btn sec mini" data-xp="100">+100</button><button class="jg-btn sec mini" data-xp="500">+500</button><button class="jg-btn sec mini" data-xp="2000">+2000</button><button class="jg-btn sec mini" data-a="xpzero">Tirar XP de teste</button></div><small>Serve para testar níveis e desbloqueios. O XP real das vendas não é mexido.</small></div>
+        <div class="jg-admc"><b>Dar item</b><div class="jg-admr"><select class="jg-in" id="adm-item" style="flex:1;min-width:180px">${opcoes}</select><input class="jg-in" id="adm-nv" type="number" min="1" max="60" placeholder="Nv arma" style="width:90px"><button class="jg-btn sec mini" data-a="item">Dar</button></div></div>
+      </div>`;
+    box.querySelector('[data-a="reset"]').onclick = async () => {
+      if (!(await confirmar('<div class="jg-q"><h3>Resetar seu jogo?</h3><p>Volta para a fase 1 com o ouro inicial, sem itens, e libera de novo o ouro das tarefas. O nível que vem das vendas continua.</p><p class="custo">Não dá para desfazer.</p></div>', 'Sim, resetar', 'Cancelar'))) return;
+      try { localStorage.removeItem(chaveLoja()); Object.keys(localStorage).filter((k) => k.startsWith('jg_perdas_' + S.uid)).forEach((k) => localStorage.removeItem(k)); } catch (e) { /* ok */ }
+      adm('adm_reset', {}, 'Jogo resetado. Bem-vindo de volta à fase 1!');
+    };
+    box.querySelectorAll('[data-ouro]').forEach((b) => b.onclick = () => adm('adm_ouro', { qtd: Number(b.dataset.ouro) }, 'Ouro atualizado.'));
+    box.querySelector('[data-a="fase"]').onclick = () => adm('adm_fase', { fase: Number($('#adm-fase').value) }, 'Fase alterada.');
+    box.querySelectorAll('[data-loja]').forEach((b) => b.onclick = () => adm('adm_loja', { nivel: Number(b.dataset.loja) }, 'Nível da loja alterado.'));
+    box.querySelectorAll('[data-xp]').forEach((b) => b.onclick = () => adm('adm_xp', { qtd: Number(b.dataset.xp) }, 'XP de teste adicionado.'));
+    box.querySelector('[data-a="xpzero"]').onclick = () => adm('adm_xp_zerar', {}, 'XP de teste removido.');
+    box.querySelector('[data-a="item"]').onclick = () => { const nv = $('#adm-nv').value; adm('adm_item', { id: $('#adm-item').value, nv: nv ? Number(nv) : undefined }, 'Item entregue.'); };
   }
 
   window.abrirArena = () => { const el = document.querySelector("[onclick*=\"nav('jogo'\"]"); if (typeof nav === 'function' && el) nav('jogo', el); scrollTo({ top: 0, behavior: 'smooth' }); };
