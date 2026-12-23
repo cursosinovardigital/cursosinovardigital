@@ -445,14 +445,16 @@ input:checked + .slider:before { transform: translateX(18px); }
 <style id="ihub-css">.ihub{display:inline;white-space:nowrap;background-image:linear-gradient(100deg,currentColor 0 40%,#FF5A1F 50%,currentColor 60% 100%);background-size:260% 100%;background-position:130% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:ihub 6s linear infinite}.ihub b{font-weight:inherit;color:#FF5A1F;background-image:linear-gradient(100deg,#FF5A1F 0 40%,#fff 50%,#FF5A1F 60% 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:ihub 6s linear infinite}@keyframes ihub{0%{background-position:130% 0}45%,100%{background-position:-30% 0}}@media(prefers-reduced-motion:reduce){.ihub,.ihub b{animation:none;background-position:50% 0}}</style>
 <style id="resp-fix">html,body{overflow-x:clip}.logo-top span.ihub,.logo span.ihub,.logo-text span.ihub{color:var(--text,#111)!important}@media(max-width:760px){header.top-bar{padding:0 12px;gap:8px}.top-center{display:none!important}.top-actions{gap:6px}.top-actions .btn{font-size:0;padding:9px 10px}.top-actions .btn i{font-size:14px;margin:0}.studio-tabs{overflow-x:auto;padding:0 10px;scrollbar-width:none}.studio-tab{white-space:nowrap;flex:none}}@media(max-width:420px){.logo-top .brand-word{font-size:16px}.logo-icon.lg img{width:40px;height:auto}}</style>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style id="cupons-css">.cup-grid{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:18px;align-items:start}
+<style id="cupons-css">.cup-grid{display:grid;grid-template-columns:minmax(260px,340px) minmax(0,1fr);gap:18px;align-items:start}
 @media(max-width:860px){.cup-grid{grid-template-columns:1fr}}
 .cup-form{display:flex;flex-direction:column;gap:12px;padding:18px}
 .cup-form label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--text-2)}
 .cup-form small{font-weight:400;color:var(--text-3)}
 .cup-form input,.cup-form select{padding:10px 12px;border-radius:10px;border:1px solid var(--border,rgba(255,255,255,.12));background:rgba(0,0,0,.25);color:var(--text-1,#fff);font:inherit}
 #cup-codigo{text-transform:uppercase;letter-spacing:.06em;font-weight:700}
-.cup-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cup-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.cup-form,.cup-form label{min-width:0}
+.cup-form input,.cup-form select{width:100%;min-width:0;box-sizing:border-box}
 .cup-chk{flex-direction:row!important;align-items:center;gap:8px!important;font-weight:500!important}
 .cup-dica{font-size:12px;color:var(--text-3);margin:0}
 .cup-cod{font-weight:800;letter-spacing:.05em}
