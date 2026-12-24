@@ -295,6 +295,7 @@ async function carregar() {
 
   const bAfi = document.getElementById('bAfi');
   if (bAfi) bAfi.addEventListener('click', () => afiliar(p.id));
+  if (bAfi && new URLSearchParams(location.search).get('afiliar') === '1') setTimeout(() => { bAfi.scrollIntoView({ behavior: 'smooth', block: 'center' }); bAfi.style.boxShadow = '0 0 0 3px rgba(255,90,31,.55)'; bAfi.style.borderColor = '#FF5A1F'; }, 350);
   const bCop = document.getElementById('bCopiar');
   if (bCop) bCop.addEventListener('click', async () => {
     const i = document.getElementById('linkAfi');
@@ -307,7 +308,7 @@ async function afiliar(id) {
   const msg = document.getElementById('msgAfi');
   const { data: { user } } = await _supabase.auth.getUser();
   if (!user) {
-    location.href = 'login.html?volta=' + encodeURIComponent('produto.html?id=' + id);
+    location.href = 'login.html?volta=' + encodeURIComponent('produto.html?id=' + id + '&afiliar=1');
     return;
   }
   const link = `${BASE}pay.html?id=${id}&ref=${user.id}`;

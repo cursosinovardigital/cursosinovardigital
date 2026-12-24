@@ -1033,6 +1033,24 @@ main>section:has(+ section.cont){padding-bottom:36px!important}
 @media(max-width:960px){.pf-int-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.pf-int-grid{grid-template-columns:1fr}.mq-i{padding:14px 20px;font-size:16px}.mq-i svg{width:22px;height:22px}}
 @media(prefers-reduced-motion:reduce){.mq-in{animation:none}}
+/* mercado (prévia) */
+.pf-mkt{padding:100px 0 40px;border-top:1px solid var(--line)}
+.pf-mkt-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.pf-mkt-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:40px}
+.pf-mkt-grid:empty{display:none}
+.mk{display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:#111114;border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:transform .2s,border-color .2s}
+.mk:hover{transform:translateY(-4px);border-color:rgba(255,90,31,.5)}
+.mk .cv{position:relative;aspect-ratio:16/11;background:radial-gradient(120% 80% at 20% 0%,#ff8a4d,#7a2208 55%,#1a0703)}
+.mk .cv img{width:100%;height:100%;object-fit:cover;display:block}
+.mk .cv .ph{position:absolute;inset:0;display:grid;place-items:center;padding:16px;text-align:center;font-family:var(--fd);font-size:19px;text-transform:uppercase;line-height:1.05}
+.mk .pct{position:absolute;top:10px;right:10px;font-size:12px;font-weight:800;padding:5px 9px;border-radius:99px;background:#FFC93C;color:#2a1a00}
+.mk .bd{padding:14px 15px 16px;display:flex;flex-direction:column;gap:5px}
+.mk h3{font-size:15px;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:39px}
+.mk small{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.mk b{font-family:var(--fd);font-weight:400;font-size:26px;color:var(--ac)}
+.mk .pr{font-size:12.5px;color:var(--mut)}
+@media(max-width:980px){.pf-mkt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.pf-mkt{padding:70px 0 20px}.pf-mkt-grid{gap:10px}.mk b{font-size:21px}.mk h3{font-size:13.5px}.mk .bd{padding:11px}}
 </style>
 <link rel="stylesheet" href="/assets/botoes.css?v=1">
 </head>
@@ -1047,7 +1065,7 @@ main>section:has(+ section.cont){padding-bottom:36px!important}
       <li><a href="#integracoes">Integrações</a></li>
       <li><a href="#taxas">Taxas</a></li>
       <li><a href="#como">Como funciona</a></li>
-      <li><a href="/vitrine.html">Vitrine</a></li>
+      <li><a href="/plataforma/mercado/">Mercado</a></li>
       <li><a href="#duvidas">Dúvidas</a></li>
       <li><a href="/">Serviços</a></li>
       <li><a href="/app/">App</a></li>
@@ -1143,6 +1161,21 @@ main>section:has(+ section.cont){padding-bottom:36px!important}
       <div class="rv"><span class="pf-k">Vitrine</span><h4>Seu produto à vista</h4><p>Afiliados encontram seu produto na <a href="/vitrine.html">vitrine</a> e começam a divulgar.</p></div>
       <div class="rv d1"><span class="pf-k">Exclusivo</span><h4>Arena InfynixHub</h4><p>Um jogo para produtores e afiliados: seu herói evolui conforme você vende.</p></div>
     </div>
+  </div>
+</section>
+
+<!-- MERCADO -->
+<section class="pf-mkt" id="mercado">
+  <div class="wrap">
+    <div class="pf-mkt-head">
+      <div>
+        <span class="tag rv">Mercado de afiliados</span>
+        <h2 class="disp h2 rv d1">Produtos prontos <span class="ac">para você vender.</span></h2>
+        <p class="pf-lead rv d2">Escolha um produto, gere seu link e ganhe comissão por cada venda. Sem estoque, sem criar nada do zero.</p>
+      </div>
+      <a class="btn btn-ac rv d2" href="/plataforma/mercado/">Ver o Mercado completo <span class="ar">↗</span></a>
+    </div>
+    <div class="pf-mkt-grid" id="pf-mkt-grid"></div>
   </div>
 </section>
 
@@ -1305,6 +1338,21 @@ main>section:has(+ section.cont){padding-bottom:36px!important}
   function sc(){var y=scrollY;nav&&nav.classList.toggle('solid',y>40);fab&&fab.classList.toggle('show',y>500)}addEventListener('scroll',sc,{passive:true});sc();
   document.querySelectorAll('.qa button').forEach(function(b){b.addEventListener('click',function(){var q=b.parentNode,o=q.classList.toggle('open');b.setAttribute('aria-expanded',o)})});
   document.querySelectorAll('[data-criar]').forEach(function(a){a.addEventListener('click',function(){var sw=document.getElementById('auSw');if(sw&&document.getElementById('auTitle').textContent.indexOf('Entrar')===0&&!document.getElementById('auForms').hidden)sw.click()})});
+})();
+
+/* Mercado: prévia dos produtos com maior comissão */
+(function(){
+  const g=document.getElementById('pf-mkt-grid'); if(!g) return;
+  const U='https://onsbuazkqfehkudhladt.supabase.co/rest/v1/produtos?select=id,nome,preco,moeda,capa_url,comissao_afiliado&status=eq.Ativo&comissao_afiliado=gt.0&limit=60';
+  const K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9uc2J1YXprcWZlaGt1ZGhsYWR0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgzNTI5OTgsImV4cCI6MjA5MzkyODk5OH0.ZypL6LHbPC_z971EDCTh6pVoA7g4qM6hWSWfWVO9a-M';
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const din=(v,m)=>{try{return Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:(m||'BRL').toUpperCase()})}catch(e){return 'R$ '+Number(v||0).toFixed(2)}};
+  fetch(U,{headers:{apikey:K,Authorization:'Bearer '+K}}).then(r=>r.ok?r.json():[]).then(l=>{
+    if(!Array.isArray(l)||!l.length){document.getElementById('mercado').style.display='none';return;}
+    l=l.filter(p=>!/^\s*teste\b/i.test(p.nome||''));
+    const c=p=>(Number(p.preco||0)*Number(p.comissao_afiliado||0))/100;
+    g.innerHTML=l.sort((a,b)=>c(b)-c(a)).slice(0,4).map(p=>`<a class="mk" href="/produto.html?id=${encodeURIComponent(p.id)}&afiliar=1"><div class="cv">${p.capa_url?`<img src="${esc(p.capa_url)}" alt="" loading="lazy" onerror="this.remove()">`:`<div class="ph">${esc(p.nome)}</div>`}<span class="pct">${Math.round(p.comissao_afiliado)}%</span></div><div class="bd"><h3>${esc(p.nome)}</h3><small>Comissão de até</small><b>${din(c(p),p.moeda)}</b><span class="pr">Preço: ${din(p.preco,p.moeda)}</span></div></a>`).join('');
+  }).catch(()=>{document.getElementById('mercado').style.display='none';});
 })();
 </script>
 </body>

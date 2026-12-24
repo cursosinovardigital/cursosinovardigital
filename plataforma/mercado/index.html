@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mercado de afiliados InfynixHub | Produtos para você vender e ganhar comissão</title>
+<meta name="description" content="Escolha um produto no Mercado InfynixHub, gere seu link de afiliado e ganhe comissão por cada venda. Cursos, e-books, mentorias, programas e produtos físicos.">
+<link rel="canonical" href="https://infynixhub.com.br/plataforma/mercado/">
+<meta property="og:title" content="Mercado de afiliados InfynixHub">
+<meta property="og:description" content="Produtos prontos para você divulgar e ganhar comissão por venda.">
+<meta property="og:image" content="https://infynixhub.com.br/brand/app/icone-512.png">
+<meta name="theme-color" content="#08080A">
+<link rel="icon" type="image/png" href="/brand/infynix-icon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/botoes.css?v=1">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/categorias.js?v=2"></script>
+<style>
+:root{--bg:#08080A;--s1:#111114;--s2:#17171c;--line:#232328;--ink:#FAFAFA;--mut:#9a9aa3;--dim:#5f5f68;--ac:#FF5A1F;--ac2:#FF7A3A;--ouro:#FFC93C;--ok:#3DDC97;--fd:'Anton',Impact,sans-serif;--fb:'Inter Tight',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--fb);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 22px}
+/* topo */
+.top{position:sticky;top:0;z-index:50;background:rgba(8,8,10,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:22px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em}
+.logo b{color:var(--ac)}
+.top nav{display:flex;gap:4px;margin-left:12px}
+.top nav a{padding:8px 12px;border-radius:9px;font-size:14px;font-weight:600;color:var(--mut)}
+.top nav a:hover,.top nav a[aria-current]{color:var(--ink);background:rgba(255,255,255,.06)}
+.top .acts{margin-left:auto;display:flex;gap:8px}
+.bt{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:11px;font-weight:800;font-size:14px;border:1px solid var(--line);background:var(--s1);color:var(--ink);cursor:pointer;transition:border-color .2s,transform .15s}
+.bt:hover{border-color:rgba(255,122,58,.55)}
+.bt.p{background:linear-gradient(180deg,var(--ac2),var(--ac));border-color:transparent;color:#140600;box-shadow:0 10px 26px -12px rgba(255,90,31,.9)}
+/* hero */
+.hero{position:relative;padding:44px 0 30px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto;height:520px;background:radial-gradient(45% 55% at 70% 30%,rgba(255,90,31,.22),transparent 70%),radial-gradient(35% 45% at 15% 10%,rgba(120,80,255,.12),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:36px;align-items:center}
+.k{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--ouro);padding:6px 11px;border-radius:99px;background:rgba(255,201,60,.08);border:1px solid rgba(255,201,60,.22)}
+h1{font-family:var(--fd);font-weight:400;font-size:clamp(40px,5.4vw,70px);line-height:.98;letter-spacing:.005em;margin:16px 0 14px;text-transform:uppercase}
+h1 em{font-style:normal;background:linear-gradient(180deg,#FFD27A,var(--ac));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:#c9c9d2;font-size:17px;line-height:1.55;max-width:52ch}
+.busca{display:flex;gap:8px;margin-top:24px;padding:8px;border-radius:16px;background:var(--s1);border:1px solid var(--line);max-width:620px;box-shadow:0 20px 50px -30px #000}
+.busca:focus-within{border-color:rgba(255,122,58,.6)}
+.busca svg{width:20px;height:20px;color:var(--dim);flex:none;margin:12px 4px 0 10px}
+.busca input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--ink);font:500 16px var(--fb);padding:10px 0}
+.nums{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.nums span{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:99px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:13px;font-weight:700;color:#d8d8de}
+.nums b{color:var(--ouro)}
+.como{display:grid;gap:10px}
+.hero .wrap>*{min-width:0}.como p{min-width:0}
+.como div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;padding:16px;border-radius:16px;background:linear-gradient(180deg,var(--s2),var(--s1));border:1px solid var(--line)}
+.como i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-family:var(--fd);font-size:20px;color:#140600;background:linear-gradient(180deg,var(--ac2),var(--ac))}
+.como b{display:block;font-size:15px}
+.como span{font-size:13px;color:var(--mut)}
+/* categorias */
+.cats{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--s1);color:#d8d8de;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap}
+.cat span{font-size:11px;color:var(--dim);font-weight:800}
+.cat.on{background:#fff;color:#0a0a0c;border-color:#fff}
+.cat.on span{color:#555}
+/* fileiras */
+.sec{padding:22px 0 6px}
+.sec-h{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:14px}
+.sec-h h2{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.sec-h p{font-size:13px;color:var(--mut);margin-top:3px}
+.setas{display:flex;gap:6px}
+.setas button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--s1);color:var(--ink);cursor:pointer;font-size:16px}
+.setas button:hover{border-color:var(--ac)}
+.trilho{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/4);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:6px;scrollbar-width:none}
+.trilho::-webkit-scrollbar{display:none}
+.trilho>*{scroll-snap-align:start}
+.grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+/* cartão de produto */
+.pc{position:relative;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,var(--s2),var(--s1));border:1px solid var(--line);transition:transform .2s,border-color .2s,box-shadow .2s}
+.pc:hover{transform:translateY(-4px);border-color:rgba(255,122,58,.45);box-shadow:0 24px 50px -30px rgba(255,90,31,.6)}
+.pc .cv{position:relative;aspect-ratio:16/11;background:radial-gradient(120% 80% at 20% 0%,#ff8a4d,#7a2208 55%,#1a0703);overflow:hidden}
+.pc .cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pc .cv .ph{position:absolute;inset:0;display:grid;place-items:center;padding:18px;text-align:center;font-family:var(--fd);font-size:20px;line-height:1.05;text-transform:uppercase;color:rgba(255,255,255,.9)}
+.pc .tp{position:absolute;top:10px;left:10px;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;border-radius:99px;background:rgba(8,8,10,.78);backdrop-filter:blur(6px);color:#fff;border:1px solid rgba(255,255,255,.14)}
+.pc .pct{position:absolute;top:10px;right:10px;font-size:12px;font-weight:800;padding:5px 9px;border-radius:99px;background:linear-gradient(180deg,#FFD27A,var(--ouro));color:#2a1a00}
+.pc .bd{display:flex;flex-direction:column;gap:6px;padding:14px 15px 15px;flex:1}
+.pc h3{font-size:15.5px;font-weight:800;line-height:1.28;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:40px}
+.pc .cm{margin-top:4px}
+.pc .cm small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.pc .cm b{font-family:var(--fd);font-weight:400;font-size:28px;letter-spacing:.01em;color:var(--ac2);line-height:1.05}
+.pc .pr{font-size:12.5px;color:var(--mut)}
+.pc .pr b{color:#e6e6ea}
+.pc .go{margin-top:auto;padding-top:10px}
+.pc .go span{display:flex;justify-content:center;align-items:center;gap:8px;padding:11px;border-radius:12px;font-weight:800;font-size:14px;background:rgba(255,90,31,.1);border:1px solid rgba(255,90,31,.35);color:#ffb38f;transition:background .2s,color .2s}
+.pc:hover .go span{background:linear-gradient(180deg,var(--ac2),var(--ac));color:#140600;border-color:transparent}
+.pc.top1::after{content:"🔥 Maior comissão";position:absolute;left:10px;bottom:auto;top:calc(100% * 0 + 10px);display:none}
+/* barra de filtros da grade */
+.fil{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.fil select{padding:10px 12px;border-radius:11px;border:1px solid var(--line);background:var(--s1);color:var(--ink);font:600 13.5px var(--fb);cursor:pointer}
+.fil .cnt{margin-left:auto;font-size:13px;color:var(--mut);font-weight:600}
+.sk{border-radius:18px;background:linear-gradient(90deg,#141418,#1b1b21,#141418);background-size:200% 100%;animation:sk 1.2s infinite;aspect-ratio:3/4}
+@keyframes sk{to{background-position:-200% 0}}
+.vazio{grid-column:1/-1;text-align:center;padding:40px 20px;border:1px dashed var(--line);border-radius:16px;color:var(--mut)}
+.vazio b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+/* chamada final */
+.fim{margin:40px 0 50px;padding:30px;border-radius:22px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;background:radial-gradient(60% 120% at 90% 0%,rgba(255,90,31,.25),transparent 60%),linear-gradient(135deg,#150d09,#0d0d12);border:1px solid rgba(255,122,58,.28)}
+.fim h3{font-family:var(--fd);font-weight:400;font-size:30px;text-transform:uppercase;letter-spacing:.01em}
+.fim p{color:#c9c9d2;margin-top:6px}
+.fim .acts{display:flex;gap:10px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--mut);font-size:13px}
+footer a:hover{color:var(--ink)}
+@media(max-width:1100px){.trilho{grid-auto-columns:calc((100% - 32px)/3)}.grade{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.top nav{display:none}.trilho{grid-auto-columns:calc((100% - 16px)/2)}.grade{grid-template-columns:repeat(2,minmax(0,1fr))}.fim{grid-template-columns:1fr}}
+@media(max-width:520px){.busca .bt{padding:10px 12px}.hero{padding-top:30px}.trilho{grid-auto-columns:78%}.grade{gap:10px}.pc .cm b{font-size:22px}.pc h3{font-size:14px}.pc .bd{padding:11px}.top .acts .bt:not(.p){display:none}.setas{display:none}h1{font-size:40px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/plataforma/"><img src="/brand/infynix-logo.svg" alt="" width="48" height="30"><span>INFYNIX<b>HUB</b></span></a>
+  <nav><a href="/plataforma/">Plataforma</a><a href="/plataforma/mercado/" aria-current="page">Mercado</a><a href="/plataforma/#taxas">Taxas</a><a href="/ajuda.html">Ajuda</a></nav>
+  <div class="acts"><a class="bt" href="/plataforma/#entrar">Entrar</a><a class="bt p" href="/plataforma/#entrar" data-criar>Criar conta grátis</a></div>
+</div></header>
+
+<main>
+  <section class="hero"><div class="wrap">
+    <div>
+      <span class="k">🔥 Mercado de afiliados</span>
+      <h1>Escolha um produto.<br><em>Ganhe por cada venda.</em></h1>
+      <p class="lead">Produtos de criadores que já estão vendendo na InfynixHub. Gere seu link em um clique, divulgue onde quiser e receba a comissão a cada venda aprovada.</p>
+      <label class="busca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscar por produto, tema ou nicho" aria-label="Buscar produtos"><button class="bt p" type="button" id="bq">Buscar</button></label>
+      <div class="nums" id="nums"></div>
+    </div>
+    <div class="como">
+      <div><i>1</i><p><b>Escolha um produto</b><span>Veja a comissão e o preço de cada um antes de decidir.</span></p></div>
+      <div><i>2</i><p><b>Gere seu link</b><span>Crie sua conta grátis e clique em "Quero me afiliar".</span></p></div>
+      <div><i>3</i><p><b>Divulgue e receba</b><span>Cada venda pelo seu link entra no seu painel na hora.</span></p></div>
+    </div>
+  </div></section>
+
+  <div class="wrap">
+    <div class="cats" id="cats"></div>
+
+    <section class="sec" id="s-com"><div class="sec-h"><div><h2>💰 Maiores comissões</h2><p>Os produtos que mais pagam por venda</p></div><div class="setas"><button type="button" data-t="t-com" data-d="-1" aria-label="Anteriores">←</button><button type="button" data-t="t-com" data-d="1" aria-label="Próximos">→</button></div></div><div class="trilho" id="t-com"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></section>
+    <section class="sec" id="s-nov"><div class="sec-h"><div><h2>✨ Novidades</h2><p>Acabaram de chegar ao Mercado</p></div><div class="setas"><button type="button" data-t="t-nov" data-d="-1" aria-label="Anteriores">←</button><button type="button" data-t="t-nov" data-d="1" aria-label="Próximos">→</button></div></div><div class="trilho" id="t-nov"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></section>
+    <section class="sec" id="s-pct"><div class="sec-h"><div><h2>🎯 Comissão de 50% ou mais</h2><p>Metade ou mais de cada venda fica com você</p></div><div class="setas"><button type="button" data-t="t-pct" data-d="-1" aria-label="Anteriores">←</button><button type="button" data-t="t-pct" data-d="1" aria-label="Próximos">→</button></div></div><div class="trilho" id="t-pct"></div></section>
+
+    <section class="sec" id="todos">
+      <div class="sec-h"><div><h2>Todos os produtos</h2><p>Filtre por tipo e ordene como preferir</p></div></div>
+      <div class="fil">
+        <select id="tipo" aria-label="Tipo de produto"><option value="">Todos os tipos</option></select>
+        <select id="ord" aria-label="Ordenar"><option value="com">Maior comissão (R$)</option><option value="pct">Maior comissão (%)</option><option value="rec">Mais recentes</option><option value="asc">Menor preço</option><option value="desc">Maior preço</option></select>
+        <span class="cnt" id="cnt"></span>
+      </div>
+      <div class="grade" id="grade"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+    </section>
+
+    <section class="fim">
+      <div><h3>Tem um produto? Coloque no Mercado.</h3><p>Abra seu produto para afiliados e tenha um time inteiro vendendo por você. Conta grátis, sem mensalidade.</p></div>
+      <div class="acts"><a class="bt p" href="/plataforma/#entrar" data-criar>Criar conta grátis</a><a class="bt" href="/plataforma/">Conhecer a plataforma</a></div>
+    </section>
+  </div>
+</main>
+<footer><div class="wrap">© InfynixHub · <a href="/plataforma/">Plataforma</a> · <a href="/vitrine.html">Vitrine para compradores</a> · <a href="/ajuda.html">Central de ajuda</a></div></footer>
+
+<script>
+const _sb = supabase.createClient('https://onsbuazkqfehkudhladt.supabase.co', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9uc2J1YXprcWZlaGt1ZGhsYWR0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgzNTI5OTgsImV4cCI6MjA5MzkyODk5OH0.ZypL6LHbPC_z971EDCTh6pVoA7g4qM6hWSWfWVO9a-M');
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const din = (v, m) => { m = (m || 'BRL').toUpperCase(); try { return Number(v || 0).toLocaleString(m === 'BRL' ? 'pt-BR' : 'en-US', { style: 'currency', currency: m }); } catch (e) { return 'R$ ' + Number(v || 0).toFixed(2); } };
+const TIPOS = { curso: 'Curso', ebook: 'E-book', software: 'Programa', servico: 'Serviço', fisico: 'Físico', encapsulado: 'Físico', mentoria: 'Mentoria', assinatura: 'Assinatura', comunidade: 'Comunidade', evento: 'Evento' };
+let todos = [], cat = '', CAT = {};
+const comissao = (p) => (Number(p.preco || 0) * Number(p.comissao_afiliado || 0)) / 100;
+const tipoN = (p) => TIPOS[String(p.tipo_produto || '').toLowerCase()] || 'Produto';
+function cartao(p) {
+  const pct = Math.round(Number(p.comissao_afiliado || 0));
+  const cv = `<div class="ph">${esc(p.nome)}</div>` + (p.capa_url ? `<img src="${esc(p.capa_url)}" alt="" loading="lazy" onerror="this.remove()">` : '');
+  return `<a class="pc" href="/produto.html?id=${encodeURIComponent(p.id)}&afiliar=1">
+    <div class="cv">${cv}<span class="tp">${tipoN(p)}</span>${pct ? `<span class="pct">${pct}%</span>` : ''}</div>
+    <div class="bd"><h3>${esc(p.nome)}</h3>
+      <div class="cm"><small>Comissão de até</small><b>${din(comissao(p), p.moeda)}</b></div>
+      <div class="pr">Preço do produto: <b>${din(p.preco, p.moeda)}</b></div>
+      <div class="go"><span>Ver e me afiliar →</span></div></div></a>`;
+}
+const vazio = (t) => `<div class="vazio"><b>${t}</b>Tente outra busca ou categoria.</div>`;
+function base() {
+  const q = norm($('q').value);
+  return todos.filter((p) => (!cat || (p.categoria || 'Geral') === cat) && (!q || norm(p.nome + ' ' + (p.categoria || '') + ' ' + (p.subcategoria || '') + ' ' + (p.descricao_vitrine || '')).includes(q)));
+}
+function render() {
+  const l = base();
+  const com = l.slice().sort((a, b) => comissao(b) - comissao(a)).slice(0, 12);
+  const nov = l.slice().sort((a, b) => new Date(b.created_at) - new Date(a.created_at)).slice(0, 12);
+  const pct = l.filter((p) => Number(p.comissao_afiliado) >= 50).sort((a, b) => b.comissao_afiliado - a.comissao_afiliado).slice(0, 12);
+  $('t-com').innerHTML = com.length ? com.map(cartao).join('') : vazio('Nenhum produto encontrado');
+  $('t-nov').innerHTML = nov.map(cartao).join('');
+  $('t-pct').innerHTML = pct.map(cartao).join('');
+  const poucos = todos.length < 8;
+  $('s-nov').hidden = poucos || !nov.length; $('s-pct').hidden = poucos || !pct.length; $('todos').hidden = poucos && !$('q').value && !cat;
+  if (poucos) $('s-com').querySelector('.setas').style.display = 'none';
+  const tipo = $('tipo').value, ord = $('ord').value;
+  let g = l.filter((p) => !tipo || tipoN(p) === tipo);
+  const f = { com: (a, b) => comissao(b) - comissao(a), pct: (a, b) => b.comissao_afiliado - a.comissao_afiliado, rec: (a, b) => new Date(b.created_at) - new Date(a.created_at), asc: (a, b) => a.preco - b.preco, desc: (a, b) => b.preco - a.preco }[ord];
+  g = g.sort(f);
+  $('grade').innerHTML = g.length ? g.map(cartao).join('') : vazio('Nenhum produto encontrado');
+  $('cnt').textContent = todos.length >= 12 ? (g.length === 1 ? '1 produto' : g.length + ' produtos') : '';
+}
+function categorias() {
+  const c = {}; todos.forEach((p) => { const k = p.categoria || 'Geral'; c[k] = (c[k] || 0) + 1; });
+  $('cats').innerHTML = `<button class="cat on" data-c="">Tudo</button>` + Object.entries(c).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<button class="cat" data-c="${esc(k)}">${CAT[k] && CAT[k].icone ? CAT[k].icone + ' ' : ''}${esc(k)}${todos.length >= 12 ? `<span>${n}</span>` : ''}</button>`).join('');
+  const tipos = [...new Set(todos.map(tipoN))].sort();
+  $('tipo').innerHTML = '<option value="">Todos os tipos</option>' + tipos.map((t) => `<option>${t}</option>`).join('');
+}
+function numeros() {
+  const maxPct = Math.max(0, ...todos.map((p) => Number(p.comissao_afiliado || 0))), maxVal = Math.max(0, ...todos.map(comissao));
+  $('nums').innerHTML = `<span>Comissão de até <b>${Math.round(maxPct)}%</b></span><span>Até <b>${din(maxVal)}</b> por venda</span><span>Link pronto em <b>1 clique</b></span>`;
+}
+$('cats').addEventListener('click', (e) => { const b = e.target.closest('.cat'); if (!b) return; cat = b.dataset.c; document.querySelectorAll('.cat').forEach((x) => x.classList.toggle('on', x === b)); render(); });
+$('q').addEventListener('input', render); $('bq').onclick = () => { render(); document.getElementById('s-com').scrollIntoView({ behavior: 'smooth' }); };
+$('tipo').onchange = render; $('ord').onchange = render;
+document.querySelectorAll('.setas button').forEach((b) => b.onclick = () => { const t = $(b.dataset.t); t.scrollBy({ left: t.clientWidth * .9 * Number(b.dataset.d), behavior: 'smooth' }); });
+(async () => {
+  const { data, error } = await _sb.from('produtos').select('id,nome,preco,moeda,capa_url,categoria,subcategoria,tipo_produto,descricao_vitrine,comissao_afiliado,created_at').eq('status', 'Ativo').gt('comissao_afiliado', 0).order('created_at', { ascending: false });
+  if (error || !data) { ['t-com', 'grade'].forEach((id) => $(id).innerHTML = vazio('Não foi possível carregar os produtos agora')); return; }
+  todos = data.filter((p) => !/^\s*teste\b/i.test(p.nome || ''));
+  try { if (window.InfxCat) { const d = await InfxCat.carregar(_sb); CAT = d.porNome || {}; } } catch (e) {}
+  categorias(); numeros(); render();
+  if (new Set(todos.map((p) => p.categoria || 'Geral')).size < 2) $('cats').style.display = 'none';
+  const qs = new URLSearchParams(location.search).get('q'); if (qs) { $('q').value = qs; render(); }
+})();
+</script>
+<script src="/assets/pixel.js" defer></script>
+</body>
+</html>
