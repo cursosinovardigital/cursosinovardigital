@@ -1345,21 +1345,27 @@ h1,h2,h3,.section-title,.hero-title{letter-spacing:-.02em}
     <div class="sidebar-section">
       <div class="sidebar-title">Estratégias de venda</div>
       <div class="switch-row">
-        <span>Order Bump</span>
-        <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+        <span>Order Bump no checkout</span>
+        <label class="switch"><input type="checkbox" id="ob-ativo"><span class="slider"></span></label>
       </div>
-      <div class="switch-row">
-        <span>Recuperação ativa</span>
-        <label class="switch"><input type="checkbox" checked><span class="slider"></span></label>
+      <div id="ob-painel" style="display:none;margin-top:10px">
+        <p style="font-size:12px;color:var(--text-3);margin-bottom:10px">Ofereça até 3 produtos seus no checkout. O comprador marca e paga tudo junto, no Pix ou no cartão.</p>
+        <div id="ob-itens"></div>
+        <button type="button" class="btn btn-sm btn-light" id="ob-add" style="width:100%;margin-top:6px"><i class="fas fa-plus"></i> Adicionar oferta</button>
+        <label style="display:block;font-size:12px;font-weight:700;color:var(--text-2);margin-top:12px">Selo da oferta</label>
+        <input type="text" id="ob-chamada" maxlength="30" placeholder="Oferta única" style="width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:9px;margin-top:4px">
       </div>
-      <div class="switch-row">
-        <span>Upsell 1-Click</span>
-        <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+      <div class="switch-row" style="margin-top:12px">
+        <span>Contador de urgência</span>
+        <label class="switch"><input type="checkbox" id="ct-ativo"><span class="slider"></span></label>
       </div>
-      <div class="switch-row">
-        <span>Urgência / Countdown</span>
-        <label class="switch"><input type="checkbox"><span class="slider"></span></label>
+      <div id="ct-painel" style="display:none;margin-top:8px">
+        <label style="display:block;font-size:12px;font-weight:700;color:var(--text-2)">Minutos para cada visitante</label>
+        <input type="number" id="ct-min" min="1" max="1440" value="15" style="width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:9px;margin-top:4px">
+        <label style="display:block;font-size:12px;font-weight:700;color:var(--text-2);margin-top:8px">Texto</label>
+        <input type="text" id="ct-texto" maxlength="60" placeholder="Esta condição especial termina em" style="width:100%;padding:9px 10px;border:1px solid var(--border);border-radius:9px;margin-top:4px">
       </div>
+      <button type="button" class="btn btn-sm btn-primary" id="ob-salvar" style="width:100%;margin-top:12px"><i class="fas fa-save"></i> Salvar estratégias</button>
     </div>
 
     <div class="sidebar-section">
@@ -1775,12 +1781,69 @@ function limparFormAula() {
   document.getElementById('vimeo-preview').style.display = 'none';
 }
 
+
+// ── ESTRATÉGIAS: ORDER BUMP E CONTADOR (produtos.config.order_bump / config.contador) ──
+let OB_PRODS = [];
+function obLinha(it) {
+  const opts = '<option value="">Escolha o produto</option>' + OB_PRODS.map(p => `<option value="${p.id}" ${p.id === it.produto_id ? 'selected' : ''}>${String(p.nome).replace(/</g,'&lt;')} (R$ ${Number(p.preco).toFixed(2).replace('.', ',')})</option>`).join('');
+  return `<div class="ob-it" style="border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:8px;position:relative">
+    <button type="button" class="ob-rm" title="Remover" style="position:absolute;right:6px;top:6px;border:0;background:none;color:var(--text-3);cursor:pointer"><i class="fas fa-times"></i></button>
+    <select class="ob-prod" style="width:calc(100% - 22px);padding:8px;border:1px solid var(--border);border-radius:8px">${opts}</select>
+    <input class="ob-preco" type="number" step="0.01" min="0" placeholder="Preço na oferta (vazio = preço normal)" value="${it.preco || ''}" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:8px;margin-top:6px">
+    <input class="ob-titulo" maxlength="90" placeholder="Chamada (ex.: Sim, quero o módulo bônus)" value="${String(it.titulo || '').replace(/"/g,'&quot;')}" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:8px;margin-top:6px">
+    <textarea class="ob-texto" maxlength="200" placeholder="Uma frase sobre o que a pessoa leva" style="width:100%;padding:8px;border:1px solid var(--border);border-radius:8px;margin-top:6px;min-height:52px">${String(it.texto || '').replace(/</g,'&lt;')}</textarea>
+  </div>`;
+}
+async function iniciarEstrategias() {
+  if (!produtoData) return;
+  const { data: { user } } = await _supabase.auth.getUser(); if (!user) return;
+  const { data } = await _supabase.from('produtos').select('id,nome,preco,status,tipo_produto').eq('produtor_id', user.id).neq('id', produtoId);
+  OB_PRODS = (data || []).filter(p => String(p.status || '').toLowerCase() === 'ativo' && p.tipo_produto !== 'fisico');
+  const cfg = getConfig(), ob = cfg.order_bump || {}, ct = cfg.contador || {};
+  document.getElementById('ob-ativo').checked = !!ob.ativo;
+  document.getElementById('ob-painel').style.display = ob.ativo ? 'block' : 'none';
+  document.getElementById('ob-itens').innerHTML = (ob.itens && ob.itens.length ? ob.itens : [{}]).map(obLinha).join('');
+  document.getElementById('ob-chamada').value = ob.chamada || '';
+  document.getElementById('ct-ativo').checked = !!ct.ativo;
+  document.getElementById('ct-painel').style.display = ct.ativo ? 'block' : 'none';
+  document.getElementById('ct-min').value = ct.minutos || 15;
+  document.getElementById('ct-texto').value = ct.texto || '';
+  if (!OB_PRODS.length) document.getElementById('ob-itens').innerHTML = '<p style="font-size:12px;color:var(--text-3)">Crie e ative outro produto para usar como oferta extra.</p>';
+}
+document.addEventListener('change', (e) => {
+  if (e.target.id === 'ob-ativo') document.getElementById('ob-painel').style.display = e.target.checked ? 'block' : 'none';
+  if (e.target.id === 'ct-ativo') document.getElementById('ct-painel').style.display = e.target.checked ? 'block' : 'none';
+});
+document.addEventListener('click', async (e) => {
+  if (e.target.closest('#ob-add')) { const box = document.getElementById('ob-itens'); if (box.querySelectorAll('.ob-it').length >= 3) return toast('Máximo de 3 ofertas', 'error'); box.insertAdjacentHTML('beforeend', obLinha({})); }
+  if (e.target.closest('.ob-rm')) e.target.closest('.ob-it').remove();
+  if (e.target.closest('#ob-salvar')) {
+    const itens = [...document.querySelectorAll('#ob-itens .ob-it')].map(el => ({
+      produto_id: el.querySelector('.ob-prod').value,
+      preco: Math.max(0, Number(el.querySelector('.ob-preco').value) || 0) || null,
+      titulo: el.querySelector('.ob-titulo').value.trim(),
+      texto: el.querySelector('.ob-texto').value.trim(),
+    })).filter(i => i.produto_id);
+    for (const i of itens) { const p = OB_PRODS.find(x => x.id === i.produto_id); if (p && i.preco && i.preco > Number(p.preco)) return toast('O preço da oferta não pode ser maior que o preço normal do produto.', 'error'); }
+    const ativo = document.getElementById('ob-ativo').checked;
+    if (ativo && !itens.length) return toast('Escolha pelo menos um produto para a oferta.', 'error');
+    const config = Object.assign({}, getConfig(), {
+      order_bump: { ativo, itens: itens.slice(0, 3), chamada: document.getElementById('ob-chamada').value.trim() },
+      contador: { ativo: document.getElementById('ct-ativo').checked, minutos: Math.min(1440, Math.max(1, Number(document.getElementById('ct-min').value) || 15)), texto: document.getElementById('ct-texto').value.trim() },
+    });
+    const { error } = await _supabase.from('produtos').update({ config }).eq('id', produtoId);
+    if (error) return toast('Não foi possível salvar: ' + error.message, 'error');
+    produtoData.config = config; toast('Estratégias salvas');
+  }
+});
+
 // ── CARREGAR PRODUTO ──
 async function carregarProduto() {
   if (!produtoId) { toast('Produto não encontrado', 'error'); return; }
   const { data, error } = await _supabase.from('produtos').select('*').eq('id', produtoId).single();
   if (error || !data) { toast('Erro ao carregar produto', 'error'); return; }
   produtoData = data;
+  setTimeout(() => { try { iniciarEstrategias(); } catch (e) {} }, 0);
   if (typeof agendarLancamento === 'function') agendarLancamento();
   setTimeout(() => { if (typeof atualizarPrevia === 'function') atualizarPrevia(); }, 50);
   tipoProdutoAtual = (data.tipo_produto === 'fisico' ? 'encapsulado' : data.tipo_produto) || 'curso';

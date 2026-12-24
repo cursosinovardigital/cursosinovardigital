@@ -184,6 +184,23 @@ footer,.rodape{color:var(--cinza)}
 .ent-g{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 .linha-frete{display:flex;justify-content:space-between}
 .cupom{margin:14px 0 4px}
+
+.contador{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:0 0 16px;padding:12px 16px;border-radius:14px;background:linear-gradient(90deg,#FF5A1F,#ff7a3a);color:#fff;font-weight:700;text-align:center}
+.contador b{font-size:22px;letter-spacing:.04em;padding:4px 12px;border-radius:9px;background:rgba(0,0,0,.22);font-variant-numeric:tabular-nums}
+#bumps{display:grid;gap:12px;margin:0 0 18px}
+.bump{position:relative;display:grid;grid-template-columns:auto 72px 1fr;gap:14px;align-items:center;padding:16px;border-radius:16px;border:2px dashed rgba(255,201,60,.55);background:linear-gradient(135deg,rgba(255,201,60,.08),rgba(255,90,31,.06));cursor:pointer;transition:border-color .2s,background .2s}
+.bump:hover{border-color:#FFC93C}
+.bump.on{border-style:solid;border-color:#2fd27a;background:linear-gradient(135deg,rgba(47,210,122,.12),rgba(47,210,122,.04))}
+.bump input{width:24px;height:24px;accent-color:#2fd27a;cursor:pointer}
+.bump .bc{width:72px;height:72px;border-radius:12px;overflow:hidden;background:#1a1a1f}
+.bump .bc img{width:100%;height:100%;object-fit:cover}
+.bump .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#1a1200;background:#FFC93C;padding:3px 8px;border-radius:6px;margin-bottom:6px}
+.bump b{display:block;font-size:15px;line-height:1.3}
+.bump p{font-size:13px;color:var(--mut,#a3a3ad);margin-top:4px;line-height:1.4}
+.bump .pr{margin-top:6px;font-weight:800;color:#2fd27a}
+.bump .pr s{color:var(--mut,#8a8a94);font-weight:500;margin-right:6px}
+.linha-bump{display:flex;justify-content:space-between;color:#2fd27a}
+@media(max-width:520px){.bump{grid-template-columns:auto 56px 1fr;gap:10px;padding:13px}.bump .bc{width:56px;height:56px}}
 .cupom-abrir{background:none;border:0;color:var(--laranja,#FF5A1F);font:600 14px inherit;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
 .cupom-campo{display:flex;gap:8px}
 .cupom-campo input{flex:1;min-width:0;padding:11px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.25);color:inherit;font:600 14px inherit;text-transform:uppercase;letter-spacing:.06em}
@@ -278,6 +295,8 @@ footer,.rodape{color:var(--cinza)}
         <p class="msg-erro" id="erro-dados" role="alert"></p>
       </div>
 
+      <div id="bumps" hidden></div>
+
       <div class="card">
         <h2><b>2</b>Pagamento</h2>
         <p class="sub">Escolha como prefere pagar.</p>
@@ -352,7 +371,7 @@ const H={apikey:ANON,Authorization:'Bearer '+ANON,'Content-Type':'application/js
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
 const produtoId=params.get('id'), afiliado=params.get('ref')||null;
-let produto=null, polling=null, brickPronto=false, CUPOM=null, BRICK=null;
+let produto=null, polling=null, brickPronto=false, CUPOM=null, BRICK=null, DESC=0, BUMPS=[], BSEL=new Set();
 const CHAVE='infx_pgto_'+produtoId;
 
 const brl=v=>Number(v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
@@ -387,6 +406,7 @@ async function carregar(){
   if(FIS){$('entrega').hidden=false;const lf=document.createElement('div');lf.className='linha-frete';lf.innerHTML='<span>Frete</span><span>'+(FRETE?brl(FRETE):'Grátis')+'</span>';$('r-sub').parentNode.after(lf)}
   $('btn-pix-txt').textContent='Gerar Pix de '+brl(produto.total);
   produto.base=produto.total;
+  carregarBumps(); contadorCheckout();
   const cq=params.get('cupom'); if(cq){$('cupom-campo').hidden=false;$('cupom-abrir').hidden=true;$('cupom-in').value=cq;aplicarCupom();}
   const tipo=produto.tipo_produto||'curso';
   const prazoF=((produto.config||{}).fisico||{}).prazo;
@@ -407,7 +427,7 @@ async function carregar(){
   const ant=lido();
   if(ant&&ant.payment_id){
     if(ant.nome)$('nome').value=ant.nome; if(ant.email)$('email').value=ant.email;
-    if(ant.cupom&&Number(ant.valor)>0){CUPOM=ant.cupom;$('cupom-campo').hidden=false;$('cupom-abrir').hidden=true;$('cupom-in').value=ant.cupom;atualizarTotal(Math.max(0,Math.round((produto.base-Number(ant.valor))*100)/100));$('cupom-msg').className='cupom-msg ok';$('cupom-msg').textContent='Cupom '+ant.cupom+' aplicado.'}
+    if(ant.cupom&&Number(ant.valor)>0){CUPOM=ant.cupom;$('cupom-campo').hidden=false;$('cupom-abrir').hidden=true;$('cupom-in').value=ant.cupom;atualizarTotal(ant.desc!=null?Number(ant.desc):Math.max(0,Math.round((produto.base-Number(ant.valor))*100)/100));$('cupom-msg').className='cupom-msg ok';$('cupom-msg').textContent='Cupom '+ant.cupom+' aplicado.'}
     if(ant.pix){exibirPix(ant.pix)}
     verificar(ant.payment_id,true);
   }
@@ -477,10 +497,46 @@ async function aplicarCupom(){
   finally{$('cupom-ok').disabled=false}
 }
 async function atualizarTotal(desc){
-  produto.total=Math.round((produto.base-desc)*100)/100;
+  DESC=desc||0;
+  const extra=BUMPS.filter(b=>BSEL.has(b.id)).reduce((t,b)=>t+b.preco,0);
+  produto.total=Math.round((produto.base-DESC+extra)*100)/100;
+  document.querySelectorAll('.linha-bump').forEach(e=>e.remove());
+  BUMPS.filter(b=>BSEL.has(b.id)).forEach(b=>{const l=document.createElement('div');l.className='linha-bump';l.innerHTML='<span>+ '+esc(b.nome)+'</span><span>'+brl(b.preco)+'</span>';$('r-total').parentNode.before(l)});
   $('linha-desc').hidden=!(desc>0); $('r-desc-v').textContent='− '+brl(desc); $('desc-rot').textContent='Cupom '+(CUPOM||'');
   $('r-total').textContent=brl(produto.total); $('btn-pix-txt').textContent='Gerar Pix de '+brl(produto.total);
   if(brickPronto){try{if(BRICK)await BRICK.unmount()}catch(e){} brickPronto=false; BRICK=null; if(!$('p-cartao').hidden)criarBrick();}
+}
+
+/* ---------- Contador de urgência (config.contador) ---------- */
+function contadorCheckout(){
+  try{
+    const c=(produto.config||{}).contador; if(!c||!c.ativo)return;
+    const min=Math.min(1440,Math.max(1,Number(c.minutos)||15)), k='infx_ct_'+produto.id;
+    let ini=Number(localStorage.getItem(k))||0; if(!ini||Date.now()-ini>min*60000*4){ini=Date.now();localStorage.setItem(k,String(ini))}
+    const fim=ini+min*60000, el=document.createElement('div'); el.className='contador';
+    el.innerHTML='<span>'+esc(c.texto||'Esta condição especial termina em')+'</span><b id="ct-v">--:--</b>';
+    document.querySelector('.form').prepend(el);
+    const t=()=>{const s=Math.max(0,Math.floor((fim-Date.now())/1000));$('ct-v').textContent=(s>=3600?String(Math.floor(s/3600)).padStart(2,'0')+':':'')+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');if(!s){clearInterval(iv);el.remove()}};
+    t(); const iv=setInterval(t,1000);
+  }catch(e){}
+}
+
+/* ---------- Order Bump (ofertas extras no checkout) ---------- */
+async function carregarBumps(){
+  try{
+    const cfg=(produto.config||{}).order_bump;
+    if(!cfg||!cfg.ativo||!Array.isArray(cfg.itens)||!cfg.itens.length)return;
+    const itens=cfg.itens.filter(i=>i&&/^[0-9a-f-]{36}$/i.test(String(i.produto_id))&&i.produto_id!==produto.id).slice(0,3);
+    if(!itens.length)return;
+    const r=await fetch(`${SUPABASE_URL}/rest/v1/produtos?id=in.(${itens.map(i=>i.produto_id).join(',')})&select=id,nome,preco,capa_url,status,tipo_produto,descricao_vitrine`,{headers:H});
+    const ps=await r.json(); if(!Array.isArray(ps))return;
+    BUMPS=itens.map(i=>{const p=ps.find(x=>x.id===i.produto_id);if(!p||String(p.status||'').toLowerCase()!=='ativo'||p.tipo_produto==='fisico')return null;const cheio=Number(p.preco),of=Number(i.preco);const preco=Math.round(((of>0&&of<=cheio)?of:cheio)*100)/100;return preco>0?{id:p.id,nome:p.nome,cheio,preco,capa:p.capa_url,titulo:i.titulo||'',texto:i.texto||p.descricao_vitrine||''}:null}).filter(Boolean);
+    if(!BUMPS.length)return;
+    const box=$('bumps');
+    box.innerHTML=BUMPS.map(b=>`<label class="bump" data-id="${b.id}"><input type="checkbox" aria-label="Adicionar ${esc(b.nome)}"><div class="bc">${b.capa?`<img src="${esc(b.capa)}" alt="">`:''}</div><div><span class="tag">${esc(cfg.chamada||'Oferta única')}</span><b>${esc(b.titulo||('Sim, quero levar também: '+b.nome))}</b>${b.texto?`<p>${esc(b.texto)}</p>`:''}<div class="pr">${b.preco<b.cheio?`<s>${brl(b.cheio)}</s>`:''}+ ${brl(b.preco)}</div></div></label>`).join('');
+    box.hidden=false;
+    box.querySelectorAll('.bump input').forEach(inp=>inp.addEventListener('change',()=>{const l=inp.closest('.bump'),id=l.dataset.id;inp.checked?BSEL.add(id):BSEL.delete(id);l.classList.toggle('on',inp.checked);atualizarTotal(DESC);try{if(inp.checked&&window.fbq)fbq('track','AddToCart',{content_ids:[id],currency:'BRL'})}catch(e){}}));
+  }catch(e){}
 }
 
 /* ---------- Pix ---------- */
@@ -488,11 +544,11 @@ $('btn-pix').onclick=async()=>{
   const d=dados(); if(!d)return; trkInicio('pix');
   const b=$('btn-pix'); b.disabled=true; b.innerHTML='<span class="spin"></span>Gerando seu Pix…';
   try{
-    const r=await fetch(`${SUPABASE_URL}/functions/v1/create-payment`,{method:'POST',headers:H,body:JSON.stringify({produto_id:produto.id,nome:d.nome,email:d.email,afiliado_id:afiliado,endereco:d.endereco,telefone:d.telefone,cupom:CUPOM})});
+    const r=await fetch(`${SUPABASE_URL}/functions/v1/create-payment`,{method:'POST',headers:H,body:JSON.stringify({produto_id:produto.id,nome:d.nome,email:d.email,afiliado_id:afiliado,endereco:d.endereco,telefone:d.telefone,cupom:CUPOM,bumps:[...BSEL]})});
     const j=await r.json();
     if(!r.ok||!j.qr_code)throw new Error(j.error||'Não foi possível gerar o Pix.');
     const pix={qr:j.qr_code,img:j.qr_code_base64};
-    salvar({payment_id:j.payment_id,nome:d.nome,email:d.email,pix,cupom:CUPOM,valor:j.valor});
+    salvar({payment_id:j.payment_id,nome:d.nome,email:d.email,pix,cupom:CUPOM,valor:j.valor,desc:DESC});
     exibirPix(pix); iniciarPolling(j.payment_id);
   }catch(e){
     $('erro-dados').textContent=e.message;$('erro-dados').classList.add('on');
@@ -516,7 +572,7 @@ async function verificar(id,primeira){
   try{
     const r=await fetch(`${SUPABASE_URL}/functions/v1/check-payment-status?id=${encodeURIComponent(id)}`,{headers:H});
     const j=await r.json();
-    if(j.status==='approved'){clearInterval(polling);sucesso(j.entrega);return}
+    if(j.status==='approved'){clearInterval(polling);sucesso(j.entrega,j.extras);return}
     if(primeira&&['pending','in_process'].includes(j.status))iniciarPolling(id);
     if(['rejected','cancelled','expired'].includes(j.status)){clearInterval(polling);try{localStorage.removeItem(CHAVE)}catch(e){}
       if(!primeira){$('pix-ok').hidden=true;$('pix-gerar').hidden=false;$('erro-dados').textContent='Este Pix expirou ou foi cancelado. Gere um novo código.';$('erro-dados').classList.add('on')}}
@@ -538,7 +594,7 @@ async function criarBrick(){
         const d=dados(); if(!d){falha();return} trkInicio('cartao');
         fetch(`${SUPABASE_URL}/functions/v1/create-card-payment`,{method:'POST',headers:H,body:JSON.stringify({
           produto_id:produto.id,nome:d.nome,token:f.token,issuer_id:f.issuer_id,payment_method_id:f.payment_method_id,
-          installments:f.installments,afiliado_id:afiliado,endereco:d.endereco,telefone:d.telefone,cupom:CUPOM,payer:{email:d.email,identification:f.payer&&f.payer.identification}})})
+          installments:f.installments,afiliado_id:afiliado,endereco:d.endereco,telefone:d.telefone,cupom:CUPOM,bumps:[...BSEL],payer:{email:d.email,identification:f.payer&&f.payer.identification}})})
         .then(r=>r.json()).then(j=>{
           if(j.status==='approved'){salvar({payment_id:j.id,nome:d.nome,email:d.email});ok();verificar(j.id);return}
           if(j.status==='in_process'||j.status==='pending'){salvar({payment_id:j.id,nome:d.nome,email:d.email});ok();
@@ -610,8 +666,9 @@ function trkCompra(){
 }
 
 /* ---------- sucesso ---------- */
-function sucesso(entrega){
+function sucesso(entrega,extras){
   const ant=lido()||{};
+  if(extras&&extras.length&&!$('s-extras')){const x=document.createElement('p');x.id='s-extras';x.style.cssText='margin-top:12px;color:#2fd27a;font-weight:700';x.textContent=(extras.length>1?'As ofertas extras que você escolheu também foram liberadas.':'A oferta extra que você escolheu também foi liberada.')+' Veja tudo em Minhas compras.';$('s-acesso').after(x)}
   etapa(3); mostrar('v-sucesso'); try{trkCompra()}catch(e){}
   $('s-email').textContent=ant.email?'Compra registrada no e-mail '+ant.email:'';
   const servico=(produto&&produto.tipo_produto)==='servico';
