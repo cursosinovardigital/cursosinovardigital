@@ -129,35 +129,45 @@
     raiz.dataset.ok = '1';
     raiz.innerHTML = `
     <div class="jg">
-      <div class="jg-top">
-        <div class="jg-nivel"><div><small>Nível</small><b id="jg-nv">1</b></div><div><small>Seu guerreiro</small><span id="jg-nome">Arena InfynixHub</span></div></div>
-        <div class="jg-xp"><div class="jg-xp-bar"><i id="jg-xpbar"></i></div><p id="jg-xptxt">Carregando...</p></div>
-        <div class="jg-stats"><span class="jg-pill ouro">🪙 <span id="jg-ouro">0</span> ouro</span><span class="jg-pill">⚔️ Fase <span id="jg-fase">1</span></span><span class="jg-pill">🏆 <span id="jg-vd">0V · 0D</span></span><span class="jg-pill">👥 <span id="jg-lim">0/3</span> no tabuleiro</span></div>
+      <div class="jg-banner">
+        <canvas id="jg-ban-cv" aria-hidden="true"></canvas>
+        <div class="jg-ban-t"><span class="jg-ban-k">Auto-batalha · temporada 1</span><h2>ARENA <em>INFYNIX</em></h2><p>Recrute heróis, monte o time e avance pelas fases. Cada venda real deixa você mais forte.</p></div>
+        <div class="jg-ban-st">
+          <div class="jg-nivel"><div class="jg-nv-c"><small>Nível</small><b id="jg-nv">1</b></div><div><small>Seu herói</small><span id="jg-nome">Arena InfynixHub</span></div></div>
+          <div class="jg-xp"><div class="jg-xp-bar"><i id="jg-xpbar"></i></div><p id="jg-xptxt">Carregando...</p></div>
+          <div class="jg-stats"><span class="jg-pill ouro">🪙 <span id="jg-ouro">0</span></span><span class="jg-pill">⚔️ Fase <span id="jg-fase">1</span></span><span class="jg-pill">🏆 <span id="jg-vd">0V · 0D</span></span><span class="jg-pill">👥 <span id="jg-lim">0/3</span></span></div>
+        </div>
       </div>
       <div class="jg-obj" id="jg-obj"></div>
       <div class="jg-grid">
         <div class="jg-palco">
-          <div class="jg-palco-h"><div><h3>Fase <em id="jg-fase2">1</em> · <span id="jg-inimigo">Bandidos da Névoa</span></h3><p><span id="jg-tema">Cenário</span> · Clique num guerreiro e depois numa casa para mover. Os inimigos aparecem em cima.</p></div><button class="jg-btn" id="jg-lutar">⚔️ Lutar</button></div>
+          <div class="jg-palco-h"><div><h3>Fase <em id="jg-fase2">1</em> · <span id="jg-inimigo">Bandidos da Névoa</span></h3><p><span id="jg-tema">Cenário</span> · toque num personagem para ver os atributos e depois numa casa para mover</p></div><button class="jg-btn jg-lutar" id="jg-lutar">⚔️ Lutar</button></div>
           <canvas id="jg-cv"></canvas>
-          <div class="jg-info" id="jg-info">Selecione um guerreiro para ver os detalhes.</div>
-          <div class="jg-loja">
-            <div class="jg-cartas" id="jg-cartas"></div>
-            <div class="jg-acoes"><button class="jg-btn sec" id="jg-rolar">🔄 Nova loja · 2 🪙</button><button class="jg-btn sec" id="jg-subir">⬆ Loja Nv 1</button><button class="jg-btn sec" id="jg-vender" disabled>Vender</button></div>
-          </div>
-          <div class="jg-chances" id="jg-chances"></div>
-          <div style="display:none">
+          <div class="jg-det" id="jg-det">
+            <div class="jg-det-fig" id="jg-det-fig"></div>
+            <div class="jg-det-c"><div id="jg-info">Toque num personagem do tabuleiro ou do banco para ver os atributos.</div></div>
+            <div class="jg-det-a"><button class="jg-btn sec" id="jg-ver" hidden>Ficha completa</button><button class="jg-btn sec" id="jg-vender" disabled>Vender</button></div>
           </div>
           <div class="jg-res" id="jg-res"><div><h2 id="jg-res-t">Vitória</h2><p id="jg-res-p"></p><button class="jg-btn" id="jg-res-ok">Continuar</button></div></div>
         </div>
-        <div class="jg-lado">
-          <div class="jg-box"><h4>Sinergias</h4><div id="jg-sin"></div></div>
-          <div class="jg-box"><h4>Como funciona</h4><ul class="jg-como"><li><b>Loja:</b> “Nova loja” só troca os 5 guerreiros. Para aparecerem guerreiros mais fortes (2 a 5 🪙), suba o <b>nível da loja</b> com ouro.</li><li><b>3 iguais</b> viram 1 com mais estrelas (bem mais forte).</li><li><b>Herói:</b> luta junto e não ocupa vaga. A arma dele dá bônus ao time todo.</li><li><b>Vagas no tabuleiro</b> sobem com o seu nível de vendas.</li><li>Perdeu? Os inimigos daquela fase ficam 10% mais fracos a cada derrota (até 30%).</li></ul><button class="jg-btn sec" id="jg-coletar" style="width:100%;margin-top:12px">🪙 Coletar ouro das tarefas</button></div>
-        </div>
+        <aside class="jg-side">
+          <div class="jg-tabs" role="tablist"><button class="on" data-t="loja">🛒 Loja</button><button data-t="time">👥 Time</button><button data-t="heroi">🛡️ Herói</button><button data-t="itens">✨ Itens</button><button data-t="sin">📜 Sinergias</button></div>
+          <div class="jg-tp on" id="jg-t-loja">
+            <div class="jg-tp-h"><b>Recrutar</b><span id="jg-ouro2"></span></div>
+            <div class="jg-cartas" id="jg-cartas"></div>
+            <div class="jg-acoes"><button class="jg-btn sec" id="jg-rolar">🔄 Nova loja · 2 🪙</button><button class="jg-btn sec" id="jg-subir">⬆ Loja Nv 1</button></div>
+            <div class="jg-chances" id="jg-chances"></div>
+          </div>
+          <div class="jg-tp" id="jg-t-time"><div class="jg-tp-h"><b>Seu time</b><span id="jg-lim2"></span></div><div id="jg-timelista"></div></div>
+          <div class="jg-tp" id="jg-t-heroi"><div id="jg-heroi-p"></div></div>
+          <div class="jg-tp" id="jg-t-itens"><div id="jg-itens-p"></div></div>
+          <div class="jg-tp" id="jg-t-sin"><div id="jg-sin"></div>
+            <h4 class="jg-tp-sub">Como funciona</h4><ul class="jg-como"><li><b>Loja:</b> “Nova loja” troca os 5 personagens. Para aparecerem os mais fortes (2 a 5 🪙), suba o <b>nível da loja</b>.</li><li><b>3 iguais</b> viram 1 com mais estrelas (bem mais forte).</li><li><b>Herói:</b> luta junto e não ocupa vaga. A arma dele dá bônus ao time todo.</li><li><b>Vagas no tabuleiro</b> sobem com o seu nível de vendas.</li><li>Perdeu? Os inimigos daquela fase ficam 10% mais fracos a cada derrota (até 30%).</li></ul>
+            <button class="jg-btn sec" id="jg-coletar" style="width:100%;margin-top:12px">🪙 Coletar ouro das tarefas</button></div>
+        </aside>
       </div>
-      <div class="jg-abas"><button class="on" data-p="missoes">Missões</button><button data-p="heroi">🛡️ Herói</button><button data-p="itens">🛒 Loja de itens</button><button data-p="hist">Histórico de XP</button><button data-p="roster">Guerreiros</button><button data-p="adm" id="jg-aba-adm" hidden>Aprovar provas</button><button data-p="admjogo" id="jg-aba-admjogo" hidden>⚙️ Admin do jogo</button></div>
+      <div class="jg-abas"><button class="on" data-p="missoes">Missões</button><button data-p="hist">Histórico de XP</button><button data-p="roster">Personagens</button><button data-p="adm" id="jg-aba-adm" hidden>Aprovar provas</button><button data-p="admjogo" id="jg-aba-admjogo" hidden>⚙️ Admin do jogo</button></div>
       <div class="jg-painel on" id="jg-p-missoes"><div class="jg-box jg-diarias" id="jg-diarias"></div><div class="jg-missoes" id="jg-missoes"></div></div>
-      <div class="jg-painel" id="jg-p-heroi"><div class="jg-box" id="jg-heroi-p"></div></div>
-      <div class="jg-painel" id="jg-p-itens"><div class="jg-box" id="jg-itens-p"></div></div>
       <div class="jg-painel" id="jg-p-hist"><div class="jg-box"><ul class="jg-hist" id="jg-hist"></ul></div></div>
       <div class="jg-painel" id="jg-p-roster"><div class="jg-roster" id="jg-roster"></div></div>
       <div class="jg-painel" id="jg-p-adm"><div class="jg-adm" id="jg-adm"></div></div>
@@ -179,8 +189,9 @@
       if (b.dataset.p === 'heroi') heroiPainel();
       if (b.dataset.p === 'itens') lojaItens();
     });
-    roster();
-    addEventListener('resize', medir);
+    raiz.querySelectorAll('.jg-tabs button').forEach((b) => b.onclick = () => abaLado(b.dataset.t));
+    roster(); banner();
+    addEventListener('resize', () => { medir(); banner(); });
     medir();
     requestAnimationFrame(laco);
   }
@@ -217,7 +228,7 @@
   function aplicarPerfil(p) {
     S.perfil = p; S.ouro = p.ouro; S.time = (p.time || []).filter(Boolean); S.banco = (p.banco || []).filter(Boolean);
   }
-  function atualizarTudo() { topo(); cartas(); sinergias(); missoes(); historico(); objetivo(); diarias(); heroiPainel(); lojaItens(); desenhar(); }
+  function atualizarTudo() { topo(); cartas(); sinergias(); missoes(); historico(); objetivo(); diarias(); heroiPainel(); lojaItens(); info(); desenhar(); }
 
   function topo() {
     const p = S.perfil; if (!p) return;
@@ -234,6 +245,7 @@
     $('#jg-nome').textContent = nomeHeroi();
     const tm = $('#jg-tema'); if (tm) tm.textContent = temaDaFase(p.fase).n;
     $('#jg-rolar').disabled = S.ouro < 2 || !!S.luta;
+    const o2 = $('#jg-ouro2'); if (o2) o2.textContent = `🪙 ${S.ouro} ouro`;
   }
 
   function cartas() {
@@ -420,18 +432,79 @@
     catch (e) { toast(e.message); }
   }
 
+  // barras de atributo (relativas ao mais forte do jogo)
+  const MAXA = { hp: 1550 * 3.24, atk: 125 * 3.24, as: 1.2, rng: 4 };
+  function barra(rot, val, max, txt, cor) { const p = Math.max(6, Math.min(100, Math.round((val / max) * 100))); return `<div class="jg-bar"><small>${rot}</small><i><b style="width:${p}%;background:${cor}"></b></i><em>${txt}</em></div>`; }
+  function figura(el, canvas, cor) { el.innerHTML = ''; el.style.setProperty('--k', cor || '#FF5A1F'); el.appendChild(canvas); }
   function info() {
-    const el = $('#jg-info'), vb = $('#jg-vender');
-    if (!S.sel) { el.textContent = 'Selecione um guerreiro para ver os detalhes.'; vb.disabled = true; vb.textContent = 'Vender'; return; }
+    const el = $('#jg-info'), vb = $('#jg-vender'), vf = $('#jg-ver'), fig = $('#jg-det-fig'), det = $('#jg-det');
+    if (!S.sel) {
+      el.innerHTML = '<span class="jg-det-vazio">Toque num personagem do tabuleiro ou do banco para ver os atributos.</span>';
+      fig.innerHTML = ''; det.classList.remove('on'); vb.disabled = true; vb.textContent = 'Vender'; vf.hidden = true; timeLista(); return;
+    }
+    det.classList.add('on');
     if (S.sel.onde === 'heroi') {
       const h = heroiFicha(), W = bonusArma(), a = INV().equip.arma;
-      el.innerHTML = `<b>★ ${esc(h.nome)}</b> <span class="jg-chip" style="--k:#FFC93C">Herói</span><span class="jg-chip">❤ ${Math.round(h.hp * (1 + (W.hp || 0)))}</span><span class="jg-chip">⚔ ${Math.round(h.atk * (1 + (W.dano || 0)))}</span><span class="jg-chip">⚡ ${(h.as * (1 + (W.as || 0))).toFixed(2).replace('.', ',')}/s</span><span class="jg-chip">🎯 ${h.rng}</span><br><small>${a ? esc(nomeArma(a)) + ' · ' : 'Sem arma · '}✦ ${HAB[h.hab]} · Fica mais forte a cada nível de vendas. Clique numa casa para mover.</small>`;
-      vb.disabled = true; vb.textContent = 'Vender'; return;
+      const hp = Math.round(h.hp * (1 + (W.hp || 0))), atk = Math.round(h.atk * (1 + (W.dano || 0))), as = h.as * (1 + (W.as || 0));
+      figura(fig, heroiCanvas(84, 0), '#FFC93C');
+      el.innerHTML = `<div class="jg-det-n"><b>★ ${esc(h.nome)}</b><span class="jg-chip" style="--k:#FFC93C">Herói</span>${a && ITENS[a] ? `<span class="jg-chip">${esc(nomeArma(a))}</span>` : ''}</div>
+        <div class="jg-bars">${barra('Vida', hp, MAXA.hp, hp, '#3DDC97')}${barra('Ataque', atk, MAXA.atk, atk, '#FF5A3D')}${barra('Velocidade', as, MAXA.as, as.toFixed(2).replace('.', ',') + '/s', '#7FD8FF')}${barra('Alcance', h.rng, MAXA.rng, h.rng + (h.rng > 1 ? ' casas' : ' casa'), '#FFC93C')}</div>
+        <p class="jg-det-h">✦ ${HAB[h.hab]} · a arma dá bônus ao time todo</p>`;
+      vb.disabled = true; vb.textContent = 'Vender'; vf.hidden = false; vf.textContent = 'Equipar'; vf.onclick = () => abaLado('heroi'); timeLista(); return;
     }
-    const u = (S.sel.onde === 'time' ? S.time : S.banco)[S.sel.i], d = U[u.id], m = mult(u.e);
-    el.innerHTML = `<b>${d.nome} ${estrelas(u.e)}</b> <span class="jg-chip" style="--k:${CLAS[d.cla].cor}">${d.cla}</span><span class="jg-chip" style="--k:${CLASSES[d.cl].cor}">${d.cl}</span><span class="jg-chip">❤ ${Math.round(d.hp * m)}</span><span class="jg-chip">⚔ ${Math.round(d.atk * m)}</span><span class="jg-chip">⚡ ${d.as.toFixed(2).replace('.', ',')}/s</span><span class="jg-chip">🎯 ${d.rng}</span> <button class="jg-ver" id="jg-ver">Ver ficha</button><br><small>✦ ${HAB[d.hab]} · Clique numa casa para mover.</small>`;
-    const vf = $('#jg-ver'); if (vf) vf.onclick = () => confirmar(fichaGuerreiro(u.id, u.e), 'Fechar', 'Voltar');
+    const u = (S.sel.onde === 'time' ? S.time : S.banco)[S.sel.i]; if (!u) { S.sel = null; return info(); }
+    const d = U[u.id], m = mult(u.e), hp = Math.round(d.hp * m), atk = Math.round(d.atk * m);
+    figura(fig, miniatura(u.id, 84), CLAS[d.cla].cor);
+    el.innerHTML = `<div class="jg-det-n"><b>${d.nome} <span class="est">${estrelas(u.e)}</span></b><span class="jg-chip" style="--k:${CLAS[d.cla].cor}">${d.cla}</span><span class="jg-chip" style="--k:${CLASSES[d.cl].cor}">${d.cl}</span><span class="jg-chip">${S.sel.onde === 'time' ? 'No tabuleiro' : 'No banco'}</span></div>
+      <div class="jg-bars">${barra('Vida', hp, MAXA.hp, hp, '#3DDC97')}${barra('Ataque', atk, MAXA.atk, atk, '#FF5A3D')}${barra('Velocidade', d.as, MAXA.as, d.as.toFixed(2).replace('.', ',') + '/s', '#7FD8FF')}${barra('Alcance', d.rng, MAXA.rng, d.rng + (d.rng > 1 ? ' casas' : ' casa'), '#FFC93C')}</div>
+      <p class="jg-det-h">✦ ${HAB[d.hab]}${u.e < 3 ? ` · junte 3 iguais para ${estrelas(u.e + 1)}` : ' · estrela máxima'}</p>`;
+    vf.hidden = false; vf.textContent = 'Ficha completa'; vf.onclick = () => confirmar(fichaGuerreiro(u.id, u.e), 'Fechar', 'Voltar');
     vb.disabled = false; vb.textContent = `Vender · +${d.custo * Math.pow(3, u.e - 1)} 🪙`;
+    timeLista();
+  }
+  function abaLado(t) {
+    raiz.querySelectorAll('.jg-tabs button').forEach((x) => x.classList.toggle('on', x.dataset.t === t));
+    raiz.querySelectorAll('.jg-tp').forEach((p) => p.classList.toggle('on', p.id === 'jg-t-' + t));
+    if (t === 'heroi') heroiPainel(); if (t === 'itens') lojaItens(); if (t === 'time') timeLista();
+  }
+  function timeLista() {
+    const box = $('#jg-timelista'); if (!box || !S.perfil) return;
+    const lim = $('#jg-lim2'); if (lim) lim.textContent = `${S.time.length}/${S.perfil.limite_time} no tabuleiro · ${S.banco.length}/9 no banco`;
+    box.innerHTML = '';
+    const linha = (u, onde, i) => {
+      const d = U[u.id], m = mult(u.e), r = document.createElement('button'); r.type = 'button';
+      r.className = 'jg-tl' + (S.sel && S.sel.onde === onde && S.sel.i === i ? ' on' : '');
+      r.appendChild(miniatura(u.id, 44));
+      r.insertAdjacentHTML('beforeend', `<div><b>${d.nome} <span class="est">${estrelas(u.e)}</span></b><small>${d.cla} · ${d.cl}</small></div><span class="jg-tl-s">❤ ${Math.round(d.hp * m)}<br>⚔ ${Math.round(d.atk * m)}</span>`);
+      r.onclick = () => { S.sel = { onde, i }; info(); desenhar(); };
+      return r;
+    };
+    const sec = (t) => box.insertAdjacentHTML('beforeend', `<h4 class="jg-tp-sub">${t}</h4>`);
+    sec('No tabuleiro');
+    const h = document.createElement('button'); h.type = 'button'; h.className = 'jg-tl heroi' + (S.sel && S.sel.onde === 'heroi' ? ' on' : '');
+    h.appendChild(heroiCanvas(44, 0)); const hf = heroiFicha();
+    h.insertAdjacentHTML('beforeend', `<div><b>★ ${esc(hf.nome)}</b><small>Herói · não ocupa vaga</small></div><span class="jg-tl-s">❤ ${hf.hp}<br>⚔ ${hf.atk}</span>`);
+    h.onclick = () => { S.sel = { onde: 'heroi' }; info(); desenhar(); }; box.appendChild(h);
+    S.time.forEach((u, i) => box.appendChild(linha(u, 'time', i)));
+    sec('Banco');
+    if (!S.banco.length) box.insertAdjacentHTML('beforeend', '<p class="jg-vazio">Banco vazio. Recrute na Loja.</p>');
+    S.banco.forEach((u, i) => box.appendChild(linha(u, 'banco', i)));
+  }
+  // banner do jogo com o elenco em pixel art
+  function banner() {
+    const c = $('#jg-ban-cv'); if (!c) return;
+    const ids = ['ladino', 'elfa', 'mago', 'anao', 'paladino', 'orc', 'necro', 'drago'];
+    const pronto = ids.every((id) => IMGS[id] && IMGS[id].complete && IMGS[id].naturalWidth);
+    if (!pronto) { setTimeout(banner, 300); return; }
+    const W = c.clientWidth || 600, H = c.clientHeight || 180, dpr = Math.min(devicePixelRatio || 1, 2);
+    c.width = W * dpr; c.height = H * dpr; const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.imageSmoothingEnabled = false;
+    const z = Math.max(2, Math.min(Math.floor(H / 44), Math.floor(W / (ids.length * 0.72 * 42)))), passo = Math.min(W / ids.length, 42 * z * .78);
+    const x0 = (W - passo * ids.length) / 2;
+    ids.forEach((id, k) => {
+      const im = IMGS[id], w = im.naturalWidth * z, h = im.naturalHeight * z, x = x0 + k * passo, y = H - h - 6 - (k % 2 ? 0 : z * 3);
+      g.fillStyle = 'rgba(0,0,0,.35)'; g.beginPath(); g.ellipse(x + w / 2, H - 8, w * .32, z * 2, 0, 0, 7); g.fill();
+      g.drawImage(im, x, y, w, h);
+    });
   }
 
   // ---------- inimigos da fase ----------
@@ -937,7 +1010,7 @@
   function heroiPainel() {
     const box = $('#jg-heroi-p'); if (!box || !S.perfil) return;
     const I = INV(), e = I.equip, cores = auraCores();
-    const meus = (tipo) => Object.keys(I.itens).filter((id) => ITENS[id] && ITENS[id].tipo === tipo);
+    const meus = (tipo) => Object.keys(I.itens || {}).filter((id) => ITENS[id] && ITENS[id].tipo === tipo);
     box.innerHTML = `<div class="jg-vest">
       <div class="jg-vest-fig"><div class="jg-prev grande${cores ? ' com-aura est-' + cores[2] : ''}" id="jg-heroi-fig" ${cores ? `style="--a:${cores[0]};--a2:${cores[1]}"` : ''}></div>
         <h3 id="jg-hnome">${esc(nomeHeroi())}</h3>${tituloHeroi() ? `<p class="jg-titulo">« ${esc(tituloHeroi())} »</p>` : ''}<button class="jg-btn sec" id="jg-hrenomear">✏️ Mudar nome do Herói</button>
