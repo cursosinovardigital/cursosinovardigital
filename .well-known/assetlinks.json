@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "br.com.infynixhub.app",
+        "sha256_cert_fingerprints": ["7B:94:76:32:AE:14:AF:D6:62:2A:FE:15:32:50:8D:70:93:FD:FA:8D:36:39:CA:7D:15:4D:C6:B9:D0:0A:16:94"]
+      }
+    }]
