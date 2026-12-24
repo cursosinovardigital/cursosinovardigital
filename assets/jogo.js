@@ -8,49 +8,41 @@
 
   // ---------- catálogo ----------
   const CLAS = {
-    Hikari: { cor: '#FFD447', nome: 'Hikari', ef: ['cura 2% da vida/s', 'cura 4% da vida/s'], arm: '#E9E3C9', esc: '#A8955A' },
-    Kage: { cor: '#B57BFF', nome: 'Kage', ef: ['15% de esquiva', '30% de esquiva'], arm: '#4A3F6B', esc: '#2A2340' },
-    Kitsune: { cor: '#FF7A2F', nome: 'Kitsune', ef: ['+20 mana inicial', '+40 mana inicial'], arm: '#F2EDE6', esc: '#C2B19D' },
-    Ryu: { cor: '#3FD1C4', nome: 'Ryu', ef: ['+12% de dano', '+30% de dano'], arm: '#B23A3A', esc: '#6E1F24' },
+    'Aliança': { cor: '#FFD447', nome: 'Aliança', ef: ['cura 2% da vida/s', 'cura 4% da vida/s'] },
+    Sombra: { cor: '#B57BFF', nome: 'Sombra', ef: ['15% de esquiva', '30% de esquiva'] },
+    'Ancestral': { cor: '#7FD8FF', nome: 'Ancestral', ef: ['+20 mana inicial', '+40 mana inicial'] },
+    'Fúria': { cor: '#FF5A3D', nome: 'Fúria', ef: ['+12% de dano', '+30% de dano'] },
   };
   const CLASSES = {
-    Samurai: { cor: '#C0C7D1', ef: ['+20 armadura', '+50 armadura'] },
-    Shinobi: { cor: '#8A8F9C', ef: ['+20% de crítico', '+45% de crítico'] },
-    Onmyoji: { cor: '#7FD8FF', ef: ['+25% dano de habilidade', '+60% dano de habilidade'] },
-    Yumi: { cor: '#C79A5B', ef: ['+20% vel. de ataque', '+45% vel. de ataque'] },
+    Guerreiro: { cor: '#C0C7D1', ef: ['+20 armadura', '+50 armadura'] },
+    'Ágil': { cor: '#8AE08A', ef: ['+20% de crítico', '+45% de crítico'] },
+    Arcano: { cor: '#C08AFF', ef: ['+25% dano de habilidade', '+60% dano de habilidade'] },
+    Atirador: { cor: '#C79A5B', ef: ['+20% vel. de ataque', '+45% vel. de ataque'] },
   };
   const HAB = {
-    golpe: 'Golpe Trovão: corte forte no alvo',
+    golpe: 'Golpe Brutal: corte forte no alvo',
     salto: 'Salto Sombrio: pula na linha de trás e ataca',
-    orbe: 'Orbe Espiritual: explosão em área',
+    orbe: 'Orbe Arcano: explosão em área',
     flecha: 'Flecha Perfurante: tiro triplo no alvo',
-    cura: 'Lótus Sagrada: cura o aliado mais ferido',
+    cura: 'Luz Sagrada: cura o aliado mais ferido',
   };
   const U = {
-    kaito:   { nome: 'Kaito',   cla: 'Hikari',  cl: 'Samurai', custo: 1, hp: 650, atk: 50, as: .75, rng: 1, hab: 'golpe' },
-    ren:     { nome: 'Ren',     cla: 'Kage',    cl: 'Shinobi', custo: 1, hp: 500, atk: 55, as: .85, rng: 1, hab: 'salto' },
-    yuki:    { nome: 'Yuki',    cla: 'Kitsune', cl: 'Onmyoji', custo: 1, hp: 450, atk: 40, as: .7,  rng: 3, hab: 'orbe' },
-    daichi:  { nome: 'Daichi',  cla: 'Ryu',     cl: 'Samurai', custo: 1, hp: 720, atk: 46, as: .7,  rng: 1, hab: 'golpe' },
-    hana:    { nome: 'Hana',    cla: 'Hikari',  cl: 'Yumi',    custo: 1, hp: 450, atk: 50, as: .8,  rng: 4, hab: 'flecha' },
-    kuro:    { nome: 'Kuro',    cla: 'Kage',    cl: 'Yumi',    custo: 1, hp: 450, atk: 52, as: .8,  rng: 4, hab: 'flecha' },
-    akane:   { nome: 'Akane',   cla: 'Ryu',     cl: 'Shinobi', custo: 2, hp: 650, atk: 70, as: .9,  rng: 1, hab: 'salto' },
-    hayate:  { nome: 'Hayate',  cla: 'Kitsune', cl: 'Yumi',    custo: 2, hp: 560, atk: 62, as: .85, rng: 4, hab: 'flecha' },
-    tsubaki: { nome: 'Tsubaki', cla: 'Hikari',  cl: 'Onmyoji', custo: 2, hp: 600, atk: 42, as: .7,  rng: 3, hab: 'cura' },
-    gorou:   { nome: 'Gorou',   cla: 'Kage',    cl: 'Samurai', custo: 2, hp: 950, atk: 55, as: .65, rng: 1, hab: 'golpe' },
-    raizen:  { nome: 'Raizen',  cla: 'Ryu',     cl: 'Onmyoji', custo: 3, hp: 800, atk: 72, as: .75, rng: 3, hab: 'orbe' },
-    mikoto:  { nome: 'Mikoto',  cla: 'Kitsune', cl: 'Shinobi', custo: 3, hp: 820, atk: 88, as: .95, rng: 1, hab: 'salto' },
-    shiro:   { nome: 'Shiro',   cla: 'Hikari',  cl: 'Samurai', custo: 4, hp: 1150, atk: 96, as: .8,  rng: 1, hab: 'golpe' },
-    kagerou: { nome: 'Kagerou', cla: 'Kage',    cl: 'Onmyoji', custo: 4, hp: 860, atk: 88, as: .8,  rng: 3, hab: 'orbe' },
-    ryujin:  { nome: 'Ryujin',  cla: 'Ryu',     cl: 'Samurai', custo: 5, hp: 1550, atk: 125, as: .8, rng: 1, hab: 'golpe' },
-    kyuubi:  { nome: 'Kyuubi',  cla: 'Kitsune', cl: 'Onmyoji', custo: 5, hp: 1080, atk: 115, as: .85, rng: 3, hab: 'orbe' },
+    anao:     { nome: 'Anão', cla: 'Ancestral', cl: 'Guerreiro', custo: 1, hp: 720, atk: 46, as: .7,  rng: 1, hab: 'golpe' },
+    elfa:     { nome: 'Elfa',  cla: 'Aliança',   cl: 'Ágil',      custo: 1, hp: 450, atk: 52, as: .8,  rng: 4, hab: 'flecha' },
+    ladino:   { nome: 'Ladino',         cla: 'Sombra',    cl: 'Ágil',      custo: 1, hp: 500, atk: 55, as: .85, rng: 1, hab: 'salto' },
+    orc:      { nome: 'Orc',   cla: 'Fúria',     cl: 'Guerreiro', custo: 2, hp: 950, atk: 58, as: .65, rng: 1, hab: 'golpe' },
+    mago:     { nome: 'Mago',           cla: 'Ancestral', cl: 'Arcano',    custo: 2, hp: 560, atk: 50, as: .7,  rng: 3, hab: 'orbe' },
+    paladino: { nome: 'Paladino',       cla: 'Aliança',   cl: 'Guerreiro', custo: 3, hp: 1050, atk: 72, as: .75, rng: 1, hab: 'cura' },
+    necro:    { nome: 'Necromante',     cla: 'Sombra',    cl: 'Arcano',    custo: 4, hp: 860, atk: 92, as: .8,  rng: 3, hab: 'orbe' },
+    drago:    { nome: 'Dragonato',      cla: 'Fúria',     cl: 'Guerreiro', custo: 5, hp: 1550, atk: 125, as: .8, rng: 1, hab: 'golpe' },
   };
   const IDS = Object.keys(U);
   // nível da loja: chances de cada custo aparecer
   const CHANCES = { 1: [1, 0, 0, 0, 0], 2: [.7, .3, 0, 0, 0], 3: [.5, .35, .15, 0, 0], 4: [.35, .33, .22, .1, 0], 5: [.25, .3, .25, .13, .07] };
   const CUSTO_LOJA = [0, 4, 8, 14, 20];
   const lojaNv = () => (S.perfil && S.perfil.loja_nivel) || 1;
-  U.heroi = { nome: 'Herói', cla: 'Hikari', cl: 'Samurai', custo: 0, hp: 600, atk: 50, as: .8, rng: 1, hab: 'golpe' };
-  const INIMIGOS = ['Ronins da Névoa', 'Clã da Lua Rubra', 'Onis do Vale', 'Guarda de Ferro', 'Sombras de Edo', 'Tengus da Montanha', 'Clã do Lótus Negro', 'Dragões do Abismo'];
+  U.heroi = { nome: 'Herói', cla: 'Aliança', cl: 'Guerreiro', custo: 0, hp: 600, atk: 50, as: .8, rng: 1, hab: 'golpe' };
+  const INIMIGOS = ['Bandidos da Névoa', 'Culto da Lua Rubra', 'Horda do Vale', 'Guarda de Ferro', 'Ladrões da Cidade', 'Harpias do Pico', 'Mortos do Pântano', 'Dragões do Abismo'];
 
   const MISSOES = [
     { tipo: 'produto_criado', ic: '📦', t: 'Crie seu primeiro produto', d: 'Cadastre um produto em Meus Produtos.', xp: '+15 XP · 2 ouro por produto' },
@@ -88,40 +80,24 @@
 
   // ---------- sprites em pixel art (16x16, desenhados no código) ----------
   const CACHE = {};
+  const IMGS = {};
+  ['anao', 'elfa', 'ladino', 'orc', 'mago', 'paladino', 'necro', 'drago'].forEach((id) => { const im = new Image(); im.onload = () => { for (const k in CACHE) if (k.startsWith(id)) delete CACHE[k]; }; im.src = '/assets/arena/herois/' + id + '.png?v=1'; IMGS[id] = im; });
   function sprite(id, inimigo, quadro) {
-    const k = id + (inimigo ? 'i' : 'a') + quadro;
+    const k = id + (inimigo ? 'i' : 'a');
     if (CACHE[k]) return CACHE[k];
-    const u = U[id], c = CLAS[u.cla];
-    const cv = document.createElement('canvas'); cv.width = 16; cv.height = 16;
-    const g = cv.getContext('2d');
-    const px = (x, y, w, h, cor) => { g.fillStyle = cor; g.fillRect(x, y, w, h); };
-    const arm = inimigo ? escurecer(c.arm, .45) : c.arm, sombra = inimigo ? escurecer(c.esc, .45) : c.esc;
-    const ac = inimigo ? '#FF3B3B' : c.cor, olho = inimigo ? '#FF4040' : '#5FF2FF', visor = '#15161c';
-    // armas atrás do corpo
-    if (u.cl === 'Yumi') { px(2, 4, 1, 1, '#8B5A2B'); px(1, 5, 1, 7, '#8B5A2B'); px(2, 12, 1, 1, '#8B5A2B'); px(3, 5, 1, 7, '#d9d9d9'); }
-    if (u.cl === 'Onmyoji') { px(13, 2, 1, 12, '#8B5A2B'); px(12, 0, 3, 2, ac); px(13, 0, 1, 1, '#fff'); }
-    // pernas (2 quadros)
-    const pa = quadro ? [3, 2] : [2, 3];
-    px(5, 12, 2, pa[0], '#3A3F4B'); px(9, 12, 2, pa[1], '#3A3F4B');
-    px(5, 12 + pa[0], 2, 1, '#1b1d24'); px(9, 12 + pa[1], 2, 1, '#1b1d24');
-    // tronco
-    px(4, 8, 8, 4, arm); px(4, 11, 8, 1, sombra); px(7, 8, 2, 3, ac);
-    px(3, 8, 1, 3, sombra); px(12, 8, 1, 3, sombra);
-    // cabeça / elmo
-    const elmo = u.cl === 'Shinobi' ? sombra : arm;
-    px(4, 2, 8, 6, elmo); px(4, 7, 8, 1, sombra);
-    px(5, 4, 6, 2, visor); px(6, 4, 1, 1, olho); px(9, 4, 1, 1, olho);
-    if (u.cl === 'Samurai') { px(7, 1, 2, 1, ac); px(3, 0, 1, 2, ac); px(4, 1, 1, 1, ac); px(12, 0, 1, 2, ac); px(11, 1, 1, 1, ac); }
-    if (u.cl === 'Shinobi') { px(5, 6, 6, 1, visor); px(12, 6, 1, 1, ac); px(13, 7, 1, 1, ac); px(4, 3, 8, 1, ac); }
-    if (u.cl === 'Onmyoji') { px(6, 0, 4, 2, visor); px(5, 1, 6, 1, visor); px(7, 2, 2, 1, ac); }
-    if (u.cl === 'Yumi') { px(4, 3, 8, 1, ac); px(12, 3, 1, 1, ac); px(13, 4, 1, 1, ac); }
-    // armas na frente
-    if (u.cl === 'Samurai') { px(13, 2, 1, 7, '#E8EEF5'); px(13, 1, 1, 1, '#fff'); px(12, 9, 3, 1, ac); px(13, 10, 1, 1, '#5a3a1e'); }
-    if (u.cl === 'Shinobi') { px(13, 7, 1, 3, '#E8EEF5'); px(13, 10, 1, 1, ac); px(2, 8, 1, 3, '#E8EEF5'); px(2, 11, 1, 1, ac); }
+    const im = IMGS[id], cv = document.createElement('canvas');
+    if (!im || !im.complete || !im.naturalWidth) { cv.width = 1; cv.height = 1; return cv; }
+    cv.width = im.naturalWidth; cv.height = im.naturalHeight;
+    const g = cv.getContext('2d'); g.imageSmoothingEnabled = false;
+    if (inimigo) {
+      // inimigo: virado para o outro lado e com um tom vermelho por cima
+      g.translate(cv.width, 0); g.scale(-1, 1); g.drawImage(im, 0, 0); g.setTransform(1, 0, 0, 1, 0, 0);
+      g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(150,0,20,.38)'; g.fillRect(0, 0, cv.width, cv.height); g.globalCompositeOperation = 'source-over';
+    } else g.drawImage(im, 0, 0);
     CACHE[k] = cv; return cv;
   }
   function escurecer(hex, f) { const n = parseInt(hex.slice(1), 16); const r = (n >> 16) & 255, gg = (n >> 8) & 255, b = n & 255; const m = (v) => Math.round(v * (1 - f) + 30 * f); return 'rgb(' + m(r) + ',' + m(gg) + ',' + Math.round(b * (1 - f) + 50 * f) + ')'; }
-  function miniatura(id, tam) { const cv = document.createElement('canvas'); cv.width = tam; cv.height = tam; const g = cv.getContext('2d'); g.imageSmoothingEnabled = false; g.drawImage(sprite(id, false, 0), 0, 0, tam, tam); return cv; }
+  function miniatura(id, tam) { const cv = document.createElement('canvas'); cv.width = tam; cv.height = tam; const g = cv.getContext('2d'); g.imageSmoothingEnabled = false; const sp = sprite(id, false, 0), f = tam / Math.max(sp.width, sp.height), w = sp.width * f, h = sp.height * f; g.drawImage(sp, (tam - w) / 2, tam - h, w, h); if (sp.width < 2) setTimeout(() => { const n = miniatura(id, tam); cv.getContext('2d').drawImage(n, 0, 0); }, 400); return cv; }
 
   // ---------- sinergias ----------
   function contarSinergias(lista) {
@@ -161,7 +137,7 @@
       <div class="jg-obj" id="jg-obj"></div>
       <div class="jg-grid">
         <div class="jg-palco">
-          <div class="jg-palco-h"><div><h3>Fase <em id="jg-fase2">1</em> · <span id="jg-inimigo">Ronins da Névoa</span></h3><p><span id="jg-tema">Cenário</span> · Clique num guerreiro e depois numa casa para mover. Os inimigos aparecem em cima.</p></div><button class="jg-btn" id="jg-lutar">⚔️ Lutar</button></div>
+          <div class="jg-palco-h"><div><h3>Fase <em id="jg-fase2">1</em> · <span id="jg-inimigo">Bandidos da Névoa</span></h3><p><span id="jg-tema">Cenário</span> · Clique num guerreiro e depois numa casa para mover. Os inimigos aparecem em cima.</p></div><button class="jg-btn" id="jg-lutar">⚔️ Lutar</button></div>
           <canvas id="jg-cv"></canvas>
           <div class="jg-info" id="jg-info">Selecione um guerreiro para ver os detalhes.</div>
           <div class="jg-loja">
@@ -486,9 +462,9 @@
     const n = contarSinergias(lista);
     const lv = (t) => nivelSin(n[t] || 0);
     const b = {
-      arm: [0, 20, 50][lv('Samurai')], crit: [0.05, 0.25, 0.5][lv('Shinobi')], amp: [1, 1.25, 1.6][lv('Onmyoji')],
-      as: [1, 1.2, 1.45][lv('Yumi')], cura: [0, 0.02, 0.04][lv('Hikari')], esq: [0, 0.15, 0.3][lv('Kage')],
-      dano: [1, 1.12, 1.3][lv('Ryu')], mana: [0, 20, 40][lv('Kitsune')],
+      arm: [0, 20, 50][lv('Guerreiro')], crit: [0.05, 0.25, 0.5][lv('Ágil')], amp: [1, 1.25, 1.6][lv('Arcano')],
+      as: [1, 1.2, 1.45][lv('Atirador')], cura: [0, 0.02, 0.04][lv('Aliança')], esq: [0, 0.15, 0.3][lv('Sombra')],
+      dano: [1, 1.12, 1.3][lv('Fúria')], mana: [0, 20, 40][lv('Ancestral')],
     };
     const W = lado === 'a' ? bonusArma() : {};
     return lista.map((u) => {
@@ -497,10 +473,10 @@
       const temCla = (t) => d.cla === t || d.cl === t;
       return {
         id: u.id, e: u.e, lado, x: u.p.c + .5, y: r + .5,
-        max: Math.round(d.hp * m * hpMul * (1 + (W.hp || 0))), hp: Math.round(d.hp * m * hpMul * (1 + (W.hp || 0))), atk: d.atk * m * hpMul, as: d.as * (temCla('Yumi') ? b.as : 1) * (1 + (W.as || 0)), rng: d.rng, hab: d.hab,
-        arm: 15 + (temCla('Samurai') ? b.arm : 0), crit: (temCla('Shinobi') ? b.crit : 0.05) + (W.crit || 0), amp: (temCla('Onmyoji') ? b.amp : 1) * (1 + (W.amp || 0)),
-        cura: (temCla('Hikari') ? b.cura : 0) + (W.cura || 0), esq: temCla('Kage') ? b.esq : 0, dano: (temCla('Ryu') ? b.dano : 1) * (1 + (W.dano || 0)),
-        mana: Math.min(90, (temCla('Kitsune') ? b.mana : 0) + (W.mana || 0)), cd: 0.3 + Math.random() * 0.3, vivo: true, alvo: null, flash: 0, lunge: 0, quadro: 0, qt: Math.random(),
+        max: Math.round(d.hp * m * hpMul * (1 + (W.hp || 0))), hp: Math.round(d.hp * m * hpMul * (1 + (W.hp || 0))), atk: d.atk * m * hpMul, as: d.as * (temCla('Atirador') ? b.as : 1) * (1 + (W.as || 0)), rng: d.rng, hab: d.hab,
+        arm: 15 + (temCla('Guerreiro') ? b.arm : 0), crit: (temCla('Ágil') ? b.crit : 0.05) + (W.crit || 0), amp: (temCla('Arcano') ? b.amp : 1) * (1 + (W.amp || 0)),
+        cura: (temCla('Aliança') ? b.cura : 0) + (W.cura || 0), esq: temCla('Sombra') ? b.esq : 0, dano: (temCla('Fúria') ? b.dano : 1) * (1 + (W.dano || 0)),
+        mana: Math.min(90, (temCla('Ancestral') ? b.mana : 0) + (W.mana || 0)), cd: 0.3 + Math.random() * 0.3, vivo: true, alvo: null, flash: 0, lunge: 0, quadro: 0, qt: Math.random(),
       };
     });
   }
@@ -624,9 +600,10 @@
     ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(x, y + cs * .32, cs * .28, cs * .08, 0, 0, 7); ctx.fill();
     const spr = id === 'heroi' ? heroiSprite(INV().equip.skin || 'aco', INV().equip.arma, quadro) : sprite(id, inimigo, quadro);
     if (id === 'heroi') desenharAura(x, y + cs * .32, cs * .4, performance.now() / 1000);
-    ctx.drawImage(spr, px, py, t, t);
+    if (id === 'heroi') ctx.drawImage(spr, px, py, t, t);
+    else { const f = (t * 1.12) / Math.max(spr.width, spr.height), w = spr.width * f, h = spr.height * f, bob = quadro ? -cs * .02 : 0; ctx.imageSmoothingEnabled = false; ctx.drawImage(spr, x - w / 2, py + t - h + bob, w, h); if (extra && extra.flash) { ctx.globalAlpha = .6; ctx.globalCompositeOperation = 'lighter'; ctx.drawImage(spr, x - w / 2, py + t - h + bob, w, h); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; } }
     if (id === 'heroi') { ctx.fillStyle = '#FFC93C'; ctx.font = `800 ${Math.round(cs * .17)}px Inter Tight, sans-serif`; ctx.textAlign = 'center'; ctx.fillText('★ HERÓI', x, py + 1); }
-    if (extra && extra.flash) { ctx.globalAlpha = .6; ctx.globalCompositeOperation = 'lighter'; ctx.drawImage(spr, px, py, t, t); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; }
+    if (extra && extra.flash && id === 'heroi') { ctx.globalAlpha = .6; ctx.globalCompositeOperation = 'lighter'; ctx.drawImage(spr, px, py, t, t); ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; }
     if (e > 1) { ctx.fillStyle = '#FFC93C'; ctx.font = `800 ${Math.round(cs * .2)}px Inter Tight, sans-serif`; ctx.textAlign = 'center'; ctx.fillText(estrelas(e), x, py + 2); }
   }
 
@@ -706,8 +683,8 @@
     lamina_mugen: { tipo: 'arma', nome: 'Lâmina Mugen', req: 10, preco: 60, rar: 'mitico', forma: 'espada', cor: '#FF4F7B', b: { dano: .20, hp: .12, crit: .08 }, d: '+20% de dano, +12% de vida e +8% de crítico' },
     aco: { tipo: 'skin', nome: 'Aço', req: 1, preco: 0, rar: 'comum', p: { el: '#9AA4B2', ar: '#C0C7D1', sb: '#6B7280', cr: '#FF5A1F', ca: '#3B82F6', ol: '#5FF2FF' } },
     bronze: { tipo: 'skin', nome: 'Bronze Antigo', req: 1, preco: 3, rar: 'comum', p: { el: '#B87333', ar: '#D49A5A', sb: '#7A4A22', cr: '#FFD27A', ca: '#7A2E1E', ol: '#FFE08A' } },
-    rubro: { tipo: 'skin', nome: 'Samurai Rubro', req: 2, preco: 5, rar: 'raro', p: { el: '#B23A3A', ar: '#E2E2E2', sb: '#6E1F24', cr: '#FFC93C', ca: '#1F1F28', ol: '#FFFFFF' } },
-    sombrio: { tipo: 'skin', nome: 'Ronin Sombrio', req: 3, preco: 6, rar: 'raro', p: { el: '#2C2A3A', ar: '#4A4560', sb: '#1A1826', cr: '#B57BFF', ca: '#5B2A86', ol: '#C9A8FF' } },
+    rubro: { tipo: 'skin', nome: 'Cavaleiro Rubro', req: 2, preco: 5, rar: 'raro', p: { el: '#B23A3A', ar: '#E2E2E2', sb: '#6E1F24', cr: '#FFC93C', ca: '#1F1F28', ol: '#FFFFFF' } },
+    sombrio: { tipo: 'skin', nome: 'Andarilho Sombrio', req: 3, preco: 6, rar: 'raro', p: { el: '#2C2A3A', ar: '#4A4560', sb: '#1A1826', cr: '#B57BFF', ca: '#5B2A86', ol: '#C9A8FF' } },
     jade: { tipo: 'skin', nome: 'Guarda de Jade', req: 4, preco: 8, rar: 'raro', p: { el: '#2E8B6A', ar: '#6FD1A8', sb: '#1E5A45', cr: '#F2E6A0', ca: '#14453A', ol: '#E8FFF4' } },
     sakura: { tipo: 'skin', nome: 'Sakura', req: 5, preco: 10, rar: 'epico', p: { el: '#F4A7C3', ar: '#FCE3EC', sb: '#C26A8E', cr: '#FFFFFF', ca: '#D9467A', ol: '#7A2E4A' } },
     onix: { tipo: 'skin', nome: 'Ônix e Ouro', req: 7, preco: 15, rar: 'epico', p: { el: '#16161C', ar: '#2A2A33', sb: '#0B0B10', cr: '#FFC93C', ca: '#8A6A12', ol: '#FFC93C' } },
@@ -803,13 +780,13 @@
 
   // ---------- cenários por fase ----------
   const TEMAS = [
-    { n: 'Bambuzal da Névoa', c1: '#1d2a24', c2: '#0c1210', sil: '#0f1a15', fx: 'nevoa', p: 'rgba(210,230,220,.18)', deco: 'bambu' },
+    { n: 'Floresta da Névoa', c1: '#1d2a24', c2: '#0c1210', sil: '#0f1a15', fx: 'nevoa', p: 'rgba(210,230,220,.18)', deco: 'bambu' },
     { n: 'Noite da Lua Rubra', c1: '#2a0d14', c2: '#0c0507', sil: '#1a070b', fx: 'brasa', p: '#ff6a6a', deco: 'lua', lua: '#ff4a4a' },
-    { n: 'Vale dos Onis', c1: '#3a2614', c2: '#120c08', sil: '#1c140b', fx: 'folha', p: '#d98a3a', deco: 'montes' },
+    { n: 'Vale dos Orcs', c1: '#3a2614', c2: '#120c08', sil: '#1c140b', fx: 'folha', p: '#d98a3a', deco: 'montes' },
     { n: 'Fortaleza de Ferro', c1: '#22252c', c2: '#0b0c10', sil: '#14161b', fx: 'chuva', p: 'rgba(170,190,220,.45)', deco: 'muralha' },
-    { n: 'Telhados de Edo', c1: '#101a33', c2: '#05070f', sil: '#0a1022', fx: 'vagalume', p: '#ffd36a', deco: 'telhados' },
-    { n: 'Montanha dos Tengus', c1: '#2a3446', c2: '#0e1219', sil: '#1a2130', fx: 'neve', p: '#ffffff', deco: 'picos' },
-    { n: 'Pântano do Lótus Negro', c1: '#24143a', c2: '#0b0612', sil: '#160c24', fx: 'esporo', p: '#c08aff', deco: 'lotus' },
+    { n: 'Telhados da Cidade', c1: '#101a33', c2: '#05070f', sil: '#0a1022', fx: 'vagalume', p: '#ffd36a', deco: 'telhados' },
+    { n: 'Pico das Harpias', c1: '#2a3446', c2: '#0e1219', sil: '#1a2130', fx: 'neve', p: '#ffffff', deco: 'picos' },
+    { n: 'Pântano dos Mortos', c1: '#24143a', c2: '#0b0612', sil: '#160c24', fx: 'esporo', p: '#c08aff', deco: 'lotus' },
     { n: 'Abismo dos Dragões', c1: '#2e0c06', c2: '#0a0302', sil: '#1a0603', fx: 'brasa', p: '#ff8a2a', deco: 'vulcao' },
   ];
   const temaDaFase = (f) => TEMAS[(Math.max(1, Number(f) || 1) - 1) % TEMAS.length];

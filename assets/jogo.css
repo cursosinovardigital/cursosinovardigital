@@ -33,8 +33,8 @@
 .jg-carta.c2{background:linear-gradient(180deg,#14202e,#15151c)}
 .jg-carta.c3{background:linear-gradient(180deg,#2a1f08,#15151c)}
 .jg-carta.vazia{opacity:.25;pointer-events:none}
-.jg-carta canvas{width:48px;height:48px;cursor:inherit}
-.jg-carta b{display:block;font-size:13px;margin-top:2px}
+.jg-carta canvas{width:48px;height:48px;cursor:inherit;margin-top:10px;image-rendering:pixelated}
+.jg-carta b{display:block;font-size:clamp(8.5px,2.3vw,13px);line-height:1.15;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
 .jg-carta small{display:block;font-size:10px;color:var(--jg-mut);line-height:1.25}
 .jg-carta .custo{position:absolute;top:5px;right:6px;font-size:11px;font-weight:800;color:var(--jg-ouro)}
 .jg-acoes{display:flex;flex-direction:column;gap:8px;min-width:130px}
