@@ -65,6 +65,10 @@
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const rnd = (seed) => () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
   const mult = (e) => Math.pow(1.8, e - 1);
+  // evolução paga (+1 a +5): +12% de força por nível e aura que muda de cor
+  const EVO_MAX = 5, custoEvo = (ev, custo) => [4, 8, 14, 22, 35][ev] + custo * 2, evm = (ev) => 1 + 0.12 * (ev || 0);
+  const gastoEvo = (ev, custo) => { let t = 0; for (let i = 0; i < (ev || 0); i++) t += custoEvo(i, custo); return t; };
+  const EVCOR = ['', '#3DDC97', '#4FA8FF', '#B57BFF', '#FFB23C', '#FF4F7B'], EVN = ['', 'Desperto', 'Raro', 'Épico', 'Lendário', 'Mítico'];
   const estrelas = (e) => '★'.repeat(e);
   function toast(t) { let el = $('.jg-toast'); if (!el) { el = document.createElement('div'); el.className = 'jg-toast'; document.body.appendChild(el); } el.textContent = t; el.classList.add('on'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('on'), 2600); }
 
@@ -146,7 +150,7 @@
           <div class="jg-det" id="jg-det">
             <div class="jg-det-fig" id="jg-det-fig"></div>
             <div class="jg-det-c"><div id="jg-info">Toque num personagem do tabuleiro ou do banco para ver os atributos.</div></div>
-            <div class="jg-det-a"><button class="jg-btn sec" id="jg-ver" hidden>Ficha completa</button><button class="jg-btn sec" id="jg-vender" disabled>Vender</button></div>
+            <div class="jg-det-a"><button class="jg-btn jg-evo" id="jg-evoluir" hidden>✦ Evoluir</button><button class="jg-btn sec" id="jg-ver" hidden>Ficha completa</button><button class="jg-btn sec" id="jg-vender" disabled>Vender</button></div>
           </div>
           <div class="jg-res" id="jg-res"><div><h2 id="jg-res-t">Vitória</h2><p id="jg-res-p"></p><button class="jg-btn" id="jg-res-ok">Continuar</button></div></div>
         </div>
@@ -303,7 +307,7 @@
   function roster() {
     const box = $('#jg-roster'); box.innerHTML = '';
     IDS.slice().sort((a, b) => U[a].custo - U[b].custo).forEach((id) => {
-      const u = U[id], d = document.createElement('div'); d.className = 'jg-heroi';
+      const u = U[id], d = document.createElement('button'); d.type = 'button'; d.className = 'jg-heroi'; d.onclick = () => confirmar(fichaGuerreiro(id, 1), 'Fechar', 'Voltar');
       d.appendChild(miniatura(id, 56));
       d.insertAdjacentHTML('beforeend', `<div><b>${u.nome} <span style="color:#FFC93C;font-size:12px">${u.custo} 🪙</span></b><small>${u.cla} · ${u.cl} · ${u.rng > 1 ? 'à distância' : 'corpo a corpo'}</small><small>${HAB[u.hab]}</small></div>`);
       box.appendChild(d);
@@ -441,7 +445,7 @@
     const el = $('#jg-info'), vb = $('#jg-vender'), vf = $('#jg-ver'), fig = $('#jg-det-fig'), det = $('#jg-det');
     if (!S.sel) {
       el.innerHTML = '<span class="jg-det-vazio">Toque num personagem do tabuleiro ou do banco para ver os atributos.</span>';
-      fig.innerHTML = ''; det.classList.remove('on'); vb.disabled = true; vb.textContent = 'Vender'; vf.hidden = true; timeLista(); return;
+      fig.innerHTML = ''; det.classList.remove('on'); vb.disabled = true; vb.textContent = 'Vender'; vf.hidden = true; $('#jg-evoluir').hidden = true; timeLista(); return;
     }
     det.classList.add('on');
     if (S.sel.onde === 'heroi') {
@@ -451,17 +455,29 @@
       el.innerHTML = `<div class="jg-det-n"><b>★ ${esc(h.nome)}</b><span class="jg-chip" style="--k:#FFC93C">Herói</span>${a && ITENS[a] ? `<span class="jg-chip">${esc(nomeArma(a))}</span>` : ''}</div>
         <div class="jg-bars">${barra('Vida', hp, MAXA.hp, hp, '#3DDC97')}${barra('Ataque', atk, MAXA.atk, atk, '#FF5A3D')}${barra('Velocidade', as, MAXA.as, as.toFixed(2).replace('.', ',') + '/s', '#7FD8FF')}${barra('Alcance', h.rng, MAXA.rng, h.rng + (h.rng > 1 ? ' casas' : ' casa'), '#FFC93C')}</div>
         <p class="jg-det-h">✦ ${HAB[h.hab]} · a arma dá bônus ao time todo</p>`;
-      vb.disabled = true; vb.textContent = 'Vender'; vf.hidden = false; vf.textContent = 'Equipar'; vf.onclick = () => abaLado('heroi'); timeLista(); return;
+      vb.disabled = true; vb.textContent = 'Vender'; $('#jg-evoluir').hidden = true; vf.hidden = false; vf.textContent = 'Equipar'; vf.onclick = () => abaLado('heroi'); timeLista(); return;
     }
     const u = (S.sel.onde === 'time' ? S.time : S.banco)[S.sel.i]; if (!u) { S.sel = null; return info(); }
-    const d = U[u.id], m = mult(u.e), hp = Math.round(d.hp * m), atk = Math.round(d.atk * m);
+    const d = U[u.id], ev = u.ev || 0, m = mult(u.e) * evm(ev), hp = Math.round(d.hp * m), atk = Math.round(d.atk * m);
     figura(fig, miniatura(u.id, 84), CLAS[d.cla].cor);
-    el.innerHTML = `<div class="jg-det-n"><b>${d.nome} <span class="est">${estrelas(u.e)}</span></b><span class="jg-chip" style="--k:${CLAS[d.cla].cor}">${d.cla}</span><span class="jg-chip" style="--k:${CLASSES[d.cl].cor}">${d.cl}</span><span class="jg-chip">${S.sel.onde === 'time' ? 'No tabuleiro' : 'No banco'}</span></div>
+    el.innerHTML = `<div class="jg-det-n"><b>${d.nome} <span class="est">${estrelas(u.e)}</span></b>${ev ? `<span class="jg-ev" style="--k:${EVCOR[ev]}">+${ev} ${EVN[ev]}</span>` : ''}<span class="jg-chip" style="--k:${CLAS[d.cla].cor}">${d.cla}</span><span class="jg-chip" style="--k:${CLASSES[d.cl].cor}">${d.cl}</span><span class="jg-chip">${S.sel.onde === 'time' ? 'No tabuleiro' : 'No banco'}</span></div>
       <div class="jg-bars">${barra('Vida', hp, MAXA.hp, hp, '#3DDC97')}${barra('Ataque', atk, MAXA.atk, atk, '#FF5A3D')}${barra('Velocidade', d.as, MAXA.as, d.as.toFixed(2).replace('.', ',') + '/s', '#7FD8FF')}${barra('Alcance', d.rng, MAXA.rng, d.rng + (d.rng > 1 ? ' casas' : ' casa'), '#FFC93C')}</div>
       <p class="jg-det-h">✦ ${HAB[d.hab]}${u.e < 3 ? ` · junte 3 iguais para ${estrelas(u.e + 1)}` : ' · estrela máxima'}</p>`;
     vf.hidden = false; vf.textContent = 'Ficha completa'; vf.onclick = () => confirmar(fichaGuerreiro(u.id, u.e), 'Fechar', 'Voltar');
-    vb.disabled = false; vb.textContent = `Vender · +${d.custo * Math.pow(3, u.e - 1)} 🪙`;
+    vb.disabled = false; vb.textContent = `Vender · +${d.custo * Math.pow(3, u.e - 1) + Math.floor(gastoEvo(ev, d.custo) / 2)} 🪙`;
+    const be = $('#jg-evoluir'); be.hidden = false;
+    if (ev >= EVO_MAX) { be.disabled = true; be.textContent = '✦ Evolução máxima'; }
+    else { const c = custoEvo(ev, d.custo); be.disabled = false; be.innerHTML = `✦ Evoluir +${ev + 1} · ${c} 🪙`; be.style.setProperty('--k', EVCOR[ev + 1]); be.onclick = () => evoluir(c, ev); }
     timeLista();
+  }
+  async function evoluir(custo, ev) {
+    if (!S.sel || S.sel.onde === 'heroi') return;
+    if (S.ouro < custo) return toast(`Ouro insuficiente: precisa de ${custo} 🪙.`);
+    const u = (S.sel.onde === 'time' ? S.time : S.banco)[S.sel.i], d = U[u.id];
+    const ok = await confirmar(`<div class="jg-q"><h3>Evoluir ${d.nome} para +${ev + 1}?</h3><p><b style="color:${EVCOR[ev + 1]}">${EVN[ev + 1]}</b> · +12% de vida e ataque e uma aura nova${ev + 1 >= 3 ? ' com efeitos' : ''}.</p><p class="custo">Custa ${custo} 🪙 · você tem ${S.ouro} 🪙</p></div>`, `Evoluir · ${custo} 🪙`, 'Agora não');
+    if (!ok) return;
+    try { await salvarAgora(); const j = await api('evoluir', { de: S.sel.onde, i: S.sel.i }); S.ouro = j.ouro; S.perfil.ouro = j.ouro; S.time = j.time; S.banco = j.banco; topo(); info(); desenhar(); objetivo(); toast(`✦ ${d.nome} evoluiu para +${j.ev}!`); }
+    catch (e) { toast(e.message); }
   }
   function abaLado(t) {
     raiz.querySelectorAll('.jg-tabs button').forEach((x) => x.classList.toggle('on', x.dataset.t === t));
@@ -473,10 +489,10 @@
     const lim = $('#jg-lim2'); if (lim) lim.textContent = `${S.time.length}/${S.perfil.limite_time} no tabuleiro · ${S.banco.length}/9 no banco`;
     box.innerHTML = '';
     const linha = (u, onde, i) => {
-      const d = U[u.id], m = mult(u.e), r = document.createElement('button'); r.type = 'button';
+      const d = U[u.id], m = mult(u.e) * evm(u.ev), r = document.createElement('button'); r.type = 'button';
       r.className = 'jg-tl' + (S.sel && S.sel.onde === onde && S.sel.i === i ? ' on' : '');
       r.appendChild(miniatura(u.id, 44));
-      r.insertAdjacentHTML('beforeend', `<div><b>${d.nome} <span class="est">${estrelas(u.e)}</span></b><small>${d.cla} · ${d.cl}</small></div><span class="jg-tl-s">❤ ${Math.round(d.hp * m)}<br>⚔ ${Math.round(d.atk * m)}</span>`);
+      r.insertAdjacentHTML('beforeend', `<div><b>${d.nome} <span class="est">${estrelas(u.e)}</span>${u.ev ? ` <span class="jg-ev" style="--k:${EVCOR[u.ev]}">+${u.ev}</span>` : ''}</b><small>${d.cla} · ${d.cl}</small></div><span class="jg-tl-s">❤ ${Math.round(d.hp * m)}<br>⚔ ${Math.round(d.atk * m)}</span>`);
       r.onclick = () => { S.sel = { onde, i }; info(); desenhar(); };
       return r;
     };
@@ -542,11 +558,11 @@
     };
     const W = lado === 'a' ? bonusArma() : {};
     return lista.map((u) => {
-      const d = U[u.id], m = mult(u.e);
+      const d = U[u.id], m = mult(u.e) * evm(u.ev);
       const r = lado === 'a' ? 4 + u.p.l : 3 - u.p.l;
       const temCla = (t) => d.cla === t || d.cl === t;
       return {
-        id: u.id, e: u.e, lado, x: u.p.c + .5, y: r + .5,
+        id: u.id, e: u.e, ev: u.ev || 0, lado, x: u.p.c + .5, y: r + .5,
         max: Math.round(d.hp * m * hpMul * (1 + (W.hp || 0))), hp: Math.round(d.hp * m * hpMul * (1 + (W.hp || 0))), atk: d.atk * m * hpMul, as: d.as * (temCla('Atirador') ? b.as : 1) * (1 + (W.as || 0)), rng: d.rng, hab: d.hab,
         arm: 15 + (temCla('Guerreiro') ? b.arm : 0), crit: (temCla('Ágil') ? b.crit : 0.05) + (W.crit || 0), amp: (temCla('Arcano') ? b.amp : 1) * (1 + (W.amp || 0)),
         cura: (temCla('Aliança') ? b.cura : 0) + (W.cura || 0), esq: temCla('Sombra') ? b.esq : 0, dano: (temCla('Fúria') ? b.dano : 1) * (1 + (W.dano || 0)),
@@ -669,8 +685,24 @@
   }
 
   // ---------- desenho ----------
-  function desenharUnidade(x, y, id, e, inimigo, quadro, extra) {
+  function auraEvo(x, y, ev, tt) {
+    if (!ev) return;
+    const cor = EVCOR[ev], r = cs * .4;
+    ctx.save(); ctx.translate(x, y); ctx.globalCompositeOperation = 'lighter';
+    // anel no chão
+    ctx.save(); ctx.scale(1, .32);
+    const n = ev >= 5 ? 3 : ev >= 3 ? 2 : 1;
+    for (let i = 0; i < n; i++) { ctx.strokeStyle = ev >= 5 ? `hsl(${(tt * 90 + i * 120) % 360},100%,62%)` : cor; ctx.lineWidth = 3 + (ev >= 4 ? 1.5 : 0); ctx.shadowColor = ctx.strokeStyle; ctx.shadowBlur = 10 + ev * 3; ctx.beginPath(); ctx.arc(0, 0, r * (1 - i * .18), tt * (2 + ev * .4) + i * 2, tt * (2 + ev * .4) + i * 2 + Math.PI * (ev >= 2 ? 1.5 : 1)); ctx.stroke(); }
+    ctx.restore();
+    // brilho subindo (nível 2+), faíscas girando (3+), chamas (4+), arco-íris (5)
+    if (ev >= 2) { const g = ctx.createRadialGradient(0, -cs * .2, 0, 0, -cs * .2, cs * .45); g.addColorStop(0, cor + (ev >= 4 ? '66' : '44')); g.addColorStop(1, cor + '00'); ctx.fillStyle = g; ctx.fillRect(-cs * .5, -cs * .75, cs, cs * .85); }
+    if (ev >= 3) for (let i = 0; i < ev + 1; i++) { const a = tt * 2.2 + i * (Math.PI * 2 / (ev + 1)); ctx.fillStyle = ev >= 5 ? `hsl(${(tt * 120 + i * 50) % 360},100%,65%)` : (i % 2 ? '#fff' : cor); ctx.globalAlpha = .6 + .4 * Math.sin(tt * 5 + i); ctx.fillRect(Math.cos(a) * r - 2, -cs * .25 + Math.sin(a) * r * .35 - 2, 4, 4); }
+    if (ev >= 4) for (let i = 0; i < 6; i++) { const k = (tt * .9 + i / 6) % 1; ctx.globalAlpha = (1 - k) * .9; ctx.fillStyle = ev >= 5 ? `hsl(${(tt * 80 + i * 60) % 360},100%,60%)` : (i % 2 ? '#FFD447' : cor); const sx = Math.sin(i * 2.1 + tt) * r * .7; ctx.fillRect(sx - 2, -k * cs * .75, 3, 4); }
+    ctx.restore();
+  }
+  function desenharUnidade(x, y, id, e, inimigo, quadro, extra, ev) {
     const t = cs * .82, px = x - t / 2, py = y - t / 2 - cs * .06;
+    if (ev) auraEvo(x, y + cs * .32, ev, performance.now() / 1000);
     ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(x, y + cs * .32, cs * .28, cs * .08, 0, 0, 7); ctx.fill();
     const spr = id === 'heroi' ? heroiSprite(quadro) : sprite(id, inimigo, quadro);
     if (id === 'heroi') desenharAura(x, y + cs * .32, cs * .4, performance.now() / 1000);
@@ -704,7 +736,7 @@
     S.banco.forEach((u, i) => {
       const x = i * cs, y = yBanco();
       if (S.sel && S.sel.onde === 'banco' && S.sel.i === i) { ctx.strokeStyle = '#FF5A1F'; ctx.lineWidth = 3; ctx.strokeRect(x + 3, y + 3, cs - 6, cs - 6); }
-      desenharUnidade(x + cs / 2, y + cs / 2, u.id, u.e, false, 0);
+      desenharUnidade(x + cs / 2, y + cs / 2, u.id, u.e, false, 0, null, u.ev);
     });
     if (S.luta) {
       const L = S.luta;
@@ -712,7 +744,7 @@
         if (!u.vivo) continue;
         const a = u.alvo, lx = a ? (a.x - u.x) * u.lunge * .18 : 0, ly = a ? (a.y - u.y) * u.lunge * .18 : 0;
         const X = ox + (u.x + lx) * cs, Y = (u.y + ly) * cs;
-        desenharUnidade(X, Y, u.id, u.e, u.lado === 'b', u.quadro, { flash: u.flash > 0 });
+        desenharUnidade(X, Y, u.id, u.e, u.lado === 'b', u.quadro, { flash: u.flash > 0 }, u.ev);
         const bw = cs * .7, bx = X - bw / 2, by = Y - cs * .55;
         ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(bx, by, bw, 5);
         ctx.fillStyle = u.lado === 'a' ? '#3DDC97' : '#ff5a5a'; ctx.fillRect(bx, by, bw * (u.hp / u.max), 5);
@@ -731,7 +763,7 @@
       if (!u.p) return;
       const { x, y } = celula(u.p.c, 4 + u.p.l);
       if (S.sel && S.sel.onde === 'time' && S.sel.i === i) { ctx.strokeStyle = '#FF5A1F'; ctx.lineWidth = 3; ctx.strokeRect(x + 3, y + 3, cs - 6, cs - 6); }
-      desenharUnidade(x + cs / 2, y + cs / 2, u.id, u.e, false, (Math.floor(performance.now() / 420) + i) % 2);
+      desenharUnidade(x + cs / 2, y + cs / 2, u.id, u.e, false, (Math.floor(performance.now() / 420) + i) % 2, null, u.ev);
     });
   }
 
@@ -1042,6 +1074,7 @@
       <p class="tags"><span style="--k:${cla.cor}">${u.cla}</span><span style="--k:${cl.cor}">${u.cl}</span><span>${u.rng > 1 ? 'À distância' : 'Corpo a corpo'}</span></p>
       <div class="jg-attr"><div><small>Vida</small><b>${Math.round(u.hp * m)}</b></div><div><small>Ataque</small><b>${Math.round(u.atk * m)}</b></div><div><small>Vel. ataque</small><b>${u.as.toFixed(2).replace('.', ',')}/s</b></div><div><small>Alcance</small><b>${u.rng} ${u.rng > 1 ? 'casas' : 'casa'}</b></div></div>
       <p class="hab">✦ ${HAB[u.hab]}</p>
+      <p class="sin"><b style="color:#FFB23C">Evolução:</b> depois de recrutar, pague ouro para evoluir de +1 a +5. Cada nível dá +12% de vida e ataque e muda a aura (verde, azul, roxa, dourada com chamas e arco-íris).</p>
       <p class="sin"><b style="color:${cla.cor}">${u.cla}:</b> ${cla.ef[0]} com 2 · ${cla.ef[1]} com 4<br><b style="color:${cl.cor}">${u.cl}:</b> ${cl.ef[0]} com 2 · ${cl.ef[1]} com 4</p></div>`);
     return box;
   }
