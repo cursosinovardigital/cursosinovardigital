@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carregando…</title>
+<meta name="description" content="">
+<meta name="robots" content="index,follow">
+<link rel="icon" type="image/png" href="/brand/infynix-icon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/paginas.css?v=1">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/paginas.js?v=1"></script>
+<style>.ip-carregando{min-height:100vh;display:grid;place-items:center;color:#888;font-family:system-ui}.ip-carregando b{display:block;color:#eee;font-size:20px;margin-bottom:6px}</style>
+</head>
+<body style="background:#0a0a0c">
+<main id="raiz"><div class="ip-carregando"><div style="text-align:center"><b>Carregando a página…</b></div></div></main>
+<script>
+(async () => {
+  const sb = supabase.createClient('https://onsbuazkqfehkudhladt.supabase.co', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9uc2J1YXprcWZlaGt1ZGhsYWR0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgzNTI5OTgsImV4cCI6MjA5MzkyODk5OH0.ZypL6LHbPC_z971EDCTh6pVoA7g4qM6hWSWfWVO9a-M', { auth: { persistSession: false } });
+  const raiz = document.getElementById('raiz');
+  const q = new URLSearchParams(location.search);
+  const slug = String(q.get('s') || location.hash.slice(1) || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
+  const erro = (t) => { document.title = 'Página não encontrada'; raiz.innerHTML = `<div class="ip-carregando"><div style="text-align:center"><b>${t}</b>Confira o link ou fale com quem te enviou.</div></div>`; };
+  if (!slug) return erro('Página não encontrada');
+  const { data: p } = await sb.from('paginas').select('id,slug,titulo,tipo,produto_id,dados').eq('slug', slug).eq('publicada', true).maybeSingle();
+  if (!p) return erro('Esta página não está no ar');
+  document.title = p.titulo;
+  const d = p.dados || {};
+  const m = document.querySelector('meta[name=description]'); if (m) m.content = (d.seo && d.seo.descricao) || '';
+  if (d.seo && d.seo.imagem) { const og = document.createElement('meta'); og.setAttribute('property', 'og:image'); og.content = d.seo.imagem; document.head.appendChild(og); }
+  document.body.style.background = '';
+  raiz.innerHTML = InfxPagina.html(p);
+  InfxPagina.ligar(raiz, p, sb);
+  sb.rpc('pagina_visita', { p_slug: slug }).then(() => {}, () => {});
+  // rastreio do produtor (Meta Pixel / GA4 / TikTok), o mesmo configurado em Apps & Integrações
+  if (p.produto_id) try {
+    const { data: c } = await sb.rpc('rastreio_publico', { p_produto: p.produto_id });
+    if (c && c.pixel_id && /^\d{10,20}$/.test(c.pixel_id)) {
+      !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', c.pixel_id); fbq('track', 'PageView'); fbq('track', 'ViewContent', { content_ids: [p.produto_id] });
+    }
+    if (c && c.ga_id && /^G-[A-Z0-9]{4,15}$/.test(c.ga_id)) {
+      const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + c.ga_id; document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); }; gtag('js', new Date()); gtag('config', c.ga_id);
+    }
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>

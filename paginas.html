@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Criador de páginas | InfynixHub</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/brand/infynix-icon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/paginas.js?v=1"></script>
+<style>
+:root{--bg:#0a0a0c;--s1:#121216;--s2:#18181e;--ln:#26262e;--tx:#f4f4f6;--mt:#9b9ba6;--dim:#64646e;--ac:#FF5A1F;--ok:#2FD27A}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--tx);font-family:'Inter Tight',system-ui,sans-serif;font-size:14px;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-family:inherit;font-size:14px}
+a{color:inherit}
+.top{height:60px;display:flex;align-items:center;gap:14px;padding:0 18px;border-bottom:1px solid var(--ln);background:#0c0c0f;position:sticky;top:0;z-index:20}
+.top .logo{display:flex;align-items:center;gap:9px;font-weight:800;text-decoration:none}
+.top .logo b{color:var(--ac)}
+.top .sep{color:var(--dim)}
+.top .acts{margin-left:auto;display:flex;gap:8px;align-items:center}
+.top .acts[hidden]{display:none}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:9px 14px;border-radius:10px;border:1px solid var(--ln);background:var(--s1);color:var(--tx);font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap}
+.bt:hover{border-color:#3a3a44}
+.bt.p{background:var(--ac);border-color:var(--ac);color:#fff}
+.bt.ok{background:var(--ok);border-color:var(--ok);color:#03130a}
+.bt.s{padding:6px 10px;font-size:13px}
+.bt:disabled{opacity:.5;cursor:default}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px}
+h1{font-size:28px;letter-spacing:-.02em}
+.sub{color:var(--mt);margin-top:6px;font-size:15px}
+.lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-top:22px}
+.pg{padding:18px;border-radius:16px;background:var(--s1);border:1px solid var(--ln);display:flex;flex-direction:column;gap:8px}
+.pg h3{font-size:16px}
+.pg .meta{color:var(--mt);font-size:13px;display:flex;gap:10px;flex-wrap:wrap}
+.pill{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#22222a;color:var(--mt)}
+.pill.on{background:rgba(47,210,122,.15);color:var(--ok)}
+.pg .acts{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.vazio{padding:50px 20px;text-align:center;border:1px dashed var(--ln);border-radius:18px;color:var(--mt);margin-top:22px}
+.vazio b{display:block;color:var(--tx);font-size:18px;margin-bottom:6px}
+/* modal */
+.mod{position:fixed;inset:0;background:rgba(0,0,0,.7);display:grid;place-items:center;z-index:50;padding:16px}
+.mod[hidden]{display:none}
+.box{width:min(640px,100%);max-height:92vh;overflow:auto;background:var(--s1);border:1px solid var(--ln);border-radius:20px;padding:24px}
+.box h2{font-size:20px;margin-bottom:4px}
+.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.mods label{cursor:pointer}
+.mods input{position:absolute;opacity:0}
+.mods span{display:block;padding:14px;border-radius:14px;border:1.5px solid var(--ln);background:var(--s2);height:100%}
+.mods b{display:block;margin-bottom:4px}
+.mods small{color:var(--mt)}
+.mods input:checked+span{border-color:var(--ac);background:rgba(255,90,31,.08)}
+.campo{display:grid;gap:6px;margin-bottom:12px}
+.campo label{font-size:12px;font-weight:700;color:var(--mt);text-transform:uppercase;letter-spacing:.06em}
+.campo input,.campo select,.campo textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--ln);background:#0d0d10;color:var(--tx)}
+.campo textarea{min-height:76px;resize:vertical;line-height:1.45}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:2px solid rgba(255,90,31,.55);border-color:transparent}
+.dica{font-size:12px;color:var(--dim)}
+.linha{display:flex;gap:10px}.linha>*{flex:1}
+/* editor */
+.ed{display:grid;grid-template-columns:400px minmax(0,1fr);height:calc(100vh - 60px)}
+.ed[hidden]{display:none}
+.lado{border-right:1px solid var(--ln);overflow:auto;background:#0d0d10}
+.abas{display:flex;border-bottom:1px solid var(--ln);position:sticky;top:0;background:#0d0d10;z-index:5}
+.abas button{flex:1;padding:13px 6px;background:none;border:0;border-bottom:2px solid transparent;color:var(--mt);font-weight:700;cursor:pointer}
+.abas button.on{color:var(--tx);border-color:var(--ac)}
+.painel{padding:16px}
+.painel[hidden]{display:none}
+.bl{border:1px solid var(--ln);border-radius:14px;margin-bottom:10px;background:var(--s1);overflow:hidden}
+.bl-h{display:flex;align-items:center;gap:8px;padding:11px 12px;cursor:pointer}
+.bl-h b{flex:1;font-size:14px}
+.bl-h small{color:var(--dim);font-weight:500;display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
+.ico{width:28px;height:28px;border-radius:8px;border:1px solid var(--ln);background:var(--s2);color:var(--mt);cursor:pointer;display:grid;place-items:center;font-size:13px}
+.ico:hover{color:var(--tx)}
+.bl-c{padding:4px 12px 12px;border-top:1px solid var(--ln)}
+.bl-c[hidden]{display:none}
+.sub-it{padding:10px;border-radius:10px;background:#0d0d10;border:1px solid var(--ln);margin-bottom:8px;position:relative}
+.sub-it .ico{position:absolute;right:8px;top:8px}
+.add{display:flex;gap:8px;margin-top:6px}
+.add select{flex:1;padding:10px;border-radius:10px;border:1px solid var(--ln);background:#0d0d10;color:var(--tx)}
+.cores{display:flex;gap:8px;flex-wrap:wrap}
+.cores button{width:34px;height:34px;border-radius:50%;border:2px solid transparent;cursor:pointer}
+.cores button.on{border-color:#fff;box-shadow:0 0 0 2px var(--bg) inset}
+.prev{display:flex;flex-direction:column;background:#1a1a20;min-width:0}
+.prev-bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--ln);background:#121216}
+.prev-bar .url{flex:1;color:var(--mt);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.prev-bar .disp button{background:none;border:1px solid var(--ln);color:var(--mt);border-radius:8px;padding:6px 10px;cursor:pointer}
+.prev-bar .disp button.on{color:var(--tx);border-color:var(--ac)}
+.prev-area{flex:1;overflow:auto;display:flex;justify-content:center;padding:18px}
+.prev iframe{width:100%;height:100%;border:0;border-radius:12px;background:#fff;box-shadow:0 20px 60px -20px #000;transition:width .25s}
+.prev.cel iframe{width:390px}
+.ia{padding:14px;border-radius:14px;background:linear-gradient(135deg,rgba(255,90,31,.12),rgba(140,90,255,.1));border:1px solid rgba(255,122,58,.3);margin-bottom:14px}
+.ia b{display:block;margin-bottom:4px}
+.ia p{color:var(--mt);font-size:13px;margin-bottom:10px}
+.tb{width:100%;border-collapse:collapse;margin-top:10px}
+.tb th,.tb td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--ln);font-size:13px}
+.tb th{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:12px 18px;border-radius:12px;background:#1d1d24;border:1px solid var(--ln);font-weight:700;z-index:90;box-shadow:0 20px 40px -10px #000}
+.toast[hidden]{display:none}
+.mob-prev{display:none}
+@media(max-width:900px){.ed{grid-template-columns:1fr;height:auto}.prev{display:none}.ed.ver .lado{display:none}.ed.ver .prev{display:flex;height:calc(100vh - 60px)}.mob-prev{display:inline-flex}.top .nm{display:none}.mods{grid-template-columns:1fr}.top{gap:6px;padding:0 10px}.top .logo span,#salvo,.prev-bar .disp,.prev-bar .url{display:none}.top .bt{padding:8px 10px;font-size:13px}.prev-area{padding:8px}.prev.cel iframe,.prev iframe{width:100%}#b-voltar .tx{display:none}}
+@media(min-width:901px){#b-voltar .ic{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/portal.html"><img src="/brand/infynix-logo.svg" alt="" width="40" height="25"><span>INFYNIX<b>HUB</b></span></a>
+  <span class="sep nm">/</span><span class="nm" id="topo-nome" style="font-weight:700">Criador de páginas</span>
+  <div class="acts" id="acts-lista"><a class="bt" href="/portal.html">Voltar ao painel</a><button class="bt p" id="b-nova">+ Nova página</button></div>
+  <div class="acts" id="acts-ed" hidden>
+    <button class="bt mob-prev" id="b-mob">Ver prévia</button>
+    <button class="bt" id="b-voltar"><span class="ic">←</span><span class="tx">Minhas páginas</span></button>
+    <span id="salvo" class="dica"></span>
+    <button class="bt" id="b-salvar">Salvar</button>
+    <button class="bt ok" id="b-pub">Publicar</button>
+  </div>
+</header>
+
+<main class="wrap" id="tela-lista">
+  <h1>Suas páginas</h1>
+  <p class="sub">Crie páginas de venda, de captura e de obrigado em minutos. Sem programar, com o checkout do seu produto já ligado.</p>
+  <div id="lista" class="lista"></div>
+</main>
+
+<section class="ed" id="tela-ed" hidden>
+  <aside class="lado">
+    <div class="abas"><button class="on" data-a="blocos">Conteúdo</button><button data-a="visual">Visual</button><button data-a="config">Ajustes</button><button data-a="contatos">Contatos</button></div>
+    <div class="painel" id="p-blocos">
+      <div class="ia" id="ia-box"><b>✨ Escrever com IA</b><p>A IA escreve os textos da página a partir do seu produto. Você revisa e edita tudo depois.</p><button class="bt s p" id="b-ia">Escrever textos</button> <span class="dica" id="ia-msg"></span></div>
+      <div id="blocos"></div>
+      <div class="add"><select id="add-tipo"></select><button class="bt" id="b-add">Adicionar</button></div>
+    </div>
+    <div class="painel" id="p-visual" hidden>
+      <div class="campo"><label>Cor principal</label><div class="cores" id="cores"></div><input type="color" id="cor-livre" style="height:38px;padding:4px"></div>
+      <div class="campo"><label>Fundo</label><select id="fundo"><option value="escuro">Escuro</option><option value="claro">Claro</option></select></div>
+      <div class="campo"><label>Fonte dos títulos</label><select id="fonte"><option value="moderna">Moderna</option><option value="impacto">Impacto (caixa alta)</option><option value="classica">Clássica (serifa)</option></select></div>
+      <div class="campo"><label>Texto do rodapé</label><input id="rodape" maxlength="140" placeholder="© Sua marca · CNPJ"></div>
+    </div>
+    <div class="painel" id="p-config" hidden>
+      <div class="campo"><label>Nome da página</label><input id="cfg-titulo" maxlength="140"><span class="dica">Aparece na aba do navegador e no Google.</span></div>
+      <div class="campo"><label>Endereço</label><div class="linha" style="align-items:center"><span class="dica" style="flex:none">infynixhub.com.br/p/?s=</span><input id="cfg-slug" maxlength="60"></div><span class="dica">Só letras minúsculas, números e hífen.</span></div>
+      <div class="campo"><label>Produto ligado</label><select id="cfg-prod"></select><span class="dica">Os botões de compra levam para o checkout deste produto, já com o código do afiliado quando houver.</span></div>
+      <div class="campo"><label>Descrição para o Google e WhatsApp</label><textarea id="cfg-desc" maxlength="300"></textarea></div>
+      <div class="campo"><label>Imagem ao compartilhar (link)</label><input id="cfg-img" placeholder="https://..."></div>
+      <hr style="border:0;border-top:1px solid var(--ln);margin:18px 0">
+      <button class="bt" id="b-despub" hidden>Tirar do ar</button>
+      <button class="bt" id="b-apagar" style="color:#ff7b7b">Apagar página</button>
+    </div>
+    <div class="painel" id="p-contatos" hidden>
+      <p class="dica">Quem preencher o formulário da página aparece aqui.</p>
+      <div style="display:flex;gap:8px;margin-top:10px"><button class="bt s" id="b-csv">Baixar planilha (CSV)</button><button class="bt s" id="b-recarregar">Atualizar</button></div>
+      <div id="contatos"></div>
+    </div>
+  </aside>
+  <div class="prev" id="prev">
+    <div class="prev-bar"><span class="url" id="prev-url"></span><span class="disp"><button class="on" data-d="pc">Computador</button> <button data-d="cel">Celular</button></span><a class="bt s" id="b-abrir" target="_blank" rel="noopener">Abrir</a></div>
+    <div class="prev-area"><iframe id="frame" title="Prévia da página"></iframe></div>
+  </div>
+</section>
+
+<div class="mod" id="mod-nova" hidden><div class="box">
+  <h2>Nova página</h2><p class="sub" style="font-size:14px">Escolha um modelo. Tudo pode ser trocado depois.</p>
+  <div class="mods">
+    <label><input type="radio" name="mod" value="venda" checked><span><b>Página de venda</b><small>Topo, vídeo, benefícios, depoimentos, oferta, garantia e perguntas.</small></span></label>
+    <label><input type="radio" name="mod" value="captura"><span><b>Página de captura</b><small>Material grátis em troca do nome, e-mail e WhatsApp.</small></span></label>
+    <label><input type="radio" name="mod" value="obrigado"><span><b>Página de obrigado</b><small>Confirma a compra e mostra os próximos passos.</small></span></label>
+  </div>
+  <div class="campo"><label>Produto</label><select id="nova-prod"></select></div>
+  <div class="campo"><label>Nome da página</label><input id="nova-titulo" maxlength="140" placeholder="Ex.: Página de vendas do curso"></div>
+  <div style="display:flex;gap:8px;justify-content:flex-end"><button class="bt" data-fechar>Cancelar</button><button class="bt p" id="b-criar">Criar página</button></div>
+  <p class="dica" id="nova-msg" style="margin-top:8px"></p>
+</div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const sb = supabase.createClient('https://onsbuazkqfehkudhladt.supabase.co', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9uc2J1YXprcWZlaGt1ZGhsYWR0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgzNTI5OTgsImV4cCI6MjA5MzkyODk5OH0.ZypL6LHbPC_z971EDCTh6pVoA7g4qM6hWSWfWVO9a-M', { auth: { persistSession: true, autoRefreshToken: true } });
+const $ = (id) => document.getElementById(id);
+const esc = InfxPagina.esc;
+const TIPO_N = { venda: 'Venda', captura: 'Captura', obrigado: 'Obrigado' };
+const CORES = ['#FF5A1F', '#E11D48', '#8B5CF6', '#2563EB', '#0EA5E9', '#10B981', '#22C55E', '#F59E0B', '#111827', '#D4AF37'];
+let USER = null, PRODS = [], PAG = null, sujo = false, abertos = new Set([0]);
+
+function toast(t) { const el = $('toast'); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 2600); }
+const slugify = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 50);
+const linkPub = (p) => location.origin + '/p/?s=' + p.slug;
+
+/* ---------- campos de cada bloco ---------- */
+const F = {
+  hero: [['selo', 'Selo (opcional)'], ['titulo', 'Título', 'area'], ['sub', 'Subtítulo', 'area'], ['botao', 'Texto do botão'], ['link', 'Link do botão', 'link'], ['img', 'Imagem (link)', 'img']],
+  video: [['titulo', 'Título (opcional)'], ['url', 'Link do vídeo (YouTube ou Vimeo)']],
+  beneficios: [['titulo', 'Título'], ['itens', 'Benefícios (um por linha)', 'linhas']],
+  texto: [['titulo', 'Título'], ['texto', 'Texto', 'area'], ['img', 'Imagem (link)', 'img']],
+  autor: [['selo', 'Selo'], ['nome', 'Nome'], ['texto', 'Sua história', 'area'], ['img', 'Foto (link)', 'img']],
+  depoimentos: [['titulo', 'Título'], ['itens', 'Depoimentos', 'obj', [['nome', 'Nome'], ['texto', 'Depoimento', 'area'], ['foto', 'Foto (link, opcional)']]]],
+  bonus: [['titulo', 'Título'], ['itens', 'Bônus', 'obj', [['nome', 'Nome do bônus'], ['texto', 'Descrição', 'area'], ['valor', 'Vale (R$, opcional)']]]],
+  oferta: [['titulo', 'Título'], ['itens', 'O que está incluso (um por linha)', 'linhas'], ['de', 'Preço "de" (opcional)'], ['por', 'Preço "por"'], ['parcelas', 'Parcelamento (ex.: 12x de R$ 9,70)'], ['obs', 'Observação (opcional)'], ['botao', 'Texto do botão'], ['link', 'Link do botão', 'link']],
+  garantia: [['dias', 'Dias de garantia'], ['titulo', 'Título'], ['texto', 'Texto', 'area']],
+  contador: [['titulo', 'Título'], ['fim', 'Termina em (data e hora)', 'data'], ['minutos', 'Ou: minutos para cada visitante']],
+  faq: [['titulo', 'Título'], ['itens', 'Perguntas', 'obj', [['p', 'Pergunta'], ['r', 'Resposta', 'area']]]],
+  captura: [['titulo', 'Título'], ['sub', 'Subtítulo', 'area'], ['botao', 'Texto do botão'], ['telefone', 'Pedir WhatsApp', 'check'], ['obrigado', 'Mensagem depois de enviar'], ['redirecionar', 'Depois, levar para (link opcional)']],
+  cta: [['titulo', 'Título', 'area'], ['sub', 'Subtítulo', 'area'], ['botao', 'Texto do botão'], ['link', 'Link do botão', 'link']],
+};
+function campoHTML(path, def, val) {
+  const [k, rot, tipo, sub] = def, id = path + '.' + k;
+  if (tipo === 'area') return `<div class="campo"><label>${rot}</label><textarea data-p="${id}">${esc(val)}</textarea></div>`;
+  if (tipo === 'linhas') return `<div class="campo"><label>${rot}</label><textarea data-p="${id}" data-linhas="1">${esc((val || []).join('\n'))}</textarea></div>`;
+  if (tipo === 'check') return `<div class="campo"><label><input type="checkbox" data-p="${id}" ${val ? 'checked' : ''}> ${rot}</label></div>`;
+  if (tipo === 'data') return `<div class="campo"><label>${rot}</label><input type="datetime-local" data-p="${id}" value="${esc(val)}"></div>`;
+  if (tipo === 'link') return `<div class="campo"><label>${rot}</label><input data-p="${id}" value="${esc(val)}" placeholder="Vazio = checkout do produto"></div>`;
+  if (tipo === 'img') return `<div class="campo"><label>${rot}</label><input data-p="${id}" value="${esc(val)}" placeholder="https://..."><span class="dica">Cole o link de uma imagem sua (do Drive público, do site ou da capa do produto).</span></div>`;
+  if (tipo === 'obj') return `<div class="campo"><label>${rot}</label>${(val || []).map((it, i) => `<div class="sub-it"><button class="ico" title="Remover" data-rm="${id}.${i}">✕</button>${sub.map((s) => campoHTML(id + '.' + i, s, it[s[0]])).join('')}</div>`).join('')}<button class="bt s" data-addsub="${id}">+ Adicionar</button></div>`;
+  return `<div class="campo"><label>${rot}</label><input data-p="${id}" value="${esc(val)}"></div>`;
+}
+function resumo(b) { return String(b.titulo || b.nome || b.url || '').replace(/\s+/g, ' ').slice(0, 60); }
+function desenharBlocos() {
+  const bl = PAG.dados.blocos;
+  $('blocos').innerHTML = bl.map((b, i) => `<div class="bl"><div class="bl-h" data-tg="${i}"><div style="flex:1;min-width:0"><b>${InfxPagina.TIPOS[b.t] || b.t}</b><small>${esc(resumo(b))}</small></div>
+    <button class="ico" data-mv="${i}:-1" title="Subir">↑</button><button class="ico" data-mv="${i}:1" title="Descer">↓</button><button class="ico" data-dup="${i}" title="Duplicar">⧉</button><button class="ico" data-del="${i}" title="Remover">✕</button></div>
+    <div class="bl-c" ${abertos.has(i) ? '' : 'hidden'}>${(F[b.t] || []).map((d) => campoHTML('b' + i, d, b[d[0]])).join('')}</div></div>`).join('') || '<p class="dica">Nenhum bloco. Adicione abaixo.</p>';
+}
+function setPath(p, v) {
+  const parts = p.split('.'); let o = PAG.dados.blocos[Number(parts.shift().slice(1))];
+  while (parts.length > 1) { const k = parts.shift(); o = o[/^\d+$/.test(k) ? Number(k) : k]; }
+  o[parts[0]] = v;
+}
+function getArr(p) { const parts = p.split('.'); let o = PAG.dados.blocos[Number(parts.shift().slice(1))]; parts.forEach((k) => { o[k] = o[k] || []; o = o[k]; }); return o; }
+
+/* ---------- prévia ---------- */
+let rT;
+function previa() {
+  clearTimeout(rT); rT = setTimeout(() => {
+    const doc = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="${location.origin}/assets/paginas.css?v=1"><base target="_blank"></head><body>${InfxPagina.html(PAG)}</body></html>`;
+    const f = $('frame'); const y = f.contentWindow ? f.contentWindow.scrollY : 0;
+    f.srcdoc = doc;
+    f.onload = () => { try { f.contentWindow.scrollTo(0, y); InfxPagina.ligar(f.contentDocument.body, Object.assign({}, PAG, { id: null }), null); } catch (e) {} };
+  }, 250);
+}
+function mudou() { sujo = true; $('salvo').textContent = 'Alterações não salvas'; previa(); }
+
+/* ---------- editor ---------- */
+function abrir(p) {
+  PAG = JSON.parse(JSON.stringify(p)); PAG.dados = PAG.dados || {}; PAG.dados.blocos = PAG.dados.blocos || []; PAG.dados.tema = PAG.dados.tema || {}; PAG.dados.seo = PAG.dados.seo || {};
+  abertos = new Set([0]); sujo = false;
+  $('tela-lista').hidden = true; $('tela-ed').hidden = false; $('acts-lista').hidden = true; $('acts-ed').hidden = false;
+  $('topo-nome').textContent = PAG.titulo;
+  $('cfg-titulo').value = PAG.titulo; $('cfg-slug').value = PAG.slug; $('cfg-desc').value = PAG.dados.seo.descricao || ''; $('cfg-img').value = PAG.dados.seo.imagem || '';
+  $('cfg-prod').innerHTML = '<option value="">Nenhum</option>' + PRODS.map((x) => `<option value="${x.id}" ${x.id === PAG.produto_id ? 'selected' : ''}>${esc(x.nome)}</option>`).join('');
+  $('fundo').value = PAG.dados.tema.fundo || 'escuro'; $('fonte').value = PAG.dados.tema.fonte || 'moderna'; $('rodape').value = PAG.dados.rodape || '';
+  desenharCores(); estadoPub(); desenharBlocos(); previa(); $('salvo').textContent = '';
+  history.replaceState(null, '', '?editar=' + PAG.id);
+}
+function estadoPub() {
+  $('b-pub').textContent = PAG.publicada ? 'Publicar alterações' : 'Publicar';
+  $('b-despub').hidden = !PAG.publicada;
+  $('prev-url').textContent = PAG.publicada ? linkPub(PAG) : 'Prévia · ainda não publicada';
+  $('b-abrir').href = PAG.publicada ? linkPub(PAG) : '#'; $('b-abrir').style.visibility = PAG.publicada ? 'visible' : 'hidden';
+}
+function desenharCores() { const c = PAG.dados.tema.cor || '#FF5A1F'; $('cores').innerHTML = CORES.map((x) => `<button style="background:${x}" data-cor="${x}" class="${x.toLowerCase() === c.toLowerCase() ? 'on' : ''}" title="${x}"></button>`).join(''); $('cor-livre').value = c; }
+async function salvar(publicar) {
+  const slug = slugify($('cfg-slug').value);
+  if (slug.length < 3) { toast('O endereço precisa ter pelo menos 3 letras.'); return false; }
+  PAG.titulo = $('cfg-titulo').value.trim() || 'Minha página'; PAG.slug = slug; $('cfg-slug').value = slug;
+  PAG.produto_id = $('cfg-prod').value || null;
+  PAG.dados.seo = { descricao: $('cfg-desc').value.trim(), imagem: $('cfg-img').value.trim() };
+  const up = { titulo: PAG.titulo, slug, produto_id: PAG.produto_id, dados: PAG.dados };
+  if (publicar !== undefined) up.publicada = publicar;
+  $('b-salvar').disabled = $('b-pub').disabled = true;
+  const { error } = await sb.from('paginas').update(up).eq('id', PAG.id);
+  $('b-salvar').disabled = $('b-pub').disabled = false;
+  if (error) { toast(/duplicate|unique/i.test(error.message) ? 'Esse endereço já está em uso. Escolha outro.' : 'Não foi possível salvar. Tente de novo.'); return false; }
+  if (publicar !== undefined) PAG.publicada = publicar;
+  sujo = false; $('salvo').textContent = 'Salvo'; $('topo-nome').textContent = PAG.titulo; estadoPub(); return true;
+}
+
+/* ---------- lista ---------- */
+async function carregarLista() {
+  $('tela-lista').hidden = false; $('tela-ed').hidden = true; $('acts-lista').hidden = false; $('acts-ed').hidden = true; $('topo-nome').textContent = 'Criador de páginas';
+  history.replaceState(null, '', location.pathname);
+  const { data, error } = await sb.from('paginas').select('id,slug,titulo,tipo,produto_id,publicada,visitas,updated_at').eq('user_id', USER.id).order('updated_at', { ascending: false });
+  if (error) { $('lista').outerHTML = '<div id="lista" class="vazio"><b>Não foi possível carregar suas páginas</b>Atualize a página em instantes.</div>'; return; }
+  const el = $('lista');
+  if (!data.length) { el.className = 'vazio'; el.innerHTML = '<b>Você ainda não tem páginas</b>Clique em “Nova página” e escolha um modelo pronto.<br><br><button class="bt p" onclick="novaModal()">+ Criar minha primeira página</button>'; return; }
+  el.className = 'lista';
+  el.innerHTML = data.map((p) => `<div class="pg"><div><span class="pill ${p.publicada ? 'on' : ''}">${p.publicada ? 'No ar' : 'Rascunho'}</span> <span class="pill">${TIPO_N[p.tipo] || p.tipo}</span></div><h3>${esc(p.titulo)}</h3>
+    <div class="meta"><span>${p.visitas || 0} visitas</span><span>/p/?s=${esc(p.slug)}</span></div>
+    <div class="acts"><button class="bt s p" data-ed="${p.id}">Editar</button>${p.publicada ? `<a class="bt s" href="/p/?s=${encodeURIComponent(p.slug)}" target="_blank" rel="noopener">Abrir</a><button class="bt s" data-cp="${esc(p.slug)}">Copiar link</button>` : ''}</div></div>`).join('');
+}
+function novaModal() {
+  $('nova-prod').innerHTML = '<option value="">Nenhum (escolho depois)</option>' + PRODS.map((x) => `<option value="${x.id}">${esc(x.nome)}</option>`).join('');
+  $('nova-titulo').value = ''; $('nova-msg').textContent = ''; $('mod-nova').hidden = false;
+}
+async function criar() {
+  const tipo = document.querySelector('input[name=mod]:checked').value, pid = $('nova-prod').value || null, prod = PRODS.find((x) => x.id === pid);
+  const titulo = $('nova-titulo').value.trim() || ((prod ? prod.nome : 'Minha página') + (tipo === 'venda' ? '' : ' · ' + TIPO_N[tipo]));
+  const base = slugify(prod ? prod.nome : titulo) || 'pagina';
+  const dados = InfxPagina.modelo(tipo, prod);
+  $('b-criar').disabled = true; $('nova-msg').textContent = 'Criando...';
+  let r;
+  for (let i = 0; i < 4; i++) {
+    const slug = (tipo === 'venda' ? base : base + '-' + tipo).slice(0, 52) + (i ? '-' + Math.random().toString(36).slice(2, 6) : '');
+    r = await sb.from('paginas').insert({ titulo: titulo.slice(0, 140), slug, tipo, produto_id: pid, dados }).select().single();
+    if (!r.error || !/duplicate|unique/i.test(r.error.message)) break;
+  }
+  $('b-criar').disabled = false;
+  if (r.error) { $('nova-msg').textContent = 'Não foi possível criar a página. Tente de novo.'; return; }
+  $('mod-nova').hidden = true; abrir(r.data);
+}
+
+/* ---------- contatos ---------- */
+let CONT = [];
+async function contatos() {
+  const { data } = await sb.from('paginas_leads').select('nome,email,telefone,created_at').eq('pagina_id', PAG.id).order('created_at', { ascending: false }).limit(1000);
+  CONT = data || [];
+  $('contatos').innerHTML = CONT.length ? `<table class="tb"><tr><th>Nome</th><th>E-mail</th><th>WhatsApp</th><th>Quando</th></tr>${CONT.map((c) => `<tr><td>${esc(c.nome)}</td><td>${esc(c.email)}</td><td>${esc(c.telefone)}</td><td>${new Date(c.created_at).toLocaleDateString('pt-BR')}</td></tr>`).join('')}</table>` : '<p class="dica" style="margin-top:14px">Ainda sem contatos. Adicione o bloco “Formulário de contato” e publique a página.</p>';
+}
+
+/* ---------- IA (só funciona com a chave configurada no servidor) ---------- */
+async function escreverIA() {
+  const prod = PRODS.find((x) => x.id === ($('cfg-prod').value || PAG.produto_id));
+  if (!prod) { $('ia-msg').textContent = 'Ligue um produto em Ajustes primeiro.'; return; }
+  if (!confirm('A IA vai reescrever os textos dos blocos com base no produto. Continuar?')) return;
+  $('b-ia').disabled = true; $('ia-msg').textContent = 'Escrevendo...';
+  try {
+    const { data, error } = await sb.functions.invoke('paginas-ia', { body: { produto_id: prod.id, tipo: PAG.tipo, blocos: PAG.dados.blocos.map((b) => b.t) } });
+    if (error || !data || !Array.isArray(data.blocos)) throw new Error((data && data.erro) || 'indisponivel');
+    PAG.dados.blocos = data.blocos.map((b, i) => Object.assign({}, PAG.dados.blocos[i] || {}, b));
+    desenharBlocos(); mudou(); $('ia-msg').textContent = 'Pronto! Revise os textos.';
+  } catch (e) {
+    const mod = InfxPagina.modelo(PAG.tipo, prod).blocos;
+    PAG.dados.blocos = PAG.dados.blocos.map((b) => { const m = mod.find((x) => x.t === b.t); if (!m) return b; const o = Object.assign({}, b, m); ['img', 'link', 'url', 'fim', 'minutos'].forEach((k) => { if (b[k]) o[k] = b[k]; }); if (b.t === 'depoimentos') o.itens = b.itens; return o; });
+    desenharBlocos(); mudou(); $('ia-msg').textContent = 'A IA ainda não está ligada. Preenchi com o modelo pronto do seu produto.';
+  }
+  $('b-ia').disabled = false;
+}
+
+/* ---------- eventos ---------- */
+$('add-tipo').innerHTML = Object.entries(InfxPagina.TIPOS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+$('b-nova').onclick = novaModal; window.novaModal = novaModal;
+document.querySelectorAll('[data-fechar]').forEach((b) => b.onclick = () => b.closest('.mod').hidden = true);
+$('b-criar').onclick = criar;
+$('lista').addEventListener('click', async (e) => {
+  const ed = e.target.closest('[data-ed]'), cp = e.target.closest('[data-cp]');
+  if (ed) { const { data } = await sb.from('paginas').select('*').eq('id', ed.dataset.ed).single(); if (data) abrir(data); }
+  if (cp) { try { await navigator.clipboard.writeText(location.origin + '/p/?s=' + cp.dataset.cp); toast('Link copiado'); } catch (er) { prompt('Copie o link:', location.origin + '/p/?s=' + cp.dataset.cp); } }
+});
+document.querySelector('.abas').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; document.querySelectorAll('.abas button').forEach((x) => x.classList.toggle('on', x === b)); ['blocos', 'visual', 'config', 'contatos'].forEach((a) => $('p-' + a).hidden = a !== b.dataset.a); if (b.dataset.a === 'contatos') contatos(); });
+$('blocos').addEventListener('input', (e) => {
+  const el = e.target, p = el.dataset.p; if (!p) return;
+  const v = el.type === 'checkbox' ? el.checked : el.dataset.linhas ? el.value.split('\n').map((s) => s.trim()).filter(Boolean) : el.value;
+  setPath(p, v); mudou();
+  const h = el.closest('.bl').querySelector('.bl-h small'); if (h) { const i = Number(p.split('.')[0].slice(1)); h.textContent = resumo(PAG.dados.blocos[i]); }
+});
+$('blocos').addEventListener('click', (e) => {
+  const t = e.target.closest('button,.bl-h'); if (!t) return; const bl = PAG.dados.blocos;
+  if (t.dataset.mv) { e.stopPropagation(); const [i, d] = t.dataset.mv.split(':').map(Number), j = i + d; if (j < 0 || j >= bl.length) return; [bl[i], bl[j]] = [bl[j], bl[i]]; abertos = new Set([j]); desenharBlocos(); mudou(); return; }
+  if (t.dataset.dup) { e.stopPropagation(); const i = Number(t.dataset.dup); bl.splice(i + 1, 0, JSON.parse(JSON.stringify(bl[i]))); abertos = new Set([i + 1]); desenharBlocos(); mudou(); return; }
+  if (t.dataset.del) { e.stopPropagation(); if (!confirm('Remover este bloco?')) return; bl.splice(Number(t.dataset.del), 1); abertos = new Set(); desenharBlocos(); mudou(); return; }
+  if (t.dataset.rm) { e.preventDefault(); const parts = t.dataset.rm.split('.'), idx = Number(parts.pop()); getArr(parts.join('.')).splice(idx, 1); desenharBlocos(); mudou(); return; }
+  if (t.dataset.addsub) { e.preventDefault(); getArr(t.dataset.addsub).push({}); desenharBlocos(); mudou(); return; }
+  if (t.dataset.tg !== undefined) { const i = Number(t.dataset.tg); abertos.has(i) ? abertos.delete(i) : abertos.add(i); desenharBlocos(); }
+});
+$('b-add').onclick = () => { PAG.dados.blocos.push(InfxPagina.vazio($('add-tipo').value)); abertos = new Set([PAG.dados.blocos.length - 1]); desenharBlocos(); mudou(); setTimeout(() => $('blocos').lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50); };
+$('cores').addEventListener('click', (e) => { const b = e.target.closest('[data-cor]'); if (!b) return; PAG.dados.tema.cor = b.dataset.cor; desenharCores(); mudou(); });
+$('cor-livre').oninput = (e) => { PAG.dados.tema.cor = e.target.value; desenharCores(); mudou(); };
+$('fundo').onchange = (e) => { PAG.dados.tema.fundo = e.target.value; mudou(); };
+$('fonte').onchange = (e) => { PAG.dados.tema.fonte = e.target.value; mudou(); };
+$('rodape').oninput = (e) => { PAG.dados.rodape = e.target.value; mudou(); };
+['cfg-titulo', 'cfg-desc', 'cfg-img'].forEach((id) => $(id).oninput = () => { sujo = true; $('salvo').textContent = 'Alterações não salvas'; });
+$('cfg-prod').onchange = () => { PAG.produto_id = $('cfg-prod').value || null; mudou(); };
+$('cfg-slug').onchange = () => { $('cfg-slug').value = slugify($('cfg-slug').value); sujo = true; };
+$('b-salvar').onclick = async () => { if (await salvar()) toast('Página salva'); };
+$('b-pub').onclick = async () => { if (await salvar(true)) { toast('Página no ar!'); try { await navigator.clipboard.writeText(linkPub(PAG)); toast('Página no ar! Link copiado.'); } catch (e) {} } };
+$('b-despub').onclick = async () => { if (confirm('Tirar a página do ar? O link vai parar de abrir.') && await salvar(false)) toast('Página fora do ar'); };
+$('b-apagar').onclick = async () => { if (!confirm('Apagar esta página e os contatos dela? Isso não pode ser desfeito.')) return; const { error } = await sb.from('paginas').delete().eq('id', PAG.id); if (error) return toast('Não foi possível apagar.'); toast('Página apagada'); carregarLista(); };
+$('b-voltar').onclick = async () => { if (sujo && !confirm('Sair sem salvar as alterações?')) return; carregarLista(); };
+$('b-ia').onclick = escreverIA;
+$('b-csv').onclick = () => { const l = [['nome', 'email', 'whatsapp', 'data'], ...CONT.map((c) => [c.nome, c.email, c.telefone, c.created_at])].map((r) => r.map((x) => '"' + String(x ?? '').replace(/"/g, '""') + '"').join(';')).join('\n'); const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + l], { type: 'text/csv' })); a.download = 'contatos-' + PAG.slug + '.csv'; a.click(); };
+$('b-recarregar').onclick = contatos;
+document.querySelector('.disp').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; document.querySelectorAll('.disp button').forEach((x) => x.classList.toggle('on', x === b)); $('prev').classList.toggle('cel', b.dataset.d === 'cel'); });
+$('b-mob').onclick = () => { const v = $('tela-ed').classList.toggle('ver'); $('b-mob').textContent = v ? 'Editar' : 'Ver prévia'; };
+window.addEventListener('beforeunload', (e) => { if (sujo) { e.preventDefault(); e.returnValue = ''; } });
+
+(async () => {
+  const { data: { user } } = await sb.auth.getUser();
+  if (!user) { location.href = '/login.html?volta=' + encodeURIComponent('paginas.html'); return; }
+  USER = user;
+  const { data } = await sb.from('produtos').select('id,nome,preco,capa_url,descricao,descricao_vitrine,email_suporte,tipo_produto').eq('produtor_id', user.id).order('created_at', { ascending: false });
+  PRODS = data || [];
+  const ed = new URLSearchParams(location.search).get('editar');
+  if (ed) { const { data: p } = await sb.from('paginas').select('*').eq('id', ed).maybeSingle(); if (p) return abrir(p); }
+  carregarLista();
+  if (new URLSearchParams(location.search).get('nova')) novaModal();
+})();
+</script>
+</body>
+</html>
