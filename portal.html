@@ -708,6 +708,7 @@ try{document.documentElement.dataset.tema=localStorage.getItem("infx_tema")||"es
 .bf-files a,.bf-files span{font-size:12.5px;padding:6px 10px;border-radius:999px;border:1px solid var(--border,#2a2a31);color:var(--text-2);text-decoration:none}
 .bf-msg{min-height:20px;font-size:14px;color:var(--text-2)}
 .bf-msg.ok{color:#3DDC97}.bf-msg.err{color:#ff5c5c}
+.bfs-pend{border:1px solid #FF5A1F;border-radius:16px;padding:18px 20px;margin-bottom:18px;color:var(--text)}.bfs-pl{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 0 0;margin-top:12px;border-top:1px solid var(--border,#2a2a31)}.bfs-pl small{display:block;color:var(--text-3);margin-top:3px}
 .bfs-item{border:1px solid var(--border,#2a2a31);border-radius:16px;padding:18px 20px;margin-bottom:14px;background:var(--card,rgba(255,255,255,.03))}
 .bfs-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
 .bfs-top b{font-size:16px;color:var(--text)}.bfs-top small{color:var(--text-3)}
@@ -1365,6 +1366,7 @@ html[data-tema="escuro"] .arena-card[data-tier="1"]{--auraT:#D5DEE8}html[data-te
                     <p class="page-subtitle">O que os clientes dos seus serviços enviaram: dados, objetivos e arquivos.</p>
                 </div>
             </div>
+            <div id="bfs-pendentes"></div>
             <div id="bfs-lista"><div style="padding:36px;color:var(--text-3);">Carregando...</div></div>
         </section>
 
@@ -2482,10 +2484,12 @@ const brlF = v => 'R$ ' + fmtBRL(Number(v||0));
                         arquivos.push({ path, nome: file.name, tipo: campo, tamanho: file.size });
                     }
                 }
-                let error;
-                if (bfExistente) ({ error } = await _supabase.from('briefings').update({ dados, arquivos, atualizado_em: new Date().toISOString() }).eq('id', bfExistente.id));
-                else ({ error } = await _supabase.from('briefings').insert({ produto_id: bfProduto, user_id: user.id, email: user.email, dados, arquivos }));
+                let error, salvo;
+                if (bfExistente) ({ error, data: salvo } = await _supabase.from('briefings').update({ dados, arquivos, atualizado_em: new Date().toISOString() }).eq('id', bfExistente.id).select('id').maybeSingle());
+                else ({ error, data: salvo } = await _supabase.from('briefings').insert({ produto_id: bfProduto, user_id: user.id, email: user.email, dados, arquivos }).select('id').maybeSingle());
                 if (error) throw error;
+                // avisa a equipe no celular; se o aviso falhar, o briefing já está salvo
+                if (salvo?.id) _supabase.functions.invoke('briefing-aviso', { body: { briefing_id: salvo.id } }).catch(() => {});
                 msg.textContent = 'Briefing enviado! A equipe vai analisar e falar com você pelo WhatsApp.'; msg.className = 'bf-msg ok';
                 await carregarBriefing();
             } catch (err) { msg.textContent = 'Não foi possível enviar: ' + (err.message || err); msg.className = 'bf-msg err'; }
@@ -2496,6 +2500,7 @@ const brlF = v => 'R$ ' + fmtBRL(Number(v||0));
     async function carregarBriefingsRecebidos() {
         const box = document.getElementById('bfs-lista');
         const { data: sess } = await _supabase.auth.getSession(); const uid = sess?.session?.user?.id;
+        carregarBriefingsPendentes(uid);
         const { data, error } = await _supabase.from('briefings').select('*, produtos!inner(nome, produtor_id)').eq('produtos.produtor_id', uid).order('criado_em', { ascending: false });
         if (error) { box.innerHTML = '<div class="compras-vazio">Não foi possível carregar os briefings.</div>'; return; }
         if (!data || !data.length) { box.innerHTML = '<div class="compras-vazio"><i class="fas fa-clipboard-list" style="font-size:38px;opacity:.35"></i><p style="margin-top:12px">Nenhum briefing recebido ainda.</p><p style="font-size:13px;color:var(--text-3)">Quando um cliente comprar um serviço e enviar o briefing, ele aparece aqui.</p></div>'; return; }
@@ -2505,6 +2510,28 @@ const brlF = v => 'R$ ' + fmtBRL(Number(v||0));
             return `<div class="bfs-item"><div class="bfs-top"><div><b>${escB(b.dados?.empresa || 'Cliente')}</b> · <small>${escB(b.produtos?.nome)} · ${escB(b.email || '')} · ${new Date(b.criado_em).toLocaleString('pt-BR')}</small></div><select onchange="mudarStatusBriefing('${b.id}', this.value)">${st}</select></div><dl class="bfs-dl">${dl}</dl><div class="bf-files" id="bfs-f-${b.id}"></div></div>`;
         }).join('');
         data.forEach(b => mostrarArquivos(b.arquivos || [], 'bfs-f-' + b.id));
+    }
+    // Quem pagou um serviço e ainda não enviou o briefing (a administração mensal não precisa)
+    async function carregarBriefingsPendentes(uid) {
+        const box = document.getElementById('bfs-pendentes'); if (!box || !uid) return; box.innerHTML = '';
+        const { data: ps } = await _supabase.from('produtos').select('id, nome').eq('produtor_id', uid).eq('tipo_produto', 'servico').neq('id', '57b1e5bd-3eca-428b-a4dd-87312d13f23a');
+        if (!ps || !ps.length) return;
+        const ids = ps.map(p => p.id), nomes = Object.fromEntries(ps.map(p => [p.id, p.nome]));
+        const [{ data: vs }, { data: bs }] = await Promise.all([
+            _supabase.from('vendas').select('id, produto_id, nome_comprador, email_comprador, telefone, created_at').in('produto_id', ids).in('status', ['approved','paga','pago','aprovada','aprovado']).order('created_at', { ascending: true }),
+            _supabase.from('briefings').select('produto_id, email').in('produto_id', ids)]);
+        const chave = (p, e) => p + '|' + String(e || '').trim().toLowerCase();
+        const feitos = new Set((bs || []).map(b => chave(b.produto_id, b.email))), vistos = new Set();
+        const falta = (vs || []).filter(v => { const k = chave(v.produto_id, v.email_comprador); if (feitos.has(k) || vistos.has(k)) return false; vistos.add(k); return true; });
+        if (!falta.length) return;
+        box.innerHTML = '<div class="bfs-pend"><b>Pagaram e ainda não enviaram o briefing</b>' + falta.map(v => {
+            let tel = String(v.telefone || '').replace(/\D/g, ''); if (tel.length === 10 || tel.length === 11) tel = '55' + tel;
+            const nome = String(v.nome_comprador || '').trim().split(/\s+/)[0];
+            const link = 'https://infynixhub.com.br/portal.html?aba=briefing&produto=' + v.produto_id;
+            const txt = encodeURIComponent(`Olá${nome ? ', ' + nome : ''}! Aqui é da InfynixHub. Recebemos o seu pagamento de ${nomes[v.produto_id]}. Para começarmos, envie a logo, as fotos e as informações por aqui: ${link} (entre com o e-mail da compra, ${v.email_comprador}).`);
+            const bt = tel.length >= 12 ? `<a class="btn-primary" href="https://wa.me/${tel}?text=${txt}" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Pedir no WhatsApp</a>` : '<small>Sem telefone na compra</small>';
+            return `<div class="bfs-pl"><div>${escB(v.nome_comprador || v.email_comprador)}<small>${escB(nomes[v.produto_id])} · ${escB(v.email_comprador)} · ${new Date(v.created_at).toLocaleDateString('pt-BR')}</small></div>${bt}</div>`;
+        }).join('') + '</div>';
     }
     async function mudarStatusBriefing(id, status) {
         const { error } = await _supabase.from('briefings').update({ status, atualizado_em: new Date().toISOString() }).eq('id', id);
@@ -2551,7 +2578,7 @@ const brlF = v => 'R$ ' + fmtBRL(Number(v||0));
     }
     (function(){ const q = new URLSearchParams(location.search).get('aba'); if (q === 'jogo') window.addEventListener('load', () => { const el = document.querySelector("[onclick*=\"nav('jogo'\"]"); if (el) nav('jogo', el); }); if (q === 'compras') window.addEventListener('load', () => { const el = document.querySelector("[onclick*=\"nav('compras'\"]"); if (el) nav('compras', el); }); })();
 
-    (function(){ const q = new URLSearchParams(location.search).get('aba'); if (q === 'vendas' || q === 'afiliados') window.addEventListener('load', () => { const el = document.querySelector(`[onclick*="nav('${q}'"]`); if (el) nav(q, el); }); })();
+    (function(){ const q = new URLSearchParams(location.search).get('aba'); if (q === 'vendas' || q === 'afiliados' || q === 'briefings') window.addEventListener('load', () => { const el = document.querySelector(`[onclick*="nav('${q}'"]`); if (el) nav(q, el); }); })();
 
     function nav(id, el) {
         document.querySelectorAll('.aba-section').forEach(s => s.classList.remove('active'));
