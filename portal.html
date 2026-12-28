@@ -2717,7 +2717,7 @@ const brlF = v => 'R$ ' + fmtBRL(Number(v||0));
         document.getElementById('modalProdutoDescricao').innerText = produto.descricao || 'Sem descrição disponível.';
         document.getElementById('modalProdutoComissao').innerText = 'R$ ' + fmtBRL(Number(produto.comissao_afiliado || 0));
         document.getElementById('modalProdutoCapa').src = produto.capa_url || '';
-        document.getElementById('btnAfiliarProduto').onclick = () => { window.location.href = `produto.html?id=${produto.id}`; };
+        document.getElementById('btnAfiliarProduto').onclick = () => { window.location.href = `produto.html?id=${produto.id}&afiliar=1`; };
     }
 
     async function carregarVitrinePublica() {
