@@ -177,7 +177,8 @@ async function carregar() {
   const { data: p, error } = await _supabase.from('produtos').select('*').eq('id', produtoId).maybeSingle();
   if (error || !p) return estado('Produto não encontrado', 'O link está incompleto ou incorreto.');
 
-  if (p.url_pagina) {
+  // com afiliar=1 a pessoa quer o botão de afiliado, que só existe aqui
+  if (p.url_pagina && new URLSearchParams(location.search).get('afiliar') !== '1') {
     const destino = new URL(p.url_pagina, location.href);
     if (ref) destino.searchParams.set('ref', ref);
     location.replace(destino.href); return;

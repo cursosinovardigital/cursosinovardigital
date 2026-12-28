@@ -178,7 +178,8 @@ async function carregar() {
   const { data: p, error } = await _supabase.from('produtos').select('*').eq('id', produtoId).maybeSingle();
   if (error || !p) return estado('Product not found', 'The link is incomplete or wrong.');
 
-  if (p.url_pagina) {
+  // com afiliar=1 a pessoa quer o botão de afiliado, que só existe aqui
+  if (p.url_pagina && new URLSearchParams(location.search).get('afiliar') !== '1') {
     const destino = new URL(p.url_pagina, location.href);
     if (ref) destino.searchParams.set('ref', ref);
     location.replace(destino.href); return;
@@ -308,7 +309,7 @@ async function afiliar(id) {
   const msg = document.getElementById('msgAfi');
   const { data: { user } } = await _supabase.auth.getUser();
   if (!user) {
-    location.href = 'login.html?volta=' + encodeURIComponent('en/produto.html?id=' + id);
+    location.href = 'login.html?volta=' + encodeURIComponent('en/produto.html?id=' + id + '&afiliar=1');
     return;
   }
   const link = `${BASE}pay.html?id=${id}&ref=${user.id}`;
