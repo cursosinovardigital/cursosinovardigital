@@ -20,7 +20,7 @@
 .pill{font-size:13.5px;font-weight:600;color:var(--mut);display:flex;align-items:center;gap:7px}
 .pill::before{content:"✓";color:var(--ok);font-weight:800}
 .dest{padding:18px;position:relative;overflow:hidden}
-.dest .tagd{position:absolute;top:28px;left:28px;z-index:2;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;background:var(--ac);color:#fff;padding:5px 10px;border-radius:999px}
+.dest .tagd{display:inline-block;margin-bottom:12px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;background:var(--ac);color:#fff;padding:5px 10px;border-radius:999px}
 .dest .im{aspect-ratio:1450/1000;border-radius:12px;overflow:hidden;background:radial-gradient(120% 80% at 20% 0%,#ff8a4d,#7a2208 55%,#1a0703);display:grid;place-items:center}
 .dest .im img{width:100%;height:100%;object-fit:cover}
 .dest h3{font-size:18px;margin:14px 0 4px;line-height:1.25}
@@ -54,7 +54,8 @@
 .pc .th .ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:16px;gap:6px}
 .pc .th .ph img{position:absolute;top:14px;left:14px;width:46px;height:auto;transform:none!important}
 .pc .th .ph b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:1.25rem;line-height:1.05;color:#fff;text-transform:uppercase;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.pc .tp{position:absolute;top:12px;right:12px;font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);color:#fff}
+.pc .lt{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pc .tp{flex:none;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
 .pc .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
 .pc .ct{font-size:12px;font-weight:700;color:var(--ac);letter-spacing:.04em}
 .pc h3{font-size:16.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -136,9 +137,9 @@ function card(p){
   const pct=Number(p.comissao_afiliado||0);
   const parc=Number(p.preco||0)>=20&&t!=='assinatura'?`o 12 cuotas de ${din(Number(p.preco)/12,p.moeda)}`:(t==='assinatura'?'por mes':'pago único');
   return `<a class="card pc" href="es/produto.html?id=${encodeURIComponent(p.id)}">
-    <div class="th">${capa(p)}${TIPOS[t]?`<span class="tp">${TIPOS[t]}</span>`:''}</div>
+    <div class="th">${capa(p)}</div>
     <div class="bd">
-      <span class="ct">${esc((CAT[p.categoria]?.icone?CAT[p.categoria].icone+' ':'')+(p.categoria||'General'))}</span>
+      <div class="lt"><span class="ct">${esc((CAT[p.categoria]?.icone?CAT[p.categoria].icone+' ':'')+(p.categoria||'General'))}</span>${TIPOS[t]?`<span class="tp">${TIPOS[t]}</span>`:''}</div>
       <h3>${esc(p.nome)}</h3>
       ${p.descricao_vitrine||p.descricao?`<p>${esc(p.descricao_vitrine||p.descricao)}</p>`:''}
       <div class="ft2"><div class="pr"><b>${din(p.preco,p.moeda)}</b><small>${parc}</small></div>${pct>0?`<span class="cm">${pct.toLocaleString('pt-BR')}% para afiliados</span>`:''}</div>

@@ -960,6 +960,7 @@ main>section:has(+ section.cont){padding-bottom:36px!important}
 </style>
 <link rel="stylesheet" href="/assets/botoes.css?v=1">
 <style>#precos .p1 .plano{border-color:rgba(8,8,10,.18);background:#fff;box-shadow:none}#precos .p1 .plano:hover{background:#fff;border-color:var(--ac)}#precos .p1 .planos{margin:16px 0 14px}#precos .p1 .pl-v{white-space:nowrap}</style>
+<link rel="stylesheet" href="/assets/ajustes.css?v=4">
 </head>
 <body>
 
@@ -1575,9 +1576,9 @@ main>section:has(+ section.cont){padding-bottom:36px!important}
     var dy=y-st.lastY;st.lastY=y;
     if(dy!==0){st.lastScrollT=Date.now();onDir(dy>0?1:-1)}
     st.vy+=(dy-st.vy)*.15;
-    nav.classList.toggle('solid',y>20);fab.classList.toggle('show',y>innerHeight*.7);
-    var tx=innerWidth-bw-(innerWidth<600?14:24);
-    var ty=innerHeight-bh-(innerWidth<600?84:104);
+    var er=document.getElementById('entrar').getBoundingClientRect();bot.classList.toggle('some',!st.open&&!st.drag&&er.width>0&&st.x+bw>er.left&&st.x<er.right&&st.y+bh>er.top&&st.y<er.bottom);nav.classList.toggle('solid',y>20);fab.classList.toggle('show',y>innerHeight*.7);
+    var cel=innerWidth<=600,tx=innerWidth-bw-(cel?72:24);
+    var ty=innerHeight-bh-(cel?10:104);
     if(y>=innerHeight*.3&&!st.said.hero&&document.getElementById('entrar').getBoundingClientRect().bottom<innerHeight*.5&&typeof SCENES!=='undefined'){st.said.hero=1;setTimeout(function(){Ino.say(SCENES.hero.t,{auto:true,mood:'wave'})},900)}
     if(st.drag){tx=st.dx;ty=st.dy;st.x=tx;st.y=ty}
     else if(st.park){var k=Math.min(1,Math.abs(y-st.park.sy)/(innerHeight*.6));k=k*k*(3-2*k);
@@ -1893,5 +1894,6 @@ main>section:has(+ section.cont){padding-bottom:36px!important}
    }).catch(function(){});}
 })();
 </script>
+<script src="/assets/menu.js?v=1" defer></script>
 </body>
 </html>

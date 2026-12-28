@@ -81,8 +81,9 @@ h1 em{font-style:normal;background:linear-gradient(180deg,#FFD27A,var(--ac));-we
 .pc .cv{position:relative;aspect-ratio:16/11;background:radial-gradient(120% 80% at 20% 0%,#ff8a4d,#7a2208 55%,#1a0703);overflow:hidden}
 .pc .cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .pc .cv .ph{position:absolute;inset:0;display:grid;place-items:center;padding:18px;text-align:center;font-family:var(--fd);font-size:20px;line-height:1.05;text-transform:uppercase;color:rgba(255,255,255,.9)}
-.pc .tp{position:absolute;top:10px;left:10px;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;border-radius:99px;background:rgba(8,8,10,.78);backdrop-filter:blur(6px);color:#fff;border:1px solid rgba(255,255,255,.14)}
-.pc .pct{position:absolute;top:10px;right:10px;font-size:12px;font-weight:800;padding:5px 9px;border-radius:99px;background:linear-gradient(180deg,#FFD27A,var(--ouro));color:#2a1a00}
+.pc .lt{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pc .tp{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;border-radius:99px;background:rgba(8,8,10,.78);backdrop-filter:blur(6px);color:#fff;border:1px solid rgba(255,255,255,.14)}
+.pc .pct{font-size:12px;font-weight:800;padding:5px 9px;border-radius:99px;background:linear-gradient(180deg,#FFD27A,var(--ouro));color:#2a1a00}
 .pc .bd{display:flex;flex-direction:column;gap:6px;padding:14px 15px 15px;flex:1}
 .pc h3{font-size:15.5px;font-weight:800;line-height:1.28;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:40px}
 .pc .cm{margin-top:4px}
@@ -176,8 +177,8 @@ function cartao(p) {
   const pct = Math.round(Number(p.comissao_afiliado || 0));
   const cv = `<div class="ph">${esc(p.nome)}</div>` + (p.capa_url ? `<img src="${esc(p.capa_url)}" alt="" loading="lazy" onerror="this.remove()">` : '');
   return `<a class="pc" href="/produto.html?id=${encodeURIComponent(p.id)}&afiliar=1">
-    <div class="cv">${cv}<span class="tp">${tipoN(p)}</span>${pct ? `<span class="pct">${pct}%</span>` : ''}</div>
-    <div class="bd"><h3>${esc(p.nome)}</h3>
+    <div class="cv">${cv}</div>
+    <div class="bd"><div class="lt"><span class="tp">${tipoN(p)}</span>${pct ? `<span class="pct">${pct}%</span>` : ''}</div><h3>${esc(p.nome)}</h3>
       <div class="cm"><small>Comissão de até</small><b>${din(comissao(p), p.moeda)}</b></div>
       <div class="pr">Preço do produto: <b>${din(p.preco, p.moeda)}</b></div>
       <div class="go"><span>Ver e me afiliar →</span></div></div></a>`;
