@@ -2542,7 +2542,7 @@ const brlF = v => 'R$ ' + fmtBRL(Number(v||0));
                 else btn = `<a class="compra-btn" href="${esc(a.url)}" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Acessar</a>`;
                 const capa = c.capa_url ? `style="background-image:url('${esc(c.capa_url)}')"` : '';
                 const data = c.comprado_em ? new Date(c.comprado_em).toLocaleDateString('pt-BR') : '';
-                if (c.produto_id === '5d6f6e08-ab12-471e-84fd-716ca8a6597a') btn += `<a class="compra-extra" href="checkout/administracao-site/">1º mês de administração grátis · continuar por R$ 100/mês ↗</a>`;
+                if (['5d6f6e08-ab12-471e-84fd-716ca8a6597a','764a1ac4-607b-4eb2-966a-f768c8c6e422'].includes(c.produto_id)) btn += `<a class="compra-extra" href="checkout/administracao-site/">1º mês de administração grátis · continuar por R$ 100/mês ↗</a>`;
                 return `<div class="compra-card"><div class="compra-capa" ${capa}>${c.capa_url ? '' : `<i class="fas ${icone[c.tipo] || 'fa-box-open'}"></i>`}</div><div class="compra-body"><span class="compra-tipo">${rotulo[c.tipo] || esc(c.tipo)}</span><span class="compra-nome">${esc(c.nome)}</span><span class="compra-data">${data ? 'Comprado em ' + data : ''}</span>${btn}</div></div>`;
             }).join('');
         } catch (e) {

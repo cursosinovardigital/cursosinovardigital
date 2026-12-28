@@ -389,7 +389,7 @@ async function carregar(){
   const prazoF=((produto.config||{}).fisico||{}).prazo;
   const itens=(produto.tipo_produto==='fisico')
     ?['Shipped to your address'+(prazoF?' within '+prazoF+' business days':''),'Tracking code by email','Secure payment by Pix or card']
-    :produtoId==='5d6f6e08-ab12-471e-84fd-716ca8a6597a'
+    :['5d6f6e08-ab12-471e-84fd-716ca8a6597a','764a1ac4-607b-4eb2-966a-f768c8c6e422'].includes(produtoId)
     ?['One-time payment, no subscription','Delivered within 3 business days after the brief and materials','1st month of site management free','You approve the preview before it goes live']
     :tipo==='servico'
     ?['After payment, you send the brief with logo, photos and social links','You approve the preview before anything is published','Direct support from the team on WhatsApp']
@@ -597,7 +597,7 @@ function sucesso(entrega){
   a.href=url;
   if(servico){
     a.removeAttribute('target');$('s-acesso-txt').textContent='Send the project brief';
-    if(produtoId==='5d6f6e08-ab12-471e-84fd-716ca8a6597a'){const box=document.createElement('div');box.className='upsell';box.innerHTML='<b>Seu 1º mês de administração do site é grátis</b><span>A equipe cuida das atualizações e do suporte do seu site. Depois do 1º mês, você continua por R$ 100/mês só se quiser. Não há cobrança automática: para continuar, é só contratar pela sua área.</span>';a.parentNode.appendChild(box)}
+    if(['5d6f6e08-ab12-471e-84fd-716ca8a6597a','764a1ac4-607b-4eb2-966a-f768c8c6e422'].includes(produtoId)){const box=document.createElement('div');box.className='upsell';box.innerHTML='<b>Seu 1º mês de administração do site é grátis</b><span>A equipe cuida das atualizações e do suporte do seu site. Depois do 1º mês, você continua por R$ 100/mês só se quiser. Não há cobrança automática: para continuar, é só contratar pela sua área.</span>';a.parentNode.appendChild(box)}
     $('s-aviso').textContent='Sign in or create your account with the same email used for the purchase. In your area you tell us what you expect and send your logo, photos and social links. Questions? Talk to the team on WhatsApp: +55 11 91991-2900.';
   }else if((produto&&produto.tipo_produto)==='software'){
     a.removeAttribute('target');a.href='login.html?volta='+encodeURIComponent('portal.html?aba=compras');
