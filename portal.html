@@ -1527,7 +1527,7 @@ html[data-tema="escuro"] .arena-card[data-tier="1"]{--auraT:#D5DEE8}html[data-te
                     <div>
                         <div style="font-size:10px;font-weight:800;opacity:.6;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;">SALDO DISPONÍVEL</div>
                         <div id="finan-saldo" style="font-family:var(--font-display);font-size:52px;font-weight:800;line-height:1;letter-spacing:-3px;">R$ 0,00</div>
-                        <div style="margin-top:14px;font-size:13px;opacity:.75;max-width:480px;line-height:1.6;">Atualizado automaticamente conforme novas vendas são aprovadas.</div>
+                        <div style="margin-top:14px;font-size:13px;opacity:.75;max-width:480px;line-height:1.6;" id="finan-regra">Atualizado automaticamente conforme novas vendas são aprovadas.</div>
                         <div style="display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;">
                             <span class="pill pill-dark">🔥 Receita crescente</span>
                             <span class="pill pill-dark">⚡ Tempo real</span>
@@ -2205,7 +2205,7 @@ const brlF = v => 'R$ ' + fmtBRL(Number(v||0));
             const s = sd || {};
             const set = (id, t) => { const el = document.getElementById(id); if (el) el.innerText = t; };
             set('finan-saldo', brlF(s.disponivel)); set('finan-vendas', (s.vendas_qtd || 0) + (s.comissoes_qtd || 0));
-            set('finan-saques', brlF(s.sacado)); set('finan-pendente', brlF(s.pendente)); set('finan-total', brlF(Number(s.vendas || 0) + Number(s.comissoes || 0)));
+            if (s.a_liberar != null) set('finan-regra', `A liberar: ${brlF(s.a_liberar)}. Cada venda libera 90% depois de 30 dias e os outros 10% depois de 90 dias, para cobrir reembolsos.`); set('finan-saques', brlF(s.sacado)); set('finan-pendente', brlF(s.pendente)); set('finan-total', brlF(Number(s.vendas || 0) + Number(s.comissoes || 0)));
             const APR = ['approved','paga','pago','aprovada','aprovado'];
             const { data: vendas } = await _supabase.from('vendas').select('created_at,valor_total,valor_liquido,comissao_afiliado,produtor_id,afiliado_id,status').or(`produtor_id.eq.${uid},afiliado_id.eq.${uid}`).order('created_at', { ascending: false }).limit(50);
             const mov = (vendas || []).filter(v => APR.includes(String(v.status).toLowerCase())).slice(0, 10);
@@ -2264,7 +2264,7 @@ const brlF = v => 'R$ ' + fmtBRL(Number(v||0));
             const user = session?.user; if (!user) { alert('Faça login de novo.'); return; }
             const { data: sd } = await _supabase.rpc('saldo_usuario');
             const disp = Number(sd?.disponivel || 0);
-            if (disp <= 0) { alert('Você ainda não tem saldo disponível para saque.'); return; }
+            if (disp <= 0) { alert('Você ainda não tem saldo disponível para saque.' + (Number(sd?.a_liberar) > 0 ? `\n\nA liberar: ${brlF(sd.a_liberar)}. O valor de cada venda começa a ser liberado 30 dias depois da compra.` : '')); return; }
             const { data: pf } = await _supabase.from('perfis').select('chave_pix').eq('id', user.id).maybeSingle();
             const chavePix = (pf?.chave_pix || '').trim();
             if (!chavePix) { alert('Cadastre sua chave Pix no seu perfil antes de pedir o saque.'); return; }
