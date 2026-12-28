@@ -57,7 +57,7 @@
   function html(p) {
     const d = p.dados || {};
     const corpo = (d.blocos || []).map((b) => { try { return R[b.t] ? R[b.t](b, p) : ''; } catch (e) { return ''; } }).join('');
-    const rodape = `<footer class="ip-rod"><div class="ip-in">${esc(d.rodape || p.titulo || '')}${d.rodape_link === false ? '' : ' · <a href="https://infynixhub.com.br/plataforma/" target="_blank" rel="noopener">Feito com InfynixHub</a>'}</div></footer>`;
+    const rodape = `<footer class="ip-rod"><div class="ip-in">${esc(d.rodape || p.titulo || '')}${d.rodape_link === false ? '' : ' · <a href="https://infynixhub.com.br/" target="_blank" rel="noopener">Feito com InfynixHub</a>'}</div></footer>`;
     return `<style>${css(d.tema)}</style>${corpo}${rodape}`;
   }
 
