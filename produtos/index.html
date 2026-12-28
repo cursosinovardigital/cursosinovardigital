@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Produtos InfynixHub: cursos, e-books e programas feitos por nós</title>
+<meta name="description" content="Cursos, e-books e programas criados pela InfynixHub. Pagamento por Pix ou cartão e garantia de 7 dias.">
+<link rel="canonical" href="https://infynixhub.com.br/produtos/">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:site_name" content="InfynixHub"><meta property="og:title" content="Produtos InfynixHub"><meta property="og:description" content="Cursos, e-books e programas criados pela InfynixHub."><meta property="og:url" content="https://infynixhub.com.br/produtos/"><meta property="og:image" content="https://infynixhub.com.br/brand/capa-compartilhar.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="/brand/infynix-icon-64.png"><link rel="apple-touch-icon" href="/brand/infynix-icon-512.png">
+<link rel="stylesheet" href="/assets/infx-page.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+.intro{padding:16px 0 36px}
+.novo{display:grid;grid-template-columns:1.15fr .85fr;overflow:hidden;text-decoration:none;margin-bottom:52px;transition:border-color .2s}.novo:hover,.it:hover{border-color:rgba(255,90,31,.6)}
+.novo img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:1450/1000}
+.novo .tx{padding:clamp(24px,3.4vw,44px);display:flex;flex-direction:column;justify-content:center;gap:14px}
+.novo h2{font-size:clamp(26px,3vw,38px);line-height:1.1;letter-spacing:-.03em}.novo p{color:var(--mut);font-size:16.5px}
+.novo .pr{display:flex;align-items:center;flex-wrap:wrap;gap:18px;margin-top:6px}.novo .pr b{font-size:32px;letter-spacing:-.02em}
+h2.tt{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.02em;margin-bottom:20px}
+.lista{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.it{display:flex;flex-direction:column;overflow:hidden;text-decoration:none;transition:border-color .2s}.it img{width:100%;aspect-ratio:1450/1000;object-fit:cover;display:block;background:var(--s2)}
+.it .bd{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}.it h3{font-size:18.5px;line-height:1.25}.it p{color:var(--mut);font-size:14.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.it b{font-size:22px;margin-top:auto;padding-top:8px}
+.fim{margin-top:52px;color:var(--mut)}.fim a{color:var(--ink)}
+@media(max-width:900px){.lista{grid-template-columns:1fr 1fr}.novo{grid-template-columns:1fr}}@media(max-width:600px){.lista{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="/" aria-label="InfynixHub, página inicial"><img src="/brand/infynix-logo-static.svg" alt="" width="52" height="32"><span>InfynixHub</span></a>
+  <nav><a href="/vitrine.html">Vitrine completa</a><a href="/ajuda.html">Ajuda</a><a class="cta" href="/portal.html">Minha área</a></nav>
+</div></header>
+<main class="wrap">
+  <section class="intro"><h1 class="big">Produtos feitos <em>pela InfynixHub</em></h1><p class="lead">Cursos, e-books e programas criados pela nossa equipe. Pague com Pix ou cartão, com garantia de 7 dias.</p></section>
+  <a class="card novo" href="/produtos/raio-x-animal/"><img src="/brand/capas/premium/raio-x-animal.webp" width="1450" height="1000" alt="Capa do Manual Raio-X Animal, com um cachorro e um gato">
+    <div class="tx"><h2>Manual Raio-X Animal</h2><p>Entenda, eduque e acalme seu cão ou gato sem gritos nem castigos. Com plano para as noites de fogos.</p><div class="pr"><b>R$ 27,90</b><span class="btn btn-p">Conhecer o Manual</span></div></div></a>
+  <section id="mais" hidden><h2 class="tt">Mais produtos nossos</h2><div class="lista" id="lista"></div></section>
+  <p class="fim">Quer ver também produtos de outros criadores? <a href="/vitrine.html">Abra a vitrine completa</a>.</p>
+</main>
+<footer class="ft">InfynixHub · <a href="/">Página inicial</a> · <a href="/vitrine.html">Vitrine</a> · <a href="/ajuda.html">Central de ajuda</a> · <a href="/privacidade/">Privacidade</a> · <a href="/termos/">Termos</a></footer>
+<script>
+// lista sozinha todo produto nosso que estiver "Ativo" (serviços da agência ficam em /agencia/)
+const NOSSO='51c757ab-e262-4fa1-9b97-f2abbdc3850e',DESTAQUE='899fef14-cc74-4071-a461-afd0735ba8d5';
+const _sb=supabase.createClient('https://onsbuazkqfehkudhladt.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9uc2J1YXprcWZlaGt1ZGhsYWR0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgzNTI5OTgsImV4cCI6MjA5MzkyODk5OH0.ZypL6LHbPC_z971EDCTh6pVoA7g4qM6hWSWfWVO9a-M');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const din=(v,m)=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:(m||'BRL').toUpperCase()});
+const ref=new URLSearchParams(location.search).get('ref');
+const fim=u=>{const d=new URL(u,location.origin+'/');if(ref)d.searchParams.set('ref',ref);return d.href};
+document.querySelectorAll('.novo').forEach(a=>a.href=fim(a.getAttribute('href')));
+(async()=>{
+  const {data}=await _sb.from('produtos').select('id,nome,preco,moeda,capa_url,tipo_produto,descricao_vitrine,descricao,url_pagina').eq('status','Ativo').eq('produtor_id',NOSSO).order('created_at',{ascending:false});
+  const l=(data||[]).filter(p=>p.id!==DESTAQUE&&String(p.tipo_produto||'').toLowerCase()!=='servico');
+  if(!l.length)return;
+  document.getElementById('lista').innerHTML=l.map(p=>`<a class="card it" href="${esc(fim(p.url_pagina||'produto.html?id='+p.id))}"><img src="${esc(p.capa_url||'/brand/infynix-logo-static.svg')}" alt="" loading="lazy"><div class="bd"><h3>${esc(p.nome)}</h3>${p.descricao_vitrine||p.descricao?`<p>${esc(p.descricao_vitrine||p.descricao)}</p>`:''}<b>${din(p.preco,p.moeda)}</b></div></a>`).join('');
+  document.getElementById('mais').hidden=false;
+})();
+</script>
+<script src="/assets/pixel.js" defer></script>
+</body>
+</html>
