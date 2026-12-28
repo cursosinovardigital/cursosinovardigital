@@ -404,6 +404,8 @@ async function carregar(){
   produto.total=Math.round((Number(produto.preco)+FRETE)*100)/100; produto.fisico=FIS;
   $('r-sub').textContent=brl(produto.preco); $('r-total').textContent=brl(produto.total);
   if(FIS){$('entrega').hidden=false;const lf=document.createElement('div');lf.className='linha-frete';lf.innerHTML='<span>Frete</span><span>'+(FRETE?brl(FRETE):'Grátis')+'</span>';$('r-sub').parentNode.after(lf)}
+  // serviço: pede o WhatsApp para a equipe conseguir falar com o cliente depois da compra
+  if(produto.tipo_produto==='servico'){$('entrega').before($('tel').closest('.campo'));$('tel').previousElementSibling.textContent='WhatsApp com DDD'}
   $('btn-pix-txt').textContent='Gerar Pix de '+brl(produto.total);
   produto.base=produto.total;
   carregarBumps(); contadorCheckout();
@@ -413,7 +415,7 @@ async function carregar(){
   const itens=(produto.tipo_produto==='fisico')
     ?['Enviado para o seu endereço'+(prazoF?' em até '+prazoF+' dias úteis':''),'Código de rastreio por e-mail','Pagamento seguro por Pix ou cartão']
     :['5d6f6e08-ab12-471e-84fd-716ca8a6597a','764a1ac4-607b-4eb2-966a-f768c8c6e422'].includes(produtoId)
-    ?['Pagamento único, sem mensalidade','Entrega em até 3 dias úteis após o briefing e os materiais','1º mês de administração do site grátis','Você aprova a prévia antes de publicar']
+    ?['Site com pagamento único','Entrega em até 3 dias úteis após o briefing e os materiais','1º mês de administração do site grátis','Você aprova a prévia antes de publicar']
     :tipo==='servico'
     ?['Depois do pagamento, você envia o briefing com logo, fotos e redes','Você aprova a prévia antes de qualquer publicação','Atendimento direto com a equipe pelo WhatsApp']
     :tipo==='ebook'
@@ -463,8 +465,14 @@ function dados(){
     if(falta){$(falta).classList.add('erro');$('erro-dados').textContent='Preencha o endereço de entrega completo.';$('erro-dados').classList.add('on');$(falta).focus();return null}
     return {nome,email,endereco:end,telefone:tel};
   }
+  if(produto&&produto.tipo_produto==='servico'){
+    const tel=$('tel').value.trim(),n=tel.replace(/\D/g,'').length;
+    if(n<10||n>13){$('erro-dados').textContent='Digite o seu WhatsApp com DDD.';$('erro-dados').classList.add('on');$('tel').classList.add('erro');$('tel').focus();$('tel').scrollIntoView({behavior:'smooth',block:'center'});return null}
+    return {nome,email,telefone:tel};
+  }
   return {nome,email};
 }
+$('tel').addEventListener('input',()=>{$('tel').classList.remove('erro');$('erro-dados').classList.remove('on')});
 // CEP: preenche o endereço automaticamente (ViaCEP)
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='cep'){let v=e.target.value.replace(/\D/g,'').slice(0,8);e.target.value=v.length>5?v.slice(0,5)+'-'+v.slice(5):v;
   if(v.length===8)fetch('https://viacep.com.br/ws/'+v+'/json/').then(r=>r.json()).then(j=>{if(j&&!j.erro){if(!$('rua').value)$('rua').value=j.logradouro||'';if(!$('bairro').value)$('bairro').value=j.bairro||'';$('cidade').value=j.localidade||'';$('uf').value=j.uf||'';$('numero').focus()}}).catch(()=>{})}});
