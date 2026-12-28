@@ -207,6 +207,18 @@ footer,.rodape{color:var(--cinza)}
 .cupom-campo button{padding:11px 16px;border-radius:10px;border:0;background:#FF5A1F;color:#fff;font:700 14px inherit;cursor:pointer}
 .cupom-msg{font-size:13px;margin-top:6px;min-height:0}
 .cupom-msg.ok{color:#2fd27a}.cupom-msg.err{color:#ff6b6b}
+/* a moldura segue o formato da capa (deitada, em pé ou quadrada): nada é cortado */
+.prod{align-items:flex-start}.prod .capa{width:auto;aspect-ratio:auto;align-self:flex-start;line-height:0;min-width:74px;min-height:74px}
+.prod .capa>img{display:block;width:auto;height:auto;max-width:132px;max-height:116px;object-fit:contain}
+.prod .capa>.capa-ph{width:92px;height:auto;aspect-ratio:3/4;line-height:1.15}
+@media(max-width:400px){.prod .capa>img{max-width:112px}}
+.bump{grid-template-columns:auto auto minmax(0,1fr)}.bump .bc{width:auto;height:auto;min-width:56px;min-height:56px;border-radius:8px;line-height:0}
+.bump .bc img{display:block;width:auto;height:auto;max-width:108px;max-height:96px;object-fit:contain}
+@media(max-width:520px){.bump{grid-template-columns:auto auto minmax(0,1fr)}.bump .bc{width:auto;height:auto}.bump .bc img{max-width:84px;max-height:80px}}
+@media(max-width:350px){.bump .bc img{max-width:64px}}
+#bumps{margin:16px 0}
+@media(max-width:360px){.etapas{gap:5px;padding:0 12px}.etapa{gap:5px;font-size:.72rem}.etapa i{width:20px;height:20px}.etapas .tr{min-width:6px}}
+.bump .bc:has(img){min-height:0;min-width:0}
 </style>
 <link rel="icon" type="image/png" href="brand/infynix-icon-64.png"><link rel="apple-touch-icon" href="brand/infynix-icon-512.png">
 <link rel="stylesheet" href="/assets/botoes.css?v=1">
