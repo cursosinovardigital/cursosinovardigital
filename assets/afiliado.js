@@ -46,7 +46,8 @@ async function conta(){
   if(eu){$('bConta').textContent='Meu painel';$('bConta').href='/portal.html';const v=document.querySelector('.volta');if(v){v.href='/portal.html?aba=afiliado';v.textContent='← Produtos que divulgo'}}
 }
 async function tabela(produto){
-  let q=sb.from('vendas').select('created_at,produto_id,comissao_afiliado,status').eq('afiliado_id',eu.id);if(produto)q=q.eq('produto_id',produto);
+  // só data, produto, situação e comissão: o afiliado não recebe dados do comprador
+  const q=sb.rpc('minhas_comissoes',produto?{p_produto:produto}:{});
   const v=await q.order('created_at',{ascending:false}).limit(50),l=v.data||[];
   $('tv').innerHTML=v.error?vz('Não foi possível carregar as vendas agora. Atualize a página em instantes.'):l.length?`<table><thead><tr><th>Data</th>${produto?'':'<th>Produto</th>'}<th>Situação</th><th>Comissão</th></tr></thead><tbody>${l.map(x=>`<tr><td>${new Date(x.created_at).toLocaleDateString('pt-BR')}</td>${produto?'':`<td>${esc((L.find(p=>p.id===x.produto_id)||{}).nome||'Produto')}</td>`}<td>${esc(ST[String(x.status||'').toLowerCase()]||x.status||'-')}</td><td>${din(x.comissao_afiliado)}</td></tr>`).join('')}</tbody></table>`:vz('Ainda não há vendas pelo seu link. Quando alguém comprar, a venda aparece aqui.');
 }
