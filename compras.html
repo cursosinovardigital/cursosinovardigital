@@ -30,6 +30,7 @@
 .co time{font-size:13px;color:var(--mut);margin-bottom:16px}
 .co .btn{margin-top:auto;min-height:46px;padding:10px 18px;color:#140500}
 .co .btn.sec{margin-top:10px;background:none;border:1px solid #57534d;color:#f4f1ec}.co .btn.sec:hover{border-color:#f4f1ec}
+.co .au{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.co .au h3{font-size:14px;font-weight:700;margin:0 0 4px}.co .au a{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);font-size:15px;font-weight:600;text-decoration:none}.co .au a::before{content:'';flex:none;border:6px solid transparent;border-left:10px solid #ff5a1f;border-right:0}.co .au a:hover{text-decoration:underline;text-underline-offset:4px}
 .co .nt{margin-top:10px;font-size:13px;line-height:1.45;color:var(--mut)}
 .co .esp{margin-top:auto;font-size:14px;color:var(--mut)}
 .vz{text-align:center;padding:52px 22px}.vz h2{font-size:21px;margin-bottom:8px}.vz p{color:var(--mut);max-width:46ch;margin:0 auto 20px}
@@ -68,7 +69,7 @@ InfxLng.junta([
 ["Tentar de novo","Try again","Intentar de nuevo"],
 ["Curso","Course","Curso"],["E-book","E-book","E-book"],["Programa","Software","Programa"],["Aplicativo","App","Aplicación"],["Produto físico","Physical product","Producto físico"],["Mentoria","Mentoring","Mentoría"],["Serviço da agência","Agency service","Servicio de la agencia"],["Produto","Product","Producto"],
 ["Comprado em","Purchased on","Comprado el"],["Acesso grátis desde","Free access since","Acceso gratis desde"],
-["Baixar","Download","Descargar"],["Baixar a planilha","Download the spreadsheet","Descargar la hoja de cálculo"],["Baixar o arquivo extra","Download the extra file","Descargar el archivo extra"],["Baixar para Windows","Download for Windows","Descargar para Windows"],["Abrir curso","Open course","Abrir curso"],["Acessar","Open","Abrir"],["Enviar briefing","Send the brief","Enviar el briefing"],["Ver briefing","See the brief","Ver el briefing"],
+["Baixar","Download","Descargar"],["Baixar a planilha","Download the spreadsheet","Descargar la hoja de cálculo"],["Baixar o arquivo extra","Download the extra file","Descargar el archivo extra"],["Aulas em vídeo","Video lessons","Clases en video"],["Aula","Lesson","Clase"],["Baixar para Windows","Download for Windows","Descargar para Windows"],["Abrir curso","Open course","Abrir curso"],["Acessar","Open","Abrir"],["Enviar briefing","Send the brief","Enviar el briefing"],["Ver briefing","See the brief","Ver el briefing"],
 ["Abra o arquivo baixado e siga o instalador. Se o Windows mostrar um aviso, clique em Mais informações e depois em Executar assim mesmo.","Open the downloaded file and follow the installer. If Windows shows a warning, click More info and then Run anyway.","Abre el archivo descargado y sigue el instalador. Si Windows muestra un aviso, haz clic en Más información y luego en Ejecutar de todas formas."],
 ["Entrega em preparação","Delivery being prepared","Entrega en preparación"]
 ]);
@@ -94,7 +95,9 @@ InfxLng.pagina();
       if(a.tipo==='curso'&&InfxLng.pedido)u=InfxLng.com(u);
       const l=el('a','btn btn-p',t(soft?'Baixar para Windows':a.tipo==='arquivo'?'Baixar':a.tipo==='curso'?'Abrir curso':a.tipo==='briefing'?(c.briefing?'Ver briefing':'Enviar briefing'):'Acessar'));
       l.href=u;l.setAttribute('aria-label',l.textContent+': '+c.nome);if(a.tipo==='link'){l.target='_blank';l.rel='noopener'}b.append(l);
-      (a.anexos||[]).forEach(x=>{const ux=seguro(x.url);if(!ux)return;const k=el('a','btn sec',t(x.tipo==='planilha'?'Baixar a planilha':'Baixar o arquivo extra'));k.href=ux;k.setAttribute('aria-label',k.textContent+': '+c.nome);b.append(k)});
+      const au=el('div','au');au.append(el('h3','',t('Aulas em vídeo')));
+      (a.anexos||[]).forEach(x=>{const ux=seguro(x.url);if(!ux)return;if(x.tipo==='aula'){const v=new URL(ux),m=/^Lesson-(\d+)-(.+)\.mp4$/.exec(v.searchParams.get('download')||'');v.searchParams.delete('download');const k=el('a','',t('Aula')+(m?' '+m[1]+': '+m[2].replace(/-/g,' '):''));k.href=v.href;k.target='_blank';k.rel='noopener';au.append(k);return}const k=el('a','btn sec',t(x.tipo==='planilha'?'Baixar a planilha':'Baixar o arquivo extra'));k.href=ux;k.setAttribute('aria-label',k.textContent+': '+c.nome);b.append(k)});
+      if(au.children.length>1)b.append(au);
       if(soft)b.append(el('p','nt',t('Abra o arquivo baixado e siga o instalador. Se o Windows mostrar um aviso, clique em Mais informações e depois em Executar assim mesmo.')));
     }
     cp.setAttribute('aria-hidden','true');d.append(cp,b);return d;
