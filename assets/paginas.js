@@ -18,7 +18,7 @@
     if (b && b.link) return url(b.link);
     if (!p.produto_id) return '#';
     let l = '/pay.html?id=' + encodeURIComponent(p.produto_id);
-    try { const q = new URLSearchParams(location.search); ['ref', 'src', 'sck', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach((k) => { if (q.get(k)) l += '&' + k + '=' + encodeURIComponent(q.get(k)); }); } catch (e) {}
+    try { const q = new URLSearchParams(location.search); ['ref', 'src', 'sck', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach((k) => { const v = (k === 'ref' && p.ref) || q.get(k); if (v) l += '&' + k + '=' + encodeURIComponent(v); }); } catch (e) {}
     return l;
   }
   const botao = (txt, href, cls) => txt ? `<a class="ip-bt ${cls || ''}" href="${esc(href)}">${esc(txt)}</a>` : '';
@@ -90,6 +90,21 @@
     const nome = (prod && prod.nome) || 'Seu produto';
     const preco = prod && Number(prod.preco) > 0 ? String(prod.preco).replace('.', ',') : '97';
     const desc = (prod && (prod.descricao_vitrine || prod.descricao)) || 'Explique em uma frase a transformação que o seu produto entrega.';
+    // página feita por afiliado: só o que é verdade sobre o produto, com o aviso de comissão
+    if (prod && prod.afi) {
+      const por = Number(prod.preco || 0).toFixed(2).replace('.', ','), tema = { cor: '#FF5A1F', fundo: 'escuro', fonte: 'moderna' }, rodape = 'Página de afiliado. Ganho comissão pelas compras feitas aqui.';
+      if (tipo === 'captura') return { tema, rodape, blocos: [
+        { t: 'hero', titulo: nome, sub: desc, botao: 'Quero receber o link', link: '#contato', img: prod.capa_url || '' },
+        { t: 'captura', titulo: 'Deixe o seu contato', sub: 'Eu envio o link para você ver o produto por dentro.', botao: 'Enviar', telefone: true, obrigado: 'Recebi o seu contato. Obrigado!' },
+      ] };
+      return { tema, rodape, blocos: [
+        { t: 'hero', titulo: nome, sub: desc, botao: 'Comprar agora', img: prod.capa_url || '' },
+        ...(prod.quem ? [{ t: 'texto', titulo: 'Para quem é', texto: prod.quem }] : []),
+        { t: 'oferta', titulo: nome, itens: ['Acesso na sua conta depois do pagamento', 'Pagamento por Pix ou cartão', '7 dias para pedir o dinheiro de volta'], de: '', por, parcelas: '', botao: 'Comprar agora' },
+        { t: 'faq', titulo: 'Perguntas frequentes', itens: [{ p: 'Como recebo o acesso?', r: 'Depois que o pagamento é confirmado, o acesso fica na sua conta da InfynixHub, no mesmo e-mail da compra.' }, { p: 'Posso pagar no Pix?', r: 'Sim. O pagamento aceita Pix e cartão de crédito.' }, { p: 'E se eu não gostar?', r: 'Você tem 7 dias para pedir o reembolso total.' }] },
+        { t: 'cta', titulo: 'Quer começar?', sub: 'O pagamento é feito na InfynixHub, com Pix ou cartão.', botao: 'Comprar agora' },
+      ] };
+    }
     if (tipo === 'captura') return { tema: { cor: '#FF5A1F', fundo: 'escuro', fonte: 'moderna' }, blocos: [
       { t: 'hero', selo: 'Material gratuito', titulo: 'Baixe grátis: o guia de ' + nome, sub: 'Deixe seu e-mail e receba agora o passo a passo que já ajudou outras pessoas a começar.', botao: 'Quero receber grátis', link: '#contato' },
       { t: 'beneficios', titulo: 'O que você vai receber', itens: ['O passo a passo completo, do zero', 'Os erros que mais travam quem está começando', 'Um checklist pronto para aplicar hoje'] },

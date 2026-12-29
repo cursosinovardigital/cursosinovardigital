@@ -133,7 +133,7 @@ footer a:hover{color:var(--ink)}
     </div>
     <div class="como">
       <div><i>1</i><p><b>Escolha um produto</b><span>Veja a comissão e o preço de cada um antes de decidir.</span></p></div>
-      <div><i>2</i><p><b>Gere seu link</b><span>Crie sua conta grátis e clique em "Quero me afiliar".</span></p></div>
+      <div><i>2</i><p><b>Gere seu link</b><span>Crie sua conta grátis e clique em "Pegar meu link".</span></p></div>
       <div><i>3</i><p><b>Divulgue e receba</b><span>Cada venda pelo seu link entra no seu painel na hora.</span></p></div>
     </div>
   </div></section>
@@ -143,7 +143,7 @@ footer a:hover{color:var(--ink)}
 
     <section class="sec" id="s-com"><div class="sec-h"><div><h2>💰 Maiores comissões</h2><p>Os produtos que mais pagam por venda</p></div><div class="setas"><button type="button" data-t="t-com" data-d="-1" aria-label="Anteriores">←</button><button type="button" data-t="t-com" data-d="1" aria-label="Próximos">→</button></div></div><div class="trilho" id="t-com"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></section>
     <section class="sec" id="s-nov"><div class="sec-h"><div><h2>✨ Novidades</h2><p>Acabaram de chegar ao Mercado</p></div><div class="setas"><button type="button" data-t="t-nov" data-d="-1" aria-label="Anteriores">←</button><button type="button" data-t="t-nov" data-d="1" aria-label="Próximos">→</button></div></div><div class="trilho" id="t-nov"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></section>
-    <section class="sec" id="s-pct"><div class="sec-h"><div><h2>🎯 Comissão de 50% ou mais</h2><p>Metade ou mais de cada venda fica com você</p></div><div class="setas"><button type="button" data-t="t-pct" data-d="-1" aria-label="Anteriores">←</button><button type="button" data-t="t-pct" data-d="1" aria-label="Próximos">→</button></div></div><div class="trilho" id="t-pct"></div></section>
+    <section class="sec" id="s-pct"><div class="sec-h"><div><h2>🎯 Comissão de 50% ou mais</h2><p>A porcentagem é aplicada depois da taxa da plataforma</p></div><div class="setas"><button type="button" data-t="t-pct" data-d="-1" aria-label="Anteriores">←</button><button type="button" data-t="t-pct" data-d="1" aria-label="Próximos">→</button></div></div><div class="trilho" id="t-pct"></div></section>
 
     <section class="sec" id="todos">
       <div class="sec-h"><div><h2>Todos os produtos</h2><p>Filtre por tipo e ordene como preferir</p></div></div>
@@ -171,17 +171,17 @@ const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g,
 const din = (v, m) => { m = (m || 'BRL').toUpperCase(); try { return Number(v || 0).toLocaleString(m === 'BRL' ? 'pt-BR' : 'en-US', { style: 'currency', currency: m }); } catch (e) { return 'R$ ' + Number(v || 0).toFixed(2); } };
 const TIPOS = { curso: 'Curso', ebook: 'E-book', software: 'Programa', servico: 'Serviço', fisico: 'Físico', encapsulado: 'Físico', mentoria: 'Mentoria', assinatura: 'Assinatura', comunidade: 'Comunidade', evento: 'Evento' };
 let todos = [], cat = '', CAT = {};
-const comissao = (p) => (Number(p.preco || 0) * Number(p.comissao_afiliado || 0)) / 100;
+const comissao = (p) => { const v = Number(p.preco || 0), t = Math.min(v, Math.round((v * 0.079 + 1) * 100) / 100); return Math.max(0, Math.round((v - t) * Number(p.comissao_afiliado || 0)) / 100); };
 const tipoN = (p) => TIPOS[String(p.tipo_produto || '').toLowerCase()] || 'Produto';
 function cartao(p) {
   const pct = Math.round(Number(p.comissao_afiliado || 0));
   const cv = `<div class="ph">${esc(p.nome)}</div>` + (p.capa_url ? `<img src="${esc(p.capa_url)}" alt="" loading="lazy" onerror="this.remove()">` : '');
-  return `<a class="pc" href="/produto.html?id=${encodeURIComponent(p.id)}&afiliar=1">
+  return `<a class="pc" href="/divulgar.html?p=${encodeURIComponent(p.id)}">
     <div class="cv">${cv}</div>
     <div class="bd"><div class="lt"><span class="tp">${tipoN(p)}</span>${pct ? `<span class="pct">${pct}%</span>` : ''}</div><h3>${esc(p.nome)}</h3>
-      <div class="cm"><small>Comissão de até</small><b>${din(comissao(p), p.moeda)}</b></div>
+      <div class="cm"><small>Você recebe por venda</small><b>${din(comissao(p), p.moeda)}</b></div>
       <div class="pr">Preço do produto: <b>${din(p.preco, p.moeda)}</b></div>
-      <div class="go"><span>Ver e me afiliar →</span></div></div></a>`;
+      <div class="go"><span>Pegar link e material →</span></div></div></a>`;
 }
 const vazio = (t) => `<div class="vazio"><b>${t}</b>Tente outra busca ou categoria.</div>`;
 function base() {

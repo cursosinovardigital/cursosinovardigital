@@ -617,6 +617,24 @@ try{document.documentElement.dataset.tema=localStorage.getItem("infx_tema")||"es
         .input-wrap i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-3); font-size: 14px; pointer-events: none; }
         .input-wrap input { padding-left: 42px; }
 
+        /* produtos: visão de produtor e de afiliado */
+        .seg-prod { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface-2); margin-bottom: 20px; max-width: 100%; }
+        .seg-prod button { min-height: 44px; padding: 0 20px; border: 0; border-radius: calc(var(--radius-md) - 3px); background: none; color: var(--text-2); font: 700 14px var(--font-body); cursor: pointer; }
+        .seg-prod button[aria-selected=true] { background: var(--orange); color: #14100d; }
+        .seg-prod button:focus-visible, .afi-card:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+        #ver-prod[hidden], #ver-afi[hidden], #acoes-produtos[hidden] { display: none !important; }
+        .afi-card { display: grid; grid-template-columns: 150px minmax(0,1fr) auto; gap: 20px; align-items: center; padding: 18px; margin-bottom: 14px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); color: var(--text); text-decoration: none; transition: border-color .2s; }
+        .afi-card:hover { border-color: var(--orange); }
+        .afi-card img { width: 100%; height: auto; border-radius: var(--radius-md); display: block; }
+        .afi-card h3 { font-family: var(--font-display); font-size: 19px; font-weight: 800; margin: 0 0 6px; overflow-wrap: anywhere; }
+        .afi-card p { margin: 0; font-size: 14px; color: var(--text-2); line-height: 1.55; }
+        .afi-card p b { color: var(--green); font-size: 17px; }
+        .afi-card .abre { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 18px; border-radius: var(--radius-md); background: var(--orange); color: #14100d; font-weight: 800; font-size: 14px; white-space: nowrap; }
+        .afi-vazio { padding: 34px 24px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface); }
+        .afi-vazio h3 { font-family: var(--font-display); font-size: 20px; font-weight: 800; margin: 0 0 8px; }
+        .afi-vazio p { color: var(--text-2); font-size: 14.5px; line-height: 1.6; margin: 0 0 18px; max-width: 58ch; }
+        .mk-afi { color: inherit; text-decoration: none; display: block; }
+        @media(max-width:760px) { .seg-prod { display: grid; grid-template-columns: 1fr 1fr; } .afi-card { grid-template-columns: 96px minmax(0,1fr); gap: 14px; padding: 14px; } .afi-card .abre { grid-column: 1 / -1; } .afi-card h3 { font-size: 17px; } }
         .pill { display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 99px; font-size: 11px; font-weight: 700; letter-spacing: .2px; }
         .pill-dark { background: #111827; color: white; }
         .pill-purple { background: var(--purple-bg); color: var(--purple); }
@@ -932,7 +950,7 @@ html[data-tema="escuro"] .arena-card[data-tier="1"]{--auraT:#D5DEE8}html[data-te
                 <div class="nav-subitem" onclick="nav('novo', this)">
                     <i class="fas fa-plus" style="font-size:9px;"></i> Novo Produto
                 </div>
-                <div class="nav-subitem" onclick="nav('prod', this)">
+                <div class="nav-subitem" id="nav-prod" onclick="nav('prod', this);verProdutos('prod')">
                     <i class="fas fa-circle" style="font-size:5px;"></i> Meus Produtos
                 </div>
                 <div class="nav-subitem" onclick="nav('vitrine', this)">
@@ -941,8 +959,8 @@ html[data-tema="escuro"] .arena-card[data-tier="1"]{--auraT:#D5DEE8}html[data-te
                 <div class="nav-subitem" onclick="location.href='/paginas.html'">
                     <i class="fas fa-wand-magic-sparkles" style="font-size:9px;"></i> Criador de páginas
                 </div>
-                <div class="nav-subitem" onclick="window.open('/plataforma/mercado/','_blank')">
-                    <i class="fas fa-store" style="font-size:9px;"></i> Mercado de afiliados
+                <div class="nav-subitem" id="nav-afi" onclick="nav('prod', this);verProdutos('afi')">
+                    <i class="fas fa-link" style="font-size:9px;"></i> Produtos que divulgo
                 </div>
             </div>
         </div>
@@ -1230,9 +1248,9 @@ html[data-tema="escuro"] .arena-card[data-tier="1"]{--auraT:#D5DEE8}html[data-te
                 <div class="page-header-left">
                     <div class="page-eyebrow">Maestro Studio</div>
                     <h1 class="page-title">Seus Produtos</h1>
-                    <p class="page-subtitle">Gerencie, monitore e publique seus produtos digitais em um único lugar.</p>
+                    <p class="page-subtitle" id="sub-produtos">Gerencie, monitore e publique seus produtos digitais em um único lugar.</p>
                 </div>
-                <div class="page-actions">
+                <div class="page-actions" id="acoes-produtos">
                     <button class="btn-primary btn-orange" style="height:46px;" onclick="if(document.getElementById('edit-prod-id').value){window.location.href='produtor.html?id='+document.getElementById('edit-prod-id').value}else{alert('Abra um produto primeiro.')}">
                         <i class="fas fa-clapperboard"></i> Estúdio
                     </button>
@@ -1241,6 +1259,11 @@ html[data-tema="escuro"] .arena-card[data-tier="1"]{--auraT:#D5DEE8}html[data-te
                     </button>
                 </div>
             </div>
+            <div class="seg-prod" role="tablist" aria-label="Tipo de produto">
+                <button type="button" role="tab" id="seg-prod" aria-selected="true" aria-controls="ver-prod" onclick="nav('prod', document.getElementById('nav-prod'));verProdutos('prod')">Sou produtor</button>
+                <button type="button" role="tab" id="seg-afi" aria-selected="false" aria-controls="ver-afi" onclick="nav('prod', document.getElementById('nav-afi'));verProdutos('afi')">Sou afiliado</button>
+            </div>
+            <div id="ver-prod" role="tabpanel" aria-labelledby="seg-prod">
             <div class="kpi-grid kpi-3">
                 <div class="kpi-card"><div class="kpi-label">Produtos ativos</div><div class="kpi-value" id="kpi-produtos-total">0</div></div>
                 <div class="kpi-card"><div class="kpi-label">Vendas totais</div><div class="kpi-value" id="kpi-produtos-vendas">0</div></div>
@@ -1253,6 +1276,15 @@ html[data-tema="escuro"] .arena-card[data-tier="1"]{--auraT:#D5DEE8}html[data-te
                 </div>
             </div>
             <div id="product-list-body" style="display:flex;flex-direction:column;gap:14px;max-height:850px;overflow:auto;padding-right:2px;"></div>
+            </div>
+            <div id="ver-afi" role="tabpanel" aria-labelledby="seg-afi" hidden>
+                <div class="kpi-grid kpi-3">
+                    <div class="kpi-card"><div class="kpi-label">Produtos que divulgo</div><div class="kpi-value" id="kpi-afi-produtos">0</div></div>
+                    <div class="kpi-card"><div class="kpi-label">Vendas pelo meu link</div><div class="kpi-value" id="kpi-afi-vendas">0</div></div>
+                    <div class="kpi-card"><div class="kpi-label">Minhas comissões</div><div class="kpi-value green" id="kpi-afi-comissoes">R$ 0,00</div></div>
+                </div>
+                <div id="lista-afi" aria-live="polite"></div>
+            </div>
         </section>
 
         <!-- MEMBROS -->
@@ -1428,13 +1460,11 @@ html[data-tema="escuro"] .arena-card[data-tier="1"]{--auraT:#D5DEE8}html[data-te
             <div class="page-header">
                 <div class="page-header-left">
                     <h1 class="page-title">Marketplace</h1>
-                    <p class="page-subtitle">Descubra produtos premium para promover e escalar suas comissões.</p>
+                    <p class="page-subtitle">Escolha um produto para divulgar. O valor mostrado é o que você recebe, já depois da taxa.</p>
                 </div>
             </div>
             <div class="market-topbar">
-                <div class="market-search"><i class="fas fa-search"></i><input type="text" id="market-search-input" placeholder="Buscar produtos..."></div>
-                <button class="market-filter-btn"><i class="fas fa-sliders-h"></i> Filtros</button>
-                <button class="market-filter-btn"><i class="far fa-heart"></i> Favoritos</button>
+                <div class="market-search"><i class="fas fa-search"></i><input type="text" id="market-search-input" placeholder="Buscar produtos..." aria-label="Buscar produtos" oninput="document.querySelectorAll('#market-full-grid .mk-afi').forEach(c=>{c.style.display=c.dataset.nome.includes(this.value.trim().toLowerCase())?'':'none'})"></div>
             </div>
             <div class="market-grid" id="market-full-grid"></div>
         </section>
@@ -1447,8 +1477,7 @@ html[data-tema="escuro"] .arena-card[data-tier="1"]{--auraT:#D5DEE8}html[data-te
                     <p class="page-subtitle">Gerencie afiliados, comissões e pagamentos da sua operação.</p>
                 </div>
                 <div class="page-actions">
-                    <button class="btn-primary btn-light" onclick="copiarLinkAfiliado()"><i class="fas fa-link"></i> Copiar link</button>
-                    <button class="btn-primary" onclick="abrirModalAfiliado()"><i class="fas fa-user-plus"></i> Convidar afiliado</button>
+                    <button class="btn-primary" onclick="copiarLinkAfiliado()"><i class="fas fa-user-plus"></i> Copiar convite</button>
                 </div>
             </div>
             <div class="afiliados-hero">
@@ -1667,7 +1696,7 @@ html[data-tema="escuro"] .arena-card[data-tier="1"]{--auraT:#D5DEE8}html[data-te
                     <p class="page-subtitle">Conecte suas ferramentas favoritas e automatize sua operação.</p>
                 </div>
             </div>
-            <div class="apps-intro">Tudo aqui fica salvo na sua conta e vale para <b>todos os seus produtos</b>. Os eventos disparam quando uma venda é <b>aprovada</b>.</div>
+            <div class="apps-intro">Tudo aqui fica salvo na sua conta e vale para <b>todos os seus produtos</b>. Nos produtos que você divulga como afiliado, funcionam o Meta Pixel, o Google Analytics e o Google Ads. Os eventos disparam quando uma venda é <b>aprovada</b>.</div>
             <div class="apps-grid" id="apps-grid"></div>
             <div class="apps-log glass-card">
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;"><div style="font-weight:800;font-size:15px;">Últimos envios</div><button class="btn-primary btn-light" style="height:34px;padding:0 12px;font-size:12px;" onclick="carregarLogApps()"><i class="fas fa-rotate"></i> Atualizar</button></div>
@@ -1780,36 +1809,6 @@ html[data-tema="escuro"] .arena-card[data-tier="1"]{--auraT:#D5DEE8}html[data-te
         </div>
         <div class="form-group"><label class="form-label">E-mail</label><input type="email" placeholder="E-mail do colaborador" class="search-input"></div>
         <button class="btn-primary" style="width:100%;height:48px;margin-top:8px;" onclick="salvarColaborador()">Adicionar colaborador</button>
-    </div>
-</div>
-
-<!-- MARKETPLACE MODAL -->
-<div id="marketplaceModal" style="position:fixed;inset:0;background:rgba(15,17,23,.78);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;z-index:99999;padding:20px;overflow-y:auto;">
-    <div id="marketplaceModalBox" style="width:100%;max-width:1060px;max-height:90vh;overflow-y:auto;background:var(--surface);border-radius:32px;overflow:hidden;display:grid;grid-template-columns:280px 1fr;position:relative;animation:modalIn .3s ease;margin:auto;">
-        <div style="background:#0F1117;height:100%;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:36px 22px 22px;">
-            <div style="position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(99,102,241,.16),transparent 70%);filter:blur(40px);animation:pulseGlow 5s infinite alternate;"></div>
-            <div style="position:relative;z-index:2;width:100%;border-radius:20px;overflow:hidden;box-shadow:0 25px 60px rgba(0,0,0,.5);animation:floatCard 5s ease-in-out infinite;">
-                <img id="modalProdutoCapa" style="width:100%;height:380px;object-fit:cover;display:block;">
-            </div>
-            <button id="btnAfiliarProduto" style="width:100%;height:48px;border:none;border-radius:var(--radius-md);background:linear-gradient(135deg,#16A34A,#22C55E);color:white;font-size:14px;font-weight:800;cursor:pointer;margin-top:22px;position:relative;z-index:2;box-shadow:0 10px 28px rgba(34,197,94,.22);transition:var(--transition);font-family:var(--font-body);" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">Afiliar-se agora</button>
-        </div>
-        <div style="padding:36px 48px 48px;position:relative;display:flex;flex-direction:column;">
-            <button onclick="fecharMarketplaceModal()" style="position:absolute;top:18px;right:18px;border:1px solid var(--border);background:var(--surface);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:16px;color:var(--text-2);display:flex;align-items:center;justify-content:center;transition:var(--transition);">✕</button>
-            <span class="pill pill-purple" style="width:fit-content;margin-bottom:18px;">MARKETPLACE</span>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;"><span class="pill pill-dark">🚀 Produto em destaque</span><span class="pill pill-purple">💎 Comissão alta</span></div>
-            <h1 id="modalProdutoNome" style="font-family:var(--font-display);font-size:30px;font-weight:800;letter-spacing:-1px;max-width:500px;margin-bottom:16px;color:var(--text);line-height:1.2;">Produto</h1>
-            <div id="modalProdutoDescricao" style="color:var(--text-2);line-height:1.65;font-size:14px;margin-bottom:20px;max-width:680px;">descrição</div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:22px;">
-                <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='var(--shadow-md)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-                    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;"><div style="width:40px;height:40px;border-radius:12px;background:var(--green-bg);display:flex;align-items:center;justify-content:center;font-size:18px;">💎</div><div><div style="font-size:10.5px;font-weight:700;color:var(--text-3);margin-bottom:2px;">Comissão</div><strong id="modalProdutoComissao" style="font-family:var(--font-display);font-size:26px;font-weight:800;color:var(--text);">R$ 0,00</strong></div></div>
-                    <div style="display:flex;gap:6px;flex-wrap:wrap;"><span style="background:var(--surface);border:1px solid var(--border);padding:5px 10px;border-radius:99px;font-size:10.5px;font-weight:700;color:var(--text-2);">🚀 Alta conversão</span><span style="background:var(--surface);border:1px solid var(--border);padding:5px 10px;border-radius:99px;font-size:10.5px;font-weight:700;color:var(--text-2);">💰 Recorrente</span></div>
-                </div>
-                <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;" onmouseover="this.style.transform='translateY(-3px)';this.style.boxShadow='var(--shadow-md)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
-                    <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;"><div style="width:40px;height:40px;border-radius:12px;background:var(--purple-bg);display:flex;align-items:center;justify-content:center;font-size:18px;">🚀</div><div><div style="font-size:10.5px;font-weight:700;color:var(--text-3);margin-bottom:2px;">Material de apoio</div><strong style="font-family:var(--font-display);font-size:26px;font-weight:800;color:var(--text);">98%</strong></div></div>
-                    <div style="display:flex;gap:6px;flex-wrap:wrap;"><span style="background:var(--surface);border:1px solid var(--border);padding:5px 10px;border-radius:99px;font-size:10.5px;font-weight:700;color:var(--text-2);">⚡ Liberação imediata</span><span style="background:var(--surface);border:1px solid var(--border);padding:5px 10px;border-radius:99px;font-size:10.5px;font-weight:700;color:var(--text-2);">🎓 Produto digital</span></div>
-                </div>
-            </div>
-        </div>
     </div>
 </div>
 
@@ -1944,6 +1943,33 @@ async function ativarAlertas() {
         document.getElementById('modal-vitrine-btn').onclick = function () { window.location.href = 'pay.html?id=' + prod.id; };
     }
 
+    // afiliados: mesma conta do servidor (a porcentagem vale sobre o que sobra depois da taxa)
+    const ganhoAfi = (p) => { const v = Number(p.preco || 0), t = Math.min(v, Math.round((v * .079 + 1) * 100) / 100); return Math.max(0, Math.round((v - t) * Number(p.comissao_afiliado || 0)) / 100); };
+    const podeAfiliar = (p) => String(p.status || '').toLowerCase() === 'ativo' && Number(p.comissao_afiliado) > 0 && String(p.tipo_produto || '').toLowerCase() !== 'servico' && !/^\s*teste\b/i.test(p.nome || '');
+    function verProdutos(v) {
+        const afi = v === 'afi';
+        document.getElementById('ver-prod').hidden = afi; document.getElementById('ver-afi').hidden = !afi; document.getElementById('acoes-produtos').hidden = afi;
+        document.getElementById('seg-prod').setAttribute('aria-selected', String(!afi)); document.getElementById('seg-afi').setAttribute('aria-selected', String(afi));
+        document.getElementById('sub-produtos').innerText = afi ? 'Produtos que você divulga. Abra um para pegar o link, o material, criar landing page e conectar ferramentas.' : 'Gerencie, monitore e publique seus produtos digitais em um único lugar.';
+        if (afi) carregarProdutosAfi();
+    }
+    async function carregarProdutosAfi() {
+        const el = document.getElementById('lista-afi'), set = (i, t) => { document.getElementById(i).innerText = t; };
+        if (!el.innerHTML) el.innerHTML = '<div class="afi-vazio"><p style="margin:0">Carregando os produtos...</p></div>';
+        const { data: { session } } = await _supabase.auth.getSession(); if (!session) return; const uid = session.user.id;
+        const [f, v] = await Promise.all([_supabase.from('afiliacoes').select('produto_id').eq('user_id', uid), _supabase.from('vendas').select('produto_id,comissao_afiliado,status').eq('afiliado_id', uid)]);
+        const ids = (f.data || []).map(x => x.produto_id);
+        const r = ids.length ? await _supabase.from('produtos').select('id,nome,preco,capa_url,comissao_afiliado,tipo_produto,status').in('id', ids) : { data: [] };
+        if (f.error || r.error) { el.innerHTML = '<div class="afi-vazio"><p style="margin:0">Não foi possível carregar os produtos agora. Atualize a página em instantes.</p></div>'; return; }
+        const ok = (v.data || []).filter(x => ['approved','paga','pago','aprovada','aprovado'].includes(String(x.status || '').toLowerCase()));
+        const lista = (r.data || []).filter(podeAfiliar);
+        set('kpi-afi-produtos', lista.length); set('kpi-afi-vendas', v.error ? '-' : ok.length); set('kpi-afi-comissoes', v.error ? '-' : 'R$ ' + fmtBRL(ok.reduce((a, x) => a + Number(x.comissao_afiliado || 0), 0)));
+        const mercado = `<button class="btn-primary btn-orange" onclick="nav('market', document.querySelector('.nav-item[onclick*=market]'))">Escolher produto no Marketplace</button>`;
+        el.innerHTML = lista.length ? lista.map(p => { const n = ok.filter(x => x.produto_id === p.id).length;
+            return `<a class="afi-card" href="/divulgar.html?p=${encodeURIComponent(p.id)}"><img src="${escH(p.capa_url || '/brand/infynix-icon-512.png')}" alt="" loading="lazy"><div><h3>${escH(p.nome)}</h3><p>Você recebe <b>R$ ${fmtBRL(ganhoAfi(p))}</b> por venda</p><p>${n === 1 ? '1 venda' : n + ' vendas'} pelo seu link</p></div><span class="abre">Abrir produto</span></a>`; }).join('') + mercado
+            : `<div class="afi-vazio"><h3>Você ainda não divulga nenhum produto</h3><p>Escolha um produto no Marketplace e clique em "Pegar meu link". Ele passa a aparecer aqui, com a própria página.</p>${mercado}</div>`;
+    }
+
     async function carregarProdutos() {
         const { data: { user } } = await _supabase.auth.getUser();
         if (!user) return;
@@ -1980,19 +2006,10 @@ async function ativarAlertas() {
                 <div style="display:flex;flex-direction:column;gap:10px;min-width:200px;">
                     <button class="btn-primary" onclick="document.getElementById('edit-prod-id').value='${p.id}';window.location.href='produtor.html?id=${p.id}'"><i class='fas fa-pen'></i> Gerenciar produto</button>
                     <button class="btn-primary btn-orange" onclick="document.getElementById('edit-prod-id').value='${p.id}';window.location.href='produtor.html?id=${p.id}'"><i class='fas fa-clapperboard'></i> Estúdio</button>
+                    ${podeAfiliar(p) ? `<button class="btn-primary btn-light" onclick="window.location.href='/divulgar.html?p=${p.id}'"><i class='fas fa-link'></i> Página do afiliado</button>` : ''}
                 </div>
             </div>`;
         }).join('');
-        document.getElementById('market-full-grid').innerHTML = data.map(p => `
-        <div class="market-card">
-            <div class="market-favorite" onclick="this.classList.toggle('active')"><i class="fa-regular fa-heart"></i></div>
-            <div class="market-thumb"><img src="${p.capa_url || 'https://placehold.co/600x800'}"></div>
-            <div class="market-info">
-                <div class="market-title">${p.nome}</div>
-                <div class="market-commission"><span class="commission-label">Comissão de até</span><div class="commission-value">R$ ${fmtBRL(Number(((p.preco || 0) * (p.comissao_afiliado || 0)) / 100))}</div><div class="commission-max">Valor máximo: <strong>R$ ${fmtBRL(Number(p.preco || 0))}</strong></div></div>
-                <button class="btn-primary btn-orange" style="width:100%;margin-top:12px;" onclick="abrirProdutoMarketplace('${p.id}')">Ver detalhes</button>
-            </div>
-        </div>`).join('');
     }
 
     const capaInput = document.getElementById('edit-prod-capa-file');
@@ -2320,15 +2337,11 @@ const brlF = v => 'R$ ' + fmtBRL(Number(v||0));
             setProfilePhoto(fotoUrl || null);
             const grid = document.getElementById('market-full-grid');
             if (!grid) return;
-            grid.innerHTML = (produtos || []).map(p => {
-                const valorComissao = ((p.preco * (p.comissao_afiliado || 0)) / 100).toFixed(2).replace('.', ',');
-                return `<div class="market-card glass-card" onclick="abrirProdutoMarketplace('${p.id}')" style="cursor:pointer">
-                    <div class="market-thumb"><img src="${p.capa_url || ''}" onerror="this.onerror=null;this.src='https://placehold.co/400x140?text=${encodeURIComponent(p.nome)}'"></div>
-                    <div class="market-favorite"><i class="far fa-heart"></i></div>
-                    <div style="position:absolute;top:10px;left:10px;z-index:5;display:flex;gap:6px;flex-wrap:wrap;"><span style="background:rgba(255,255,255,.96);backdrop-filter:blur(8px);color:var(--purple);font-size:9.5px;font-weight:800;padding:5px 9px;border-radius:99px;text-transform:uppercase;letter-spacing:.4px;">${(p.tipo_produto || 'curso').toUpperCase()}</span></div>
-                    <div class="market-info"><div class="market-title">${p.nome}</div><div class="market-commission"><span class="commission-label">Comissão de até</span><div class="commission-value">R$ ${valorComissao}</div><div class="commission-max">Preço máximo: <strong>${Number(p.preco || 0).toLocaleString('pt-BR', {style:'currency',currency:'BRL'})}</strong></div></div></div>
-                </div>`;
-            }).join('');
+            const lista = (produtos || []).filter(podeAfiliar).sort((a, b) => ganhoAfi(b) - ganhoAfi(a));
+            grid.innerHTML = lista.map(p => `<a class="market-card glass-card mk-afi" data-nome="${escH(String(p.nome).toLowerCase())}" href="/divulgar.html?p=${encodeURIComponent(p.id)}">
+                    <div class="market-thumb"><img src="${escH(p.capa_url || '/brand/infynix-icon-512.png')}" alt="" loading="lazy"></div>
+                    <div class="market-info"><div class="market-title">${escH(p.nome)}</div><div class="market-commission"><span class="commission-label">Você recebe por venda</span><div class="commission-value">R$ ${fmtBRL(ganhoAfi(p))}</div><div class="commission-max">Preço: <strong>R$ ${fmtBRL(Number(p.preco || 0))}</strong></div></div></div>
+                </a>`).join('') || '<p style="color:var(--text-3)">Nenhum produto aberto para afiliados no momento.</p>';
         } catch (e) { console.log("Erro no marketplace:", e); }
     }
 
@@ -2581,6 +2594,11 @@ const brlF = v => 'R$ ' + fmtBRL(Number(v||0));
 
     (function(){ const q = new URLSearchParams(location.search).get('aba'); if (q === 'vendas' || q === 'afiliados' || q === 'briefings') window.addEventListener('load', () => { const el = document.querySelector(`[onclick*="nav('${q}'"]`); if (el) nav(q, el); }); })();
 
+    (function(){ const qs = new URLSearchParams(location.search), q = qs.get('aba'); if (!['afiliado','prod','market','apps'].includes(q)) return; window.addEventListener('load', () => {
+        if (q === 'afiliado') { nav('prod', document.getElementById('nav-afi')); verProdutos('afi'); return; }
+        const el = document.querySelector(`[onclick*="nav('${q}'"]`); if (el) nav(q, el);
+        const app = qs.get('app'); if (q === 'apps' && ['meta_pixel','google_analytics','google_ads'].includes(app)) carregarApps().then(() => abrirConfigApp(app)); }); })();
+
     function nav(id, el) {
         document.querySelectorAll('.aba-section').forEach(s => s.classList.remove('active'));
         document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
@@ -2709,18 +2727,6 @@ const brlF = v => 'R$ ' + fmtBRL(Number(v||0));
         else document.body.classList.toggle('sidebar-collapsed');
     }
 
-    async function abrirProdutoMarketplace(id) {
-        const modal = document.getElementById('marketplaceModal');
-        modal.style.display = 'flex';
-        const { data: produto, error } = await _supabase.from('produtos').select('*').eq('id', id).single();
-        if (error || !produto) { alert('Produto não encontrado'); return; }
-        document.getElementById('modalProdutoNome').innerText = produto.nome || 'Produto';
-        document.getElementById('modalProdutoDescricao').innerText = produto.descricao || 'Sem descrição disponível.';
-        document.getElementById('modalProdutoComissao').innerText = 'R$ ' + fmtBRL(Number(produto.comissao_afiliado || 0));
-        document.getElementById('modalProdutoCapa').src = produto.capa_url || '';
-        document.getElementById('btnAfiliarProduto').onclick = () => { window.location.href = `produto.html?id=${produto.id}&afiliar=1`; };
-    }
-
     async function carregarVitrinePublica() {
         const grid = document.getElementById('market-vitrine-grid');
         if (!grid) return;
@@ -2731,8 +2737,6 @@ const brlF = v => 'R$ ' + fmtBRL(Number(v||0));
             grid.innerHTML += `<div class="market-card" onclick='abrirModalVitrine(${JSON.stringify(produto)})' style="cursor:pointer"><div class="market-thumb"><img src="${produto.capa_url || ''}" style="width:100%;height:100%;object-fit:cover;"></div><div class="market-info"><div class="market-title">${produto.nome || 'Produto'}</div><div class="market-commission"><span class="commission-label">Investimento</span><div class="commission-value">R$ ${fmtBRL(Number(produto.preco || 0))}</div></div><div class="commission-max" style="margin-top:8px;">${(produto.descricao_vitrine || '').slice(0,120)}...</div><button class="btn-primary btn-orange" style="width:100%;margin-top:14px;" onclick="event.stopPropagation();abrirModalVitrine(${JSON.stringify(produto)})"><i class="fas fa-shopping-cart"></i> Ver produto</button></div></div>`;
         });
     }
-
-    function fecharMarketplaceModal() { document.getElementById('marketplaceModal').style.display = 'none'; }
 
     document.addEventListener('click', function(e) {
         const fav = e.target.closest('.market-favorite');
@@ -2914,8 +2918,8 @@ const brlF = v => 'R$ ' + fmtBRL(Number(v||0));
 
     function copiarLinkAfiliado() {
         // Página onde o afiliado escolhe um produto e gera o próprio link de venda (pay.html?ref=ID)
-        const link = BASE + 'vitrine.html';
-        navigator.clipboard.writeText(link).then(() => alert('Link da vitrine de afiliação copiado! Cada afiliado abre o produto e gera o próprio link.')).catch(() => alert('Link: ' + link));
+        const link = BASE + 'afiliado.html';
+        navigator.clipboard.writeText(link).then(() => alert('Convite copiado! Envie este link para a pessoa. Ela entra na conta, escolhe o produto e recebe o link dela com o material.')).catch(() => alert('Link: ' + link));
     }
 
     function exportarVendas() {

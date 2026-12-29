@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="/assets/paginas.js?v=1"></script>
+<script src="/assets/paginas.js?v=2"></script>
 <style>
 :root{--bg:#0a0a0c;--s1:#121216;--s2:#18181e;--ln:#26262e;--tx:#f4f4f6;--mt:#9b9ba6;--dim:#64646e;--ac:#FF5A1F;--ok:#2FD27A}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -246,8 +246,9 @@ function abrir(p) {
   $('tela-lista').hidden = true; $('tela-ed').hidden = false; $('acts-lista').hidden = true; $('acts-ed').hidden = false;
   $('topo-nome').textContent = PAG.titulo;
   $('cfg-titulo').value = PAG.titulo; $('cfg-slug').value = PAG.slug; $('cfg-desc').value = PAG.dados.seo.descricao || ''; $('cfg-img').value = PAG.dados.seo.imagem || '';
-  $('cfg-prod').innerHTML = '<option value="">Nenhum</option>' + PRODS.map((x) => `<option value="${x.id}" ${x.id === PAG.produto_id ? 'selected' : ''}>${esc(x.nome)}</option>`).join('');
+  $('cfg-prod').innerHTML = '<option value="">Nenhum</option>' + PRODS.map((x) => `<option value="${x.id}" ${x.id === PAG.produto_id ? 'selected' : ''}>${nomeProd(x)}</option>`).join('');
   $('fundo').value = PAG.dados.tema.fundo || 'escuro'; $('fonte').value = PAG.dados.tema.fonte || 'moderna'; $('rodape').value = PAG.dados.rodape || '';
+  $('ia-box').style.display = (PRODS.find((x) => x.id === PAG.produto_id) || {}).afi ? 'none' : '';
   desenharCores(); estadoPub(); desenharBlocos(); previa(); $('salvo').textContent = '';
   history.replaceState(null, '', '?editar=' + PAG.id);
 }
@@ -287,8 +288,11 @@ async function carregarLista() {
     <div class="meta"><span>${p.visitas || 0} visitas</span><span>/p/?s=${esc(p.slug)}</span></div>
     <div class="acts"><button class="bt s p" data-ed="${p.id}">Editar</button>${p.publicada ? `<a class="bt s" href="/p/?s=${encodeURIComponent(p.slug)}" target="_blank" rel="noopener">Abrir</a><button class="bt s" data-cp="${esc(p.slug)}">Copiar link</button>` : ''}</div></div>`).join('');
 }
-function novaModal() {
-  $('nova-prod').innerHTML = '<option value="">Nenhum (escolho depois)</option>' + PRODS.map((x) => `<option value="${x.id}">${esc(x.nome)}</option>`).join('');
+const nomeProd = (x) => esc(x.nome) + (x.afi ? ' (como afiliado)' : '');
+function soAfi() { const p = PRODS.find((x) => x.id === $('nova-prod').value), o = document.querySelector('input[name=mod][value=obrigado]'), h = !!(p && p.afi); o.closest('label').style.display = h ? 'none' : ''; if (h && o.checked) document.querySelector('input[name=mod][value=venda]').checked = true; }
+function novaModal(pid) {
+  $('nova-prod').innerHTML = '<option value="">Nenhum (escolho depois)</option>' + PRODS.map((x) => `<option value="${x.id}">${nomeProd(x)}</option>`).join('');
+  if (typeof pid === 'string' && PRODS.some((x) => x.id === pid)) $('nova-prod').value = pid; $('nova-prod').onchange = soAfi; soAfi();
   $('nova-titulo').value = ''; $('nova-msg').textContent = ''; $('mod-nova').hidden = false;
 }
 async function criar() {
@@ -388,10 +392,14 @@ window.addEventListener('beforeunload', (e) => { if (sujo) { e.preventDefault();
   USER = user;
   const { data } = await sb.from('produtos').select('id,nome,preco,capa_url,descricao,descricao_vitrine,email_suporte,tipo_produto').eq('produtor_id', user.id).order('created_at', { ascending: false });
   PRODS = data || [];
+  // produtos que a pessoa divulga como afiliada
+  const { data: af } = await sb.from('afiliacoes').select('produto_id').eq('user_id', user.id), ids = (af || []).map((x) => x.produto_id).filter((x) => !PRODS.some((p) => p.id === x));
+  if (ids.length) { const [r, m] = await Promise.all([sb.from('produtos').select('id,nome,preco,capa_url,descricao,descricao_vitrine,tipo_produto').in('id', ids).eq('status', 'Ativo'), fetch('/afiliados/material.json?v=1').then((x) => x.json()).catch(() => ({}))]); PRODS = PRODS.concat((r.data || []).map((p) => ({ ...p, afi: true, quem: (m[p.id] || {}).quem || '' }))); }
+  const qs = new URLSearchParams(location.search), querNova = qs.get('nova'), querProd = qs.get('produto') || '';
   const ed = new URLSearchParams(location.search).get('editar');
   if (ed) { const { data: p } = await sb.from('paginas').select('*').eq('id', ed).maybeSingle(); if (p) return abrir(p); }
   carregarLista();
-  if (new URLSearchParams(location.search).get('nova')) novaModal();
+  if (querNova) novaModal(querProd);
 })();
 </script>
 </body>

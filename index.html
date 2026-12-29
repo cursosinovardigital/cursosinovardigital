@@ -1072,6 +1072,7 @@ main>section:has(+ section.cont){padding-bottom:36px!important}
 </style>
 <link rel="stylesheet" href="/assets/botoes.css?v=1">
 <link rel="stylesheet" href="/assets/ajustes.css?v=4">
+<script src="/assets/ref.js?v=1"></script>
 </head>
 <body>
 
@@ -1203,7 +1204,7 @@ main>section:has(+ section.cont){padding-bottom:36px!important}
     <div class="pf-mini">
       <div class="rv"><span class="pf-k">Infoprodutos</span><h4>E-books, templates e planilhas</h4><p>Entrega automática do arquivo depois da compra aprovada.</p></div>
       <div class="rv d1"><span class="pf-k">Físicos</span><h4>Estoque e envio</h4><p>SKU, estoque, peso, prazo e transportadora no painel do produtor.</p></div>
-      <div class="rv"><span class="pf-k">Vitrine</span><h4>Seu produto à vista</h4><p>Afiliados encontram seu produto na <a href="/vitrine.html">vitrine</a> e começam a divulgar.</p></div>
+      <div class="rv"><span class="pf-k">Vitrine</span><h4>Seu produto à vista</h4><p>Compradores encontram seu produto na <a href="/vitrine.html">vitrine</a>. Afiliados, na <a href="/afiliado.html">área deles</a>.</p></div>
       <div class="rv d1"><span class="pf-k">Exclusivo</span><h4>Arena InfynixHub</h4><p>Um jogo para produtores e afiliados: seu herói evolui conforme você vende.</p></div>
     </div>
   </div>
@@ -1285,7 +1286,7 @@ main>section:has(+ section.cont){padding-bottom:36px!important}
       <div class="qa"><button aria-expanded="false">Quanto custa usar o InfynixHub?<span class="pm">+</span></button><div class="ans"><div><p>Criar a conta é grátis e não tem mensalidade. A taxa é de 7,9% + R$ 1,00 por venda aprovada.</p></div></div></div>
       <div class="qa"><button aria-expanded="false">O que eu posso vender?<span class="pm">+</span></button><div class="ans"><div><p>Cursos em vídeo, e-books, templates, mentorias, assinaturas e produtos físicos com estoque e envio.</p></div></div></div>
       <div class="qa"><button aria-expanded="false">Quais formas de pagamento o comprador tem?<span class="pm">+</span></button><div class="ans"><div><p>Pix e cartão de crédito.</p></div></div></div>
-      <div class="qa"><button aria-expanded="false">Como funciona para afiliados?<span class="pm">+</span></button><div class="ans"><div><p>O afiliado escolhe um produto na vitrine, gera o próprio link e acompanha vendas, comissões e saques no painel do afiliado.</p></div></div></div>
+      <div class="qa"><button aria-expanded="false">Como funciona para afiliados?<span class="pm">+</span></button><div class="ans"><div><p>Na <a href="/afiliado.html">área do afiliado</a>, a pessoa escolhe um produto, copia o próprio link, baixa o material de divulgação e acompanha as comissões.</p></div></div></div>
       <div class="qa"><button aria-expanded="false">Quais integrações estão disponíveis?<span class="pm">+</span></button><div class="ans"><div><p>Meta Pixel (com API de Conversões), TikTok Pixel, Google Ads, Google Analytics 4, Google Tag Manager, UTMify, Mailchimp, Zapier, Make, n8n e Webhooks. Os pagamentos rodam pelo Mercado Pago, sem configuração.</p></div></div></div>
       <div class="qa"><button aria-expanded="false">Tem suporte de gente de verdade?<span class="pm">+</span></button><div class="ans"><div><p>Sim. Você fala direto com a equipe pelo WhatsApp.</p></div></div></div>
       <div class="qa"><button aria-expanded="false">Vocês ajudam a criar o meu curso ou a página de vendas?<span class="pm">+</span></button><div class="ans"><div><p>Sim, pela nossa agência. Ela organiza as aulas, cria a página de vendas e configura o checkout. <a href="/agencia/seu-curso/">Veja como funciona</a>.</p></div></div></div>
@@ -1307,7 +1308,7 @@ main>section:has(+ section.cont){padding-bottom:36px!important}
   <div class="wrap">
     <div class="foot">
       <div><span class="logo brand brand-lg"><img src="/brand/infynix-logo.svg" alt="" width="160" height="99"></span><p class="sig">Plataforma para vender cursos, infoprodutos e produtos físicos.</p></div>
-      <div><h4>Plataforma</h4><ul><li><a href="#recursos">Recursos</a></li><li><a href="#taxas">Taxas</a></li><li><a href="/vitrine.html">Vitrine de produtos</a></li><li><a href="/produtos/">Produtos InfynixHub</a></li><li><a href="/arena/">Arena (jogo)</a></li><li><a href="/ajuda.html">Central de ajuda</a></li></ul></div>
+      <div><h4>Plataforma</h4><ul><li><a href="#recursos">Recursos</a></li><li><a href="#taxas">Taxas</a></li><li><a href="/vitrine.html">Vitrine de produtos</a></li><li><a href="/produtos/">Produtos InfynixHub</a></li><li><a href="/afiliado.html">Área do afiliado</a></li><li><a href="/arena/">Arena (jogo)</a></li><li><a href="/ajuda.html">Central de ajuda</a></li></ul></div>
       <div><h4>Para quem precisa de mais</h4><ul><li><a href="/agencia/">Agência InfynixHub</a></li><li><a href="/agencia/seu-curso/">Transforme em curso</a></li><li><a href="/criacao-de-sites/">Criação de sites</a></li><li><a href="/automacao-com-ia/">Automação com IA</a></li><li><a href="/infynix3d/">INFYNIX3D (vídeos 3D)</a></li></ul></div>
       <div><h4>Contato</h4><ul><li><a href="#" data-wa="Olá! Vim pelo site da InfynixHub.">WhatsApp (11) 91991-2900</a></li><li><a href="#entrar">Entrar na InfynixHub</a></li></ul></div>
     </div>
@@ -1400,7 +1401,7 @@ main>section:has(+ section.cont){padding-bottom:36px!important}
     const c=p=>(Number(p.preco||0)*Number(p.comissao_afiliado||0))/100;
     const nosso=p=>p.produtor_id==='51c757ab-e262-4fa1-9b97-f2abbdc3850e'?1:0,ord=['be590ea2','f6a20f71','db92afc9','fda0444b','61bfe48c','899fef14'],pos=p=>{const i=ord.indexOf(String(p.id).slice(0,8));return i<0?99:i};
     const pag=p=>{const b='/produto.html?id='+encodeURIComponent(p.id);try{if(!p.url_pagina)return b;const u=new URL(p.url_pagina,location.origin+'/');return /^https?:$/.test(u.protocol)?u.href:b}catch(e){return b}};
-    g.innerHTML=l.sort((a,b)=>nosso(b)-nosso(a)||pos(a)-pos(b)||c(b)-c(a)).slice(0,6).map(p=>`<article class="mk"><a class="cv" href="${esc(pag(p))}" tabindex="-1" aria-hidden="true">${p.capa_url?`<img src="${esc(p.capa_url)}" alt="" loading="lazy" onerror="this.remove()">`:`<div class="ph">${esc(p.nome)}</div>`}</a><div class="bd"><h3><a href="${esc(pag(p))}">${esc(p.nome)}</a></h3><span class="pr">${din(p.preco,p.moeda)}</span><div class="ac2"><a class="vr" href="${esc(pag(p))}" aria-label="Ver por dentro: ${esc(p.nome)}">Ver por dentro</a>${c(p)>0?`<a class="dv" href="/produto.html?id=${encodeURIComponent(p.id)}&afiliar=1" aria-label="Divulgar ${esc(p.nome)} e ganhar até ${din(c(p),p.moeda)}">Divulgue e ganhe até ${din(c(p),p.moeda)}</a>`:''}</div></div></article>`).join('');
+    g.innerHTML=l.sort((a,b)=>nosso(b)-nosso(a)||pos(a)-pos(b)||c(b)-c(a)).slice(0,6).map(p=>`<article class="mk"><a class="cv" href="${esc(pag(p))}" tabindex="-1" aria-hidden="true">${p.capa_url?`<img src="${esc(p.capa_url)}" alt="" loading="lazy" onerror="this.remove()">`:`<div class="ph">${esc(p.nome)}</div>`}</a><div class="bd"><h3><a href="${esc(pag(p))}">${esc(p.nome)}</a></h3><span class="pr">${din(p.preco,p.moeda)}</span><div class="ac2"><a class="vr" href="${esc(pag(p))}" aria-label="Ver por dentro: ${esc(p.nome)}">Ver por dentro</a></div></div></article>`).join('');
   }).catch(()=>{document.getElementById('mercado').style.display='none';});
 })();
 </script>
