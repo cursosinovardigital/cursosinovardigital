@@ -172,7 +172,7 @@ const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZ
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
 const $ = (id) => document.getElementById(id);
 const CAMPOS = ['nome','whatsapp','documento','pix','bio','pais','cep','estado','rua','numero','complemento','bairro','cidade'];
-let user = null, original = {};
+let user = null, original = {}, pronto = false;   // pronto: só vira true quando os dados salvos foram lidos
 
 function toast(t, tipo) { const el = $('toast'); el.textContent = t; el.className = 'toast on ' + (tipo || ''); clearTimeout(el._t); el._t = setTimeout(() => el.className = 'toast', 3200); }
 const so = (v) => (v || '').replace(/\D/g, '');
@@ -197,7 +197,7 @@ function validar() {
 }
 
 function valores() { const o = {}; CAMPOS.forEach((k) => o[k] = ($(k).value || '').trim()); return o; }
-function mudou() { const v = valores(); return CAMPOS.some((k) => (v[k] || '') !== (original[k] || '')); }
+function mudou() { if (!pronto) return false; const v = valores(); return CAMPOS.some((k) => (v[k] || '') !== (original[k] || '')); }
 function atualizarBarra() { $('barSalvar').classList.toggle('on', mudou()); progresso(); }
 function progresso() {
   const v = valores(); const peso = ['nome','whatsapp','documento','cep','rua','numero','cidade','estado'];
@@ -221,6 +221,8 @@ async function carregar() {
     sb.from('perfis').select('nome_completo,foto_url,bio,chave_pix').eq('id', user.id).maybeSingle(),
     sb.from('perfil_dados').select('*').eq('id', user.id).maybeSingle()
   ]);
+  if (pronto) return;
+  if (p.error || d.error) throw p.error || d.error;   // sem os dados salvos, a página não abre: evita gravar campos vazios por cima
   const P = p.data || {}, D = d.data || {};
   original = {
     nome: P.nome_completo || meta.full_name || meta.name || '',
@@ -235,7 +237,7 @@ async function carregar() {
   if (original.whatsapp) original.whatsapp = mTel(original.whatsapp);
   if (original.documento) original.documento = mDoc(original.documento);
   if (original.cep && original.pais === 'Brasil') original.cep = mCep(original.cep);
-  preencher(original);
+  preencher(original); pronto = true;
   $('email').value = user.email;
   $('hEmail').textContent = user.email;
   foto(P.foto_url || meta.avatar_url || meta.picture || '');
@@ -247,6 +249,7 @@ async function carregar() {
 function preencher(o) { CAMPOS.forEach((k) => { $(k).value = o[k] || ''; }); }
 
 async function salvar() {
+  if (!pronto) return;
   if (!validar()) { toast('Confira os campos marcados em vermelho.', 'err'); return; }
   const v = valores(), btn = $('salvar');
   btn.disabled = true; btn.textContent = 'Salvando…';
@@ -329,7 +332,15 @@ const links = [...document.querySelectorAll('.nav a[href^="#"]:not(#sair)')];
 const obs = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) links.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + en.target.id)); }), { rootMargin: '-40% 0px -55% 0px' });
 ['pessoais','endereco','seguranca'].forEach((id) => obs.observe($(id)));
 
-carregar().catch((e) => { console.warn(e); $('carregando').textContent = 'Não foi possível carregar seu perfil. Recarregue a página.'; });
+async function abrir() {
+  const c = $('carregando'); c.textContent = 'Carregando seu perfil…';
+  try { return await Promise.race([carregar(), new Promise((_, r) => setTimeout(() => r(new Error('tempo')), 12000))]); }
+  catch (e) { console.warn(e); }
+  if (pronto) { c.remove(); return; }
+  c.innerHTML = '<div style="text-align:center;padding:24px;max-width:360px"><p style="margin:0 0 16px">Não foi possível carregar seu perfil. Seus dados continuam salvos. Confira a internet e tente de novo.</p><button class="btn" type="button">Tentar de novo</button></div>';
+  c.querySelector('button').onclick = abrir;
+}
+abrir();
 </script>
 <script src="/assets/conta.js?v=1" defer></script>
 </body>
