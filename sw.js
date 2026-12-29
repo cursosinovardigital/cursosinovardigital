@@ -8,7 +8,9 @@ self.addEventListener('push', (e) => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch (err) { d = { titulo: 'InfynixHub', corpo: e.data ? e.data.text() : '' }; }
   const titulo = d.titulo || 'InfynixHub';
-  e.waitUntil(self.registration.showNotification(titulo, {
+  // painel aberto: ele mostra o cartão da venda e toca o som de dinheiro
+  const avisa = self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((l) => l.forEach((c) => c.postMessage({ tipo: 'venda', titulo, corpo: d.corpo || '', teste: d.tag === 'teste' }))).catch(() => {});
+  e.waitUntil(Promise.all([avisa, self.registration.showNotification(titulo, {
     body: d.corpo || '',
     icon: '/brand/app/icone-192.png',
     badge: '/brand/app/badge-96.png',
@@ -16,7 +18,7 @@ self.addEventListener('push', (e) => {
     renotify: !!d.tag,
     vibrate: [120, 60, 120, 60, 240],
     data: { url: d.url || '/portal.html' },
-  }));
+  })]));
 });
 
 self.addEventListener('notificationclick', (e) => {

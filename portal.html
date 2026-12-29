@@ -15,6 +15,7 @@
     <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js').catch(function(){});</script>
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+    <link rel="stylesheet" href="/assets/alertas.css?v=1">
     <script src="assets/categorias.js?v=2"></script>
     <script src="assets/moeda.js?v=1"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -906,7 +907,7 @@ html[data-tema="escuro"] .arena-card[data-tier="1"]{--auraT:#D5DEE8}html[data-te
             <div class="profile-dropdown" id="pDropdown">
                 <div class="drop-header"></div>
                 <a href="perfil.html" class="drop-link"><i class="far fa-user"></i> Meu perfil</a>
-                <a href="#" onclick="event.preventDefault();ativarAlertas()" class="drop-link"><i class="far fa-bell"></i> Alertas de venda no celular</a>
+                <a href="#" onclick="event.preventDefault();event.stopPropagation();abrirAlertas()" class="drop-link"><i class="far fa-bell"></i> Alertas de venda no celular</a>
                 <a href="/app/" class="drop-link"><i class="fas fa-mobile-alt"></i> Baixar o app</a>
                 <a href="ajuda.html" target="_blank" class="drop-link"><i class="fas fa-life-ring"></i> Central de ajuda</a>
                 <a href="#" onclick="fazerLogout()" class="drop-link danger"><i class="fas fa-sign-out-alt"></i> Sair da conta</a>
@@ -1880,46 +1881,7 @@ const BASE = new URL('./', location.href).href;
     _supabase.auth.onAuthStateChange(async (event, session) => { if (session?.user) preencherUsuario(session.user); });
 
 
-/* ===== ALERTAS DE VENDA NO CELULAR (Web Push, grátis) ===== */
-const VAPID_PUBLICA = 'BDERGewX8TAkouHnY_wPa4Pc6fGZiLFEryystGQwduNis3huKCAKVrNAoHGPTyCBGB16gYxOV91EdX6JxAKu1aU';
-function chaveVapid(b64) { const p = '='.repeat((4 - b64.length % 4) % 4); const r = atob((b64 + p).replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from([...r].map(c => c.charCodeAt(0))); }
-const ehIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-const instalado = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-function msgAlertas(t) { const el = document.getElementById('alertas-msg'); if (el) el.textContent = t; const b = document.getElementById('alertas-banner'); if (b) b.hidden = false; }
-function fecharBannerAlertas() { try { localStorage.setItem('ihub_alertas_fechado', '1'); } catch (e) {} const b = document.getElementById('alertas-banner'); if (b) b.hidden = true; }
-async function ativarAlertas() {
-    if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
-        if (ehIOS() && !instalado()) return msgAlertas('No iPhone: toque em Compartilhar e depois em "Adicionar à Tela de Início". Abra a InfynixHub pelo ícone e ative os alertas por lá (iOS 16.4 ou mais novo).');
-        return msgAlertas('Este navegador não aceita alertas. Use o Chrome no Android ou no computador.');
-    }
-    const btn = document.getElementById('alertas-btn'); if (btn) btn.disabled = true;
-    try {
-        const perm = await Notification.requestPermission();
-        if (perm !== 'granted') return msgAlertas('Os alertas estão bloqueados. Libere as notificações da InfynixHub nas configurações do navegador e tente de novo.');
-        const reg = await navigator.serviceWorker.ready;
-        let sub = await reg.pushManager.getSubscription();
-        if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: chaveVapid(VAPID_PUBLICA) });
-        const j = sub.toJSON();
-        const { data: { session } } = await _supabase.auth.getSession();
-        if (!session?.user) return msgAlertas('Entre na sua conta para ativar os alertas.');
-        await _supabase.from('push_inscricoes').delete().eq('endpoint', j.endpoint);
-        const { error } = await _supabase.from('push_inscricoes').insert({ user_id: session.user.id, endpoint: j.endpoint, p256dh: j.keys.p256dh, auth: j.keys.auth, user_agent: navigator.userAgent.slice(0, 200) });
-        if (error) throw error;
-        const r = await _supabase.functions.invoke('integracoes', { body: { acao: 'push_teste' } });
-        msgAlertas(r?.data?.ok ? 'Pronto! Enviamos um alerta de teste para este aparelho. A partir de agora, cada venda aprovada chega aqui.' : 'Alertas ativados neste aparelho. Cada venda aprovada vai chegar aqui.');
-        try { localStorage.setItem('ihub_alertas_ok', '1'); } catch (e) {}
-        if (btn) btn.innerHTML = '<i class="fas fa-check"></i> Alertas ativos';
-    } catch (e) { msgAlertas('Não foi possível ativar agora: ' + (e.message || e) + '. Tente de novo em instantes.'); }
-    finally { if (btn) btn.disabled = false; }
-}
-(async function mostrarBannerAlertas() {
-    try {
-        if (localStorage.getItem('ihub_alertas_fechado') === '1') return;
-        let ativo = false;
-        if ('serviceWorker' in navigator && 'PushManager' in window && Notification.permission === 'granted') { const reg = await navigator.serviceWorker.getRegistration(); ativo = !!(reg && await reg.pushManager.getSubscription()); }
-        if (!ativo) document.getElementById('alertas-banner').hidden = false;
-    } catch (e) {}
-})();
+/* Alertas de venda no celular: assets/alertas.js */
     async function preencherUsuario(user) {
         if (!user) return;
         let nome = user.user_metadata?.full_name || user.user_metadata?.name || '';
@@ -3054,6 +3016,7 @@ document.querySelectorAll('.content-area').forEach(function(c){c.addEventListene
 (function(){var b=document.getElementById('temaBtn');if(!b)return;b.addEventListener('click',function(){var t=document.documentElement.dataset.tema==='escuro'?'claro':'escuro';document.documentElement.dataset.tema=t;try{localStorage.setItem('infx_tema',t)}catch(e){}});})();
 </script>
 <script src="/assets/conta.js?v=1"></script>
+<script src="/assets/alertas.js?v=1"></script>
 <script src="/assets/premios.js?v=2"></script>
 <script src="assets/jogo.js?v=10"></script>
 <script>
