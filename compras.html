@@ -29,8 +29,7 @@
 .co h2{font-size:17px;line-height:1.3;letter-spacing:-.01em;margin:4px 0 6px}
 .co time{font-size:13px;color:var(--mut);margin-bottom:16px}
 .co .btn{margin-top:auto;min-height:46px;padding:10px 18px;color:#140500}
-.co .btn.sec{margin-top:10px;background:none;border:1px solid #57534d;color:#f4f1ec}.co .btn.sec:hover{border-color:#f4f1ec}
-.co .au{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}.co .au h3{font-size:14px;font-weight:700;margin:0 0 4px}.co .au a{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--ink);font-size:15px;font-weight:600;text-decoration:none}.co .au a::before{content:'';flex:none;border:6px solid transparent;border-left:10px solid #ff5a1f;border-right:0}.co .au a:hover{text-decoration:underline;text-underline-offset:4px}
+.co .jt{margin-top:auto;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;min-height:46px}.co .jt+.btn{margin-top:10px}.co .jt a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 8px;border:1px solid #3a3733;border-radius:10px;background:none;color:var(--ink);font:700 14px/1.2 'Inter Tight',sans-serif;text-decoration:none}.co .jt a:hover{border-color:#ff5a1f}.co .jt span{display:flex;align-items:center;font-size:13.5px;line-height:1.4;color:var(--mut)}
 .co .nt{margin-top:10px;font-size:13px;line-height:1.45;color:var(--mut)}
 .co .esp{margin-top:auto;font-size:14px;color:var(--mut)}
 .vz{text-align:center;padding:52px 22px}.vz h2{font-size:21px;margin-bottom:8px}.vz p{color:var(--mut);max-width:46ch;margin:0 auto 20px}
@@ -69,7 +68,7 @@ InfxLng.junta([
 ["Tentar de novo","Try again","Intentar de nuevo"],
 ["Curso","Course","Curso"],["E-book","E-book","E-book"],["Programa","Software","Programa"],["Aplicativo","App","Aplicación"],["Produto físico","Physical product","Producto físico"],["Mentoria","Mentoring","Mentoría"],["Serviço da agência","Agency service","Servicio de la agencia"],["Produto","Product","Producto"],
 ["Comprado em","Purchased on","Comprado el"],["Acesso grátis desde","Free access since","Acceso gratis desde"],
-["Baixar","Download","Descargar"],["Baixar a planilha","Download the spreadsheet","Descargar la hoja de cálculo"],["Baixar o arquivo extra","Download the extra file","Descargar el archivo extra"],["Aulas em vídeo","Video lessons","Clases en video"],["Aula","Lesson","Clase"],["Baixar para Windows","Download for Windows","Descargar para Windows"],["Abrir curso","Open course","Abrir curso"],["Acessar","Open","Abrir"],["Enviar briefing","Send the brief","Enviar el briefing"],["Ver briefing","See the brief","Ver el briefing"],
+["Baixar","Download","Descargar"],["Baixar PDF","Download PDF","Descargar PDF"],["Baixar a planilha","Download the spreadsheet","Descargar la hoja de cálculo"],["Planilha","Spreadsheet","Planilla"],["Assistir às aulas","Watch the lessons","Ver las clases"],["Apenas PDF, sem aulas em vídeo","PDF only, no video lessons","Solo PDF, sin clases en video"],["Sem aulas em vídeo","No video lessons","Sin clases en video"],["Aulas na área do aluno","Lessons in the student area","Clases en el área del alumno"],["Baixar para Windows","Download for Windows","Descargar para Windows"],["Abrir curso","Open course","Abrir curso"],["Acessar","Open","Abrir"],["Enviar briefing","Send the brief","Enviar el briefing"],["Ver briefing","See the brief","Ver el briefing"],
 ["Abra o arquivo baixado e siga o instalador. Se o Windows mostrar um aviso, clique em Mais informações e depois em Executar assim mesmo.","Open the downloaded file and follow the installer. If Windows shows a warning, click More info and then Run anyway.","Abre el archivo descargado y sigue el instalador. Si Windows muestra un aviso, haz clic en Más información y luego en Ejecutar de todas formas."],
 ["Entrega em preparação","Delivery being prepared","Entrega en preparación"]
 ]);
@@ -91,13 +90,21 @@ InfxLng.pagina();
     let u=a&&seguro(a.url);
     if(!u)b.append(el('p','esp',t('Entrega em preparação')+(c.suporte?' · '+c.suporte:'')));
     else{
-      const soft=a.tipo==='arquivo'&&c.tipo==='software';
-      if(a.tipo==='curso'&&InfxLng.pedido)u=InfxLng.com(u);
-      const l=el('a','btn btn-p',t(soft?'Baixar para Windows':a.tipo==='arquivo'?'Baixar':a.tipo==='curso'?'Abrir curso':a.tipo==='briefing'?(c.briefing?'Ver briefing':'Enviar briefing'):'Acessar'));
+      const soft=a.tipo==='arquivo'&&c.tipo==='software',pdf=/\.pdf(\?|$)/i.test(u);
+      // Todo cartão tem uma linha com o que vem junto e um botão principal, para ficarem do mesmo tamanho.
+      // Com aulas em vídeo, o botão principal abre a área do aluno.
+      let aulas=0;
+      if((a.tipo==='arquivo'&&!soft)||a.tipo==='curso'){
+        const j=el('div','jt'),x=a.anexos||[],pl=x.find(k=>k.tipo==='planilha'&&seguro(k.url));aulas=x.filter(k=>k.tipo==='aula').length;
+        const bt=(url,nome,rot)=>{const k=el('a','',t(nome));k.href=url;k.setAttribute('aria-label',t(rot)+': '+c.nome);j.append(k)};
+        if(aulas)bt(u,pdf?'PDF':'Baixar',pdf?'Baixar PDF':'Baixar');
+        if(pl)bt(seguro(pl.url),'Planilha','Baixar a planilha');
+        if(!aulas&&!pl)j.append(el('span','',t(a.tipo==='curso'?'Aulas na área do aluno':pdf?'Apenas PDF, sem aulas em vídeo':'Sem aulas em vídeo')));
+        b.append(j);if(aulas)u='aluno.html?id='+encodeURIComponent(c.produto_id);
+      }
+      if((a.tipo==='curso'||aulas)&&InfxLng.pedido)u=InfxLng.com(u);
+      const l=el('a','btn btn-p',t(aulas?'Assistir às aulas':soft?'Baixar para Windows':a.tipo==='arquivo'?(pdf?'Baixar PDF':'Baixar'):a.tipo==='curso'?'Abrir curso':a.tipo==='briefing'?(c.briefing?'Ver briefing':'Enviar briefing'):'Acessar'));
       l.href=u;l.setAttribute('aria-label',l.textContent+': '+c.nome);if(a.tipo==='link'){l.target='_blank';l.rel='noopener'}b.append(l);
-      const au=el('div','au');au.append(el('h3','',t('Aulas em vídeo')));
-      (a.anexos||[]).forEach(x=>{const ux=seguro(x.url);if(!ux)return;if(x.tipo==='aula'){const v=new URL(ux),m=/^Lesson-(\d+)-(.+)\.mp4$/.exec(v.searchParams.get('download')||'');v.searchParams.delete('download');const k=el('a','',t('Aula')+(m?' '+m[1]+': '+m[2].replace(/-/g,' '):''));k.href=v.href;k.target='_blank';k.rel='noopener';au.append(k);return}const k=el('a','btn sec',t(x.tipo==='planilha'?'Baixar a planilha':'Baixar o arquivo extra'));k.href=ux;k.setAttribute('aria-label',k.textContent+': '+c.nome);b.append(k)});
-      if(au.children.length>1)b.append(au);
       if(soft)b.append(el('p','nt',t('Abra o arquivo baixado e siga o instalador. Se o Windows mostrar um aviso, clique em Mais informações e depois em Executar assim mesmo.')));
     }
     cp.setAttribute('aria-hidden','true');d.append(cp,b);return d;

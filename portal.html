@@ -712,9 +712,7 @@ try{document.documentElement.dataset.tema=localStorage.getItem("infx_tema")||"es
 .compra-data{font-size:12.5px;color:var(--text-3)}
 .compra-btn{margin-top:auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 14px;border-radius:12px;background:var(--orange,#FF5A1F);color:#0a0300;font-weight:800;font-size:14px;text-decoration:none}
 .compra-btn.off{background:transparent;border:1px solid var(--border,#2a2a31);color:var(--text-2)}
-.compra-btn.sec{margin-top:0;background:transparent;border:1px solid var(--border,#2a2a31);color:var(--text)}.compra-btn.sec:hover{border-color:var(--orange,#FF5A1F)}
-:has(>.compra-card .compra-aulas)>.compra-card{align-self:start}
-.compra-aulas{margin-top:6px;padding-top:12px;border-top:1px solid var(--border,#2a2a31);display:flex;flex-direction:column}.compra-aulas strong{font-size:13px;color:var(--text)}.compra-aulas a{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;font-weight:700;color:var(--text);text-decoration:none}.compra-aulas a i{color:var(--orange,#FF5A1F);font-size:12px}.compra-aulas a:hover{color:var(--orange,#FF5A1F)}
+.compra-junto{margin-top:auto;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;min-height:44px}.compra-junto+.compra-btn{margin-top:0}.compra-junto a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 8px;border:1px solid var(--border,#2a2a31);border-radius:12px;background:transparent;color:var(--text);font-size:14px;font-weight:700;line-height:1.2;text-decoration:none}.compra-junto a:hover{border-color:var(--orange,#FF5A1F)}.compra-junto i{color:var(--orange,#FF5A1F);font-size:12px}.compra-junto span{display:flex;align-items:center;font-size:13px;line-height:1.35;color:var(--text-3)}
 .compras-vazio{grid-column:1/-1;text-align:center;padding:48px 20px;color:var(--text-2)}
 
 .bf-form{display:grid;gap:16px;max-width:900px}
@@ -2532,23 +2530,21 @@ const brlF = v => 'R$ ' + fmtBRL(Number(v||0));
             }
             const { data: mds } = await _supabase.from('produtos').select('id,moeda').in('id', d.compras.map(c => c.produto_id));
             const moedaDe = Object.fromEntries((mds || []).map(m => [m.id, m]));
-            // planilha e aulas em vídeo que acompanham o arquivo principal
-            const anexosDe = a => {
-                const lista = (a.anexos || []).filter(x => /^https:\/\//.test(x.url));
-                const extras = lista.filter(x => x.tipo !== 'aula').map(x => `<a class="compra-btn sec" href="${esc(x.url)}" rel="noopener"><i class="fas ${x.tipo === 'planilha' ? 'fa-table' : 'fa-paperclip'}"></i> ${x.tipo === 'planilha' ? 'Baixar a planilha' : 'Baixar o arquivo extra'}</a>`).join('');
-                const aulas = lista.filter(x => x.tipo === 'aula').map(x => {
-                    const v = new URL(x.url), m = /^Lesson-(\d+)-(.+)\.mp4$/.exec(v.searchParams.get('download') || '');
-                    v.searchParams.delete('download');
-                    return `<a href="${esc(v.href)}" target="_blank" rel="noopener"><i class="fas fa-play"></i> Aula${m ? ' ' + m[1] + ': ' + esc(m[2].replace(/-/g, ' ')) : ''}</a>`;
-                }).join('');
-                return extras + (aulas ? `<div class="compra-aulas"><strong>Aulas em vídeo</strong>${aulas}</div>` : '');
+            // Todo cartão tem uma linha com o que vem junto e um botão principal, para ficarem do mesmo tamanho.
+            // Com aulas em vídeo, o botão principal abre a área do aluno.
+            const arquivo = c => {
+                const a = c.acesso, x = a.anexos || [], pdf = /\.pdf(\?|$)/i.test(a.url), n = x.filter(k => k.tipo === 'aula').length;
+                const pl = x.find(k => k.tipo === 'planilha' && /^https:\/\//.test(k.url));
+                const planilha = pl ? `<a href="${esc(pl.url)}" rel="noopener" aria-label="Baixar a planilha de ${esc(c.nome)}"><i class="fas fa-table"></i> Planilha</a>` : '';
+                if (n) return `<div class="compra-junto"><a href="${esc(a.url)}" rel="noopener" aria-label="Baixar ${esc(c.nome)}"><i class="fas fa-download"></i> ${pdf ? 'PDF' : 'Arquivo'}</a>${planilha}</div><a class="compra-btn" href="aluno.html?id=${esc(c.produto_id)}&lang=pt"><i class="fas fa-play"></i> ${n === 1 ? 'Assistir à aula' : `Assistir às ${n} aulas`}</a>`;
+                return `<div class="compra-junto">${planilha || `<span>${pdf ? 'Apenas PDF, sem aulas em vídeo' : 'Sem aulas em vídeo'}</span>`}</div><a class="compra-btn" href="${esc(a.url)}" rel="noopener"><i class="fas fa-download"></i> ${pdf ? 'Baixar PDF' : 'Baixar'}</a>`;
             };
             box.innerHTML = d.compras.map(c => {
                 const a = c.acesso; let btn;
                 if (!a) btn = `<span class="compra-btn off">Entrega em preparação${c.suporte ? ' · ' + esc(c.suporte) : ''}</span>`;
                 else if (a.tipo === 'arquivo' && c.tipo === 'software') btn = `<a class="compra-btn" href="${esc(a.url)}" rel="noopener"><i class="fas fa-download"></i> Baixar instalador (Windows)</a><span class="compra-nota">Abra o arquivo baixado e siga o instalador. Se o Windows mostrar um aviso, clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>.</span>`;
-                else if (a.tipo === 'arquivo') btn = `<a class="compra-btn" href="${esc(a.url)}" rel="noopener"><i class="fas fa-download"></i> Baixar</a>` + anexosDe(a);
-                else if (a.tipo === 'curso') btn = `<a class="compra-btn" href="${esc(a.url)}"><i class="fas fa-play"></i> Assistir</a>`;
+                else if (a.tipo === 'arquivo') btn = arquivo(c);
+                else if (a.tipo === 'curso') btn = `<div class="compra-junto"><span>Aulas na área do aluno</span></div><a class="compra-btn" href="${esc(a.url)}"><i class="fas fa-play"></i> Assistir</a>`;
                 else if (a.tipo === 'briefing') btn = c.briefing ? `<a class="compra-btn off" href="#" onclick="abrirBriefing('${esc(c.produto_id)}');return false;"><i class="fas fa-check"></i> Briefing enviado · ${esc(c.briefing.status)}</a>` : `<a class="compra-btn" href="#" onclick="abrirBriefing('${esc(c.produto_id)}');return false;"><i class="fas fa-clipboard-list"></i> Enviar briefing</a>`;
                 else btn = `<a class="compra-btn" href="${esc(a.url)}" target="_blank" rel="noopener"><i class="fas fa-external-link-alt"></i> Acessar</a>`;
                 const capa = c.capa_url ? `style="background-image:url('${esc(c.capa_url)}')"` : '';

@@ -378,6 +378,19 @@ header {
 <link rel="icon" type="image/png" href="brand/infynix-icon-64.png"><link rel="apple-touch-icon" href="brand/infynix-icon-512.png">
 <style id="ihub-css">.ihub{display:inline;white-space:nowrap;background-image:linear-gradient(100deg,currentColor 0 40%,#FF5A1F 50%,currentColor 60% 100%);background-size:260% 100%;background-position:130% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:ihub 6s linear infinite}.ihub b{font-weight:inherit;color:#FF5A1F;background-image:linear-gradient(100deg,#FF5A1F 0 40%,#fff 50%,#FF5A1F 60% 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:ihub 6s linear infinite}@keyframes ihub{0%{background-position:130% 0}45%,100%{background-position:-30% 0}}@media(prefers-reduced-motion:reduce){.ihub,.ihub b{animation:none;background-position:50% 0}}</style>
 <style id="resp-fix">html,body{overflow-x:clip}.logo-top span.ihub,.logo span.ihub,.logo-text span.ihub{color:var(--text,#111)!important}@media(max-width:600px){.header-right{gap:8px}.header-right .user-pill>div{display:none}.btn-exit{padding:8px 10px;font-size:0}.btn-exit i{font-size:14px}.course-badge-header{display:none!important}}</style>
+<style id="area-premium">
+:root{--text-3:#8792a6}
+/* o vídeo cabe na tela e o resto da aula rola logo abaixo */
+#video-section{flex:none!important;overflow:visible!important}
+.player-section{aspect-ratio:16/9;max-height:calc(100dvh - var(--header-h) - 190px)}.player-section::before{display:none!important}
+.aula-name{font-size:13.5px}.aula-meta,.progress-meta{font-size:12px}.progress-label,.modulo-title{font-size:13px}.modulo-count{font-size:12px}.material-name{font-size:14px}.material-type{font-size:12px}.btn-complete,.info-tab{font-size:13.5px}
+.materiais-grid{grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr))}
+.aula-aviso{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center;color:var(--text-2);font-size:15px}
+.lesson-desc{display:none}/* já aparece na aba Descrição */
+.welcome-hero-img{max-width:min(420px,calc((100dvh - var(--header-h) - 330px)*1.45));min-width:min(260px,100%);aspect-ratio:1450/1000;margin-bottom:24px}
+/* no celular a lista de aulas fica embaixo do vídeo */
+@media(max-width:768px){.app-body{flex-direction:column;overflow-y:auto}.main-content,.player-area{flex:none;overflow:visible}.sidebar{display:flex;order:2;width:100%;flex:none;overflow:visible;border-right:0;border-top:1px solid var(--border)}.sidebar-scroll{overflow:visible}.sidebar-search{display:none}.player-section{max-height:none}.welcome-screen{padding:24px 18px 30px}.welcome-title{font-size:25px}.welcome-hero-img{max-width:100%;margin-bottom:22px}.lesson-actions{width:100%}.btn-complete{flex:1;justify-content:center;min-height:44px}.btn-nav{width:44px;height:44px}.info-tab{padding:12px 10px}}
+</style>
 <link rel="stylesheet" href="/assets/botoes.css?v=1">
 <link rel="stylesheet" href="/assets/marca.css?v=1">
 </head>
@@ -509,7 +522,10 @@ header {
 </div>
 
 <script>
-InfxLng.junta([["Sem vídeo nesta aula.","No video in this lesson.","Sin video en esta clase."],
+InfxLng.junta([["Guia em PDF","PDF guide","Guía en PDF"],["Arquivo do produto","Product file","Archivo del producto"],["Planilha","Spreadsheet","Planilla"],["Aulas em vídeo","Video lessons","Clases en video"],["Vídeo","Video","Video"],
+["Esta aula não abriu. Confira a internet e tente de novo.","This lesson did not open. Check your connection and try again.","Esta clase no se abrió. Revisa tu conexión e inténtalo de nuevo."],["Tentar de novo","Try again","Intentar de nuevo"],
+["Não foi possível salvar o seu progresso agora.","Your progress could not be saved right now.","No se pudo guardar tu progreso ahora."],
+["Sem vídeo nesta aula.","No video in this lesson.","Sin video en esta clase."],
 ["Marcar como concluída","Mark as completed","Marcar como completada"],
 ["Aula desmarcada","Lesson unmarked","Clase desmarcada"],
 ["Concluída!","Completed!","¡Completada!"],
@@ -567,7 +583,8 @@ const _sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistS
 let state = {
   user: null, assinatura: null, produto: null,
   modulos: [], aulas: [], aulaAtual: null,
-  aulaAtualIdx: 0, progresso: new Set()
+  aulaAtualIdx: 0, progresso: new Set(),
+  arquivo: false, materiais: [] // produto em arquivo (e-book) que traz aulas em vídeo
 };
 
 function toast(msg, type = 'success') {
@@ -616,11 +633,34 @@ function atualizarBarraProgresso() {
   document.getElementById('progress-meta').innerText = ({pt:`${done} de ${total} aulas concluídas`,en:`${done} of ${total} lessons completed`,es:`${done} de ${total} clases completadas`})[InfxLng.g];
 }
 
+// Compras com aulas em vídeo que acompanham um arquivo. Os links vêm assinados do servidor e valem 2 horas.
+async function comprasComAulas() {
+  try {
+    const { data: { session } } = await _sb.auth.getSession();
+    const r = await fetch(SUPABASE_URL + '/functions/v1/minhas-compras', { headers: { Authorization: 'Bearer ' + session.access_token, apikey: SUPABASE_KEY } });
+    const d = await r.json();
+    return (d.compras || []).filter(c => ((c.acesso || {}).anexos || []).some(x => x.tipo === 'aula'));
+  } catch (e) { return []; }
+}
+async function montarAulasDoArquivo(compra) {
+  const info = (await fetch('/assets/aulas.json?v=1').then(r => r.json()).catch(() => ({})))[compra.produto_id] || {}, seguro = u => /^https:\/\/[^\s"'<>]+$/.test(u || '');
+  const ax = compra.acesso.anexos.filter(x => seguro(x.url)), pl = ax.find(x => x.tipo === 'planilha');
+  state.materiais = [];
+  if (seguro(compra.acesso.url)) state.materiais.push({ nome: t(/\.pdf(\?|$)/i.test(compra.acesso.url) ? 'Guia em PDF' : 'Arquivo do produto'), url: compra.acesso.url, icone: 'fa-file-pdf' });
+  if (pl) state.materiais.push({ nome: t('Planilha'), url: pl.url, icone: 'fa-table' });
+  return ax.filter(x => x.tipo === 'aula').map((x, i) => {
+    const u = new URL(x.url), m = /^Lesson-(\d+)-(.+)\.mp4$/.exec(u.searchParams.get('download') || ''), k = (info.aulas || [])[i] || {};
+    u.searchParams.delete('download'); // sem isso o navegador baixa em vez de tocar
+    return { id: 'aula-' + (m ? m[1] : i + 1), titulo: m ? m[2].replace(/-/g, ' ').replace(/[<>&"]/g, '') : t('Aula') + ' ' + (i + 1), video_url: u.href, capa_url: k.capa, categoria: (k.etapa || {})[InfxLng.g] || t('Vídeo'), description: (k.texto || {})[InfxLng.g], modulo: t('Aulas em vídeo') };
+  });
+}
+
 async function carregarProgresso() {
   if (!state.user) return;
-  const { data } = await _sb.from('progresso_aulas').select('aula_id')
-    .eq('user_id', state.user.id).eq('concluida', true);
-  state.progresso = new Set((data || []).map(p => p.aula_id));
+  const { data } = state.arquivo
+    ? await _sb.from('progresso_anexos').select('aula').eq('produto_id', state.assinatura.produto_id)
+    : await _sb.from('progresso_aulas').select('aula_id').eq('user_id', state.user.id).eq('concluida', true);
+  state.progresso = new Set((data || []).map(p => state.arquivo ? p.aula : p.aula_id));
   atualizarBarraProgresso();
   state.progresso.forEach(id => {
     const chk = document.getElementById('chk-' + id);
@@ -634,8 +674,13 @@ async function toggleComplete() {
   const btn = document.getElementById('btn-complete');
   const jaFeito = state.progresso.has(id);
 
+  if (state.arquivo) {
+    const chave = { produto_id: state.assinatura.produto_id, aula: id };
+    const { error } = jaFeito ? await _sb.from('progresso_anexos').delete().match(chave) : await _sb.from('progresso_anexos').insert(chave);
+    if (error && error.code !== '23505') { toast(t('Não foi possível salvar o seu progresso agora.'), 'info'); return; }
+  }
   if (jaFeito) {
-    await _sb.from('progresso_aulas').delete().eq('user_id', state.user.id).eq('aula_id', id);
+    if (!state.arquivo) await _sb.from('progresso_aulas').delete().eq('user_id', state.user.id).eq('aula_id', id);
     state.progresso.delete(id);
     btn.classList.remove('done');
     btn.innerHTML = '<i class="far fa-check-circle"></i> '+t('Marcar como concluída');
@@ -643,8 +688,8 @@ async function toggleComplete() {
     if (chk) { chk.classList.remove('done'); chk.innerHTML = ''; }
     toast(t('Aula desmarcada'), 'info');
   } else {
-    await _sb.from('progresso_aulas').upsert({ user_id: state.user.id, aula_id: id, concluida: true });
-    if (state.assinatura && !state.assinatura.previa) await _sb.from('assinaturas').update({ ultima_aula_id: id }).eq('user_id', state.user.id).eq('produto_id', state.assinatura.produto_id);
+    if (!state.arquivo) await _sb.from('progresso_aulas').upsert({ user_id: state.user.id, aula_id: id, concluida: true });
+    if (state.assinatura && !state.assinatura.previa && !state.arquivo) await _sb.from('assinaturas').update({ ultima_aula_id: id }).eq('user_id', state.user.id).eq('produto_id', state.assinatura.produto_id);
     state.progresso.add(id);
     btn.classList.add('done');
     btn.innerHTML = '<i class="fas fa-check-circle"></i> '+t('Concluída!');
@@ -653,7 +698,7 @@ async function toggleComplete() {
     toast(t('Aula concluída! 🎉'));
     setTimeout(() => {
       const next = state.aulas[state.aulaAtualIdx + 1];
-      if (next) assistir(next);
+      if (next && state.aulaAtual.id === id) assistir(next);
     }, 1500);
   }
   atualizarBarraProgresso();
@@ -669,9 +714,12 @@ function assistir(aula) {
     const vid = document.getElementById('vid-player');
     if (vid) {
       vid.onended = () => {
+        if (state.arquivo && !state.progresso.has(aula.id)) { toggleComplete(); return; } // marca e segue para a próxima
         const next = state.aulas[state.aulaAtualIdx + 1];
         if (next) assistir(next);
       };
+      if (state.arquivo) vid.onerror = () => falhaNaAula(aula);
+      if (state.arquivo && vid.error) falhaNaAula(aula);
     }
   }, 500);
 
@@ -701,7 +749,9 @@ function assistir(aula) {
   document.getElementById('btn-next').disabled = state.aulaAtualIdx >= state.aulas.length - 1;
 
   const mat = aula.material_url;
-  document.getElementById('materiais-grid').innerHTML = mat
+  document.getElementById('materiais-grid').innerHTML = state.materiais.length
+    ? state.materiais.map(m => `<a href="${m.url}" rel="noopener" class="material-card"><div class="material-icon"><i class="fas ${m.icone}"></i></div><div><div class="material-name">${m.nome}</div><div class="material-type">${t('Clique para baixar')}</div></div></a>`).join('')
+    : mat
     ? `<a href="${mat}" target="_blank" class="material-card">
         <div class="material-icon"><i class="fas fa-file-pdf"></i></div>
         <div><div class="material-name">${t('Material de apoio')}</div><div class="material-type">${t('Clique para baixar')}</div></div>
@@ -722,13 +772,27 @@ function assistir(aula) {
 
   document.querySelectorAll('.aula-item').forEach(el => el.classList.remove('active'));
   const item = document.getElementById('aula-item-' + aula.id);
-  if (item) { item.classList.add('active'); item.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+  if (item) { item.classList.add('active'); if (innerWidth > 768) item.scrollIntoView({ block: 'nearest' }); }
 
   document.getElementById('welcome-screen').style.display = 'none';
   const vs = document.getElementById('video-section');
   vs.style.display = 'flex';
+  document.getElementById('player-area').scrollTop = 0; document.querySelector('.app-body').scrollTop = 0; // a aula abre com o vídeo inteiro à vista
 
   switchInfoTab('desc', document.querySelector('.info-tab'));
+}
+
+// link vencido (página aberta há mais de 2 horas) ou internet: busca links novos uma vez e depois avisa
+async function falhaNaAula(aula) {
+  if (state.aulaAtual !== aula) return;
+  const c = !aula.tentou && (await comprasComAulas()).find(x => x.produto_id === state.assinatura.produto_id);
+  if (c) {
+    const novas = await montarAulasDoArquivo(c), antes = state.aulas;
+    state.aulas = novas; window._aulaById = {}; novas.forEach(a => { window._aulaById[a.id] = a; a.tentou = a.id === aula.id; });
+    if (state.aulaAtual === aula && window._aulaById[aula.id]) return assistir(window._aulaById[aula.id]);
+    if (state.aulaAtual !== aula) { state.aulas = antes; antes.forEach(a => { window._aulaById[a.id] = a; }); return; }
+  }
+  document.getElementById('player-inner').innerHTML = `<div class="aula-aviso" role="alert"><p>${t('Esta aula não abriu. Confira a internet e tente de novo.')}</p><button class="btn-start" onclick="location.reload()">${t('Tentar de novo')}</button></div>`;
 }
 
 function navAula(dir) {
@@ -804,6 +868,14 @@ window.onload = async function () {
   if (_cursoPedido && /^[0-9a-f-]{36}$/i.test(_cursoPedido)) _qa = _qa.eq('produto_id', _cursoPedido);
   let { data: assinaturas } = await _qa.order('created_at', { ascending: false }).limit(1);
 
+  // produto em arquivo (e-book) que traz aulas em vídeo
+  let compraArq = null;
+  if (!assinaturas || !assinaturas.length) {
+    const cs = await comprasComAulas();
+    compraArq = (_cursoPedido ? cs.find(c => c.produto_id === _cursoPedido) : cs[0]) || null;
+    if (compraArq) { state.arquivo = true; if (InfxLng.g === 'pt') document.getElementById('btn-sair').href = 'portal.html?aba=compras'; assinaturas = [{ id: null, produto_id: compraArq.produto_id, user_id: state.user.id }]; }
+  }
+
   // produtor vendo o próprio curso (prévia como aluno)
   if ((!assinaturas || !assinaturas.length) && _cursoPedido && /^[0-9a-f-]{36}$/i.test(_cursoPedido)) {
     const { data: meu } = await _sb.from('produtos').select('id,produtor_id').eq('id', _cursoPedido).maybeSingle();
@@ -837,11 +909,11 @@ window.onload = async function () {
     if (produto.capa_url) document.getElementById('sidebar-thumb').src = produto.capa_url;
   }
 
-  const { data: modulos } = await _sb.from('modulos').select('*')
+  const { data: modulos } = state.arquivo ? { data: [] } : await _sb.from('modulos').select('*')
     .eq('curso_id', assinatura.produto_id).order('ordem', { ascending: true });
   state.modulos = modulos || [];
 
-  const { data: aulas } = await _sb.from('aulas').select('*')
+  const { data: aulas } = state.arquivo ? { data: await montarAulasDoArquivo(compraArq) } : await _sb.from('aulas').select('*')
     .eq('produto_id', assinatura.produto_id).order('ordem', { ascending: true });
   state.aulas = aulas || [];
 
@@ -867,6 +939,7 @@ window.onload = async function () {
   const aulaIdParam = urlParams.get('aula');
   if (aulaIdParam) aulaInicio = state.aulas.find(a => String(a.id) === String(aulaIdParam));
   else if (assinatura.ultima_aula_id) aulaInicio = state.aulas.find(a => String(a.id) === String(assinatura.ultima_aula_id));
+  if (!aulaInicio && state.arquivo) aulaInicio = state.aulas.find(a => !state.progresso.has(a.id));
   if (!aulaInicio) aulaInicio = state.aulas[0];
 
   const wc = document.getElementById('welcome-screen');
@@ -876,7 +949,7 @@ window.onload = async function () {
       <div class="welcome-title">${produto.nome}</div>
       <p class="welcome-sub">${produto.descricao || t('Bem-vindo ao seu treinamento. Clique abaixo para começar.')}</p>
       <button class="btn-start" onclick="assistir(window._aulaById['${aulaInicio.id}'])">
-        <i class="fas fa-play"></i> ${assinatura.ultima_aula_id ? t('Continuar de onde parei') : t('Começar agora')}
+        <i class="fas fa-play"></i> ${assinatura.ultima_aula_id || (state.arquivo && state.progresso.size) ? t('Continuar de onde parei') : t('Começar agora')}
       </button>`;
   } else {
     assistir(aulaInicio);

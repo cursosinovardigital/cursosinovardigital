@@ -1,0 +1,58 @@
+{
+  "b3aaa888-4829-4abf-9642-7f38a25ee63b": {
+    "aulas": [
+      {
+        "capa": "/en/money-under-control/lesson-1.webp",
+        "etapa": {
+          "pt": "Semana 1, dias 1–7",
+          "en": "Week 1, days 1–7",
+          "es": "Semana 1, días 1–7"
+        },
+        "texto": {
+          "pt": "Enxergue: ache o número que importa, quanto sobra ou quanto falta todo mês. Assista e depois faça os dias 1 a 7 do guia.",
+          "en": "Find the one number that matters: what's left, or what's missing, every month. Watch it, then do days 1 to 7 in your guide.",
+          "es": "Míralo: encuentra el número que importa, cuánto sobra o cuánto falta cada mes. Mira la clase y luego haz los días 1 a 7 de la guía."
+        }
+      },
+      {
+        "capa": "/en/money-under-control/lesson-2.webp",
+        "etapa": {
+          "pt": "Semana 2, dias 8–14",
+          "en": "Week 2, days 8–14",
+          "es": "Semana 2, días 8–14"
+        },
+        "texto": {
+          "pt": "Planeje: decida para onde o dinheiro vai antes do mês começar, com um limite para cada categoria. Assista e depois faça os dias 8 a 14 do guia.",
+          "en": "Decide where the money goes before the month starts, with a limit for each category. Watch it, then do days 8 to 14 in your guide.",
+          "es": "Planifícalo: decide adónde va el dinero antes de que empiece el mes, con un límite para cada categoría. Mira la clase y luego haz los días 8 a 14 de la guía."
+        }
+      },
+      {
+        "capa": "/en/money-under-control/lesson-3.webp",
+        "etapa": {
+          "pt": "Semana 3, dias 15–21",
+          "en": "Week 3, days 15–21",
+          "es": "Semana 3, días 15–21"
+        },
+        "texto": {
+          "pt": "Resolva: ponha as dívidas em uma lista só, escolha a ordem de pagar e negocie por escrito. Assista e depois faça os dias 15 a 21 do guia.",
+          "en": "Put your debts on one list, choose the order to pay them and negotiate in writing. Watch it, then do days 15 to 21 in your guide.",
+          "es": "Resuélvelo: pon tus deudas en una sola lista, elige el orden de pago y negocia por escrito. Mira la clase y luego haz los días 15 a 21 de la guía."
+        }
+      },
+      {
+        "capa": "/en/money-under-control/lesson-4.webp",
+        "etapa": {
+          "pt": "Semana 4, dias 22–30",
+          "en": "Week 4, days 22–30",
+          "es": "Semana 4, días 22–30"
+        },
+        "texto": {
+          "pt": "Proteja: cuide do que você construiu e comece a sua reserva de emergência. Assista e depois faça os dias 22 a 30 do guia.",
+          "en": "Protect what you built and start your emergency fund. Watch it, then do days 22 to 30 in your guide.",
+          "es": "Protégelo: cuida lo que construiste y empieza tu fondo de emergencia. Mira la clase y luego haz los días 22 a 30 de la guía."
+        }
+      }
+    ]
+  }
+}
