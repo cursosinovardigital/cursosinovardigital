@@ -682,14 +682,14 @@ function navAula(dir) {
 function renderSidebar(aulas, modulos) {
   const grupos = {};
   const ordemModulos = {};
-  modulos.forEach(m => { ordemModulos[m.titulo] = m.ordem || 999; });
+  modulos.forEach(m => { ordemModulos[m.titulo] = m.ordem ?? 999; });
   aulas.forEach(a => {
     const nome = a.modulo || 'Início';
     if (!grupos[nome]) grupos[nome] = [];
     grupos[nome].push(a);
   });
 
-  const modOrdenados = Object.keys(grupos).sort((a, b) => (ordemModulos[a] || 999) - (ordemModulos[b] || 999));
+  const modOrdenados = Object.keys(grupos).sort((a, b) => (ordemModulos[a] ?? 999) - (ordemModulos[b] ?? 999));
 
   document.getElementById('module-container').innerHTML = modOrdenados.map((mod, idx) => {
     const aulasDoMod = grupos[mod];

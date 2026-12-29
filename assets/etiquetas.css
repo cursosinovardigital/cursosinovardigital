@@ -1,0 +1,23 @@
+/* Etiquetas de status (A pagar, Pago, Aprovada…): um estilo só em todos os painéis, no escuro e no claro.
+   Fundo translúcido na própria cor, contorno fino e pontinho. Nunca quebram em duas linhas. */
+:root{--et-ok:#0B7A50;--et-esp:#9A5B00;--et-erro:#C0272D;--et-info:#C2410C;--et-neutro:#5b5b66}
+html[data-tema="escuro"],.et-escuro{--et-ok:#4ADE9B;--et-esp:#FFB454;--et-erro:#FF8587;--et-info:#FF9A66;--et-neutro:#b4b4bd}
+.badge.badge,.app-status-badge.app-status-badge,.pill.pill-dark,.pill.pill-purple,.pill.pill-green,.pill.pill-orange,.tipo-badge.tipo-badge{
+  --c:var(--et-neutro);display:inline-block;width:max-content;max-width:100%;white-space:nowrap;padding:5px 12px 5px 25px;border-radius:99px;
+  font-size:12px;font-weight:600;line-height:1.35;letter-spacing:0;text-transform:none;color:var(--c)!important;
+  border:1px solid color-mix(in srgb,var(--c) 30%,transparent);
+  background:radial-gradient(circle at 14px 50%,var(--c) 0 3px,transparent 3.6px),color-mix(in srgb,var(--c) 11%,transparent)!important}
+.badge.badge::first-letter{text-transform:uppercase}
+.badge.badge-success,.app-status-badge.connected,.pill.pill-green{--c:var(--et-ok)}
+.badge.badge-warning{--c:var(--et-esp)}
+.badge.badge-danger,.app-status-badge.disconnected{--c:var(--et-erro)}
+.badge.badge-info,.pill.pill-orange,.pill.pill-purple,.tipo-badge.curso,.tipo-badge.encapsulado{--c:var(--et-info)}
+.app-status-badge .conn-dot{display:none}
+/* fica sempre sobre um cartão escuro, nos dois temas */
+.pill.pill-dark{--c:#c9c9d2}
+/* com ícone próprio, sem o pontinho */
+.tipo-badge.tipo-badge,.pill.pill-dark{padding-left:12px;background:color-mix(in srgb,var(--c) 11%,transparent)!important}
+.tipo-badge.tipo-badge i{margin-right:4px}
+/* quadradinhos dos ícones: mesma lógica, sem fundo claro no tema escuro */
+html[data-tema="escuro"] .kpi-icon.orange{background:rgba(255,90,31,.12)}
+html[data-tema="escuro"] .drop-link.danger:hover{background:rgba(255,77,79,.10)}
