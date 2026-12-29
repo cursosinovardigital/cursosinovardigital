@@ -1152,7 +1152,7 @@ h1,h2,h3,.section-title,.hero-title{letter-spacing:-.02em}
         </div>
         <div style="display:flex;gap:8px;">
           <button class="btn btn-light btn-sm" onclick="exportarAlunos()"><i class="fas fa-download"></i> Exportar CSV</button>
-          <button class="btn btn-primary" onclick="openAlunoModal()"><i class="fas fa-user-plus"></i> Adicionar</button>
+          <button class="btn btn-primary" onclick="openAlunoModal()"><i class="fas fa-gift"></i> Liberar grátis</button>
         </div>
       </div>
       <div class="table-container">
@@ -1399,17 +1399,31 @@ h1,h2,h3,.section-title,.hero-title{letter-spacing:-.02em}
 <div class="modal-overlay" id="modalAluno">
   <div class="modal-box">
     <div class="modal-header">
-      <div class="modal-title">Adicionar cliente</div>
+      <div class="modal-title">Liberar acesso grátis</div>
       <button class="modal-close" onclick="closeModal('modalAluno')"><i class="fas fa-times"></i></button>
     </div>
-    <div class="form-group">
-      <label class="form-label">E-mail do cliente *</label>
-      <input type="email" id="aluno-email-input" class="form-input" placeholder="email@exemplo.com">
-    </div>
-    <p style="font-size:12px;color:var(--text-3);margin-bottom:18px;line-height:1.6;">O cliente será buscado pelo e-mail e receberá acesso imediato ao produto.</p>
-    <div style="display:flex;justify-content:flex-end;gap:10px;">
-      <button class="btn btn-light" onclick="closeModal('modalAluno')">Cancelar</button>
-      <button class="btn btn-green" onclick="adicionarAluno()"><i class="fas fa-user-check"></i> Liberar acesso</button>
+    <form id="aluno-form" onsubmit="event.preventDefault();adicionarAluno()" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="aluno-email-input">E-mail da pessoa *</label>
+        <input type="email" id="aluno-email-input" class="form-input" placeholder="email@exemplo.com" autocomplete="off">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="aluno-nome-input">Nome (opcional)</label>
+        <input type="text" id="aluno-nome-input" class="form-input" maxlength="120" autocomplete="off">
+      </div>
+      <p style="font-size:12px;color:var(--text-3);margin-bottom:18px;line-height:1.6;">Vale só para este produto e não conta como venda. Se a pessoa ainda não tem conta, o acesso fica esperando até ela criar uma com esse e-mail.</p>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button type="button" class="btn btn-light" onclick="closeModal('modalAluno')">Cancelar</button>
+        <button type="submit" class="btn btn-green" id="aluno-btn"><i class="fas fa-gift"></i> Liberar acesso</button>
+      </div>
+    </form>
+    <div id="aluno-pronto" hidden>
+      <p style="font-size:14px;color:var(--text);line-height:1.6;margin-bottom:8px;overflow-wrap:anywhere;"><b>Acesso liberado para <span id="aluno-pronto-email"></span></b></p>
+      <p style="font-size:13px;color:var(--text-3);margin-bottom:18px;line-height:1.6;">A InfynixHub não manda e-mail sozinha. Envie a mensagem com o passo a passo para a pessoa entrar.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <a class="btn btn-green" id="aluno-zap" style="text-decoration:none;" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Enviar no WhatsApp</a>
+        <button type="button" class="btn btn-light" id="aluno-copiar"><i class="fas fa-copy"></i> Copiar mensagem</button>
+      </div>
     </div>
   </div>
 </div>
@@ -1539,7 +1553,7 @@ function switchVideoSrc(src, el) {
 
 function openModal(id) { document.getElementById(id).classList.add('active'); }
 function closeModal(id) { document.getElementById(id).classList.remove('active'); }
-function openAlunoModal() { openModal('modalAluno'); }
+function openAlunoModal() { document.getElementById('aluno-form').hidden = false; document.getElementById('aluno-pronto').hidden = true; openModal('modalAluno'); document.getElementById('aluno-email-input').focus(); }
 function openModuloModal() { openModal('modalModulo'); }
 
 function copiarLink(inputId) {
@@ -2361,11 +2375,16 @@ async function salvarProdutoCompleto() {
 async function carregarAlunos() {
   const { data: lista } = await _supabase.rpc('alunos_do_produto', { p_produto: produtoId });
   const assinaturas = (lista || []).map(x => ({ id: x.assinatura_id, user_id: x.user_id, nome: x.nome, email: x.email, status: x.status, created_at: x.criado_em }));
+  // acesso grátis aparece mesmo antes de a pessoa criar a conta; quem está nas duas listas aparece uma vez
+  const { data: gratis } = await _supabase.from('acessos_gratis').select('id, email, nome, criado_em').eq('produto_id', produtoId).order('criado_em', { ascending: false });
+  const porEmail = new Map((gratis || []).map(g => [g.email, g]));
+  assinaturas.forEach(a => { const g = porEmail.get(String(a.email || '').toLowerCase()); if (g) { a.gratis = g.id; porEmail.delete(g.email); } });
+  porEmail.forEach(g => assinaturas.push({ id: g.id, gratis: g.id, nome: g.nome, email: g.email, status: 'Grátis', created_at: g.criado_em }));
   const total = assinaturas.length;
   document.getElementById('kpi-alunos').innerText = total;
   document.getElementById('hero-stat-alunos').innerText = total;
   const cfg = getTipoConfig(tipoProdutoAtual);
-  document.getElementById('alunos-count-label').innerText = `${total} ${(cfg.clienteLabel || 'cliente').toLowerCase()}${total !== 1 ? 's' : ''} matriculado${total !== 1 ? 's' : ''}`;
+  document.getElementById('alunos-count-label').innerText = `${total} ${total === 1 ? 'pessoa com acesso' : 'pessoas com acesso'}`;
 
   const tbody = document.getElementById('alunos-body');
   if (!assinaturas || !assinaturas.length) {
@@ -2382,25 +2401,46 @@ async function carregarAlunos() {
     tbody.innerHTML += `<tr>
       <td><div style="font-weight:700;color:var(--text);">${nome}</div></td>
       <td>${email}</td>
-      <td><span class="badge badge-success">${a.status || 'Ativo'}</span></td>
+      <td><span class="badge badge-success">${a.gratis ? 'Grátis' : esc(a.status || 'Ativo')}</span></td>
       <td>${data_mat}</td>
       <td style="text-align:right;">
-        <button class="btn btn-sm btn-danger" onclick="revogarAcesso('${a.id}')"><i class="fas fa-user-slash"></i></button>
+        ${a.gratis ? `<button class="btn btn-sm btn-light" data-email="${email}" onclick="copiarMsgGratis(this.dataset.email)" title="Copiar mensagem de acesso" aria-label="Copiar mensagem de acesso"><i class="fas fa-copy"></i></button> ` : ''}<button class="btn btn-sm btn-danger" onclick="${a.gratis ? 'retirarGratis' : 'revogarAcesso'}('${a.gratis || a.id}')" title="Retirar acesso" aria-label="Retirar acesso"><i class="fas fa-user-slash"></i></button>
       </td>
     </tr>`;
   }
 }
 
+// Acesso grátis: fica fora das vendas. O banco só aceita o dono do produto (tabela acessos_gratis)
+function msgAcessoGratis(email) {
+  const nome = produtoData?.nome || 'produto', url = location.origin + '/portal.html?aba=compras';
+  return String(produtoData?.moeda || 'BRL').toUpperCase() === 'USD'
+    ? `Hi! I gave you free access to "${nome}" on InfynixHub.\n\n1. Open ${url}\n2. Sign in or create your account with this email: ${email}\n3. Confirm your email and open "Minhas compras" (My purchases)`
+    : `Oi! Liberei para você o acesso grátis a "${nome}" na InfynixHub.\n\n1. Abra ${url}\n2. Entre ou crie sua conta com este e-mail: ${email}\n3. Confirme o e-mail e abra "Minhas compras"`;
+}
+function copiarMsgGratis(email) { const m = msgAcessoGratis(email); navigator.clipboard.writeText(m).then(() => toast('Mensagem copiada. É só colar e enviar.'), () => prompt('Copie a mensagem:', m)); }
 async function adicionarAluno() {
-  const email = document.getElementById('aluno-email-input').value;
-  if (!email) { toast('Digite o e-mail do cliente', 'error'); return; }
-  const { data: uid } = await _supabase.rpc('usuario_por_email', { p_email: email, p_produto: produtoId });
-  if (!uid) { toast('Não achei conta com esse e-mail. A pessoa precisa criar a conta na InfynixHub primeiro.', 'error'); return; }
-  const { error } = await _supabase.from('assinaturas').insert([{ user_id: uid, produto_id: produtoId, status: 'ativa', ativo: true }]);
-  if (error) { toast('Erro ao adicionar: ' + error.message, 'error'); return; }
-  toast('Acesso liberado com sucesso! 🎉');
-  closeModal('modalAluno');
-  document.getElementById('aluno-email-input').value = '';
+  const campo = document.getElementById('aluno-email-input'), campoNome = document.getElementById('aluno-nome-input'), btn = document.getElementById('aluno-btn');
+  const email = campo.value.trim().toLowerCase(), nome = campoNome.value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { toast('Digite um e-mail válido', 'error'); campo.focus(); return; }
+  if (tipoProdutoAtual === 'encapsulado') { toast('Produto físico não tem acesso online para liberar.', 'error'); return; }
+  btn.disabled = true;
+  const { error } = await _supabase.from('acessos_gratis').insert({ produto_id: produtoId, email, nome: nome || null });
+  btn.disabled = false;
+  if (error) { toast(error.code === '23505' ? 'Esse e-mail já tem acesso grátis a este produto.' : error.code === '42501' ? 'Só o dono do produto pode liberar o acesso.' : 'Não foi possível liberar agora. Tente de novo.', 'error'); return; }
+  document.getElementById('aluno-form').hidden = true;
+  document.getElementById('aluno-pronto').hidden = false;
+  document.getElementById('aluno-pronto-email').textContent = email;
+  document.getElementById('aluno-zap').href = 'https://wa.me/?text=' + encodeURIComponent(msgAcessoGratis(email));
+  document.getElementById('aluno-copiar').onclick = () => copiarMsgGratis(email);
+  campo.value = ''; campoNome.value = '';
+  await carregarAlunos();
+}
+
+async function retirarGratis(id) {
+  if (!confirm('Retirar o acesso grátis desta pessoa? O que ela já baixou continua com ela.')) return;
+  const { data, error } = await _supabase.from('acessos_gratis').delete().eq('id', id).select('id');
+  if (error || !data?.length) { toast('Não foi possível retirar o acesso', 'error'); return; }
+  toast('Acesso retirado');
   await carregarAlunos();
 }
 
