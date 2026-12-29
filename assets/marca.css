@@ -1,0 +1,13 @@
+/* logo da InfynixHub: a mesma em todas as páginas (símbolo + INFYNIXHUB). Mude só aqui. */
+@font-face{font-family:'Infynix Marca';src:url(/assets/marca.woff2) format('woff2');font-display:swap}
+.ix.ix.ix{display:inline-flex!important;align-items:center;gap:12px;color:inherit!important;text-decoration:none;white-space:nowrap;line-height:1;background:none!important}
+.ix>img{width:72px!important;height:44px!important;max-width:none!important;display:block!important;margin:0!important;border-radius:0!important;object-fit:contain}
+.ix.ix>.ix-n.ix-n{display:inline!important;font:400 26px/1 'Infynix Marca',Anton,Impact,sans-serif!important;letter-spacing:.05em!important;text-transform:none!important;color:var(--ix-cor,inherit)!important;margin:0!important;background-image:linear-gradient(100deg,currentColor 0 40%,#FF5A1F 50%,currentColor 60% 100%);background-size:260% 100%;background-position:130% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:ix 6s linear infinite}
+.ix.ix>.ix-n.ix-n b{font-weight:400!important;color:#FF5A1F!important;background-image:linear-gradient(100deg,#FF5A1F 0 40%,#FF9A6B 50%,#FF5A1F 60% 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:ix 6s linear infinite}
+@keyframes ix{0%{background-position:130% 0}45%,100%{background-position:-30% 0}}
+@media(max-width:480px){.ix.ix.ix{gap:8px}.ix>img{width:59px!important;height:36px!important}.ix.ix>.ix-n.ix-n{font-size:20px!important}}
+@media(max-width:400px){.ix.ix.ix{gap:6px}.ix>img{width:46px!important;height:28px!important}.ix.ix>.ix-n.ix-n{font-size:17px!important}}
+@media(prefers-reduced-motion:reduce){.ix>.ix-n,.ix.ix>.ix-n.ix-n b{animation:none;background-position:130% 0}}
+/* topos com seletor de idioma em telas estreitas */
+@media(max-width:375px){header .lng a{padding-left:5px!important;padding-right:5px!important;font-size:11px!important}header:has(.lng) .cta{padding-left:10px!important;padding-right:10px!important}}
+@media(max-width:345px){header:has(.lng) .ix.ix>.ix-n.ix-n{display:none!important}}
