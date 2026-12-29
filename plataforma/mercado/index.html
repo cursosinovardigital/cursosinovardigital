@@ -224,7 +224,7 @@ document.querySelectorAll('.setas button').forEach((b) => b.onclick = () => { co
 (async () => {
   const { data, error } = await _sb.from('produtos').select('id,nome,preco,moeda,capa_url,categoria,subcategoria,tipo_produto,descricao_vitrine,comissao_afiliado,created_at').eq('status', 'Ativo').gt('comissao_afiliado', 0).order('created_at', { ascending: false });
   if (error || !data) { ['t-com', 'grade'].forEach((id) => $(id).innerHTML = vazio('Não foi possível carregar os produtos agora')); return; }
-  todos = data.filter((p) => !/^\s*teste\b/i.test(p.nome || ''));
+  todos = data.filter((p) => !/^\s*teste\b/i.test(p.nome || '') && String(p.moeda || 'BRL').toUpperCase() === 'BRL'); // venda em dólar ainda não paga comissão
   try { if (window.InfxCat) { const d = await InfxCat.carregar(_sb); CAT = d.porNome || {}; } } catch (e) {}
   categorias(); numeros(); render();
   if (new Set(todos.map((p) => p.categoria || 'Geral')).size < 2) $('cats').style.display = 'none';
