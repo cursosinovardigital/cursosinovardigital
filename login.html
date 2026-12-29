@@ -63,6 +63,9 @@ input:focus{border-color:var(--ac);box-shadow:0 0 0 4px rgba(255,90,31,.16)}
 .troca{margin:16px 0 0;text-align:center;font-size:14px;color:var(--mut)}
 .seg{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:12px;color:var(--dim)}
 [hidden]{display:none!important}
+.lng{display:inline-flex;gap:2px;padding:3px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.35)}
+.lng a{font:700 11.5px/1 'Inter Tight',system-ui,sans-serif;letter-spacing:.06em;min-width:34px;min-height:30px;display:inline-grid;place-items:center;border-radius:999px;color:#b4b4bd;text-decoration:none}
+.lng a[aria-current]{background:#fff;color:#0a0a0c}
 @media(max-width:900px){main{grid-template-columns:1fr;gap:28px}.card{justify-self:center}.lado ul{display:none}.bg::after{background:linear-gradient(180deg,rgba(8,8,10,.6),rgba(8,8,10,.9) 50%,var(--bg))}.bg img{object-position:62% 20%}}
 @media(prefers-reduced-motion:reduce){.bg img{animation:none}}
 
@@ -81,8 +84,8 @@ main{display:flex!important;flex-direction:column;align-items:center;justify-con
 <body>
 <canvas id="plasma" aria-hidden="true"></canvas><div class="vinheta" aria-hidden="true"></div>
 <header class="top">
-  <span></span>
-  <a class="voltar" href="./">← Voltar ao site</a>
+  <span data-lng></span>
+  <a class="voltar" id="voltar" href="./">← Voltar ao site</a>
 </header>
 <main>
   <div class="marca"><img src="brand/infynix-logo.svg" alt="" width="150" height="92"><span class="ihub">INFYNIX<b>HUB</b></span></div>
@@ -113,64 +116,111 @@ main{display:flex!important;flex-direction:column;align-items:center;justify-con
   </section>
 </main>
 
+<script src="/assets/idioma.js?v=1"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
+InfxLng.junta([["Criar nova senha","Create a new password","Crear una nueva contraseña"],
+["Escolha uma senha nova para a sua conta.","Choose a new password for your account.","Elige una nueva contraseña para tu cuenta."],
+["Use o mesmo e-mail da sua compra para liberar o download.","Use the same email you used to buy, so your purchases show up.","Usa el mismo correo de tu compra para ver tus productos."],
+["Ocultar","Hide","Ocultar"],
+["Mostrar","Show","Mostrar"],
+["Criar conta grátis","Create free account","Crear cuenta gratis"],
+["Entrar na InfynixHub","Log in to InfynixHub","Entrar en InfynixHub"],
+["Leva menos de 1 minuto.","It takes less than 1 minute.","Toma menos de 1 minuto."],
+["Acesse sua conta para continuar.","Log in to your account to continue.","Entra en tu cuenta para continuar."],
+["Criar conta","Create account","Crear cuenta"],
+["Entrar","Log in","Entrar"],
+["Já tem conta?","Already have an account?","¿Ya tienes cuenta?"],
+["Ainda não tem conta?","Don't have an account yet?","¿Aún no tienes cuenta?"],
+["Crie sua conta grátis e cadastre seu primeiro produto.","Create your free account and add your first product.","Crea tu cuenta gratis y registra tu primer producto."],
+["Não foi possível entrar com o Google. Tente de novo.","Could not log in with Google. Please try again.","No fue posible entrar con Google. Inténtalo de nuevo."],
+["Digite seu e-mail acima e clique de novo em \"Esqueci minha senha\".","Type your email above and click \"I forgot my password\" again.","Escribe tu correo arriba y haz clic de nuevo en \"Olvidé mi contraseña\"."],
+["Não foi possível enviar agora. Tente em instantes.","Could not send it now. Please try again shortly.","No fue posible enviarlo ahora. Inténtalo en unos instantes."],
+["Pronto! Enviamos um link para criar uma nova senha no seu e-mail.","Done! We sent a link to create a new password to your email.","¡Listo! Enviamos a tu correo un enlace para crear una nueva contraseña."],
+["Confira o seu e-mail.","Please check your email address.","Revisa tu correo."],
+["A senha precisa ter pelo menos 6 caracteres.","The password must have at least 6 characters.","La contraseña debe tener al menos 6 caracteres."],
+["Conta criada! Confirme pelo link que enviamos para o seu e-mail e depois entre aqui.","Account created! Confirm it with the link we sent to your email, then log in here.","¡Cuenta creada! Confírmala con el enlace que enviamos a tu correo y luego entra aquí."],
+["E-mail ou senha incorretos.","Wrong email or password.","Correo o contraseña incorrectos."],
+["Confirme seu e-mail pelo link que enviamos antes de entrar.","Confirm your email with the link we sent before logging in.","Confirma tu correo con el enlace que enviamos antes de entrar."],
+["Este e-mail já tem conta. Clique em \"Entrar\".","This email already has an account. Click \"Log in\".","Este correo ya tiene cuenta. Haz clic en \"Entrar\"."],
+["Não foi possível continuar. Tente de novo.","Could not continue. Please try again.","No fue posible continuar. Inténtalo de nuevo."],
+["As duas senhas não são iguais.","The two passwords do not match.","Las dos contraseñas no son iguales."],
+["O link expirou. Peça um novo em \"Esqueci minha senha\".","The link has expired. Request a new one in \"I forgot my password\".","El enlace venció. Pide uno nuevo en \"Olvidé mi contraseña\"."],
+["Senha atualizada! Entrando...","Password updated! Logging in...","¡Contraseña actualizada! Entrando..."],
+["Entrar | InfynixHub","Log in | InfynixHub","Entrar | InfynixHub"],
+["← Voltar ao site","← Back to the site","← Volver al sitio"],
+["Continuar com Google","Continue with Google","Continuar con Google"],
+["ou com e-mail","or with email","o con correo"],
+["E-mail","Email","Correo"],
+["Senha","Password","Contraseña"],
+["voce@email.com","you@email.com","tu@email.com"],
+["Sua senha","Your password","Tu contraseña"],
+["Esqueci minha senha","I forgot my password","Olvidé mi contraseña"],
+["Nova senha","New password","Nueva contraseña"],
+["Mínimo de 6 caracteres","At least 6 characters","Mínimo de 6 caracteres"],
+["Repita a nova senha","Repeat the new password","Repite la nueva contraseña"],
+["Digite de novo","Type it again","Escríbela de nuevo"],
+["Salvar nova senha","Save new password","Guardar nueva contraseña"],
+["Ambiente seguro · dados protegidos","Secure environment · protected data","Entorno seguro · datos protegidos"]]);
+InfxLng.pagina();
+if(InfxLng.g!=='pt')document.getElementById('voltar').href='/'+InfxLng.g+'/';
 (function(){
+  const t=InfxLng.t;
   const sb = supabase.createClient('https://onsbuazkqfehkudhladt.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9uc2J1YXprcWZlaGt1ZGhsYWR0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgzNTI5OTgsImV4cCI6MjA5MzkyODk5OH0.ZypL6LHbPC_z971EDCTh6pVoA7g4qM6hWSWfWVO9a-M');
   const $ = id => document.getElementById(id);
-  const destino = (()=>{ const v = new URLSearchParams(location.search).get('volta')||''; return /^(?:(?:en|es)\/)?[a-z0-9_-]+\.html(\?[\w=&%-]*)?$/i.test(v) ? v : 'portal.html'; })();
+  const destino = (()=>{ const v = new URLSearchParams(location.search).get('volta')||''; return /^(?:(?:en|es)\/)?[a-z0-9_-]+\.html(\?[\w=&%-]*)?$/i.test(v) ? (InfxLng.g!=='pt' && /^portal\.html\?aba=compras/.test(v) ? InfxLng.com('compras.html') : v) : 'portal.html'; })();
   let criando = false, recuperando = /type=recovery/.test(location.hash);
 
   function msg(t, ok, alvo){ const m=$(alvo||'msg'); m.textContent=t||''; m.className='msg'+(ok?' ok':''); }
-  function modoNova(){ $('vEntrar').hidden=true; $('vNova').hidden=false; $('titulo').textContent='Criar nova senha'; $('subt').textContent='Escolha uma senha nova para a sua conta.'; setTimeout(()=>$('nova').focus(),100); }
+  function modoNova(){ $('vEntrar').hidden=true; $('vNova').hidden=false; $('titulo').textContent=t('Criar nova senha'); $('subt').textContent=t('Escolha uma senha nova para a sua conta.'); setTimeout(()=>$('nova').focus(),100); }
 
   sb.auth.onAuthStateChange((ev)=>{ if(ev==='PASSWORD_RECOVERY'){ recuperando=true; modoNova(); } });
   sb.auth.getSession().then(({data})=>{ if(recuperando) return; if(data && data.session) location.replace(destino); });
   if(recuperando) modoNova();
-  if(/aba=compras/.test(destino)) $('subt').textContent='Use o mesmo e-mail da sua compra para liberar o download.';
+  if(!recuperando && /aba=compras|^compras\.html/.test(destino)) $('subt').textContent=t('Use o mesmo e-mail da sua compra para liberar o download.');
 
-  $('olho').addEventListener('click',()=>{ const i=$('senha'), v=i.type==='password'; i.type=v?'text':'password'; $('olho').textContent=v?'Ocultar':'Mostrar'; });
+  $('olho').addEventListener('click',()=>{ const i=$('senha'), v=i.type==='password'; i.type=v?'text':'password'; $('olho').textContent=v?t('Ocultar'):t('Mostrar'); });
   $('troca').addEventListener('click',()=>{ criando=!criando;
-    $('titulo').textContent=criando?'Criar conta grátis':'Entrar na InfynixHub';
-    $('subt').textContent=criando?'Leva menos de 1 minuto.':'Acesse sua conta para continuar.';
-    $('enviar').textContent=criando?'Criar conta':'Entrar';
-    $('trocaT').textContent=criando?'Já tem conta?':'Ainda não tem conta?';
-    $('troca').textContent=criando?'Entrar':'Criar conta grátis';
+    $('titulo').textContent=criando?t('Criar conta grátis'):t('Entrar na InfynixHub');
+    $('subt').textContent=criando?t('Leva menos de 1 minuto.'):t('Acesse sua conta para continuar.');
+    $('enviar').textContent=criando?t('Criar conta'):t('Entrar');
+    $('trocaT').textContent=criando?t('Já tem conta?'):t('Ainda não tem conta?');
+    $('troca').textContent=criando?t('Entrar'):t('Criar conta grátis');
     $('esqueci').hidden=criando; $('senha').autocomplete=criando?'new-password':'current-password'; msg(''); });
 
-  if(!recuperando && new URLSearchParams(location.search).get('criar')==='1'){ $('troca').click(); if(/^produtor\.html/.test(destino)) $('subt').textContent='Crie sua conta grátis e cadastre seu primeiro produto.'; }
+  if(!recuperando && new URLSearchParams(location.search).get('criar')==='1'){ $('troca').click(); if(/^produtor\.html/.test(destino)) $('subt').textContent=t('Crie sua conta grátis e cadastre seu primeiro produto.'); }
   $('btnGoogle').addEventListener('click', async ()=>{
     const { error } = await sb.auth.signInWithOAuth({ provider:'google', options:{ redirectTo: new URL(destino, location.href).href } });
-    if(error) msg('Não foi possível entrar com o Google. Tente de novo.');
+    if(error) msg(t('Não foi possível entrar com o Google. Tente de novo.'));
   });
 
   $('esqueci').addEventListener('click', async ()=>{
     const email=$('email').value.trim();
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ msg('Digite seu e-mail acima e clique de novo em "Esqueci minha senha".'); $('email').focus(); return; }
-    const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: new URL('login.html', location.href).href });
-    msg(error ? 'Não foi possível enviar agora. Tente em instantes.' : 'Pronto! Enviamos um link para criar uma nova senha no seu e-mail.', !error);
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ msg(t('Digite seu e-mail acima e clique de novo em "Esqueci minha senha".')); $('email').focus(); return; }
+    const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: new URL(InfxLng.com('login.html'), location.href).href });
+    msg(error ? t('Não foi possível enviar agora. Tente em instantes.') : t('Pronto! Enviamos um link para criar uma nova senha no seu e-mail.'), !error);
   });
 
   $('form').addEventListener('submit', async e=>{
     e.preventDefault();
     const email=$('email').value.trim(), senha=$('senha').value;
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return msg('Confira o seu e-mail.');
-    if(senha.length<6) return msg('A senha precisa ter pelo menos 6 caracteres.');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return msg(t('Confira o seu e-mail.'));
+    if(senha.length<6) return msg(t('A senha precisa ter pelo menos 6 caracteres.'));
     const b=$('enviar'); b.disabled=true; msg('');
     try{
       if(criando){
         const { data, error } = await sb.auth.signUp({ email, password: senha, options:{ emailRedirectTo: new URL(destino, location.href).href } });
         if(error) throw error;
         if(data.session) location.href=destino;
-        else msg('Conta criada! Confirme pelo link que enviamos para o seu e-mail e depois entre aqui.', true);
+        else msg(t('Conta criada! Confirme pelo link que enviamos para o seu e-mail e depois entre aqui.'), true);
       } else {
         const { error } = await sb.auth.signInWithPassword({ email, password: senha });
         if(error) throw error;
         location.href=destino;
       }
     }catch(err){
-      const t=String(err.message||'');
-      msg(/Invalid login/i.test(t)?'E-mail ou senha incorretos.':/confirm/i.test(t)?'Confirme seu e-mail pelo link que enviamos antes de entrar.':/registered|already/i.test(t)?'Este e-mail já tem conta. Clique em "Entrar".':'Não foi possível continuar. Tente de novo.');
+      const m=String(err.message||'');
+      msg(/Invalid login/i.test(m)?t('E-mail ou senha incorretos.'):/confirm/i.test(m)?t('Confirme seu e-mail pelo link que enviamos antes de entrar.'):/registered|already/i.test(m)?t('Este e-mail já tem conta. Clique em "Entrar".'):t('Não foi possível continuar. Tente de novo.'));
     }
     b.disabled=false;
   });
@@ -178,13 +228,13 @@ main{display:flex!important;flex-direction:column;align-items:center;justify-con
   $('vNova').addEventListener('submit', async e=>{
     e.preventDefault();
     const a=$('nova').value, b=$('nova2').value;
-    if(a.length<6) return msg('A senha precisa ter pelo menos 6 caracteres.',false,'msg2');
-    if(a!==b) return msg('As duas senhas não são iguais.',false,'msg2');
+    if(a.length<6) return msg(t('A senha precisa ter pelo menos 6 caracteres.'),false,'msg2');
+    if(a!==b) return msg(t('As duas senhas não são iguais.'),false,'msg2');
     $('salvarNova').disabled=true;
     const { error } = await sb.auth.updateUser({ password:a });
     $('salvarNova').disabled=false;
-    if(error) return msg('O link expirou. Peça um novo em "Esqueci minha senha".',false,'msg2');
-    msg('Senha atualizada! Entrando...',true,'msg2'); setTimeout(()=>location.href=destino,900);
+    if(error) return msg(t('O link expirou. Peça um novo em "Esqueci minha senha".'),false,'msg2');
+    msg(t('Senha atualizada! Entrando...'),true,'msg2'); setTimeout(()=>location.href=destino,900);
   });
 })();
 </script>

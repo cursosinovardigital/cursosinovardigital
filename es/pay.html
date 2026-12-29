@@ -607,14 +607,14 @@ function sucesso(entrega){
   etapa(3); mostrar('v-sucesso'); try{trkCompra()}catch(e){}
   $('s-email').textContent=ant.email?'Compra registrada en el correo '+ant.email:'';
   const servico=(produto&&produto.tipo_produto)==='servico';
-  const a=$('s-acesso'), url=servico?('portal.html?aba=briefing&produto='+encodeURIComponent(produtoId)):((entrega&&entrega.tipo!=='area_membros'&&entrega.url)||'portal.html?aba=compras');
+  const a=$('s-acesso'), url=servico?('portal.html?aba=briefing&produto='+encodeURIComponent(produtoId)):((entrega&&entrega.tipo!=='area_membros'&&entrega.url)||'compras.html?lang=es');
   a.href=url;
   if(servico){
     a.removeAttribute('target');$('s-acesso-txt').textContent='Enviar el briefing del proyecto';
-    if(['5d6f6e08-ab12-471e-84fd-716ca8a6597a','764a1ac4-607b-4eb2-966a-f768c8c6e422'].includes(produtoId)){const box=document.createElement('div');box.className='upsell';box.innerHTML='<b>Seu 1º mês de administração do site é grátis</b><span>A equipe cuida das atualizações e do suporte do seu site. Depois do 1º mês, você continua por R$ 100/mês só se quiser. Não há cobrança automática: para continuar, é só contratar pela sua área.</span>';a.parentNode.appendChild(box)}
+    if(['5d6f6e08-ab12-471e-84fd-716ca8a6597a','764a1ac4-607b-4eb2-966a-f768c8c6e422'].includes(produtoId)){const box=document.createElement('div');box.className='upsell';box.innerHTML='<b>Tu primer mes de administración del sitio es gratis</b><span>El equipo se encarga de las actualizaciones y del soporte de tu sitio. Después del primer mes, continúas por R$ 100/mes solo si quieres. No hay cobro automático: para continuar, basta contratarlo desde tu cuenta.</span>';a.parentNode.appendChild(box)}
     $('s-aviso').textContent='Entra o crea tu cuenta con el mismo correo de la compra. En tu área cuentas lo que esperas y envías logo, fotos y redes sociales. ¿Dudas? Habla con el equipo por WhatsApp: +55 11 91991-2900.';
   }else if((produto&&produto.tipo_produto)==='software'){
-    a.removeAttribute('target');a.href='login.html?volta='+encodeURIComponent('portal.html?aba=compras');
+    a.removeAttribute('target');a.href='login.html?lang=es&volta='+encodeURIComponent('compras.html?lang=es');
     $('s-acesso-txt').textContent='Entrar y descargar el programa';
     $('s-aviso').textContent='Entra o crea tu cuenta con el mismo correo usado en la compra'+(ant.email?' ('+ant.email+')':'')+'. En Mis compras está la descarga del instalador para Windows, siempre disponible.';
   }else if(entrega&&entrega.tipo==='arquivo'){

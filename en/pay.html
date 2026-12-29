@@ -607,14 +607,14 @@ function sucesso(entrega){
   etapa(3); mostrar('v-sucesso'); try{trkCompra()}catch(e){}
   $('s-email').textContent=ant.email?'Purchase registered to '+ant.email:'';
   const servico=(produto&&produto.tipo_produto)==='servico';
-  const a=$('s-acesso'), url=servico?('portal.html?aba=briefing&produto='+encodeURIComponent(produtoId)):((entrega&&entrega.tipo!=='area_membros'&&entrega.url)||'portal.html?aba=compras');
+  const a=$('s-acesso'), url=servico?('portal.html?aba=briefing&produto='+encodeURIComponent(produtoId)):((entrega&&entrega.tipo!=='area_membros'&&entrega.url)||'compras.html?lang=en');
   a.href=url;
   if(servico){
     a.removeAttribute('target');$('s-acesso-txt').textContent='Send the project brief';
-    if(['5d6f6e08-ab12-471e-84fd-716ca8a6597a','764a1ac4-607b-4eb2-966a-f768c8c6e422'].includes(produtoId)){const box=document.createElement('div');box.className='upsell';box.innerHTML='<b>Seu 1º mês de administração do site é grátis</b><span>A equipe cuida das atualizações e do suporte do seu site. Depois do 1º mês, você continua por R$ 100/mês só se quiser. Não há cobrança automática: para continuar, é só contratar pela sua área.</span>';a.parentNode.appendChild(box)}
+    if(['5d6f6e08-ab12-471e-84fd-716ca8a6597a','764a1ac4-607b-4eb2-966a-f768c8c6e422'].includes(produtoId)){const box=document.createElement('div');box.className='upsell';box.innerHTML='<b>Your first month of website management is free</b><span>Our team takes care of updates and support for your website. After the first month, you continue for R$ 100/month only if you want. There is no automatic charge: to continue, just hire it from your account.</span>';a.parentNode.appendChild(box)}
     $('s-aviso').textContent='Sign in or create your account with the same email used for the purchase. In your area you tell us what you expect and send your logo, photos and social links. Questions? Talk to the team on WhatsApp: +55 11 91991-2900.';
   }else if((produto&&produto.tipo_produto)==='software'){
-    a.removeAttribute('target');a.href='login.html?volta='+encodeURIComponent('portal.html?aba=compras');
+    a.removeAttribute('target');a.href='login.html?lang=en&volta='+encodeURIComponent('compras.html?lang=en');
     $('s-acesso-txt').textContent='Sign in and download the app';
     $('s-aviso').textContent='Sign in or create your account with the same email used for the purchase'+(ant.email?' ('+ant.email+')':'')+'. The Windows installer is always available under My purchases.';
   }else if(entrega&&entrega.tipo==='arquivo'){

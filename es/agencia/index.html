@@ -1838,7 +1838,7 @@ main>section:has(+ section.cont){padding-bottom:36px!important}
     sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:PORTAL}}).then(function(r){if(r.error){sp.classList.add('out');say(tr(r.error))}})});
 
   $('auForgot').addEventListener('click',function(){var e=em.value.trim();if(!e){say('Escribe tu correo arriba y haz clic de nuevo en "Olvidé mi contraseña".');em.focus();return}
-    sb.auth.resetPasswordForEmail(e,{redirectTo:new URL('login.html',location.href).href}).then(function(r){r.error?say(tr(r.error)):say('Te enviamos un enlace para restablecer tu contraseña.',true)})});
+    sb.auth.resetPasswordForEmail(e,{redirectTo:new URL('login.html?lang=es',location.href).href}).then(function(r){r.error?say(tr(r.error)):say('Te enviamos un enlace para restablecer tu contraseña.',true)})});
 
   form.addEventListener('submit',function(ev){ev.preventDefault();say('');
     var e=em.value.trim(),p=pw.value;

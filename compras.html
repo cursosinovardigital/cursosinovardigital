@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minhas compras | InfynixHub</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0a0c">
+<link rel="icon" type="image/png" href="/brand/infynix-icon-64.png"><link rel="apple-touch-icon" href="/brand/infynix-icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="/assets/idioma.js?v=1"></script>
+<link rel="stylesheet" href="/assets/infx-page.css?v=1">
+<link rel="stylesheet" href="/assets/marca.css?v=1">
+<style>
+.logo{color:var(--ink)}
+.cab{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 24px;margin-bottom:26px}
+.cab h1{font-size:clamp(28px,4vw,42px);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:0}
+.cab p{color:var(--mut);font-size:15px;margin-top:8px;max-width:60ch;overflow-wrap:anywhere}
+.sair{background:none;border:0;color:var(--mut);font:600 14.5px 'Inter Tight',sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px;padding:0}
+.sair:hover{color:var(--ink)}
+.av{margin-bottom:18px;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,193,69,.35);background:rgba(255,193,69,.08);font-size:14.5px}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}
+.gr:has(.vz){display:block}
+.co{display:flex;flex-direction:column;overflow:hidden;border-radius:16px;border:1px solid var(--line);background:#121216}
+.co .cp{aspect-ratio:1450/1000;background:#1a1a20 center/cover no-repeat;display:grid;place-items:center;padding:18px;text-align:center;font-weight:800;font-size:20px;line-height:1.2}
+.co .in2{display:flex;flex-direction:column;flex:1;padding:16px}
+.co small{font-size:12.5px;font-weight:600;color:var(--mut)}
+.co h2{font-size:17px;line-height:1.3;letter-spacing:-.01em;margin:4px 0 6px}
+.co time{font-size:13px;color:var(--mut);margin-bottom:16px}
+.co .btn{margin-top:auto;min-height:46px;padding:10px 18px;color:#140500}
+.co .nt{margin-top:10px;font-size:13px;line-height:1.45;color:var(--mut)}
+.co .esp{margin-top:auto;font-size:14px;color:var(--mut)}
+.vz{text-align:center;padding:52px 22px}.vz h2{font-size:21px;margin-bottom:8px}.vz p{color:var(--mut);max-width:46ch;margin:0 auto 20px}
+.aj{margin-top:28px;font-size:14.5px;color:var(--mut)}.aj a{color:var(--ink);text-underline-offset:4px}
+a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" id="logo" href="/" aria-label="InfynixHub, página inicial"><span class="ix"><img src="/brand/infynix-logo.svg" alt="" width="72" height="44"><span class="ix-n">INFYNIX<b>HUB</b></span></span></a>
+  <nav><span data-lng></span></nav>
+</div></header>
+<main class="wrap">
+  <div class="cab"><div><h1>Minhas compras</h1><p id="quem">Carregando suas compras...</p></div><button class="sair" id="sair" type="button" hidden>Sair</button></div>
+  <div class="av" id="aviso" role="status" hidden></div>
+  <div class="gr" id="lista" aria-live="polite"></div>
+  <p class="aj">Não achou uma compra? Entre com o mesmo e-mail usado no pagamento. <a id="ajuda" href="/ajuda.html">Central de ajuda</a></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+InfxLng.junta([
+["Minhas compras | InfynixHub","My purchases | InfynixHub","Mis compras | InfynixHub"],
+["InfynixHub, página inicial","InfynixHub, home page","InfynixHub, página de inicio"],
+["Minhas compras","My purchases","Mis compras"],
+["Carregando suas compras...","Loading your purchases...","Cargando tus compras..."],
+["Sair","Log out","Cerrar sesión"],
+["Não achou uma compra? Entre com o mesmo e-mail usado no pagamento.","Missing a purchase? Log in with the same email you used to pay.","¿Falta una compra? Entra con el mismo correo que usaste en el pago."],
+["Central de ajuda","Help center","Centro de ayuda"],
+["Compras feitas com","Purchases made with","Compras hechas con"],
+["Confirme o seu e-mail para liberar as compras feitas com ele.","Confirm your email to see the purchases made with it.","Confirma tu correo para ver las compras hechas con él."],
+["Nenhuma compra neste e-mail","No purchases with this email","No hay compras con este correo"],
+["Se você comprou com outro e-mail, saia e entre com ele.","If you bought with another email, log out and log in with that one.","Si compraste con otro correo, cierra sesión y entra con ese."],
+["Ver produtos","See products","Ver productos"],
+["Não foi possível carregar suas compras","We could not load your purchases","No fue posible cargar tus compras"],
+["Suas compras estão salvas. Confira a internet e tente de novo.","Your purchases are safe. Check your connection and try again.","Tus compras están guardadas. Revisa tu conexión e inténtalo de nuevo."],
+["Tentar de novo","Try again","Intentar de nuevo"],
+["Curso","Course","Curso"],["E-book","E-book","E-book"],["Programa","Software","Programa"],["Aplicativo","App","Aplicación"],["Produto físico","Physical product","Producto físico"],["Mentoria","Mentoring","Mentoría"],["Serviço da agência","Agency service","Servicio de la agencia"],["Produto","Product","Producto"],
+["Comprado em","Purchased on","Comprado el"],["Acesso grátis desde","Free access since","Acceso gratis desde"],
+["Baixar","Download","Descargar"],["Baixar para Windows","Download for Windows","Descargar para Windows"],["Abrir curso","Open course","Abrir curso"],["Acessar","Open","Abrir"],["Enviar briefing","Send the brief","Enviar el briefing"],["Ver briefing","See the brief","Ver el briefing"],
+["Abra o arquivo baixado e siga o instalador. Se o Windows mostrar um aviso, clique em Mais informações e depois em Executar assim mesmo.","Open the downloaded file and follow the installer. If Windows shows a warning, click More info and then Run anyway.","Abre el archivo descargado y sigue el instalador. Si Windows muestra un aviso, haz clic en Más información y luego en Ejecutar de todas formas."],
+["Entrega em preparação","Delivery being prepared","Entrega en preparación"]
+]);
+InfxLng.pagina();
+(function(){
+  const t=InfxLng.t,g=InfxLng.g,$=i=>document.getElementById(i),U='https://onsbuazkqfehkudhladt.supabase.co',K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9uc2J1YXprcWZlaGt1ZGhsYWR0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgzNTI5OTgsImV4cCI6MjA5MzkyODk5OH0.ZypL6LHbPC_z971EDCTh6pVoA7g4qM6hWSWfWVO9a-M';
+  const loja=(g==='pt'?'':'/'+g)+'/vitrine.html',sb=supabase.createClient(U,K);
+  if(g!=='pt'){$('logo').href='/'+g+'/';$('ajuda').href='/'+g+'/ajuda.html'}
+  const el=(n,c,x)=>{const e=document.createElement(n);if(c)e.className=c;if(x)e.textContent=x;return e};
+  const TIPO={servico:'Serviço da agência',curso:'Curso',ebook:'E-book',software:'Programa',app:'Aplicativo',fisico:'Produto físico',mentoria:'Mentoria'};
+  // só abre endereço https ou página nossa
+  const seguro=u=>{try{const x=new URL(u,location.origin+'/');return x.protocol==='https:'||x.origin===location.origin?x.href:''}catch(e){return ''}};
+  const entrar=()=>location.replace(InfxLng.com('login.html?volta='+encodeURIComponent(InfxLng.com('compras.html'))));
+  function vazio(h,p,b,href,f){const v=el('div','vz card');v.append(el('h2','',h),el('p','',p));const a=el(href?'a':'button','btn btn-p',b);if(href)a.href=href;else{a.type='button';a.onclick=f}v.append(a);$('lista').replaceChildren(v)}
+  function cartao(c){
+    const a=c.acesso,d=el('article','co'),cp=el('div','cp'),b=el('div','in2'),im=c.capa_url&&seguro(c.capa_url);if(im)cp.style.backgroundImage='url("'+im.replace(/"/g,'%22')+'")';else cp.textContent=c.nome;
+    b.append(el('small','',t(TIPO[c.tipo]||'Produto')),el('h2','',c.nome));
+    if(c.comprado_em)b.append(el('time','',t(c.gratis?'Acesso grátis desde':'Comprado em')+' '+new Date(c.comprado_em).toLocaleDateString(InfxLng.data,{day:'numeric',month:'long',year:'numeric'})));
+    let u=a&&seguro(a.url);
+    if(!u)b.append(el('p','esp',t('Entrega em preparação')+(c.suporte?' · '+c.suporte:'')));
+    else{
+      const soft=a.tipo==='arquivo'&&c.tipo==='software';
+      if(a.tipo==='curso'&&InfxLng.pedido)u=InfxLng.com(u);
+      const l=el('a','btn btn-p',t(soft?'Baixar para Windows':a.tipo==='arquivo'?'Baixar':a.tipo==='curso'?'Abrir curso':a.tipo==='briefing'?(c.briefing?'Ver briefing':'Enviar briefing'):'Acessar'));
+      l.href=u;l.setAttribute('aria-label',l.textContent+': '+c.nome);if(a.tipo==='link'){l.target='_blank';l.rel='noopener'}b.append(l);
+      if(soft)b.append(el('p','nt',t('Abra o arquivo baixado e siga o instalador. Se o Windows mostrar um aviso, clique em Mais informações e depois em Executar assim mesmo.')));
+    }
+    cp.setAttribute('aria-hidden','true');d.append(cp,b);return d;
+  }
+  async function carregar(){
+    $('lista').replaceChildren();
+    try{
+      const s=(await sb.auth.getSession()).data.session;if(!s)return entrar();
+      $('sair').hidden=false;
+      const r=await fetch(U+'/functions/v1/minhas-compras',{headers:{Authorization:'Bearer '+s.access_token,apikey:K}});
+      if(r.status===401){await sb.auth.signOut({scope:'local'});return entrar()}
+      const d=await r.json();if(!r.ok)throw 0;
+      $('quem').textContent=t('Compras feitas com')+' '+s.user.email;
+      if(d.aviso){$('aviso').textContent=t(d.aviso);$('aviso').hidden=false}
+      if(!d.compras||!d.compras.length)return d.aviso?0:vazio(t('Nenhuma compra neste e-mail'),t('Se você comprou com outro e-mail, saia e entre com ele.'),t('Ver produtos'),loja);
+      $('lista').replaceChildren(...d.compras.map(cartao));
+    }catch(e){$('quem').textContent='';vazio(t('Não foi possível carregar suas compras'),t('Suas compras estão salvas. Confira a internet e tente de novo.'),t('Tentar de novo'),'',carregar)}
+  }
+  $('sair').onclick=async()=>{await sb.auth.signOut({scope:'local'});entrar()};
+  carregar();
+})();
+</script>
+</body>
+</html>
