@@ -203,7 +203,7 @@ footer,.rodape{color:var(--cinza)}
 </style>
 <link rel="icon" type="image/png" href="brand/infynix-icon-64.png"><link rel="apple-touch-icon" href="brand/infynix-icon-512.png">
 <link rel="stylesheet" href="/assets/botoes.css?v=1">
-<script src="/assets/ref.js?v=1"></script>
+<script src="/assets/ref.js?v=1"></script><script src="/assets/traducoes.js?v=1"></script>
 <link rel="stylesheet" href="/assets/marca.css?v=1">
 </head>
 <body>
@@ -379,7 +379,7 @@ async function carregar(){
   if(!produtoId){mostrar('v-indisponivel');return}
   try{
     const r=await fetch(`${SUPABASE_URL}/rest/v1/produtos?id=eq.${encodeURIComponent(produtoId)}&select=id,nome,preco,capa_url,descricao_vitrine,descricao,tipo_produto,status,config`,{headers:H});
-    produto=(await r.json())[0];
+    produto=(await r.json())[0];if(produto&&window.InfxTR)produto=InfxTR.prod(produto);
   }catch(e){}
   if(!produto||String(produto.status).toLowerCase()!=='ativo'){mostrar('v-indisponivel');return}
 

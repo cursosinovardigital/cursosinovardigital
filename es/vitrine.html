@@ -79,13 +79,13 @@
 <link rel="alternate" hreflang="x-default" href="https://infynixhub.com.br/vitrine.html">
 <link rel="stylesheet" href="/assets/botoes.css?v=1">
 <script src="/assets/ref.js?v=1"></script>
-<script src="/assets/versoes.js?v=2"></script>
+<script src="/assets/versoes.js?v=2"></script><script src="/assets/traducoes.js?v=1"></script>
 <link rel="stylesheet" href="/assets/marca.css?v=1">
 </head>
 <body>
 <header class="top"><div class="in">
   <a class="logo" href="es/" aria-label="InfynixHub, página de inicio"><span class="ix"><img src="/brand/infynix-logo.svg" alt="" width="72" height="44"><span class="ix-n">INFYNIX<b>HUB</b></span></span></a>
-  <nav><span class="lng" aria-label="Idioma"><a href="vitrine.html" hreflang="pt-BR">PT</a><a href="en/vitrine.html" hreflang="en">EN</a><a href="es/vitrine.html" hreflang="es" aria-current="true">ES</a></span><a href="infynix-hub/">Vender en el Hub</a><a href="es/ajuda.html">Ayuda</a><a class="cta" href="portal.html">Mi cuenta</a></nav>
+  <nav><span class="lng" aria-label="Idioma"><a href="vitrine.html" hreflang="pt-BR">PT</a><a href="en/vitrine.html" hreflang="en">EN</a><a href="es/vitrine.html" hreflang="es" aria-current="true">ES</a></span><a href="es/">Vender en el Hub</a><a href="es/ajuda.html">Ayuda</a><a class="cta" href="portal.html">Mi cuenta</a></nav>
 </div></header>
 
 <main class="wrap">
@@ -94,10 +94,10 @@
       <span class="kick">Vitrina InfynixHub</span>
       <h1 class="big">Productos de quien <em>hace que pase.</em></h1>
       <p class="lead">Cursos, e-books, programas, servicios y productos físicos de creadores independientes. Compra con Pix o tarjeta, o afíliate y gana comisión por venta.</p>
-      <div class="acts"><a class="btn btn-p" href="#produtos">Ver productos</a><a class="btn btn-s" href="login.html?criar=1&amp;volta=produtor.html">Quiero vender aquí</a></div>
+      <div class="acts"><a class="btn btn-p" href="es/vitrine.html#produtos">Ver productos</a><a class="btn btn-s" href="login.html?criar=1&amp;volta=produtor.html">Quiero vender aquí</a></div>
       <div class="pills"><span class="pill">Garantía de 7 días</span><span class="pill">Pix o tarjeta en 12 cuotas</span><span class="pill">Acceso en tu cuenta</span></div>
     </div>
-    <a class="card dest" id="dest" href="#produtos" style="text-decoration:none;display:none"></a>
+    <a class="card dest" id="dest" href="es/vitrine.html#produtos" style="text-decoration:none;display:none"></a>
   </section>
 
 
@@ -118,7 +118,7 @@
   </section>
 </main>
 
-<footer class="ft">InfynixHub · <a href="es/">Inicio</a> · <a href="infynix-hub/">Vender en el Hub</a> · <a href="es/ajuda.html">Centro de ayuda</a> · <a href="/afiliado.html">Hazte afiliado</a></footer>
+<footer class="ft">InfynixHub · <a href="es/">Inicio</a> · <a href="es/">Vender en el Hub</a> · <a href="es/ajuda.html">Centro de ayuda</a> · <a href="/afiliado.html">Hazte afiliado</a></footer>
 
 <script>
 const _sb=supabase.createClient('https://onsbuazkqfehkudhladt.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9uc2J1YXprcWZlaGt1ZGhsYWR0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgzNTI5OTgsImV4cCI6MjA5MzkyODk5OH0.ZypL6LHbPC_z971EDCTh6pVoA7g4qM6hWSWfWVO9a-M');
@@ -138,7 +138,7 @@ function card(p){
   return `<article class="card pc">
     <div class="th">${capa(p)}</div>
     <div class="bd">
-      <div class="lt"><span class="ct">${esc((CAT[p.categoria]?.icone?CAT[p.categoria].icone+' ':'')+(p.categoria||'General'))}</span>${TIPOS[t]?`<span class="tp">${TIPOS[t]}</span>`:''}</div>
+      <div class="lt"><span class="ct">${esc((CAT[p.categoria]?.icone?CAT[p.categoria].icone+' ':'')+InfxTR.cat(p.categoria||'Geral'))}</span>${TIPOS[t]?`<span class="tp">${TIPOS[t]}</span>`:''}</div>
       <h3><a href="${esc(p.pagina||'es/produto.html?id='+encodeURIComponent(p.id))}">${esc(p.nome)}</a></h3>
       ${p.descricao_vitrine||p.descricao?`<p>${esc(p.descricao_vitrine||p.descricao)}</p>`:''}
       <div class="ft2"><div class="pr"><b>${din(p.preco,p.moeda)}</b><small>${parc}</small></div></div>
@@ -147,7 +147,7 @@ function card(p){
 }
 function filtrar(){
   const q=norm($('q').value.trim()),o=$('ord').value;
-  let l=todos.filter(p=>(cat==='todos'||(p.categoria||'General')===cat)&&(!q||norm([p.nome,p.descricao_vitrine,p.categoria,p.subcategoria,TIPOS[String(p.tipo_produto||'').toLowerCase()]].join(' ')).includes(q)));
+  let l=todos.filter(p=>(cat==='todos'||(p.categoria||'Geral')===cat)&&(!q||norm([p.nome,p.descricao_vitrine,p.categoria,InfxTR.cat(p.categoria),p.subcategoria,TIPOS[String(p.tipo_produto||'').toLowerCase()]].join(' ')).includes(q)));
   if(o==='asc')l.sort((a,b)=>a.preco-b.preco);else if(o==='desc')l.sort((a,b)=>b.preco-a.preco);else if(o==='nome')l.sort((a,b)=>(a.nome||'').localeCompare(b.nome||''));;
   $('count').textContent=l.length?(l.length===1?'1 producto':l.length+' productos'):'';
   $('grid').innerHTML=l.length?l.map(card).join(''):`<div class="empty"><b>Ningún producto encontrado</b>Prueba otra búsqueda o categoría.</div>`;
@@ -155,7 +155,7 @@ function filtrar(){
 function categorias(){
   const c={};todos.forEach(p=>{const k=p.categoria||'Geral';c[k]=(c[k]||0)+1});
   const ord=k=>CAT[k]?.ordem??9999;
-  $('cats').innerHTML=`<button class="cat on" data-c="todos">Todos<span>${todos.length}</span></button>`+Object.entries(c).sort((a,b)=>(b[1]-a[1])||(ord(a[0])-ord(b[0]))).map(([k,n])=>`<button class="cat" data-c="${esc(k)}">${esc((CAT[k]?.icone?CAT[k].icone+' ':'')+k)}<span>${n}</span></button>`).join('');
+  $('cats').innerHTML=`<button class="cat on" data-c="todos">Todos<span>${todos.length}</span></button>`+Object.entries(c).sort((a,b)=>(b[1]-a[1])||(ord(a[0])-ord(b[0]))).map(([k,n])=>`<button class="cat" data-c="${esc(k)}">${esc((CAT[k]?.icone?CAT[k].icone+' ':'')+InfxTR.cat(k))}<span>${n}</span></button>`).join('');
 }
 function destaque(){
   const com=todos.filter(p=>p.capa_url&&String(p.tipo_produto||'').toLowerCase()!=='servico');const p=(com.length?com:todos)[0];if(!p)return;
@@ -167,7 +167,7 @@ $('q').addEventListener('input',filtrar);$('ord').addEventListener('change',filt
 (async()=>{
   const {data,error}=await _sb.from('produtos').select('id,nome,preco,moeda,capa_url,categoria,subcategoria,tipo_produto,descricao_vitrine,descricao,created_at').eq('status','Ativo').order('created_at',{ascending:false});
   if(error||!data){$('grid').innerHTML=`<div class="empty"><b>No se pudieron cargar los productos</b>Actualiza la página en unos instantes.</div>`;return}
-  todos=InfxEN.semRepetir(data);
+  todos=InfxEN.semRepetir(data).map(InfxTR.prod);
   try{if(window.InfxCat){const d=await InfxCat.carregar(_sb);CAT=d.porNome||{}}}catch(e){}
   categorias();destaque();filtrar();
   const qs=new URLSearchParams(location.search).get('q');if(qs){$('q').value=qs;filtrar()}
