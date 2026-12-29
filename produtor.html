@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>InfynixHub | Estúdio Maestro</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
-<script src="assets/categorias.js?v=2"></script>
+<script src="assets/categorias.js?v=2"></script><script src="assets/moeda.js?v=1"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -544,7 +544,7 @@ h1,h2,h3,.section-title,.hero-title{letter-spacing:-.02em}
 @media(max-width:820px){.prevw{grid-template-columns:1fr}.prevw-card{max-width:320px;transform:none}}
 </style>
 <link rel="stylesheet" href="/assets/botoes.css?v=1">
-<style>.table-container{overflow-x:auto}@media(max-width:1000px){.studio-tabs{overflow-x:auto;scrollbar-width:none;padding:0 10px}.studio-tab{flex:none}}@media(max-width:420px){header.top-bar .logo-top .brand-word{display:none!important}}</style>
+<style>.table-container{overflow-x:auto}@media(max-width:1000px){.studio-tabs{overflow-x:auto;scrollbar-width:none;padding:0 10px}.studio-tab{flex:none}}@media(max-width:480px){header.top-bar .logo-top .ix.ix>.ix-n.ix-n{display:none!important}header.top-bar .top-actions{gap:6px}}</style>
 <link rel="stylesheet" href="/assets/marca.css?v=1">
 </head>
 <body>
@@ -1799,8 +1799,8 @@ function obLinha(it) {
 async function iniciarEstrategias() {
   if (!produtoData) return;
   const { data: { user } } = await _supabase.auth.getUser(); if (!user) return;
-  const { data } = await _supabase.from('produtos').select('id,nome,preco,status,tipo_produto').eq('produtor_id', user.id).neq('id', produtoId);
-  OB_PRODS = (data || []).filter(p => String(p.status || '').toLowerCase() === 'ativo' && p.tipo_produto !== 'fisico');
+  const { data } = await _supabase.from('produtos').select('id,nome,preco,moeda,status,tipo_produto').eq('produtor_id', user.id).neq('id', produtoId);
+  OB_PRODS = (data || []).filter(p => String(p.status || '').toLowerCase() === 'ativo' && p.tipo_produto !== 'fisico' && !Moeda.usd(p) && !Moeda.usd(produtoData));
   const cfg = getConfig(), ob = cfg.order_bump || {}, ct = cfg.contador || {};
   document.getElementById('ob-ativo').checked = !!ob.ativo;
   document.getElementById('ob-painel').style.display = ob.ativo ? 'block' : 'none';
@@ -1875,7 +1875,10 @@ async function carregarProduto() {
   document.getElementById('sidebar-comissao').value = data.comissao_afiliado || '';
 
   // Atualizar preço no hero
-  document.getElementById('hero-preco').innerHTML = `<i class="fas fa-dollar-sign"></i> R$ ${Number(data.preco||0).toFixed(2).replace('.',',')}`;
+  document.getElementById('hero-preco').innerHTML = `<i class="fas fa-dollar-sign"></i> ${Moeda.de(data, data.preco)}`;
+  const usdP = Moeda.usd(data); window.MOEDA_PROD = usdP ? 'USD' : 'BRL';
+  ['edit-preco', 'sidebar-preco'].forEach(i => { const px = document.getElementById(i).previousElementSibling; if (px) px.textContent = usdP ? 'US$' : 'R$'; });
+  const lbP = document.getElementById('edit-preco').closest('.form-group')?.querySelector('.form-label'); if (lbP) lbP.textContent = usdP ? 'Preço (US$)' : 'Preço (R$)';
 
   atualizarCategorias(data.categoria || '', data.subcategoria || '');
 
@@ -2424,12 +2427,12 @@ function exportarAlunos() {
 async function carregarVendas() {
   const { data: vendas } = await _supabase.from('vendas').select('*').eq('produto_id', produtoId).order('created_at', { ascending: false }).limit(20);
   const total = vendas?.length || 0;
-  let bruto = 0;
-  (vendas || []).forEach(v => { bruto += Number(v.valor_total || 0); });
+
+  const liq = v => Number(v.valor_liquido || v.valor_total || 0);
   document.getElementById('kpi-vendas').innerText = total;
-  document.getElementById('kpi-faturamento').innerText = `R$ ${bruto.toFixed(2).replace('.',',')}`;
+  document.getElementById('kpi-faturamento').innerHTML = Moeda.soma(vendas, 'valor_total');
   document.getElementById('hero-stat-vendas').innerText = total;
-  document.getElementById('hero-stat-receita').innerText = `R$ ${bruto.toFixed(0)}`;
+  document.getElementById('hero-stat-receita').innerHTML = Moeda.soma(vendas, 'valor_total');
 
   const tbody = document.getElementById('vendas-body');
   if (!vendas || !vendas.length) {
@@ -2437,7 +2440,7 @@ async function carregarVendas() {
   } else {
     tbody.innerHTML = vendas.map(v => `<tr>
       <td style="font-weight:600;">${v.comprador || 'Anônimo'}</td>
-      <td style="font-weight:800;color:var(--orange);">R$ ${Number(v.valor_total||0).toFixed(2).replace('.',',')}</td>
+      <td style="font-weight:800;color:var(--orange);white-space:nowrap">${Moeda.de(v, v.valor_total)}</td>
       <td><span class="badge ${String(v.status||'').toLowerCase()==='paga'?'badge-success':'badge-warning'}">${v.status||'—'}</span></td>
       <td>${v.created_at ? new Date(v.created_at).toLocaleDateString('pt-BR') : '—'}</td>
     </tr>`).join('');
@@ -2452,20 +2455,20 @@ async function carregarVendas() {
       const comissao = brutoV - liquido;
       return `<tr>
         <td style="font-weight:600;">${v.comprador||'Anônimo'}</td>
-        <td>R$ ${brutoV.toFixed(2).replace('.',',')}</td>
-        <td style="color:var(--green);">R$ ${liquido.toFixed(2).replace('.',',')}</td>
-        <td style="color:var(--orange);">R$ ${comissao.toFixed(2).replace('.',',')}</td>
+        <td>${Moeda.de(v, brutoV)}</td>
+        <td style="color:var(--green);">${Moeda.de(v, liquido)}</td>
+        <td style="color:var(--orange);">${Moeda.de(v, comissao)}</td>
         <td><span class="badge ${String(v.status||'').toLowerCase()==='paga'?'badge-success':'badge-warning'}">${v.status||'—'}</span></td>
         <td>${v.created_at ? new Date(v.created_at).toLocaleDateString('pt-BR') : '—'}</td>
       </tr>`;
     }).join('');
   }
 
-  const ticketMedio = total > 0 ? bruto / total : 0;
-  document.getElementById('fin-bruto').innerText = `R$ ${bruto.toFixed(2).replace('.',',')}`;
-  document.getElementById('fin-liquido').innerText = `R$ ${(bruto * 0.9).toFixed(2).replace('.',',')}`;
-  document.getElementById('fin-comissoes').innerText = `R$ ${(bruto * 0.1).toFixed(2).replace('.',',')}`;
-  document.getElementById('fin-ticket').innerText = `R$ ${ticketMedio.toFixed(2).replace('.',',')}`;
+
+  document.getElementById('fin-bruto').innerHTML = Moeda.soma(vendas, 'valor_total');
+  document.getElementById('fin-liquido').innerHTML = Moeda.soma(vendas, liq);
+  document.getElementById('fin-comissoes').innerHTML = Moeda.soma(vendas, v => Number(v.valor_total || 0) - liq(v));
+  document.getElementById('fin-ticket').innerHTML = Moeda.media(vendas, 'valor_total');
 }
 
 // ── EXCLUIR PRODUTO ──
@@ -2590,14 +2593,14 @@ function atualizarPrevia() {
   const TIP = { curso: 'Curso', encapsulado: 'Físico', ebook: 'E-book', mentoria: 'Mentoria', assinatura: 'Assinatura', servico: 'Serviço', software: 'Programa', template: 'Template', evento: 'Evento', podcast: 'Podcast' };
   const preco = parseFloat(String(v('edit-preco')).replace(',', '.')) || 0;
   const tipo = v('edit-tipo');
-  const fmt = n => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  const fmt = n => n.toLocaleString('pt-BR', { style: 'currency', currency: window.MOEDA_PROD || 'BRL' });
   const set = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
   set('prevw-nome', v('edit-nome') || 'Nome do produto');
   set('prevw-desc', v('edit-descricao-vitrine') || v('edit-descricao') || 'Escreva uma descrição curta para a vitrine.');
   set('prevw-ct', v('edit-categoria') || 'Escolha uma categoria');
   set('prevw-tp', TIP[tipo] || 'Produto');
   set('prevw-preco', fmt(preco));
-  set('prevw-parc', tipo === 'assinatura' ? 'por mês' : (preco >= 20 ? 'ou 12x de ' + fmt(preco / 12) : 'pagamento único'));
+  set('prevw-parc', tipo === 'assinatura' ? 'por mês' : (preco >= 20 && window.MOEDA_PROD !== 'USD' ? 'ou 12x de ' + fmt(preco / 12) : 'pagamento único'));
   const com = parseFloat(v('edit-comissao')) || 0; const ce = document.getElementById('prevw-com');
   if (ce) { ce.hidden = !(com > 0); ce.textContent = com + '% p/ afiliado'; }
   const th = document.getElementById('prevw-th'); const capa = (document.getElementById('hero-capa') || {}).src || (produtoData && produtoData.capa_url) || '';

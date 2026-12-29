@@ -51,7 +51,7 @@ async function tabela(produto){
   const v=await q.order('created_at',{ascending:false}).limit(50),l=v.data||[];
   $('tv').innerHTML=v.error?vz('Não foi possível carregar as vendas agora. Atualize a página em instantes.'):l.length?`<table><thead><tr><th>Data</th>${produto?'':'<th>Produto</th>'}<th>Situação</th><th>Comissão</th></tr></thead><tbody>${l.map(x=>`<tr><td>${new Date(x.created_at).toLocaleDateString('pt-BR')}</td>${produto?'':`<td>${esc((L.find(p=>p.id===x.produto_id)||{}).nome||'Produto')}</td>`}<td>${esc(ST[String(x.status||'').toLowerCase()]||x.status||'-')}</td><td>${din(x.comissao_afiliado)}</td></tr>`).join('')}</tbody></table>`:vz('Ainda não há vendas pelo seu link. Quando alguém comprar, a venda aparece aqui.');
 }
-const CAMPOS='id,nome,preco,moeda,capa_url,url_pagina,comissao_afiliado,produtor_id,tipo_produto,descricao_vitrine,descricao',vale=p=>p&&Number(p.comissao_afiliado)>0&&String(p.tipo_produto||'').toLowerCase()!=='servico'&&!/^\s*teste\b/i.test(p.nome||'');
+const CAMPOS='id,nome,preco,moeda,capa_url,url_pagina,comissao_afiliado,produtor_id,tipo_produto,descricao_vitrine,descricao',vale=p=>p&&Number(p.comissao_afiliado)>0&&String(p.moeda||'BRL').toUpperCase()==='BRL'/* venda em dólar ainda não credita comissão */&&String(p.tipo_produto||'').toLowerCase()!=='servico'&&!/^\s*teste\b/i.test(p.nome||'');
 // lista: cada produto abre a página dele
 function item(p){
   const tem=meus.has(p.id)||dono(p);

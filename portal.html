@@ -16,6 +16,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
     <script src="assets/categorias.js?v=2"></script>
+    <script src="assets/moeda.js?v=1"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
 function fmtBRL(n){return Number(n||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
@@ -676,12 +677,11 @@ try{document.documentElement.dataset.tema=localStorage.getItem("infx_tema")||"es
         .kpi-4{grid-template-columns:repeat(4,minmax(0,1fr))}
         .kpi-3{grid-template-columns:repeat(3,minmax(0,1fr))}
         .kpi-value{word-break:normal;overflow-wrap:normal;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-        .dash-filters{display:grid;grid-template-columns:150px minmax(0,260px) 96px;gap:10px;margin-bottom:20px}
+        .dash-filters{display:grid;grid-template-columns:150px minmax(0,260px);gap:10px;margin-bottom:20px}
         .dash-filters .search-input{width:100%;min-width:0}
         @media (max-width: 900px){.kpi-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
         @media (max-width: 640px){
-            .dash-filters{grid-template-columns:1fr 1fr 84px;gap:8px}
-            .dash-filters #filtro-produto{grid-column:1 / -1;grid-row:2}
+            .dash-filters{grid-template-columns:1fr;gap:8px}
             .kpi-4,.kpi-3{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
             .kpi-card{padding:14px 14px 16px;border-radius:16px}
             .kpi-card .kpi-icon{width:32px;height:32px;margin-bottom:10px}
@@ -1073,7 +1073,6 @@ html[data-tema="escuro"] .arena-card[data-tier="1"]{--auraT:#D5DEE8}html[data-te
                 <select id="filtro-produto" class="search-input" onchange="carregarDadosDashboard()">
                     <option value="">Todos os produtos</option>
                 </select>
-                <select class="search-input" aria-label="Moeda"><option>BRL</option></select>
             </div>
 
             <div class="kpi-grid kpi-4">
@@ -1943,14 +1942,14 @@ async function ativarAlertas() {
         document.getElementById('modal-vitrine-img').src = prod.capa_url || 'https://placehold.co/600x400';
         document.getElementById('modal-vitrine-title').innerText = prod.nome || 'Produto';
         document.getElementById('modal-vitrine-desc').innerText = prod.descricao_vitrine || prod.descricao || 'Sem descrição';
-        document.getElementById('modal-vitrine-price').innerText = 'R$ ' + (prod.preco || 0);
+        document.getElementById('modal-vitrine-price').innerText = Moeda.de(prod, prod.preco);
         document.getElementById('modal-vitrine-categoria').innerText = prod.categoria || 'PRODUTO';
         document.getElementById('modal-vitrine-btn').onclick = function () { window.location.href = 'pay.html?id=' + prod.id; };
     }
 
     // afiliados: mesma conta do servidor (a porcentagem vale sobre o que sobra depois da taxa)
     const ganhoAfi = (p) => { const v = Number(p.preco || 0), t = Math.min(v, Math.round((v * .079 + 1) * 100) / 100); return Math.max(0, Math.round((v - t) * Number(p.comissao_afiliado || 0)) / 100); };
-    const podeAfiliar = (p) => String(p.status || '').toLowerCase() === 'ativo' && Number(p.comissao_afiliado) > 0 && String(p.tipo_produto || '').toLowerCase() !== 'servico' && !/^\s*teste\b/i.test(p.nome || '');
+    const podeAfiliar = (p) => String(p.status || '').toLowerCase() === 'ativo' && Number(p.comissao_afiliado) > 0 && String(p.tipo_produto || '').toLowerCase() !== 'servico' && !Moeda.usd(p) /* a venda em dólar ainda não credita comissão */ && !/^\s*teste\b/i.test(p.nome || '');
     function verProdutos(v) {
         const afi = v === 'afi';
         document.getElementById('ver-prod').hidden = afi; document.getElementById('ver-afi').hidden = !afi; document.getElementById('acoes-produtos').hidden = afi;
@@ -1964,7 +1963,7 @@ async function ativarAlertas() {
         const { data: { session } } = await _supabase.auth.getSession(); if (!session) return; const uid = session.user.id;
         const [f, v] = await Promise.all([_supabase.from('afiliacoes').select('produto_id').eq('user_id', uid), _supabase.rpc('minhas_comissoes')]);
         const ids = (f.data || []).map(x => x.produto_id);
-        const r = ids.length ? await _supabase.from('produtos').select('id,nome,preco,capa_url,comissao_afiliado,tipo_produto,status').in('id', ids) : { data: [] };
+        const r = ids.length ? await _supabase.from('produtos').select('id,nome,preco,moeda,capa_url,comissao_afiliado,tipo_produto,status').in('id', ids) : { data: [] };
         if (f.error || r.error) { el.innerHTML = '<div class="afi-vazio"><p style="margin:0">Não foi possível carregar os produtos agora. Atualize a página em instantes.</p></div>'; return; }
         const ok = (v.data || []).filter(x => ['approved','paga','pago','aprovada','aprovado'].includes(String(x.status || '').toLowerCase()));
         const lista = (r.data || []).filter(podeAfiliar);
@@ -1987,14 +1986,12 @@ async function ativarAlertas() {
         const aprovadas = todasVendas.filter(v => meusIds.has(v.produto_id) && APROV.includes(String(v.status || '').toLowerCase()));
         const totalProdutos = data.filter(p => String(p.status || '').toLowerCase() === 'ativo').length;
         const totalVendas = aprovadas.length;
-        const faturamentoTotal = aprovadas.reduce((sum, v) => sum + Number(v.valor_total || 0), 0);
         document.getElementById('kpi-produtos-total').innerText = totalProdutos;
         document.getElementById('kpi-produtos-vendas').innerText = totalVendas;
-        document.getElementById('kpi-produtos-faturamento').innerText = 'R$ ' + fmtBRL(faturamentoTotal);
+        document.getElementById('kpi-produtos-faturamento').innerHTML = Moeda.soma(aprovadas, 'valor_total');
         document.getElementById('product-list-body').innerHTML = data.map(p => {
             const vendasProduto = todasVendas.filter(v => String(v.produto_id) === String(p.id));
             const totalVendasP = vendasProduto.length;
-            const faturamento = vendasProduto.reduce((sum, v) => sum + Number(v.valor_total || 0), 0);
             return `<div class="glass-card produto-card" style="padding:20px;border-radius:20px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">
                 <div style="display:flex;align-items:center;gap:18px;flex:1;min-width:300px;">
                     <img src="${p.capa_url || 'brand/infynix-icon-512.png'}" style="width:100px;height:100px;object-fit:cover;border-radius:var(--radius-md);flex-shrink:0;">
@@ -2002,9 +1999,9 @@ async function ativarAlertas() {
                         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;"><div style="font-family:var(--font-display);font-size:20px;font-weight:800;color:var(--text);">${p.nome || 'Produto sem nome'}</div><span class="badge badge-success">ATIVO</span></div>
                         <div style="color:var(--text-2);font-size:13px;line-height:1.6;margin-bottom:14px;">${p.descricao || 'Seu produto já está publicado e pronto para vendas.'}</div>
                         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-                            <div style="background:var(--surface-2);padding:10px 14px;border-radius:var(--radius-md);border:1px solid var(--border);"><div style="font-size:9.5px;color:var(--text-3);font-weight:700;text-transform:uppercase;letter-spacing:.4px;">Preço</div><div style="font-size:16px;font-weight:800;margin-top:2px;">R$ ${fmtBRL(Number(p.preco || 0))}</div></div>
+                            <div style="background:var(--surface-2);padding:10px 14px;border-radius:var(--radius-md);border:1px solid var(--border);"><div style="font-size:9.5px;color:var(--text-3);font-weight:700;text-transform:uppercase;letter-spacing:.4px;">Preço</div><div style="font-size:16px;font-weight:800;margin-top:2px;">${Moeda.de(p, p.preco)}</div></div>
                             <div style="background:var(--surface-2);padding:10px 14px;border-radius:var(--radius-md);border:1px solid var(--border);"><div style="font-size:9.5px;color:var(--text-3);font-weight:700;text-transform:uppercase;letter-spacing:.4px;">Vendas</div><div style="font-size:16px;font-weight:800;margin-top:2px;">${totalVendasP}</div></div>
-                            <div style="background:var(--surface-2);padding:10px 14px;border-radius:var(--radius-md);border:1px solid var(--border);"><div style="font-size:9.5px;color:var(--text-3);font-weight:700;text-transform:uppercase;letter-spacing:.4px;">Faturamento</div><div style="font-size:16px;font-weight:800;margin-top:2px;color:var(--green);">R$ ${fmtBRL(faturamento)}</div></div>
+                            <div style="background:var(--surface-2);padding:10px 14px;border-radius:var(--radius-md);border:1px solid var(--border);"><div style="font-size:9.5px;color:var(--text-3);font-weight:700;text-transform:uppercase;letter-spacing:.4px;">Faturamento</div><div style="font-size:16px;font-weight:800;margin-top:2px;color:var(--green);">${vendasProduto.length ? Moeda.soma(vendasProduto, 'valor_total') : Moeda.de(p, 0)}</div></div>
                         </div>
                     </div>
                 </div>
@@ -2184,26 +2181,23 @@ async function ativarAlertas() {
             if (selectProduto && selectProduto.options.length <= 1) { (produtos || []).forEach(prod => { selectProduto.innerHTML += `<option value="${prod.id}">${prod.nome}</option>`; }); }
             if (errVendas) { console.error(errVendas); return; }
             if (!vendas) return;
-            let totalBruto = 0, totalLiquidoPago = 0, totalComissoesAfiliadosPendente = 0;
+            let totalComissoesAfiliadosPendente = 0; const pagas = [];
             vendas.forEach(v => {
-                const valorTotal = Number(v.valor_total) || 0;
                 const statusLimpo = String(v.status || '').toLowerCase();
-                totalBruto += valorTotal;
                 if (statusLimpo === 'paga' || statusLimpo === 'pago' || statusLimpo === 'approved') {
-                    totalLiquidoPago += Number(v.valor_liquido || v.valor_total) || 0;
+                    pagas.push(v);
                     if (v.afiliado_id && v.comissao_paga === false) {
                         totalComissoesAfiliadosPendente += Number(v.comissao_afiliado || 0);
                     }
                 }
             });
-            const lucroRealDono = totalLiquidoPago; // valor_liquido já vem sem a taxa e sem a comissão do afiliado
-            const ticketMedio = vendas.length > 0 ? totalBruto / vendas.length : 0;
-            if (document.getElementById('dash-total-vendas')) document.getElementById('dash-total-vendas').innerText = `R$ ${fmtBRL(totalBruto)}`;
-            if (document.getElementById('dash-valor-liquido')) document.getElementById('dash-valor-liquido').innerText = `R$ ${fmtBRL(lucroRealDono)}`;
+            // valor_liquido já vem sem a taxa e sem a comissão do afiliado. Real e dólar ficam separados.
+            if (document.getElementById('dash-total-vendas')) document.getElementById('dash-total-vendas').innerHTML = Moeda.soma(vendas, 'valor_total');
+            if (document.getElementById('dash-valor-liquido')) document.getElementById('dash-valor-liquido').innerHTML = Moeda.soma(pagas, v => v.valor_liquido || v.valor_total);
             if (document.getElementById('dash-count-vendas')) document.getElementById('dash-count-vendas').innerText = vendas.length;
-            if (document.getElementById('dash-ticket-medio')) document.getElementById('dash-ticket-medio').innerText = `R$ ${fmtBRL(ticketMedio)}`;
+            if (document.getElementById('dash-ticket-medio')) document.getElementById('dash-ticket-medio').innerHTML = Moeda.media(vendas, 'valor_total');
             if (salesChartInstance) {
-                const vendasParaGrafico = vendas.filter(v => { const s = String(v.status || '').toLowerCase().trim(); return s === 'paga' || s === 'pago' || s === 'approved'; }).slice(0, 7).reverse();
+                const vendasParaGrafico = vendas.filter(v => { const s = String(v.status || '').toLowerCase().trim(); return !Moeda.usd(v) && (s === 'paga' || s === 'pago' || s === 'approved'); }).slice(0, 7).reverse();
                 if (vendasParaGrafico.length === 0) { salesChartInstance.data.labels = ['V1','V2','V3','V4','V5','V6','V7']; salesChartInstance.data.datasets[0].data = [0,0,0,0,0,0,0]; } else { salesChartInstance.data.labels = vendasParaGrafico.map((_, i) => `V${i + 1}`); salesChartInstance.data.datasets[0].data = vendasParaGrafico.map(v => Number(v.valor_total || 0)); }
                 salesChartInstance.update();
             }
@@ -2218,13 +2212,13 @@ const brlF = v => 'R$ ' + fmtBRL(Number(v||0));
             const s = sd || {};
             const set = (id, t) => { const el = document.getElementById(id); if (el) el.innerText = t; };
             set('finan-saldo', brlF(s.disponivel)); set('finan-vendas', (s.vendas_qtd || 0) + (s.comissoes_qtd || 0));
-            if (s.a_liberar != null) set('finan-regra', `A liberar: ${brlF(s.a_liberar)}. Cada venda libera 90% depois de 30 dias e os outros 10% depois de 90 dias, para cobrir reembolsos.`); set('finan-saques', brlF(s.sacado)); set('finan-pendente', brlF(s.pendente)); set('finan-total', brlF(Number(s.vendas || 0) + Number(s.comissoes || 0)));
+            if (s.a_liberar != null) set('finan-regra', `A liberar: ${brlF(s.a_liberar)}. Cada venda libera 90% depois de 30 dias e os outros 10% depois de 90 dias, para cobrir reembolsos.${Number(s.usd) > 0 ? ` As vendas em dólar (US$ ${fmtBRL(s.usd)}) ficam fora deste saldo: a Stripe paga direto na sua conta bancária.` : ''}`); set('finan-saques', brlF(s.sacado)); set('finan-pendente', brlF(s.pendente)); { const ft = document.getElementById('finan-total'); if (ft) ft.innerHTML = Moeda.texto(Number(s.vendas || 0) + Number(s.comissoes || 0), Number(s.usd || 0)); }
             const APR = ['approved','paga','pago','aprovada','aprovado'];
-            const [vp, vc] = await Promise.all([_supabase.from('vendas').select('created_at,valor_total,valor_liquido,produtor_id,status').eq('produtor_id', uid).order('created_at', { ascending: false }).limit(50), _supabase.rpc('minhas_comissoes').limit(50)]);
+            const [vp, vc] = await Promise.all([_supabase.from('vendas').select('created_at,valor_total,valor_liquido,produtor_id,status,metodo_pagamento').eq('produtor_id', uid).order('created_at', { ascending: false }).limit(50), _supabase.rpc('minhas_comissoes').limit(50)]);
             const vendas = [...(vp.data || []), ...(vc.data || []).map(v => ({ ...v, comissao: true }))].sort((a, b) => String(b.created_at).localeCompare(String(a.created_at)));
             const mov = (vendas || []).filter(v => APR.includes(String(v.status).toLowerCase())).slice(0, 10);
             const extratoBody = document.getElementById('financeiro-extrato-body');
-            if (extratoBody) extratoBody.innerHTML = mov.length ? mov.map(v => { const af = !!v.comissao; const val = af ? v.comissao_afiliado : v.valor_liquido; return `<tr><td style="padding:14px;">${af ? 'Comissão' : 'Venda'}</td><td style="padding:14px;">${af ? 'Comissão de afiliado' : 'Venda aprovada'}</td><td style="padding:14px;"><span class="badge badge-success">Aprovada</span></td><td style="padding:14px;">${new Date(v.created_at).toLocaleDateString('pt-BR')}</td><td style="padding:14px;text-align:right;font-weight:700;">${brlF(val)}</td></tr>`; }).join('') : `<tr><td colspan="5" style="padding:24px;text-align:center;color:var(--text-3);">Nenhuma venda aprovada ainda.</td></tr>`;
+            if (extratoBody) extratoBody.innerHTML = mov.length ? mov.map(v => { const af = !!v.comissao; const val = af ? v.comissao_afiliado : v.valor_liquido; return `<tr><td style="padding:14px;">${af ? 'Comissão' : 'Venda'}</td><td style="padding:14px;">${af ? 'Comissão de afiliado' : 'Venda aprovada'}</td><td style="padding:14px;"><span class="badge badge-success">Aprovada</span></td><td style="padding:14px;">${new Date(v.created_at).toLocaleDateString('pt-BR')}</td><td style="padding:14px;text-align:right;font-weight:700;">${Moeda.de(v, val)}</td></tr>`; }).join('') : `<tr><td colspan="5" style="padding:24px;text-align:center;color:var(--text-3);">Nenhuma venda aprovada ainda.</td></tr>`;
             const { data: saques } = await _supabase.from('saques').select('*').eq('user_id', uid).order('created_at', { ascending: false });
             const saquesBody = document.getElementById('financeiro-saques-body');
             if (saquesBody) saquesBody.innerHTML = (saques && saques.length) ? saques.map(q => `<tr><td style="padding:14px;font-weight:700;">${brlF(q.valor)}</td><td style="padding:14px;">${q.chave_pix ? String(q.chave_pix).replace(/</g,'&lt;') : '—'}</td><td style="padding:14px;"><span class="badge ${String(q.status).toLowerCase() === 'pendente' ? 'badge-warning' : 'badge-success'}">${String(q.status || '').replace(/</g,'&lt;')}</span></td><td style="padding:14px;">${new Date(q.created_at).toLocaleDateString('pt-BR')}</td></tr>`).join('') : `<tr><td colspan="4" style="padding:24px;text-align:center;color:var(--text-3);">Nenhum saque encontrado.</td></tr>`;
@@ -2249,9 +2243,9 @@ const brlF = v => 'R$ ' + fmtBRL(Number(v||0));
         const resumoExistente = document.getElementById('resumo-vendas-dinamico');
         if (resumoExistente) resumoExistente.remove();
         if (vendas && vendas.length > 0) {
-            const resumo = vendas.reduce((acc, v) => { const nome = v.produtos?.nome || 'Produto Removido'; acc[nome] = (acc[nome] || 0) + Number(v.valor_total || 0); return acc; }, {});
+            const resumo = vendas.reduce((acc, v) => { const nome = v.produtos?.nome || 'Produto Removido'; (acc[nome] = acc[nome] || []).push(v); return acc; }, {});
             let resumoHTML = `<div id="resumo-vendas-dinamico" style="display:flex;gap:12px;margin-bottom:18px;flex-wrap:wrap;">`;
-            for (const [prod, total] of Object.entries(resumo)) { resumoHTML += `<div style="background:var(--surface);padding:12px 18px;border-radius:var(--radius-md);border:1px solid var(--border);box-shadow:var(--shadow-xs);"><small style="display:block;color:var(--orange);font-weight:800;font-size:9.5px;text-transform:uppercase;margin-bottom:3px;">${prod}</small><span style="font-weight:800;color:var(--text);font-size:15px;">R$ ${fmtBRL(total)}</span></div>`; }
+            for (const [prod, lista] of Object.entries(resumo)) { resumoHTML += `<div style="background:var(--surface);padding:12px 18px;border-radius:var(--radius-md);border:1px solid var(--border);box-shadow:var(--shadow-xs);"><small style="display:block;color:var(--orange);font-weight:800;font-size:9.5px;text-transform:uppercase;margin-bottom:3px;">${prod}</small><span style="font-weight:800;color:var(--text);font-size:15px;">${Moeda.soma(lista, 'valor_total')}</span></div>`; }
             resumoHTML += `</div>`;
             const containerTabela = document.querySelector('#aba-vendas .table-container');
             const divResumo = document.createElement('div');
@@ -2261,7 +2255,7 @@ const brlF = v => 'R$ ' + fmtBRL(Number(v||0));
         const tbodyVendas = document.getElementById('sales-list-body');
         if (tbodyVendas) {
             if (!vendas || vendas.length === 0) { tbodyVendas.innerHTML = `<tr><td colspan="5" style="text-align:center;padding:36px;color:var(--text-3);">Nenhuma venda encontrada para o filtro selecionado.</td></tr>`; }
-            else { tbodyVendas.innerHTML = vendas.map(v => `<tr><td style="font-weight:700;color:var(--orange)">#${v.id.toString().slice(0,8)}</td><td>${v.produtos?.nome || 'Produto'}${v.endereco ? `<div style="font-size:12px;color:var(--text-3);margin-top:4px;line-height:1.45">📦 ${escB(v.nome_comprador||'')} · ${escB(v.telefone||'')}<br>${escB(v.endereco.rua)}, ${escB(v.endereco.numero)}${v.endereco.complemento?' - '+escB(v.endereco.complemento):''} · ${escB(v.endereco.bairro)} · ${escB(v.endereco.cidade)}/${escB(v.endereco.uf)} · CEP ${escB(v.endereco.cep)}</div>` : ''}</td><td style="font-weight:700">R$ ${fmtBRL(Number(v.valor_total))}</td><td>${new Date(v.created_at).toLocaleDateString('pt-BR')}</td><td><span class="badge ${String(v.status||'').toLowerCase() === 'paga' ? 'badge-success' : 'badge-warning'}">${v.status}</span></td></tr>`).join(''); }
+            else { tbodyVendas.innerHTML = vendas.map(v => `<tr><td style="font-weight:700;color:var(--orange)">#${v.id.toString().slice(0,8)}</td><td>${v.produtos?.nome || 'Produto'}${v.endereco ? `<div style="font-size:12px;color:var(--text-3);margin-top:4px;line-height:1.45">📦 ${escB(v.nome_comprador||'')} · ${escB(v.telefone||'')}<br>${escB(v.endereco.rua)}, ${escB(v.endereco.numero)}${v.endereco.complemento?' - '+escB(v.endereco.complemento):''} · ${escB(v.endereco.bairro)} · ${escB(v.endereco.cidade)}/${escB(v.endereco.uf)} · CEP ${escB(v.endereco.cep)}</div>` : ''}</td><td style="font-weight:700;white-space:nowrap">${Moeda.de(v, v.valor_total)}</td><td>${new Date(v.created_at).toLocaleDateString('pt-BR')}</td><td><span class="badge ${String(v.status||'').toLowerCase() === 'paga' ? 'badge-success' : 'badge-warning'}">${v.status}</span></td></tr>`).join(''); }
         }
     }
 
@@ -2309,7 +2303,7 @@ const brlF = v => 'R$ ' + fmtBRL(Number(v||0));
         document.getElementById('modal-product-title').innerText = "Editar produto";
         const linkCheckout = new URL("pay.html?id=" + encodeURIComponent(p.id), location.href).href;
         const linksTable = document.getElementById('prod-links-table');
-        if (linksTable) { linksTable.innerHTML = `<tr><td style="font-weight:600;font-size:13px;">Checkout Maestro</td><td><div style="display:flex;gap:6px;align-items:center;"><input type="text" readonly class="search-input" style="padding:8px;font-size:11px;width:220px;background:var(--surface-2);" value="${linkCheckout}"><button class="btn-primary" style="padding:7px 10px;font-size:10px;" onclick="copyToClipboard('${linkCheckout}')"><i class="far fa-copy"></i></button></div></td><td><span class="badge badge-info">Padrão</span></td><td>R$ ${fmtBRL(p.preco)}</td><td style="text-align:right"><i class="fas fa-external-link-alt" style="cursor:pointer;color:var(--text-3)" onclick="window.open('${linkCheckout}', '_blank')"></i></td></tr>`; }
+        if (linksTable) { linksTable.innerHTML = `<tr><td style="font-weight:600;font-size:13px;">Checkout Maestro</td><td><div style="display:flex;gap:6px;align-items:center;"><input type="text" readonly class="search-input" style="padding:8px;font-size:11px;width:220px;background:var(--surface-2);" value="${linkCheckout}"><button class="btn-primary" style="padding:7px 10px;font-size:10px;" onclick="copyToClipboard('${linkCheckout}')"><i class="far fa-copy"></i></button></div></td><td><span class="badge badge-info">Padrão</span></td><td>${Moeda.de(p, p.preco)}</td><td style="text-align:right"><i class="fas fa-external-link-alt" style="cursor:pointer;color:var(--text-3)" onclick="window.open('${linkCheckout}', '_blank')"></i></td></tr>`; }
         openProductModal();
     }
 
@@ -2377,7 +2371,7 @@ const brlF = v => 'R$ ' + fmtBRL(Number(v||0));
 
     async function carregarAfiliados() {
         const APR = ['approved','paga','pago','aprovada','aprovado'];
-        const { data: vendas } = await _supabase.from('vendas').select('afiliado_id,valor_total,comissao_afiliado,comissao_paga,status').not('afiliado_id', 'is', null);
+        const { data: vendas } = await _supabase.from('vendas').select('afiliado_id,valor_total,comissao_afiliado,comissao_paga,status,metodo_pagamento').not('afiliado_id', 'is', null);
         const aprov = (vendas || []).filter(v => APR.includes(String(v.status).toLowerCase()));
         const ids = [...new Set(aprov.map(v => v.afiliado_id))];
         const { data: perfis } = ids.length ? await _supabase.from('perfis').select('id,nome_completo,foto_url,chave_pix,email').in('id', ids) : { data: [] };
@@ -2386,11 +2380,11 @@ const brlF = v => 'R$ ' + fmtBRL(Number(v||0));
         let pendTotal = 0;
         const linhas = ids.map(id => {
             const vs = aprov.filter(v => v.afiliado_id === id), pend = vs.filter(v => !v.comissao_paga);
-            const gerado = vs.reduce((a, v) => a + Number(v.valor_total || 0), 0), devido = pend.reduce((a, v) => a + Number(v.comissao_afiliado || 0), 0);
+            const devido = pend.reduce((a, v) => a + Number(v.comissao_afiliado || 0), 0);
             pendTotal += devido;
             const pf = (perfis || []).find(p => p.id === id) || {};
             const foto = pf.foto_url ? `<img src="${e(pf.foto_url)}" alt="" style="width:34px;height:34px;border-radius:50%;object-fit:cover;border:1px solid var(--border);" onerror="this.style.display='none'">` : '';
-            return `<tr><td><div style="display:flex;align-items:center;gap:10px;">${foto}<div><div style="font-weight:700;color:var(--text)">${e(pf.nome_completo || pf.email || 'Afiliado')}</div><div style="font-size:11px;color:var(--text-3)">Pix: ${e(pf.chave_pix || 'não cadastrado')}</div></div></div></td><td>${vs.length}</td><td>${brlF(gerado)}</td><td style="font-weight:700;">${brlF(devido)}</td><td>${devido > 0 ? '<span class="badge badge-warning">A pagar</span>' : '<span class="badge badge-success">Em dia</span>'}</td><td style="text-align:right;">${devido > 0 ? `<button class="btn btn-primary btn-sm" onclick="confirmarPagamento('${id}', ${devido.toFixed(2)})">Marcar como pago</button>` : ''}</td></tr>`;
+            return `<tr><td><div style="display:flex;align-items:center;gap:10px;">${foto}<div><div style="font-weight:700;color:var(--text)">${e(pf.nome_completo || pf.email || 'Afiliado')}</div><div style="font-size:11px;color:var(--text-3)">Pix: ${e(pf.chave_pix || 'não cadastrado')}</div></div></div></td><td>${vs.length}</td><td>${Moeda.soma(vs, 'valor_total')}</td><td style="font-weight:700;">${brlF(devido)}</td><td>${devido > 0 ? '<span class="badge badge-warning">A pagar</span>' : '<span class="badge badge-success">Em dia</span>'}</td><td style="text-align:right;">${devido > 0 ? `<button class="btn btn-primary btn-sm" onclick="confirmarPagamento('${id}', ${devido.toFixed(2)})">Marcar como pago</button>` : ''}</td></tr>`;
         }).join('');
         const set = (id, t) => { const el = document.getElementById(id); if (el) el.innerText = t; };
         set('kpi-afiliados-total', ids.length); set('afiliados-ativos-total', ids.length);
@@ -2663,15 +2657,15 @@ const brlF = v => 'R$ ' + fmtBRL(Number(v||0));
         try {
             const { data: vendas } = await _supabase.from('vendas').select('*');
             const { data: produtos } = await _supabase.from('produtos').select('*');
-            let receitaTotal = 0, vendasPendentes = 0;
-            (vendas || []).forEach(v => { receitaTotal += Number(v.valor_total || 0); if (String(v.status || '').toLowerCase() === 'pendente') vendasPendentes++; });
-            const receitaEl = document.getElementById('relat-receita-total'); if (receitaEl) receitaEl.innerText = `R$ ${fmtBRL(receitaTotal)}`;
+            let vendasPendentes = 0;
+            (vendas || []).forEach(v => { if (String(v.status || '').toLowerCase() === 'pendente') vendasPendentes++; });
+            const receitaEl = document.getElementById('relat-receita-total'); if (receitaEl) receitaEl.innerHTML = Moeda.soma(vendas, 'valor_total');
             const pendentesEl = document.getElementById('relat-vendas-pendentes'); if (pendentesEl) pendentesEl.innerText = `${vendasPendentes}`;
             const topBody = document.getElementById('relatorios-top-produtos');
             if (topBody) {
                 const resumo = {};
-                (vendas || []).forEach(v => { const prod = (produtos || []).find(p => String(p.id) === String(v.produto_id)); const nome = prod?.nome || 'Produto'; if (!resumo[nome]) resumo[nome] = { vendas: 0, receita: 0 }; resumo[nome].vendas++; resumo[nome].receita += Number(v.valor_total || 0); });
-                topBody.innerHTML = Object.entries(resumo).sort((a,b) => b[1].receita - a[1].receita).slice(0, 5).map(([nome, dados]) => `<tr><td style="padding:14px;font-weight:600;">${nome}</td><td style="padding:14px;">${dados.vendas}</td><td style="padding:14px;">--</td><td style="padding:14px;text-align:right;font-weight:800;color:var(--green);">R$ ${fmtBRL(dados.receita)}</td></tr>`).join('');
+                (vendas || []).forEach(v => { const prod = (produtos || []).find(p => String(p.id) === String(v.produto_id)); const nome = prod?.nome || 'Produto'; if (!resumo[nome]) resumo[nome] = { vendas: 0, receita: 0, lista: [] }; resumo[nome].vendas++; resumo[nome].lista.push(v); resumo[nome].receita += Number(v.valor_total || 0); });
+                topBody.innerHTML = Object.entries(resumo).sort((a,b) => b[1].receita - a[1].receita).slice(0, 5).map(([nome, dados]) => `<tr><td style="padding:14px;font-weight:600;">${nome}</td><td style="padding:14px;">${dados.vendas}</td><td style="padding:14px;">--</td><td style="padding:14px;text-align:right;font-weight:800;color:var(--green);">${Moeda.soma(dados.lista, 'valor_total')}</td></tr>`).join('');
             }
         } catch (e) { console.log('Erro relatórios:', e); }
     }
@@ -2733,7 +2727,7 @@ const brlF = v => 'R$ ' + fmtBRL(Number(v||0));
         if (error) return;
         grid.innerHTML = '';
         (produtos || []).forEach(produto => {
-            grid.innerHTML += `<div class="market-card" onclick='abrirModalVitrine(${JSON.stringify(produto)})' style="cursor:pointer"><div class="market-thumb"><img src="${produto.capa_url || ''}" style="width:100%;height:100%;object-fit:cover;"></div><div class="market-info"><div class="market-title">${produto.nome || 'Produto'}</div><div class="market-commission"><span class="commission-label">Investimento</span><div class="commission-value">R$ ${fmtBRL(Number(produto.preco || 0))}</div></div><div class="commission-max" style="margin-top:8px;">${(produto.descricao_vitrine || '').slice(0,120)}...</div><button class="btn-primary btn-orange" style="width:100%;margin-top:14px;" onclick="event.stopPropagation();abrirModalVitrine(${JSON.stringify(produto)})"><i class="fas fa-shopping-cart"></i> Ver produto</button></div></div>`;
+            grid.innerHTML += `<div class="market-card" onclick='abrirModalVitrine(${JSON.stringify(produto)})' style="cursor:pointer"><div class="market-thumb"><img src="${produto.capa_url || ''}" style="width:100%;height:100%;object-fit:cover;"></div><div class="market-info"><div class="market-title">${produto.nome || 'Produto'}</div><div class="market-commission"><span class="commission-label">Investimento</span><div class="commission-value">${Moeda.de(produto, produto.preco)}</div></div><div class="commission-max" style="margin-top:8px;">${(produto.descricao_vitrine || '').slice(0,120)}...</div><button class="btn-primary btn-orange" style="width:100%;margin-top:14px;" onclick="event.stopPropagation();abrirModalVitrine(${JSON.stringify(produto)})"><i class="fas fa-shopping-cart"></i> Ver produto</button></div></div>`;
         });
     }
 
@@ -2953,7 +2947,7 @@ const brlF = v => 'R$ ' + fmtBRL(Number(v||0));
         if (!data || data.length === 0) { grid.innerHTML = '<p style="color:var(--text-3);">Nenhum produto encontrado.</p>'; return; }
         grid.innerHTML = '';
         data.forEach(prod => {
-            grid.innerHTML += `<div class="market-card" onclick='abrirModalVitrine(${JSON.stringify(prod)})' style="cursor:pointer"><div class="market-thumb"><img src="${prod.capa_url || 'https://placehold.co/600x400'}"></div><div class="market-info"><div class="market-title">${prod.nome}</div><div class="market-commission"><span class="commission-label">Investimento</span><div class="commission-value">R$ ${fmtBRL(prod.preco || 0)}</div></div><div class="commission-max" style="margin-top:8px;">${(prod.descricao_vitrine || '').slice(0,120)}...</div><button class="btn-primary btn-orange" style="width:100%;margin-top:14px;" onclick="event.stopPropagation();abrirModalVitrine(${JSON.stringify(prod)})"><i class="fas fa-shopping-cart"></i> Ver produto</button></div></div>`;
+            grid.innerHTML += `<div class="market-card" onclick='abrirModalVitrine(${JSON.stringify(prod)})' style="cursor:pointer"><div class="market-thumb"><img src="${prod.capa_url || 'https://placehold.co/600x400'}"></div><div class="market-info"><div class="market-title">${prod.nome}</div><div class="market-commission"><span class="commission-label">Investimento</span><div class="commission-value">${Moeda.de(prod, prod.preco)}</div></div><div class="commission-max" style="margin-top:8px;">${(prod.descricao_vitrine || '').slice(0,120)}...</div><button class="btn-primary btn-orange" style="width:100%;margin-top:14px;" onclick="event.stopPropagation();abrirModalVitrine(${JSON.stringify(prod)})"><i class="fas fa-shopping-cart"></i> Ver produto</button></div></div>`;
         });
     }
     async function carregarLinksAfiliado(){
@@ -3060,7 +3054,7 @@ document.querySelectorAll('.content-area').forEach(function(c){c.addEventListene
 (function(){var b=document.getElementById('temaBtn');if(!b)return;b.addEventListener('click',function(){var t=document.documentElement.dataset.tema==='escuro'?'claro':'escuro';document.documentElement.dataset.tema=t;try{localStorage.setItem('infx_tema',t)}catch(e){}});})();
 </script>
 <script src="/assets/conta.js?v=1"></script>
-<script src="/assets/premios.js?v=1"></script>
+<script src="/assets/premios.js?v=2"></script>
 <script src="assets/jogo.js?v=10"></script>
 <script>
 /* cartão da Arena: nível, faixa de faturamento e herói do time */

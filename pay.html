@@ -406,10 +406,12 @@ function lido(){try{return JSON.parse(localStorage.getItem(CHAVE)||'null')}catch
 async function carregar(){
   if(!produtoId){mostrar('v-indisponivel');return}
   try{
-    const r=await fetch(`${SUPABASE_URL}/rest/v1/produtos?id=eq.${encodeURIComponent(produtoId)}&select=id,nome,preco,capa_url,descricao_vitrine,descricao,tipo_produto,status,config`,{headers:H});
+    const r=await fetch(`${SUPABASE_URL}/rest/v1/produtos?id=eq.${encodeURIComponent(produtoId)}&select=id,nome,preco,moeda,url_pagina,capa_url,descricao_vitrine,descricao,tipo_produto,status,config`,{headers:H});
     produto=(await r.json())[0];
   }catch(e){}
   if(!produto||String(produto.status).toLowerCase()!=='ativo'){mostrar('v-indisponivel');return}
+  // produto em dólar é pago na página dele, pela Stripe; aqui só reais
+  if(String(produto.moeda||'BRL').toUpperCase()!=='BRL'){if(/^en\/[a-z0-9-]+\/$/.test(produto.url_pagina||''))location.replace('/'+produto.url_pagina+'#buy');else mostrar('v-indisponivel');return}
 
   document.title=produto.nome+' | Checkout Seguro';
   rastreio();
@@ -553,9 +555,9 @@ async function carregarBumps(){
     if(!cfg||!cfg.ativo||!Array.isArray(cfg.itens)||!cfg.itens.length)return;
     const itens=cfg.itens.filter(i=>i&&/^[0-9a-f-]{36}$/i.test(String(i.produto_id))&&i.produto_id!==produto.id).slice(0,3);
     if(!itens.length)return;
-    const r=await fetch(`${SUPABASE_URL}/rest/v1/produtos?id=in.(${itens.map(i=>i.produto_id).join(',')})&select=id,nome,preco,capa_url,status,tipo_produto,descricao_vitrine`,{headers:H});
+    const r=await fetch(`${SUPABASE_URL}/rest/v1/produtos?id=in.(${itens.map(i=>i.produto_id).join(',')})&select=id,nome,preco,moeda,capa_url,status,tipo_produto,descricao_vitrine`,{headers:H});
     const ps=await r.json(); if(!Array.isArray(ps))return;
-    BUMPS=itens.map(i=>{const p=ps.find(x=>x.id===i.produto_id);if(!p||String(p.status||'').toLowerCase()!=='ativo'||p.tipo_produto==='fisico')return null;const cheio=Number(p.preco),of=Number(i.preco);const preco=Math.round(((of>0&&of<=cheio)?of:cheio)*100)/100;return preco>0?{id:p.id,nome:p.nome,cheio,preco,capa:p.capa_url,titulo:i.titulo||'',texto:i.texto||p.descricao_vitrine||''}:null}).filter(Boolean);
+    BUMPS=itens.map(i=>{const p=ps.find(x=>x.id===i.produto_id);if(!p||String(p.status||'').toLowerCase()!=='ativo'||p.tipo_produto==='fisico'||String(p.moeda||'BRL').toUpperCase()!=='BRL')return null;const cheio=Number(p.preco),of=Number(i.preco);const preco=Math.round(((of>0&&of<=cheio)?of:cheio)*100)/100;return preco>0?{id:p.id,nome:p.nome,cheio,preco,capa:p.capa_url,titulo:i.titulo||'',texto:i.texto||p.descricao_vitrine||''}:null}).filter(Boolean);
     if(!BUMPS.length)return;
     const box=$('bumps');
     box.innerHTML=BUMPS.map(b=>`<label class="bump" data-id="${b.id}"><input type="checkbox" aria-label="Adicionar ${esc(b.nome)}"><div class="bc">${b.capa?`<img src="${esc(b.capa)}" alt="">`:''}</div><div><span class="tag">${esc(cfg.chamada||'Oferta única')}</span><b>${esc(b.titulo||('Sim, quero levar também: '+b.nome))}</b>${b.texto?`<p>${esc(b.texto)}</p>`:''}<div class="pr">${b.preco<b.cheio?`<s>${brl(b.cheio)}</s>`:''}+ ${brl(b.preco)}</div></div></label>`).join('');
