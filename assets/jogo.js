@@ -230,8 +230,11 @@
       if (!heroiDados()) setTimeout(criarHeroi, 600);
     } catch (e) { $('#jg-xptxt').textContent = e.message; toast(e.message); }
   }
+  // avisa o painel: a barra do topo, a foto e o cartão da Arena seguem este XP
+  function avisaNivel(p) { if (p && p.nivel) window.dispatchEvent(new CustomEvent('infynix-nivel', { detail: { nivel: p.nivel, xp: p.xp, nivel_base: p.nivel_base, prox_nivel: p.prox_nivel } })); }
   function aplicarPerfil(p) {
     S.perfil = p; S.ouro = p.ouro; S.time = (p.time || []).filter(Boolean); S.banco = (p.banco || []).filter(Boolean);
+    avisaNivel(p);
   }
   function atualizarTudo() { topo(); cartas(); sinergias(); missoes(); historico(); objetivo(); diarias(); heroiPainel(); lojaItens(); info(); desenhar(); }
 
@@ -1269,7 +1272,8 @@
   window.abrirArena = () => { const el = document.querySelector("[onclick*=\"nav('jogo'\"]"); if (typeof nav === 'function' && el) nav('jogo', el); scrollTo({ top: 0, behavior: 'smooth' }); };
   let _resumo = null;
   window.InfynixJogo = { abrir: carregar, _S: S, _inimigos: inimigosDaFase,
-    resumo: () => (_resumo = _resumo || api('sync').then((j) => { if (!S.perfil) S.perfil = j.perfil; return j.perfil; }).catch(() => { _resumo = null; return null; })),
+    atualizar: () => { _resumo = null; return window.InfynixJogo.resumo(); },
+    resumo: () => (_resumo = _resumo || api('sync').then((j) => { if (!S.perfil) S.perfil = j.perfil; avisaNivel(j.perfil); return j.perfil; }).catch(() => { _resumo = null; return null; })),
     heroi: (tam) => heroiCanvas(tam), aura: () => auraCores(), nomeHeroi: () => nomeHeroi(), titulo: () => tituloHeroi(), perfil: () => S.perfil,
     mini: (id, tam) => (U[id] ? miniatura(id, tam) : null),
     nome: (id) => (U[id] ? U[id].nome : '') };

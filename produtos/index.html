@@ -25,8 +25,10 @@ h2.tt{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.02em;margin-bottom:20px}
 .it .bd{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}.it h3{font-size:18.5px;line-height:1.25}.it p{color:var(--mut);font-size:14.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.it b{font-size:22px;margin-top:auto;padding-top:8px}
 .fim{margin-top:52px;color:var(--mut)}.fim a{color:var(--ink)}
 @media(max-width:900px){.lista{grid-template-columns:1fr 1fr}.novo{grid-template-columns:1fr}}@media(max-width:600px){.lista{grid-template-columns:1fr}}
+.it{position:relative}.it h3 a{color:inherit;text-decoration:none}.it h3 a::after{content:"";position:absolute;inset:0;z-index:1}.it h3 a:focus-visible{outline:none}.it:has(h3 a:focus-visible){outline:3px solid var(--ac);outline-offset:3px}.it .ven,.vd a{position:relative;z-index:2;display:inline-flex;align-items:center;align-self:flex-start;min-height:44px;margin-bottom:-8px;font-size:14.5px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:4px}.vd{margin:-40px 0 44px}.vd:empty{display:none}
 </style>
 <script src="/assets/ref.js?v=1"></script>
+<script src="/assets/versoes.js?v=1"></script>
 <link rel="stylesheet" href="/assets/marca.css?v=1">
 </head>
 <body>
@@ -38,6 +40,7 @@ h2.tt{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.02em;margin-bottom:20px}
   <section class="intro"><h1 class="big">Produtos feitos <em>pela InfynixHub</em></h1><p class="lead">Cursos, e-books e programas criados pela nossa equipe. Pague com Pix ou cartão, com garantia de 7 dias.</p></section>
   <a class="card novo" href="/produtos/raio-x-animal/"><img src="/brand/capas/premium/raio-x-animal.webp" width="1450" height="1000" alt="Capa do Manual Raio-X Animal, com um cachorro e um gato">
     <div class="tx"><h2>Manual Raio-X Animal</h2><p>Entenda, eduque e acalme seu cão ou gato sem gritos nem castigos. Com plano para as noites de fogos.</p><div class="pr"><b>R$ 27,90</b><span class="btn btn-p">Conhecer o Manual</span></div></div></a>
+  <p class="vd" id="vd"></p>
   <section id="mais" hidden><h2 class="tt">Mais produtos nossos</h2><div class="lista" id="lista"></div></section>
   <p class="fim">Quer ver também produtos de outros criadores? <a href="/vitrine.html">Abra a vitrine completa</a>.</p>
 </main>
@@ -50,15 +53,17 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const din=(v,m)=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:(m||'BRL').toUpperCase()});
 const ref=new URLSearchParams(location.search).get('ref');
 const fim=u=>{const d=new URL(u,location.origin+'/');if(ref)d.searchParams.set('ref',ref);return d.href};
+document.getElementById('vd').innerHTML=InfxEN.link(DESTAQUE);
 document.querySelectorAll('.novo').forEach(a=>a.href=fim(a.getAttribute('href')));
 (async()=>{
   const {data}=await _sb.from('produtos').select('id,nome,preco,moeda,capa_url,tipo_produto,descricao_vitrine,descricao,url_pagina').eq('status','Ativo').eq('produtor_id',NOSSO).order('created_at',{ascending:false});
-  const l=(data||[]).filter(p=>p.id!==DESTAQUE&&String(p.tipo_produto||'').toLowerCase()!=='servico');
+  const l=InfxEN.semRepetir(data).filter(p=>p.id!==DESTAQUE&&String(p.tipo_produto||'').toLowerCase()!=='servico');
   if(!l.length)return;
-  document.getElementById('lista').innerHTML=l.map(p=>`<a class="card it" href="${esc(fim(p.url_pagina||'produto.html?id='+p.id))}"><img src="${esc(p.capa_url||'/brand/infynix-logo-static.svg')}" alt="" loading="lazy"><div class="bd"><h3>${esc(p.nome)}</h3>${p.descricao_vitrine||p.descricao?`<p>${esc(p.descricao_vitrine||p.descricao)}</p>`:''}<b>${din(p.preco,p.moeda)}</b></div></a>`).join('');
+  document.getElementById('lista').innerHTML=l.map(p=>`<article class="card it"><img src="${esc(p.capa_url||'/brand/infynix-logo-static.svg')}" alt="" loading="lazy"><div class="bd"><h3><a href="${esc(fim(p.url_pagina||'produto.html?id='+p.id))}">${esc(p.nome)}</a></h3>${p.descricao_vitrine||p.descricao?`<p>${esc(p.descricao_vitrine||p.descricao)}</p>`:''}<b>${din(p.preco,p.moeda)}</b>${InfxEN.link(p.id)}</div></article>`).join('');
   document.getElementById('mais').hidden=false;
 })();
 </script>
 <script src="/assets/pixel.js" defer></script>
+<script src="/assets/conta.js?v=1" defer></script>
 </body>
 </html>

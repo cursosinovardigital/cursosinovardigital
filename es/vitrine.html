@@ -71,6 +71,7 @@
 .cta-end{margin-top:46px;padding:32px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:linear-gradient(120deg,rgba(255,90,31,.14),rgba(255,255,255,.01))}
 .cta-end h3{font-size:24px;font-weight:800;letter-spacing:-.02em}.cta-end p{color:var(--mut)}
 @media(max-width:900px){.hero{grid-template-columns:1fr}.paths{grid-template-columns:1fr}}
+.pc{position:relative}.pc h3 a{color:inherit;text-decoration:none}.pc h3 a::after{content:"";position:absolute;inset:0;z-index:1}.pc h3 a:focus-visible{outline:none}.pc:has(h3 a:focus-visible){outline:3px solid var(--ac);outline-offset:3px}.pc .ven{position:relative;z-index:2;display:inline-flex;align-items:center;align-self:flex-start;min-height:44px;margin:4px 0 -8px;font-size:14px;font-weight:700;color:var(--ink);text-decoration:underline;text-underline-offset:4px}.pc .ven:hover{color:var(--ac)}
 </style>
 <link rel="alternate" hreflang="pt-BR" href="https://infynixhub.com.br/vitrine.html">
 <link rel="alternate" hreflang="en" href="https://infynixhub.com.br/en/vitrine.html">
@@ -78,6 +79,7 @@
 <link rel="alternate" hreflang="x-default" href="https://infynixhub.com.br/vitrine.html">
 <link rel="stylesheet" href="/assets/botoes.css?v=1">
 <script src="/assets/ref.js?v=1"></script>
+<script src="/assets/versoes.js?v=1"></script>
 <link rel="stylesheet" href="/assets/marca.css?v=1">
 </head>
 <body>
@@ -133,14 +135,15 @@ function capa(p,cls){
 function card(p){
   const t=String(p.tipo_produto||'').toLowerCase();
   const parc=Number(p.preco||0)>=20&&t!=='assinatura'?`o 12 cuotas de ${din(Number(p.preco)/12,p.moeda)}`:(t==='assinatura'?'por mes':'pago único');
-  return `<a class="card pc" href="es/produto.html?id=${encodeURIComponent(p.id)}">
+  return `<article class="card pc">
     <div class="th">${capa(p)}</div>
     <div class="bd">
       <div class="lt"><span class="ct">${esc((CAT[p.categoria]?.icone?CAT[p.categoria].icone+' ':'')+(p.categoria||'General'))}</span>${TIPOS[t]?`<span class="tp">${TIPOS[t]}</span>`:''}</div>
-      <h3>${esc(p.nome)}</h3>
+      <h3><a href="${esc(p.pagina||'es/produto.html?id='+encodeURIComponent(p.id))}">${esc(p.nome)}</a></h3>
       ${p.descricao_vitrine||p.descricao?`<p>${esc(p.descricao_vitrine||p.descricao)}</p>`:''}
       <div class="ft2"><div class="pr"><b>${din(p.preco,p.moeda)}</b><small>${parc}</small></div></div>
-    </div></a>`;
+      ${InfxEN.link(p.id)}
+    </div></article>`;
 }
 function filtrar(){
   const q=norm($('q').value.trim()),o=$('ord').value;
@@ -164,12 +167,13 @@ $('q').addEventListener('input',filtrar);$('ord').addEventListener('change',filt
 (async()=>{
   const {data,error}=await _sb.from('produtos').select('id,nome,preco,moeda,capa_url,categoria,subcategoria,tipo_produto,descricao_vitrine,descricao,created_at').eq('status','Ativo').order('created_at',{ascending:false});
   if(error||!data){$('grid').innerHTML=`<div class="empty"><b>No se pudieron cargar los productos</b>Actualiza la página en unos instantes.</div>`;return}
-  todos=data;
+  todos=InfxEN.semRepetir(data);
   try{if(window.InfxCat){const d=await InfxCat.carregar(_sb);CAT=d.porNome||{}}}catch(e){}
   categorias();destaque();filtrar();
   const qs=new URLSearchParams(location.search).get('q');if(qs){$('q').value=qs;filtrar()}
 })();
 </script>
 <script src="/assets/pixel.js" defer></script>
+<script src="/assets/conta.js?v=1" defer></script>
 </body>
 </html>

@@ -94,7 +94,7 @@ input.bad{border-color:var(--err)}
 <main>
   <section class="hero">
     <div class="av-wrap">
-      <div class="av" id="av"><span class="ini" id="ini">?</span><img id="avImg" alt="Sua foto"></div>
+      <div class="av" id="av"><span class="ini" id="ini">?</span><img id="avImg" alt="Sua foto" referrerpolicy="no-referrer"></div>
       <label class="av-btn" title="Trocar foto" aria-label="Trocar foto">
         <svg viewBox="0 0 24 24" fill="none" stroke="#0a0300" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
         <input type="file" id="foto" accept="image/png,image/jpeg,image/webp" hidden>
@@ -288,7 +288,7 @@ async function enviarFoto(file) {
     const r = await sb.from('perfis').upsert({ id: user.id, foto_url: url, updated_at: new Date().toISOString() }, { onConflict: 'id' });
     if (r.error) throw r.error;
     await sb.auth.updateUser({ data: { avatar_url: url } });
-    foto(url); progresso(); toast('Foto atualizada ✓', 'ok');
+    foto(url); if (window.InfxConta) InfxConta.muda({ foto: url }); progresso(); toast('Foto atualizada ✓', 'ok');
   } catch (e) { console.warn(e); foto(antes && !antes.startsWith('blob:') ? antes : ''); toast('Não foi possível enviar a foto: ' + (e.message || ''), 'err'); }
 }
 
@@ -331,5 +331,6 @@ const obs = new IntersectionObserver((es) => es.forEach((en) => { if (en.isInter
 
 carregar().catch((e) => { console.warn(e); $('carregando').textContent = 'Não foi possível carregar seu perfil. Recarregue a página.'; });
 </script>
+<script src="/assets/conta.js?v=1" defer></script>
 </body>
 </html>

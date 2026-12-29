@@ -104,13 +104,13 @@ h1{font-size:28px;letter-spacing:-.02em}
 @media(min-width:901px){#b-voltar .ic{display:none}}
 </style>
 <link rel="stylesheet" href="/assets/marca.css?v=1">
-<style>@media(max-width:400px){.top{padding-left:10px;padding-right:10px;gap:8px}.top .bt{padding-left:9px;padding-right:9px;font-size:13px}}@media(max-width:380px){#acts-lista a{display:none}}</style>
+<style>@media(max-width:400px){.top{padding-left:10px;padding-right:10px;gap:8px}.top .bt{padding-left:9px;padding-right:9px;font-size:13px}}@media(max-width:560px){#acts-lista .volta{display:none}}</style>
 </head>
 <body>
 <header class="top">
   <a class="logo" href="/portal.html"><span class="ix"><img src="/brand/infynix-logo.svg" alt="" width="72" height="44"><span class="ix-n">INFYNIX<b>HUB</b></span></span></a>
   <span class="sep nm">/</span><span class="nm" id="topo-nome" style="font-weight:700">Criador de páginas</span>
-  <div class="acts" id="acts-lista"><a class="bt" href="/portal.html">Voltar ao painel</a><button class="bt p" id="b-nova">+ Nova página</button></div>
+  <div class="acts" id="acts-lista"><span data-conta="/portal.html"></span><a class="bt volta" href="/portal.html">Voltar ao painel</a><button class="bt p" id="b-nova">+ Nova página</button></div>
   <div class="acts" id="acts-ed" hidden>
     <button class="bt mob-prev" id="b-mob">Ver prévia</button>
     <button class="bt" id="b-voltar"><span class="ic">←</span><span class="tx">Minhas páginas</span></button>
@@ -404,5 +404,6 @@ window.addEventListener('beforeunload', (e) => { if (sujo) { e.preventDefault();
   if (querNova) novaModal(querProd);
 })();
 </script>
+<script src="/assets/conta.js?v=1" defer></script>
 </body>
 </html>

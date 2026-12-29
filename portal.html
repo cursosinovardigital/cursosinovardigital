@@ -853,6 +853,7 @@ html[data-tema="escuro"] .arena-card[data-tier="1"]{--auraT:#D5DEE8}html[data-te
 <style id="resp-fix">html,body{overflow-x:clip}.logo-top span.ihub,.logo span.ihub,.logo-text span.ihub{color:var(--text,#111)!important}</style>
 <style>.compra-nota{display:block;margin-top:8px;font-size:12px;line-height:1.45;color:var(--text-3)}</style>
 
+<link rel="stylesheet" href="/assets/premios.css?v=1">
 <style id="kpi-premium">
 .kpi-icon.px{--k:255,90,31;position:relative;background:radial-gradient(120% 120% at 0% 0%,rgba(var(--k),.30),rgba(var(--k),.07) 55%,rgba(255,255,255,.02)),#141418!important;border:1px solid rgba(var(--k),.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.10),0 10px 26px -12px rgba(var(--k),.75);color:rgb(var(--k))!important;border-radius:12px!important}
 .kpi-icon.px::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.10),transparent 45%);pointer-events:none}
@@ -890,19 +891,18 @@ html[data-tema="escuro"] .arena-card[data-tier="1"]{--auraT:#D5DEE8}html[data-te
 
     <div class="top-right">
         <button type="button" class="tema-btn" id="temaBtn" aria-label="Trocar tema claro/escuro" title="Trocar tema"><i class="fas fa-sun"></i><i class="fas fa-moon"></i></button>
-        <div class="goals-container">
-            <span id="txt-meta" style="font-size:11px;font-weight:700;">R$ 0 / R$ 10K</span>
-            <div class="goal-bar-bg"><div class="goal-bar-fill" id="bar-meta-fill"></div></div>
-            <i class="fas fa-gem" style="color:#6ed3ff;font-size:13px;"></i>
-        </div>
+        <button type="button" class="goals-container" onclick="abrirArena()" title="Seu nível no jogo. Clique para abrir a Arena">
+            <span id="txt-meta" style="font-size:11px;font-weight:700;">Nível</span>
+            <span class="goal-bar-bg"><span class="goal-bar-fill" id="bar-meta-fill" style="display:block"></span></span>
+            <span id="txt-xp" style="font-size:11px;font-weight:700;color:var(--text-2);white-space:nowrap"></span>
+        </button>
 
         <div class="user-profile" onclick="document.getElementById('pDropdown').classList.toggle('active')">
             <div class="user-info">
                 <span class="user-name"></span>
                 <span class="user-level" id="user-level" style="visibility:hidden">🥉 BRONZE</span>
             </div>
-            <img id="minha_foto_gmail" src="" class="user-avatar"
-                 onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2236%22 height=%2236%22 viewBox=%220 0 36 36%22%3E%3Ccircle cx=%2218%22 cy=%2218%22 r=%2218%22 fill=%22%23FF6600%22/%3E%3Ctext x=%2218%22 y=%2223%22 text-anchor=%22middle%22 fill=%22white%22 font-size=%2215%22 font-family=%22sans-serif%22%3EV%3C/text%3E%3C/svg%3E'" />
+            <span id="minha_foto_gmail" data-foto="40"></span>
             <div class="profile-dropdown" id="pDropdown">
                 <div class="drop-header"></div>
                 <a href="perfil.html" class="drop-link"><i class="far fa-user"></i> Meu perfil</a>
@@ -934,6 +934,11 @@ html[data-tema="escuro"] .arena-card[data-tier="1"]{--auraT:#D5DEE8}html[data-te
         <div class="nav-item" onclick="nav('jogo', this)">
             <i class="ph ph-sword"></i>
             <span>Arena InfynixHub</span>
+        </div>
+
+        <div class="nav-item" onclick="nav('premios', this)">
+            <i class="ph ph-trophy"></i>
+            <span>Premiações</span>
         </div>
 
         <div class="nav-section-label">Produtos</div>
@@ -1058,6 +1063,7 @@ html[data-tema="escuro"] .arena-card[data-tier="1"]{--auraT:#D5DEE8}html[data-te
             .alertas-banner .ab-x{background:none;border:0;color:var(--text-3);font-size:22px;cursor:pointer;padding:0 6px}
             @media(max-width:700px){.alertas-banner{flex-wrap:wrap}.alertas-banner .ab-act{width:100%}.alertas-banner .btn-primary{flex:1!important}}
             </style>
+            <button type="button" id="nivel-cel" onclick="abrirArena()" hidden><b></b><span><i></i></span><small></small></button>
             <div class="dash-filters">
                 <select id="filtro-data" class="search-input" onchange="carregarDadosDashboard()">
                     <option value="hoje">Hoje</option>
@@ -1092,6 +1098,8 @@ html[data-tema="escuro"] .arena-card[data-tier="1"]{--auraT:#D5DEE8}html[data-te
                     <div class="kpi-value green" id="dash-ticket-medio">R$ 0,00</div>
                 </div>
             </div>
+
+            <div id="premio-faixa" hidden></div>
 
             <div class="dashboard-main-grid sem-arena" id="dash-grid">
                 <div class="chart-card">
@@ -1141,8 +1149,7 @@ html[data-tema="escuro"] .arena-card[data-tier="1"]{--auraT:#D5DEE8}html[data-te
                         <span class="ac-nome" id="ac-nome">Herói</span>
                     </div>
                     <div class="ac-info">
-                        <div class="ac-tier"><b id="ac-tier">Bronze</b><span id="ac-meta">Fature R$ 10 mil para chegar ao Prata</span></div>
-                        <div class="ac-ranks" id="ac-ranks"><span>Bronze</span><span>Prata</span><span>Ouro</span><span>Diamante</span></div>
+                        <div class="ac-tier"><b id="ac-tier">Nível</b><span id="ac-meta">Venda e cumpra missões para ganhar XP</span></div>
                         <div class="ac-bar"><i id="ac-bar"></i></div>
                         <div class="ac-prog" id="dash-level-progress">Carregando…</div>
                         <button type="button" class="ac-btn" onclick="abrirArena()">⚔️ Abrir a Arena</button>
@@ -1222,6 +1229,7 @@ html[data-tema="escuro"] .arena-card[data-tier="1"]{--auraT:#D5DEE8}html[data-te
 
         <!-- PRODUTOS -->
         <section id="aba-jogo" class="aba-section"><div id="jogo-raiz"></div></section>
+        <section id="aba-premios" class="aba-section"><h1 class="page-title">Premiações</h1><p class="page-subtitle" style="margin-bottom:20px">Placas para quem vende: 100 mil, 500 mil e 1 milhão de reais.</p><div id="premios-raiz"></div></section>
 
         <section id="aba-novo" class="aba-section">
             <div class="page-header">
@@ -1923,11 +1931,8 @@ async function ativarAlertas() {
     }
     _supabase.auth.getSession().then(({ data }) => { if (data?.session?.user) preencherUsuario(data.session.user); }).catch(() => {});
 
-    function setProfilePhoto(url) {
-        const img = document.getElementById('minha_foto_gmail');
-        if (!img) return;
-        if (url && url !== 'undefined') { img.onload = () => { img.style.opacity = '1'; }; img.onerror = () => { img.src = ''; }; img.src = url; }
-    }
+    // a foto vem de assets/conta.js (a do perfil; sem ela, a do Google)
+    function setProfilePhoto() { if (window.InfxConta) InfxConta.pinta(); }
 
     let salesChartInstance = null;
 
@@ -2174,7 +2179,6 @@ async function ativarAlertas() {
             if (filtroData && filtroData !== '') queryVendas = queryVendas.gte('created_at', dataISO);
             if (filtroProduto) queryVendas = queryVendas.eq('produto_id', filtroProduto);
             const { data: vendas, error: errVendas } = await queryVendas;
-            const { data: vendasTotais } = await _supabase.from('vendas').select('valor_total');
             const { data: produtos } = await _supabase.from('produtos').select('id, nome, comissao_afiliado');
             const selectProduto = document.getElementById('filtro-produto');
             if (selectProduto && selectProduto.options.length <= 1) { (produtos || []).forEach(prod => { selectProduto.innerHTML += `<option value="${prod.id}">${prod.nome}</option>`; }); }
@@ -2194,15 +2198,6 @@ async function ativarAlertas() {
             });
             const lucroRealDono = totalLiquidoPago; // valor_liquido já vem sem a taxa e sem a comissão do afiliado
             const ticketMedio = vendas.length > 0 ? totalBruto / vendas.length : 0;
-            let totalGeral = 0;
-            (vendasTotais || []).forEach(v => { totalGeral += Number(v.valor_total || 0); });
-            const metaValor = 10000;
-            const progresso = (totalGeral / metaValor) * 100;
-            const barraFill = document.getElementById('bar-meta-fill');
-            const textoMeta = document.getElementById('txt-meta');
-            if (barraFill) barraFill.style.width = `${Math.min(progresso, 100)}%`;
-            if (textoMeta) textoMeta.innerText = `R$ ${Math.round(totalGeral).toLocaleString('pt-BR')} / R$ 10 mil`;
-            if (window.atualizarCartaoArena) window.atualizarCartaoArena(totalGeral);
             if (document.getElementById('dash-total-vendas')) document.getElementById('dash-total-vendas').innerText = `R$ ${fmtBRL(totalBruto)}`;
             if (document.getElementById('dash-valor-liquido')) document.getElementById('dash-valor-liquido').innerText = `R$ ${fmtBRL(lucroRealDono)}`;
             if (document.getElementById('dash-count-vendas')) document.getElementById('dash-count-vendas').innerText = vendas.length;
@@ -2593,7 +2588,7 @@ const brlF = v => 'R$ ' + fmtBRL(Number(v||0));
     }
     (function(){ const q = new URLSearchParams(location.search).get('aba'); if (q === 'jogo') window.addEventListener('load', () => { const el = document.querySelector("[onclick*=\"nav('jogo'\"]"); if (el) nav('jogo', el); }); if (q === 'compras') window.addEventListener('load', () => { const el = document.querySelector("[onclick*=\"nav('compras'\"]"); if (el) nav('compras', el); }); })();
 
-    (function(){ const q = new URLSearchParams(location.search).get('aba'); if (q === 'vendas' || q === 'afiliados' || q === 'briefings') window.addEventListener('load', () => { const el = document.querySelector(`[onclick*="nav('${q}'"]`); if (el) nav(q, el); }); })();
+    (function(){ const q = new URLSearchParams(location.search).get('aba'); if (q === 'vendas' || q === 'afiliados' || q === 'briefings' || q === 'premios') window.addEventListener('load', () => { const el = document.querySelector(`[onclick*="nav('${q}'"]`); if (el) nav(q, el); }); })();
 
     (function(){ const qs = new URLSearchParams(location.search), q = qs.get('aba'); if (!['afiliado','prod','market','apps'].includes(q)) return; window.addEventListener('load', () => {
         if (q === 'afiliado') { nav('prod', document.getElementById('nav-afi')); verProdutos('afi'); return; }
@@ -2608,6 +2603,8 @@ const brlF = v => 'R$ ' + fmtBRL(Number(v||0));
         if (el) el.classList.add('active');
         document.getElementById('header-path').innerHTML = `<strong>InfynixHub</strong> / ${el.innerText.trim()}`;
         if (id === 'jogo' && window.InfynixJogo) InfynixJogo.abrir();
+        if (id === 'premios') carregarPremios();
+        if (id === 'dash' && window.InfynixJogo) InfynixJogo.atualizar();
         if (id === 'compras') carregarCompras();
         if (id === 'briefings') carregarBriefingsRecebidos();
         if (id === 'vitrine') carregarVitrineProdutos();
@@ -2714,6 +2711,7 @@ const brlF = v => 'R$ ' + fmtBRL(Number(v||0));
         inicializarGrafico();
         await carregarProdutos();
         await carregarDadosDashboard();
+        carregarPremios();
         await carregarLinksAfiliado();
         await atualizarRelatoriosRapidos();
         await carregarFinanceiro();
@@ -3061,29 +3059,25 @@ document.querySelectorAll('.content-area').forEach(function(c){c.addEventListene
 <script>
 (function(){var b=document.getElementById('temaBtn');if(!b)return;b.addEventListener('click',function(){var t=document.documentElement.dataset.tema==='escuro'?'claro':'escuro';document.documentElement.dataset.tema=t;try{localStorage.setItem('infx_tema',t)}catch(e){}});})();
 </script>
-<script src="assets/jogo.js?v=9"></script>
+<script src="/assets/conta.js?v=1"></script>
+<script src="/assets/premios.js?v=1"></script>
+<script src="assets/jogo.js?v=10"></script>
 <script>
 /* cartão da Arena: nível, faixa de faturamento e herói do time */
 (function(){
-  const TIERS=[{n:'Bronze',min:0},{n:'Prata',min:10000},{n:'Ouro',min:100000},{n:'Diamante',min:1000000}];
-  const brl=v=>'R$ '+Math.round(v).toLocaleString('pt-BR');
-  const curto=v=>v>=1e6?'R$ '+(v/1e6).toLocaleString('pt-BR')+' mi':'R$ '+(v/1e3).toLocaleString('pt-BR')+' mil';
-  window.atualizarCartaoArena=function(total){
-    total=Number(total)||0;
-    let t=0; TIERS.forEach((x,i)=>{ if(total>=x.min) t=i; });
-    const sel=document.getElementById('user-level');
-    if(sel){ const B=[['🥉','BRONZE','#B45309,#D97706'],['🥈','PRATA','#6B7280,#9CA3AF'],['🥇','OURO','#B8860B,#EAB308'],['💎','DIAMANTE','#0E7490,#22D3EE']][t];
-      sel.textContent=B[0]+' '+B[1]; sel.style.background='linear-gradient(90deg,'+B[2]+')'; sel.style.visibility='visible'; }
-    const card=document.getElementById('arena-card'); if(!card) return;
-    card.dataset.tier=t;
-    document.getElementById('ac-tier').textContent=TIERS[t].n;
-    document.querySelectorAll('#ac-ranks span').forEach((s,i)=>{ s.className=i<t?'ok':i===t?'at':''; });
-    const prox=TIERS[t+1], base=TIERS[t].min;
-    const pct=prox?Math.max(0,Math.min(100,((total-base)/(prox.min-base))*100)):100;
-    document.getElementById('ac-bar').style.width=pct.toFixed(1)+'%';
-    document.getElementById('ac-meta').textContent=prox?`Fature ${curto(prox.min)} para chegar ao ${prox.n}`:'Faixa máxima alcançada';
-    document.getElementById('dash-level-progress').textContent=prox?`${brl(total)} / ${brl(prox.min)} · ${Math.floor(pct)}%`:`${brl(total)} faturados`;
-  };
+  /* a barra segue o XP do jogo; o dinheiro vendido fica nas Premiações */
+  function pintarNivel(p){
+    if(!p||!p.nivel) return; const set=(i,t)=>{const e=document.getElementById(i);if(e)e.textContent=t;}, n=v=>Number(v||0).toLocaleString('pt-BR');
+    const base=p.nivel_base||0, prox=p.prox_nivel, pct=prox?Math.max(0,Math.min(100,(p.xp-base)/(prox-base)*100)):100;
+    set('txt-meta','Nível '+p.nivel); set('txt-xp',prox?n(p.xp)+' / '+n(prox)+' XP':n(p.xp)+' XP');
+    set('ac-tier','Nível '+p.nivel); set('ac-meta',prox?'Faltam '+n(prox-p.xp)+' XP para o nível '+(p.nivel+1):'Nível máximo alcançado');
+    set('dash-level-progress',prox?n(p.xp)+' / '+n(prox)+' XP · '+Math.floor(pct)+'%':n(p.xp)+' XP');
+    ['bar-meta-fill','ac-bar'].forEach(i=>{const e=document.getElementById(i);if(e)e.style.width=pct.toFixed(1)+'%';});
+    const nc=document.getElementById('nivel-cel'); if(nc){nc.hidden=false;nc.querySelector('b').textContent='Nível '+p.nivel;nc.querySelector('i').style.width=pct.toFixed(1)+'%';nc.querySelector('small').textContent=prox?n(p.xp)+' / '+n(prox)+' XP':n(p.xp)+' XP';}
+    const lv=document.querySelector('#ac-lv b'); if(lv) lv.textContent=p.nivel;
+    const card=document.getElementById('arena-card'); if(card) card.dataset.tier='0';
+  }
+  addEventListener('infynix-nivel',e=>pintarNivel(e.detail));
   function pintarHeroi(p){
     const J=window.InfynixJogo; if(!J||!p) return;
     const lv=document.querySelector('#ac-lv b'); if(lv) lv.textContent=p.nivel||1;
