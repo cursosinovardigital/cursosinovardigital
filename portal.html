@@ -17,7 +17,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
     <link rel="stylesheet" href="/assets/alertas.css?v=1">
     <script src="assets/categorias.js?v=2"></script>
-    <script src="assets/moeda.js?v=1"></script>
+    <script src="assets/moeda.js?v=2"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
 function fmtBRL(n){return Number(n||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
@@ -877,6 +877,7 @@ html[data-tema="escuro"] .arena-card[data-tier="1"]{--auraT:#D5DEE8}html[data-te
 <link rel="stylesheet" href="/assets/botoes.css?v=1">
 
 <link rel="stylesheet" href="/assets/marca.css?v=1">
+<style>@media(max-width:460px){header.maestro-top-bar .logo-top .ix.ix>.ix-n.ix-n{display:none!important}}</style>
 </head>
 <body>
 
@@ -891,6 +892,7 @@ html[data-tema="escuro"] .arena-card[data-tier="1"]{--auraT:#D5DEE8}html[data-te
     </div>
 
     <div class="top-right">
+        <span data-sino></span>
         <button type="button" class="tema-btn" id="temaBtn" aria-label="Trocar tema claro/escuro" title="Trocar tema"><i class="fas fa-sun"></i><i class="fas fa-moon"></i></button>
         <button type="button" class="goals-container" onclick="abrirArena()" title="Seu nível no jogo. Clique para abrir a Arena">
             <span id="txt-meta" style="font-size:11px;font-weight:700;">Nível</span>
@@ -1958,7 +1960,7 @@ const BASE = new URL('./', location.href).href;
                 <div style="display:flex;align-items:center;gap:18px;flex:1;min-width:300px;">
                     <img src="${p.capa_url || 'brand/infynix-icon-512.png'}" style="width:100px;height:100px;object-fit:cover;border-radius:var(--radius-md);flex-shrink:0;">
                     <div style="flex:1;">
-                        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;"><div style="font-family:var(--font-display);font-size:20px;font-weight:800;color:var(--text);">${p.nome || 'Produto sem nome'}</div><span class="badge badge-success">ATIVO</span></div>
+                        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;"><div style="font-family:var(--font-display);font-size:20px;font-weight:800;color:var(--text);">${p.nome || 'Produto sem nome'}</div>${Moeda.selo(p)}<span class="badge badge-success">ATIVO</span></div>
                         <div style="color:var(--text-2);font-size:13px;line-height:1.6;margin-bottom:14px;">${p.descricao || 'Seu produto já está publicado e pronto para vendas.'}</div>
                         <div style="display:flex;gap:10px;flex-wrap:wrap;">
                             <div style="background:var(--surface-2);padding:10px 14px;border-radius:var(--radius-md);border:1px solid var(--border);"><div style="font-size:9.5px;color:var(--text-3);font-weight:700;text-transform:uppercase;letter-spacing:.4px;">Preço</div><div style="font-size:16px;font-weight:800;margin-top:2px;">${Moeda.de(p, p.preco)}</div></div>
@@ -2525,6 +2527,8 @@ const brlF = v => 'R$ ' + fmtBRL(Number(v||0));
                 box.innerHTML = '<div class="compras-vazio"><i class="fas fa-shopping-bag" style="font-size:40px;opacity:.35"></i><p style="margin-top:12px">Nenhuma compra encontrada para este e-mail.</p><p style="font-size:13px;color:var(--text-3)">Se você comprou com outro e-mail, entre com ele.</p><a href="vitrine.html" class="compra-btn" style="display:inline-flex;margin-top:14px;width:auto">Ver produtos</a></div>';
                 return;
             }
+            const { data: mds } = await _supabase.from('produtos').select('id,moeda').in('id', d.compras.map(c => c.produto_id));
+            const moedaDe = Object.fromEntries((mds || []).map(m => [m.id, m]));
             box.innerHTML = d.compras.map(c => {
                 const a = c.acesso; let btn;
                 if (!a) btn = `<span class="compra-btn off">Entrega em preparação${c.suporte ? ' · ' + esc(c.suporte) : ''}</span>`;
@@ -2536,7 +2540,7 @@ const brlF = v => 'R$ ' + fmtBRL(Number(v||0));
                 const capa = c.capa_url ? `style="background-image:url('${esc(c.capa_url)}')"` : '';
                 const data = c.comprado_em ? new Date(c.comprado_em).toLocaleDateString('pt-BR') : '';
                 if (['5d6f6e08-ab12-471e-84fd-716ca8a6597a','764a1ac4-607b-4eb2-966a-f768c8c6e422'].includes(c.produto_id)) btn += `<a class="compra-extra" href="checkout/administracao-site/">1º mês de administração grátis · continuar por R$ 100/mês ↗</a>`;
-                return `<div class="compra-card"><div class="compra-capa" ${capa}>${c.capa_url ? '' : `<i class="fas ${icone[c.tipo] || 'fa-box-open'}"></i>`}</div><div class="compra-body"><span class="compra-tipo">${rotulo[c.tipo] || esc(c.tipo)}</span><span class="compra-nome">${esc(c.nome)}</span><span class="compra-data">${data ? (c.gratis ? 'Acesso grátis liberado em ' : 'Comprado em ') + data : ''}</span>${btn}</div></div>`;
+                return `<div class="compra-card"><div class="compra-capa" ${capa}>${c.capa_url ? '' : `<i class="fas ${icone[c.tipo] || 'fa-box-open'}"></i>`}</div><div class="compra-body"><span class="compra-tipo">${rotulo[c.tipo] || esc(c.tipo)}</span><span class="compra-nome">${esc(c.nome)}</span>${moedaDe[c.produto_id] ? `<span>${Moeda.selo(moedaDe[c.produto_id])}</span>` : ''}<span class="compra-data">${data ? (c.gratis ? 'Acesso grátis liberado em ' : 'Comprado em ') + data : ''}</span>${btn}</div></div>`;
             }).join('');
         } catch (e) {
             box.innerHTML = '<div class="compras-vazio">Não foi possível carregar suas compras agora. Tente de novo em instantes.</div>';
@@ -3016,6 +3020,7 @@ document.querySelectorAll('.content-area').forEach(function(c){c.addEventListene
 (function(){var b=document.getElementById('temaBtn');if(!b)return;b.addEventListener('click',function(){var t=document.documentElement.dataset.tema==='escuro'?'claro':'escuro';document.documentElement.dataset.tema=t;try{localStorage.setItem('infx_tema',t)}catch(e){}});})();
 </script>
 <script src="/assets/conta.js?v=1"></script>
+<script src="/assets/novidades.js?v=1"></script>
 <script src="/assets/alertas.js?v=1"></script>
 <script src="/assets/premios.js?v=2"></script>
 <script src="assets/jogo.js?v=10"></script>

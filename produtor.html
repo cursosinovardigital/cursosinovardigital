@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>InfynixHub | Estúdio Maestro</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
-<script src="assets/categorias.js?v=2"></script><script src="assets/moeda.js?v=1"></script>
+<script src="assets/categorias.js?v=2"></script><script src="assets/moeda.js?v=2"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -557,10 +557,11 @@ h1,h2,h3,.section-title,.hero-title{letter-spacing:-.02em}
 
   <div class="top-center" id="breadcrumb-produto">
     <i class="fas fa-store"></i>
-    <span id="breadcrumb-nome">Carregando produto...</span>
+    <span id="breadcrumb-nome">Carregando produto...</span><span id="breadcrumb-idioma"></span>
   </div>
 
   <div class="top-actions">
+    <span data-sino></span>
     <span data-conta="/perfil.html"></span>
     <button class="btn btn-light btn-sm" onclick="window.location.href='portal.html'">
       <i class="fas fa-arrow-left"></i> Voltar
@@ -622,6 +623,7 @@ h1,h2,h3,.section-title,.hero-title{letter-spacing:-.02em}
           <div class="hero-eyebrow" id="hero-eyebrow">Estúdio Maestro</div>
           <div class="hero-title" id="hero-nome">Produto</div>
           <div class="hero-pills">
+            <span id="hero-idioma" style="display:inline-flex;align-items:center"></span>
             <div class="hero-pill green" id="hero-status"><i class="fas fa-circle" style="font-size:7px;"></i> Ativo</div>
             <div class="hero-pill" id="hero-tipo"><i class="fas fa-tag"></i> Curso</div>
             <div class="hero-pill orange" id="hero-preco"><i class="fas fa-dollar-sign"></i> R$ 0,00</div>
@@ -1147,6 +1149,7 @@ h1,h2,h3,.section-title,.hero-title{letter-spacing:-.02em}
           <div class="section-bar"></div>
           <div>
             <div class="section-title" id="clientes-titulo">Clientes / Alunos</div>
+            <div id="clientes-idioma" style="margin:6px 0 2px"></div>
             <div class="section-sub" id="alunos-count-label">Carregando...</div>
           </div>
         </div>
@@ -1404,6 +1407,11 @@ h1,h2,h3,.section-title,.hero-title{letter-spacing:-.02em}
     </div>
     <form id="aluno-form" onsubmit="event.preventDefault();adicionarAluno()" novalidate>
       <div class="form-group">
+        <label class="form-label" for="aluno-produto">Qual produto você vai liberar? *</label>
+        <select id="aluno-produto" class="form-input" onchange="mostrarIdiomaGratis()"></select>
+        <div id="aluno-idioma" style="margin-top:8px"></div>
+      </div>
+      <div class="form-group">
         <label class="form-label" for="aluno-email-input">E-mail da pessoa *</label>
         <input type="email" id="aluno-email-input" class="form-input" placeholder="email@exemplo.com" autocomplete="off">
       </div>
@@ -1411,7 +1419,7 @@ h1,h2,h3,.section-title,.hero-title{letter-spacing:-.02em}
         <label class="form-label" for="aluno-nome-input">Nome (opcional)</label>
         <input type="text" id="aluno-nome-input" class="form-input" maxlength="120" autocomplete="off">
       </div>
-      <p style="font-size:12px;color:var(--text-3);margin-bottom:18px;line-height:1.6;">Vale só para este produto e não conta como venda. Se a pessoa ainda não tem conta, o acesso fica esperando até ela criar uma com esse e-mail.</p>
+      <p style="font-size:12px;color:var(--text-3);margin-bottom:18px;line-height:1.6;">Vale só para o produto escolhido e não conta como venda. Se a pessoa ainda não tem conta, o acesso fica esperando até ela criar uma com esse e-mail.</p>
       <div style="display:flex;justify-content:flex-end;gap:10px;">
         <button type="button" class="btn btn-light" onclick="closeModal('modalAluno')">Cancelar</button>
         <button type="submit" class="btn btn-green" id="aluno-btn"><i class="fas fa-gift"></i> Liberar acesso</button>
@@ -1419,6 +1427,7 @@ h1,h2,h3,.section-title,.hero-title{letter-spacing:-.02em}
     </form>
     <div id="aluno-pronto" hidden>
       <p style="font-size:14px;color:var(--text);line-height:1.6;margin-bottom:8px;overflow-wrap:anywhere;"><b>Acesso liberado para <span id="aluno-pronto-email"></span></b></p>
+      <p style="font-size:13.5px;color:var(--text);line-height:1.6;margin-bottom:8px;"><span id="aluno-pronto-produto"></span> <span id="aluno-pronto-idioma"></span></p>
       <p style="font-size:13px;color:var(--text-3);margin-bottom:18px;line-height:1.6;">A InfynixHub não manda e-mail sozinha. Envie a mensagem com o passo a passo para a pessoa entrar.</p>
       <div style="display:flex;flex-wrap:wrap;gap:10px;">
         <a class="btn btn-green" id="aluno-zap" style="text-decoration:none;" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Enviar no WhatsApp</a>
@@ -1553,7 +1562,20 @@ function switchVideoSrc(src, el) {
 
 function openModal(id) { document.getElementById(id).classList.add('active'); }
 function closeModal(id) { document.getElementById(id).classList.remove('active'); }
-function openAlunoModal() { document.getElementById('aluno-form').hidden = false; document.getElementById('aluno-pronto').hidden = true; openModal('modalAluno'); document.getElementById('aluno-email-input').focus(); }
+// produtos online do produtor, com o idioma escrito: as versões em português e em inglês têm capas parecidas
+let GRATIS_PRODS = [];
+async function carregarProdutosGratis() {
+  const sel = document.getElementById('aluno-produto');
+  if (!GRATIS_PRODS.length && produtoData) {
+    const { data } = await _supabase.from('produtos').select('id,nome,moeda,tipo_produto').eq('produtor_id', produtoData.produtor_id).order('nome');
+    GRATIS_PRODS = (data?.length ? data : [produtoData]).filter(p => p.tipo_produto !== 'fisico');
+  }
+  sel.replaceChildren(...GRATIS_PRODS.map(p => new Option(p.nome + ' (' + (Moeda.usd(p) ? 'em inglês, US$' : 'em português, R$') + ')', p.id, false, p.id === produtoId)));
+  mostrarIdiomaGratis();
+}
+function produtoGratis() { return GRATIS_PRODS.find(p => p.id === document.getElementById('aluno-produto').value); }
+function mostrarIdiomaGratis() { const p = produtoGratis(); document.getElementById('aluno-idioma').innerHTML = p ? Moeda.selo(p) : ''; }
+function openAlunoModal() { carregarProdutosGratis(); document.getElementById('aluno-form').hidden = false; document.getElementById('aluno-pronto').hidden = true; openModal('modalAluno'); document.getElementById('aluno-email-input').focus(); }
 function openModuloModal() { openModal('modalModulo'); }
 
 function copiarLink(inputId) {
@@ -1867,6 +1889,7 @@ async function carregarProduto() {
   // Hero
   document.getElementById('hero-nome').innerText = data.nome || 'Produto';
   document.getElementById('breadcrumb-nome').innerText = data.nome || 'Produto';
+  ['breadcrumb-idioma', 'hero-idioma', 'clientes-idioma'].forEach(i => { const e = document.getElementById(i); if (e) e.innerHTML = Moeda.selo(data); });
   document.getElementById('link-checkout-sidebar').value = `${BASE}pay.html?id=${produtoId}`;
   document.getElementById('link-afiliado-sidebar').value = `${BASE}produto.html?id=${produtoId}`;
 
@@ -2411,27 +2434,30 @@ async function carregarAlunos() {
 }
 
 // Acesso grátis: fica fora das vendas. O banco só aceita o dono do produto (tabela acessos_gratis)
-function msgAcessoGratis(email) {
-  const nome = produtoData?.nome || 'produto', url = location.origin + '/portal.html?aba=compras';
-  return String(produtoData?.moeda || 'BRL').toUpperCase() === 'USD'
+function msgAcessoGratis(email, prod = produtoData) {
+  const nome = prod?.nome || 'produto', url = location.origin + '/portal.html?aba=compras';
+  return Moeda.usd(prod)
     ? `Hi! I gave you free access to "${nome}" on InfynixHub.\n\n1. Open ${url}\n2. Sign in or create your account with this email: ${email}\n3. Confirm your email and open "Minhas compras" (My purchases)`
     : `Oi! Liberei para você o acesso grátis a "${nome}" na InfynixHub.\n\n1. Abra ${url}\n2. Entre ou crie sua conta com este e-mail: ${email}\n3. Confirme o e-mail e abra "Minhas compras"`;
 }
-function copiarMsgGratis(email) { const m = msgAcessoGratis(email); navigator.clipboard.writeText(m).then(() => toast('Mensagem copiada. É só colar e enviar.'), () => prompt('Copie a mensagem:', m)); }
+function copiarMsgGratis(email, prod) { const m = msgAcessoGratis(email, prod); navigator.clipboard.writeText(m).then(() => toast('Mensagem copiada. É só colar e enviar.'), () => prompt('Copie a mensagem:', m)); }
 async function adicionarAluno() {
   const campo = document.getElementById('aluno-email-input'), campoNome = document.getElementById('aluno-nome-input'), btn = document.getElementById('aluno-btn');
   const email = campo.value.trim().toLowerCase(), nome = campoNome.value.trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { toast('Digite um e-mail válido', 'error'); campo.focus(); return; }
-  if (tipoProdutoAtual === 'encapsulado') { toast('Produto físico não tem acesso online para liberar.', 'error'); return; }
+  const prod = produtoGratis();
+  if (!prod) { toast('Escolha o produto que você vai liberar', 'error'); return; }
   btn.disabled = true;
-  const { error } = await _supabase.from('acessos_gratis').insert({ produto_id: produtoId, email, nome: nome || null });
+  const { error } = await _supabase.from('acessos_gratis').insert({ produto_id: prod.id, email, nome: nome || null });
   btn.disabled = false;
   if (error) { toast(error.code === '23505' ? 'Esse e-mail já tem acesso grátis a este produto.' : error.code === '42501' ? 'Só o dono do produto pode liberar o acesso.' : 'Não foi possível liberar agora. Tente de novo.', 'error'); return; }
   document.getElementById('aluno-form').hidden = true;
   document.getElementById('aluno-pronto').hidden = false;
   document.getElementById('aluno-pronto-email').textContent = email;
-  document.getElementById('aluno-zap').href = 'https://wa.me/?text=' + encodeURIComponent(msgAcessoGratis(email));
-  document.getElementById('aluno-copiar').onclick = () => copiarMsgGratis(email);
+  document.getElementById('aluno-pronto-produto').textContent = prod.nome;
+  document.getElementById('aluno-pronto-idioma').innerHTML = Moeda.selo(prod);
+  document.getElementById('aluno-zap').href = 'https://wa.me/?text=' + encodeURIComponent(msgAcessoGratis(email, prod));
+  document.getElementById('aluno-copiar').onclick = () => copiarMsgGratis(email, prod);
   campo.value = ''; campoNome.value = '';
   await carregarAlunos();
 }
@@ -2669,5 +2695,6 @@ window.onload = async function() {
 };
 </script>
 <script src="/assets/conta.js?v=1" defer></script>
+<script src="/assets/novidades.js?v=1" defer></script>
 </body>
 </html>
