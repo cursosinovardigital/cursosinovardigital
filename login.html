@@ -209,7 +209,7 @@ if(InfxLng.g!=='pt')document.getElementById('voltar').href='/'+InfxLng.g+'/';
     const b=$('enviar'); b.disabled=true; msg('');
     try{
       if(criando){
-        const { data, error } = await sb.auth.signUp({ email, password: senha, options:{ emailRedirectTo: new URL(destino, location.href).href } });
+        const { data, error } = await sb.auth.signUp({ email, password: senha, options:{ data:{ idioma:InfxLng.g }, emailRedirectTo: new URL(destino, location.href).href } });
         if(error) throw error;
         if(data.session) location.href=destino;
         else msg(t('Conta criada! Confirme pelo link que enviamos para o seu e-mail e depois entre aqui.'), true);

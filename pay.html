@@ -225,7 +225,7 @@ footer,.rodape{color:var(--cinza)}
 </style>
 <link rel="icon" type="image/png" href="brand/infynix-icon-64.png"><link rel="apple-touch-icon" href="brand/infynix-icon-512.png">
 <link rel="stylesheet" href="/assets/botoes.css?v=1">
-<script src="/assets/ref.js?v=2"></script>
+<script src="/assets/ref.js?v=2"></script><script src="/assets/visitas.js?v=1"></script>
 <link rel="stylesheet" href="/assets/marca.css?v=1">
 </head>
 <body>
@@ -679,7 +679,7 @@ async function rastreio(){
   }catch(e){}
 }
 function trkInicio(metodo){
-  if(TRK.iniciou)return; TRK.iniciou=true;
+  if(TRK.iniciou)return; TRK.iniciou=true; try{InfxVisita(produto.id,'pagar')}catch(e){}
   const v=Number(produto.total||produto.preco);
   try{if(TRK.fb)fbq('track','InitiateCheckout',{content_ids:[produto.id],value:v,currency:'BRL',num_items:1})}catch(e){}
   try{if(TRK.ga)gtag('event','begin_checkout',{currency:'BRL',value:v,payment_type:metodo,items:[{item_id:produto.id,item_name:produto.nome,price:v}]})}catch(e){}

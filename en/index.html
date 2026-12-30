@@ -1378,7 +1378,7 @@ main>section:has(+ section.cont){padding-bottom:36px!important}
         if(r.error){busy(false);say(tr(r.error));return}
         showSplash('Logging in…');location.href=PORTAL});
     }else{
-      sb.auth.signUp({email:e,password:p,options:{emailRedirectTo:PORTAL}}).then(function(r){busy(false);
+      sb.auth.signUp({email:e,password:p,options:{data:{idioma:document.documentElement.lang.slice(0,2)},emailRedirectTo:PORTAL}}).then(function(r){busy(false);
         if(r.error){say(tr(r.error));return}
         if(r.data&&r.data.session){showSplash('Logging in…');location.href=PORTAL}
         else{say('Account created! Confirm it with the link we sent to '+e+'.',true);setMode('login');say('Account created! Confirm it with the link we sent to '+e+'.',true)}});

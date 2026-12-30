@@ -23,7 +23,7 @@
     e.preventDefault();er.textContent='';var m=em.value.trim();
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)){er.textContent='Please enter a valid email. Your receipt goes there.';em.focus();return}
     if(!v.id){er.textContent='Sales in dollars open soon. Nothing was charged.';return}
-    meta('InitiateCheckout',1);
+    meta('InitiateCheckout',1);try{InfxVisita(v.id,'pagar')}catch(e){}
     go.disabled=true;go.textContent='Opening secure payment…';
     InfxRefId().then(function(af){return fetch('https://onsbuazkqfehkudhladt.supabase.co/functions/v1/stripe-checkout',{method:'POST',headers:{'Content-Type':'application/json',apikey:K,Authorization:'Bearer '+K},body:JSON.stringify({produto_id:v.id,email:m,afiliado_id:af||null,retorno_url:location.origin+'/en/thanks.html?b='+v.u.split('/')[2]})})})
     .then(function(r){return r.json().then(function(j){if(!r.ok||!j.url)throw 0;location.href=j.url})})

@@ -1630,7 +1630,7 @@ html[data-tema="escuro"] .arena-card[data-tier="1"]{--auraT:#D5DEE8}html[data-te
                     <p class="page-subtitle">Analytics avançado da sua operação digital.</p>
                 </div>
                 <div class="page-actions">
-                    <button class="btn-primary" onclick="atualizarRelatoriosRapidos()"><i class="fas fa-rotate"></i> Atualizar</button>
+                    <button class="btn-primary" onclick="atualizarRelatoriosRapidos();carregarFunil()"><i class="fas fa-rotate"></i> Atualizar</button>
                 </div>
             </div>
             <div class="hero-dark" style="margin-bottom:22px;">
@@ -1642,11 +1642,17 @@ html[data-tema="escuro"] .arena-card[data-tier="1"]{--auraT:#D5DEE8}html[data-te
                     </div>
                     <div style="display:flex;gap:14px;flex-wrap:wrap;">
                         <div class="hero-stat-pill"><div class="hero-stat-label">Vendas pendentes</div><div class="hero-stat-value" id="relat-vendas-pendentes">0</div></div>
-                        <div class="hero-stat-pill"><div class="hero-stat-label">Conversão</div><div class="hero-stat-value">12%</div></div>
+                        <div class="hero-stat-pill"><div class="hero-stat-label">Visitas em 7 dias</div><div class="hero-stat-value" id="fn-total">0</div></div>
                     </div>
                 </div>
             </div>
             <div id="relat-main-list">
+                <div class="glass-card" id="funil" style="padding:24px;margin-bottom:24px;">
+                    <div class="fn-topo"><div><div class="section-title">Caminho até a compra</div><div class="section-subtitle">Veja em que ponto as pessoas param, produto por produto.</div></div>
+                        <div class="fn-dias" role="group" aria-label="Período"><button type="button" data-d="1">Hoje</button><button type="button" data-d="7" class="on">7 dias</button><button type="button" data-d="30">30 dias</button></div></div>
+                    <div id="fn-lista"><div class="fn-vazio">Carregando...</div></div>
+                    <p class="fn-nota">A contagem de visitas começou em 30/12/2026. As suas próprias visitas não entram, se você já abriu este painel no mesmo navegador.</p>
+                </div>
                 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-bottom:24px;">
                     <div class="glass-card" style="padding:22px;cursor:pointer;" onclick="openRelat('Receita de co-produção')">
                         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;"><div class="kpi-icon purple" style="width:50px;height:50px;border-radius:14px;"><i class="fas fa-users" style="font-size:20px;"></i></div></div>
@@ -1670,7 +1676,7 @@ html[data-tema="escuro"] .arena-card[data-tier="1"]{--auraT:#D5DEE8}html[data-te
                         <table>
                             <thead><tr><th>Produto</th><th>Vendas</th><th>Conversão</th><th style="text-align:right;">Receita</th></tr></thead>
                             <tbody id="relatorios-top-produtos">
-                                <tr><td style="font-weight:600;">Marketing Digital Completo</td><td>24</td><td>12%</td><td style="text-align:right;font-weight:800;color:var(--green);">R$ 2.400</td></tr>
+                                
                             </tbody>
                         </table>
                     </div>
@@ -1880,7 +1886,7 @@ html[data-tema="escuro"] .arena-card[data-tier="1"]{--auraT:#D5DEE8}html[data-te
 const BASE = new URL('./', location.href).href;
     const SUPABASE_URL = 'https://onsbuazkqfehkudhladt.supabase.co';
     const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9uc2J1YXprcWZlaGt1ZGhsYWR0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgzNTI5OTgsImV4cCI6MjA5MzkyODk5OH0.ZypL6LHbPC_z971EDCTh6pVoA7g4qM6hWSWfWVO9a-M';
-    const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+    const _supabase = window._sbFunil = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
         auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
     });
 
@@ -2587,7 +2593,7 @@ const brlF = v => 'R$ ' + fmtBRL(Number(v||0));
         if (id === 'vitrine') carregarVitrineProdutos();
         if (id === 'afiliados') carregarAfiliados();
         if (id === 'membros') carregarAreasMembros();
-        if (id === 'relat') atualizarRelatoriosRapidos();
+        if (id === 'relat') { atualizarRelatoriosRapidos(); window.carregarFunil && carregarFunil(); }
         if (id === 'prod') { carregarVendas(); setTimeout(() => { carregarProdutos(); }, 300); }
         if (id === 'market') carregarMarketplaceReal();
         if (id === 'vendas' || id === 'dash') carregarDadosDashboard();
@@ -2641,7 +2647,7 @@ const brlF = v => 'R$ ' + fmtBRL(Number(v||0));
             const { data: vendas } = await _supabase.from('vendas').select('*');
             const { data: produtos } = await _supabase.from('produtos').select('*');
             let vendasPendentes = 0;
-            (vendas || []).forEach(v => { if (String(v.status || '').toLowerCase() === 'pendente') vendasPendentes++; });
+            (vendas || []).forEach(v => { if (['pendente','pending','in_process'].includes(String(v.status || '').toLowerCase())) vendasPendentes++; });
             const receitaEl = document.getElementById('relat-receita-total'); if (receitaEl) receitaEl.innerHTML = Moeda.soma(vendas, 'valor_total');
             const pendentesEl = document.getElementById('relat-vendas-pendentes'); if (pendentesEl) pendentesEl.innerText = `${vendasPendentes}`;
             const topBody = document.getElementById('relatorios-top-produtos');
@@ -3123,5 +3129,6 @@ document.querySelectorAll('.content-area').forEach(function(c){c.addEventListene
   window.InfxIcones={trocar:trocar};
 })();
 </script>
+<link rel="stylesheet" href="/assets/funil.css?v=1"><script src="/assets/funil.js?v=1"></script>
 </body>
 </html>

@@ -1,0 +1,17 @@
+.fn-topo{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.fn-dias{display:flex;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.fn-dias button{border:0;background:transparent;color:var(--text-2);font-family:inherit;font-size:13px;font-weight:600;padding:10px 14px;cursor:pointer}
+.fn-dias button.on{background:var(--orange);color:#141418}
+.fn-dias button:focus-visible{outline:2px solid var(--orange);outline-offset:-4px}
+.fn-p{padding:18px 0;border-top:1px solid var(--border)}
+.fn-p:first-child{border-top:0;padding-top:0}
+.fn-nome{font-weight:700;font-size:15px;line-height:1.4;margin-bottom:12px}
+.fn-et{display:grid;grid-template-columns:150px 1fr 48px 124px;gap:12px;align-items:center;font-size:13px;color:var(--text-2);padding:5px 0}
+.fn-tr{height:12px;border-radius:4px;background:var(--surface-2)}
+.fn-tr i{display:block;height:100%;border-radius:4px;background:var(--orange)}
+.fn-n{font-weight:800;color:var(--text);text-align:right;font-variant-numeric:tabular-nums}
+.fn-or{font-size:13px;color:var(--text-2);margin-top:10px;line-height:1.6}
+.fn-dica{font-size:13px;line-height:1.6;margin-top:6px;font-weight:600}
+.fn-vazio{padding:26px 0;color:var(--text-2);font-size:14px;line-height:1.6}
+.fn-nota{font-size:12px;color:var(--text-2);margin:16px 0 0;line-height:1.6}
+@media(max-width:640px){.fn-et{grid-template-columns:1fr auto;gap:4px 10px}.fn-tr{grid-column:1/-1;grid-row:2}.fn-pc{grid-column:1/-1;grid-row:3}.fn-dias{width:100%}.fn-dias button{flex:1}}
