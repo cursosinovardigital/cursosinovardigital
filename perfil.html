@@ -324,7 +324,7 @@ $('descartar').onclick = () => { preencher(original); validar(); cabecalho(); at
 $('trocarSenha').onclick = trocarSenha;
 $('foto').addEventListener('change', (e) => enviarFoto(e.target.files[0]));
 document.querySelectorAll('[data-olho]').forEach((b) => b.onclick = () => { const i = $(b.dataset.olho), v = i.type === 'password'; i.type = v ? 'text' : 'password'; b.textContent = v ? 'Ocultar' : 'Mostrar'; });
-$('sair').onclick = async (e) => { e.preventDefault(); await sb.auth.signOut(); location.replace('login.html'); };
+$('sair').onclick = async (e) => { e.preventDefault(); await sb.auth.signOut({scope:'local'}); location.replace('login.html'); };
 window.addEventListener('beforeunload', (e) => { if (mudou()) { e.preventDefault(); e.returnValue = ''; } });
 document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); if (mudou()) salvar(); } });
 // menu lateral acompanha a rolagem

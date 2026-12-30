@@ -1360,7 +1360,7 @@ main>section:has(+ section.cont){padding-bottom:36px!important}
   if(!sb){say('No se pudo cargar el acceso ahora. Recarga la página.');return}
 
   sb.auth.getSession().then(function(r){var u=r&&r.data&&r.data.session&&r.data.session.user;if(u){$('auWho').textContent=u.email||'tu cuenta';$('auIn').hidden=false;$('auForms').hidden=true;$('auTitle').textContent='Hola de nuevo';$('auDesc').textContent='Sigue donde lo dejaste.'}});
-  $('auOut').addEventListener('click',function(){sb.auth.signOut().then(function(){location.reload()})});
+  $('auOut').addEventListener('click',function(){sb.auth.signOut({scope:'local'}).then(function(){location.reload()})});
 
   $('auGoogle').addEventListener('click',function(){showSplash('Conectando con Google…');
     sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:PORTAL}}).then(function(r){if(r.error){sp.classList.add('out');say(tr(r.error))}})});

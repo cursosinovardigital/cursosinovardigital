@@ -2596,7 +2596,7 @@ const brlF = v => 'R$ ' + fmtBRL(Number(v||0));
     }
 
     async function fazerLogout() {
-        try { await _supabase.auth.signOut(); localStorage.clear(); sessionStorage.clear(); window.location.href = "login.html"; }
+        try { await _supabase.auth.signOut({scope:'local'}); localStorage.clear(); sessionStorage.clear(); window.location.href = "login.html"; }
         catch (error) { alert("Erro ao sair"); }
     }
 

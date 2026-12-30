@@ -1832,7 +1832,7 @@ main>section:has(+ section.cont){padding-bottom:36px!important}
   if(!sb){say('Couldn\'t load the login right now. Please reload the page.');return}
 
   sb.auth.getSession().then(function(r){var u=r&&r.data&&r.data.session&&r.data.session.user;if(u){$('auWho').textContent=u.email||'your account';$('auIn').hidden=false;$('auForms').hidden=true;$('auTitle').textContent='Welcome back';$('auDesc').textContent='Pick up where you left off.'}});
-  $('auOut').addEventListener('click',function(){sb.auth.signOut().then(function(){location.reload()})});
+  $('auOut').addEventListener('click',function(){sb.auth.signOut({scope:'local'}).then(function(){location.reload()})});
 
   $('auGoogle').addEventListener('click',function(){showSplash('Connecting to Google…');
     sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:PORTAL}}).then(function(r){if(r.error){sp.classList.add('out');say(tr(r.error))}})});
