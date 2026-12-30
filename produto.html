@@ -122,7 +122,7 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:30px 20px;borde
 <link rel="alternate" hreflang="es" href="https://infynixhub.com.br/es/produto.html">
 <link rel="alternate" hreflang="x-default" href="https://infynixhub.com.br/produto.html">
 <link rel="stylesheet" href="/assets/botoes.css?v=1">
-<script src="/assets/ref.js?v=1"></script>
+<script src="/assets/ref.js?v=2"></script>
 <link rel="stylesheet" href="/assets/marca.css?v=1">
 </head>
 <body>
@@ -147,7 +147,7 @@ const SUPABASE_URL = 'https://onsbuazkqfehkudhladt.supabase.co';
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9uc2J1YXprcWZlaGt1ZGhsYWR0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgzNTI5OTgsImV4cCI6MjA5MzkyODk5OH0.ZypL6LHbPC_z971EDCTh6pVoA7g4qM6hWSWfWVO9a-M';
 const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const params = new URLSearchParams(location.search);
-const produtoId = params.get('id');
+let produtoId = params.get('id');
 const ref = params.get('ref');
 const app = document.getElementById('app');
 
@@ -173,6 +173,9 @@ function estado(titulo, texto) {
 }
 
 async function carregar() {
+  // link com o nome do produto: /produto?p=nome-do-produto
+  const nomeLink = params.get('p') || '';
+  if (!produtoId && /^[a-z0-9-]{3,60}$/.test(nomeLink)) produtoId = ((await _supabase.from('produtos').select('id').eq('link_nome', nomeLink).maybeSingle()).data || {}).id;
   if (!produtoId || !/^[0-9a-f-]{36}$/i.test(produtoId)) return estado('Produto não encontrado', 'O link está incompleto ou incorreto.');
   const { data: p, error } = await _supabase.from('produtos').select('*').eq('id', produtoId).maybeSingle();
   if (error || !p) return estado('Produto não encontrado', 'O link está incompleto ou incorreto.');

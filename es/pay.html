@@ -203,7 +203,7 @@ footer,.rodape{color:var(--cinza)}
 </style>
 <link rel="icon" type="image/png" href="brand/infynix-icon-64.png"><link rel="apple-touch-icon" href="brand/infynix-icon-512.png">
 <link rel="stylesheet" href="/assets/botoes.css?v=1">
-<script src="/assets/ref.js?v=1"></script><script src="/assets/traducoes.js?v=1"></script>
+<script src="/assets/ref.js?v=2"></script><script src="/assets/traducoes.js?v=2"></script>
 <link rel="stylesheet" href="/assets/marca.css?v=1">
 </head>
 <body>
@@ -363,7 +363,7 @@ const MP_PUBLIC='APP_USR-50665ab5-8c5c-4b1b-9f9b-2e708b8fbb50';
 const H={apikey:ANON,Authorization:'Bearer '+ANON,'Content-Type':'application/json'};
 const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
-const produtoId=params.get('id'), afiliado=window.InfxRef||null;
+const produtoId=params.get('id'); let afiliado=null;
 let produto=null, polling=null, brickPronto=false, CUPOM=null, BRICK=null;
 const CHAVE='infx_pgto_'+produtoId;
 
@@ -377,10 +377,12 @@ function lido(){try{return JSON.parse(localStorage.getItem(CHAVE)||'null')}catch
 /* ---------- produto ---------- */
 async function carregar(){
   if(!produtoId){mostrar('v-indisponivel');return}
+  const quemIndicou=window.InfxRefId?InfxRefId():null; // o código do afiliado, mesmo quando o link traz o nome dele
   try{
     const r=await fetch(`${SUPABASE_URL}/rest/v1/produtos?id=eq.${encodeURIComponent(produtoId)}&select=id,nome,preco,capa_url,descricao_vitrine,descricao,tipo_produto,status,config`,{headers:H});
     produto=(await r.json())[0];if(produto&&window.InfxTR)produto=InfxTR.prod(produto);
   }catch(e){}
+  afiliado=await quemIndicou;
   if(!produto||String(produto.status).toLowerCase()!=='ativo'){mostrar('v-indisponivel');return}
 
   document.title=produto.nome+' | Pago seguro';

@@ -123,7 +123,7 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:30px 20px;borde
 <link rel="alternate" hreflang="es" href="https://infynixhub.com.br/es/produto.html">
 <link rel="alternate" hreflang="x-default" href="https://infynixhub.com.br/produto.html">
 <link rel="stylesheet" href="/assets/botoes.css?v=1">
-<script src="/assets/ref.js?v=1"></script><script src="/assets/traducoes.js?v=1"></script>
+<script src="/assets/ref.js?v=2"></script><script src="/assets/traducoes.js?v=2"></script>
 <link rel="stylesheet" href="/assets/marca.css?v=1">
 </head>
 <body>
@@ -148,7 +148,7 @@ const SUPABASE_URL = 'https://onsbuazkqfehkudhladt.supabase.co';
 const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9uc2J1YXprcWZlaGt1ZGhsYWR0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgzNTI5OTgsImV4cCI6MjA5MzkyODk5OH0.ZypL6LHbPC_z971EDCTh6pVoA7g4qM6hWSWfWVO9a-M';
 const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const params = new URLSearchParams(location.search);
-const produtoId = params.get('id');
+let produtoId = params.get('id');
 const ref = params.get('ref');
 const app = document.getElementById('app');
 
@@ -174,13 +174,16 @@ function estado(titulo, texto) {
 }
 
 async function carregar() {
+  // link com o nome do produto: /produto?p=nome-do-produto
+  const nomeLink = params.get('p') || '';
+  if (!produtoId && /^[a-z0-9-]{3,60}$/.test(nomeLink)) produtoId = ((await _supabase.from('produtos').select('id').eq('link_nome', nomeLink).maybeSingle()).data || {}).id;
   if (!produtoId || !/^[0-9a-f-]{36}$/i.test(produtoId)) return estado('Product not found', 'The link is incomplete or wrong.');
   const { data: original, error } = await _supabase.from('produtos').select('*').eq('id', produtoId).maybeSingle();
   const p = original && InfxTR.prod(original);
   if (error || !p) return estado('Product not found', 'The link is incomplete or wrong.');
 
   // links antigos com afiliar=1 vão para a área do afiliado
-  if (new URLSearchParams(location.search).get('afiliar') === '1') { location.replace('/divulgar.html?p=' + encodeURIComponent(p.id)); return; }
+  if (new URLSearchParams(location.search).get('afiliar') === '1') { location.replace('/divulgar.html?lang=en&p=' + encodeURIComponent(p.id)); return; }
   if (p.url_pagina) {
     const destino = new URL(p.url_pagina, location.origin + '/');
     if (ref) destino.searchParams.set('ref', ref);
@@ -286,7 +289,7 @@ async function carregar() {
   </div>
   <div class="mbar"><div><b>${precoTxt}</b><br><small style="color:var(--dim);font-size:12px">${sufixo}</small></div><a class="btn btn-p" href="${checkout}">Buy now</a></div>`;
 
-  if (pct > 0) document.querySelector('footer').insertAdjacentHTML('beforeend', ` · <a href="/divulgar.html?p=${encodeURIComponent(p.id)}" style="color:inherit">Become an affiliate</a>`);
+  if (pct > 0) document.querySelector('footer').insertAdjacentHTML('beforeend', ` · <a href="/divulgar.html?lang=en&p=${encodeURIComponent(p.id)}" style="color:inherit">Become an affiliate</a>`);
 }
 
 carregar();

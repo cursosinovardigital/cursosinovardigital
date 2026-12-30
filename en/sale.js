@@ -25,7 +25,7 @@
     if(!v.id){er.textContent='Sales in dollars open soon. Nothing was charged.';return}
     meta('InitiateCheckout',1);
     go.disabled=true;go.textContent='Opening secure payment…';
-    fetch('https://onsbuazkqfehkudhladt.supabase.co/functions/v1/stripe-checkout',{method:'POST',headers:{'Content-Type':'application/json',apikey:K,Authorization:'Bearer '+K},body:JSON.stringify({produto_id:v.id,email:m,afiliado_id:window.InfxRef||null,retorno_url:location.origin+'/en/thanks.html?b='+v.u.split('/')[2]})})
+    InfxRefId().then(function(af){return fetch('https://onsbuazkqfehkudhladt.supabase.co/functions/v1/stripe-checkout',{method:'POST',headers:{'Content-Type':'application/json',apikey:K,Authorization:'Bearer '+K},body:JSON.stringify({produto_id:v.id,email:m,afiliado_id:af||null,retorno_url:location.origin+'/en/thanks.html?b='+v.u.split('/')[2]})})})
     .then(function(r){return r.json().then(function(j){if(!r.ok||!j.url)throw 0;location.href=j.url})})
     .catch(function(){er.textContent='The payment page didn’t open. Nothing was charged. Please try again in a minute.';go.disabled=false;go.textContent=t});
   };

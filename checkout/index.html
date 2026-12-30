@@ -1,0 +1,10 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pagamento | InfynixHub</title><meta name="robots" content="noindex">
+<meta property="og:title" content="Pagamento | InfynixHub"><meta property="og:description" content="Pagamento por Pix ou cartão na InfynixHub."><meta property="og:image" content="https://infynixhub.com.br/brand/capa-compartilhar.jpg">
+<style>body{background:#08080A;color:#fff;font:16px system-ui,sans-serif;padding:40px 22px}a{color:#FF7A3A}</style></head><body><p id="m">Abrindo o pagamento...</p>
+<script>
+// /checkout/?p=nome-do-produto abre o pagamento do produto com esse nome
+(function(){var q=new URLSearchParams(location.search),p=q.get('p')||'',K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9uc2J1YXprcWZlaGt1ZGhsYWR0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgzNTI5OTgsImV4cCI6MjA5MzkyODk5OH0.ZypL6LHbPC_z971EDCTh6pVoA7g4qM6hWSWfWVO9a-M';
+function nao(){document.getElementById('m').innerHTML='Não encontramos este produto. <a href="/vitrine.html">Ver os produtos</a>'}
+if(!/^[a-z0-9-]{3,60}$/.test(p))return nao();
+fetch('https://onsbuazkqfehkudhladt.supabase.co/rest/v1/produtos?select=id&link_nome=eq.'+p,{headers:{apikey:K,Authorization:'Bearer '+K}}).then(function(r){return r.json()}).then(function(l){if(!l[0])return nao();q.delete('p');q.delete('id');location.replace('/pay.html?id='+l[0].id+(q.toString()?'&'+q:''))}).catch(nao)})()
+</script></body></html>
