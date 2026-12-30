@@ -366,3 +366,7 @@ button.jg-heroi:hover{border-color:var(--jg-ac);transform:translateY(-2px)}
 .jg-dica button{all:unset;box-sizing:border-box;width:100%;min-height:50px;padding:7px 12px;display:flex;align-items:center;gap:10px;cursor:pointer;border-radius:12px}
 .jg-dica button:hover b{color:#fff}
 @media(max-width:640px){.jg-dica{grid-template-columns:auto 1fr auto}.jg-dica li:nth-child(1).on{grid-column:1/2}.jg-dica:has(li:nth-child(1).on){grid-template-columns:1fr auto auto}.jg-dica:has(li:nth-child(3).on){grid-template-columns:auto auto 1fr}.jg-dica button{padding:7px 9px;gap:8px}.jg-dica li:not(.on) button{flex-direction:column;gap:3px;justify-content:center}.jg-dica li:not(.on) i{width:22px;height:22px;font-size:12px}}
+/* arena com plateia e luz por fora do tabuleiro */
+.jg-arena{position:relative;display:grid;justify-items:center;border-radius:16px;overflow:hidden;background:#0a080c}
+.jg-arena #jg-cv{position:relative;margin:0;border-radius:0;box-shadow:0 0 60px 6px rgba(255,110,40,.28)}
+.jg #jg-fora{position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:default;image-rendering:pixelated;pointer-events:none}
