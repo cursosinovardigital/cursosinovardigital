@@ -621,6 +621,10 @@ function sucesso(entrega){
     $('s-aviso').textContent='Entra o crea tu cuenta con el mismo correo usado en la compra'+(ant.email?' ('+ant.email+')':'')+'. En Mis compras está la descarga del instalador para Windows, siempre disponible.';
   }else if(entrega&&entrega.tipo==='arquivo'){
     $('s-acesso-txt').textContent='Descargar ahora';
+    // materiais extras do produto, cada um com o seu botão
+    const EX={folha:'Hoja de Nochevieja y guía de los audios',fogos:'Audio de fuegos para entrenar',calmante:'Sonido calmante de 30 minutos'},ex=(entrega.anexos||[]).filter(x=>EX[x.tipo]&&/^https:/.test(x.url));
+    if(ex.length&&!$('s-junto')){const j=document.createElement('div');j.id='s-junto';j.style.cssText='margin-top:16px;display:grid;gap:8px;text-align:left';const h=document.createElement('b');h.textContent='También incluye';j.append(h);
+      ex.forEach(x=>{const k=document.createElement('a');k.href=x.url;k.target='_blank';k.rel='noopener';k.textContent=EX[x.tipo];k.style.cssText='display:flex;align-items:center;min-height:46px;padding:8px 14px;border:1px solid var(--linha);border-radius:10px;color:inherit;font-weight:700;text-decoration:none';j.append(k)});a.after(j)}
     $('s-aviso').textContent='El enlace de descarga vale por 7 días. Guarda el archivo en tu celular o computadora. También queda en Mis compras: solo entra con el correo usado en la compra.';
   }else{
     a.removeAttribute('target');$('s-acesso-txt').textContent='Acceder a mi contenido';

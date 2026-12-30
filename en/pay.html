@@ -621,6 +621,10 @@ function sucesso(entrega){
     $('s-aviso').textContent='Sign in or create your account with the same email used for the purchase'+(ant.email?' ('+ant.email+')':'')+'. The Windows installer is always available under My purchases.';
   }else if(entrega&&entrega.tipo==='arquivo'){
     $('s-acesso-txt').textContent='Download now';
+    // materiais extras do produto, cada um com o seu botão
+    const EX={folha:'New Year’s Eve checklist and audio guide',fogos:'Fireworks audio for training',calmante:'30-minute calming sound'},ex=(entrega.anexos||[]).filter(x=>EX[x.tipo]&&/^https:/.test(x.url));
+    if(ex.length&&!$('s-junto')){const j=document.createElement('div');j.id='s-junto';j.style.cssText='margin-top:16px;display:grid;gap:8px;text-align:left';const h=document.createElement('b');h.textContent='Also included';j.append(h);
+      ex.forEach(x=>{const k=document.createElement('a');k.href=x.url;k.target='_blank';k.rel='noopener';k.textContent=EX[x.tipo];k.style.cssText='display:flex;align-items:center;min-height:46px;padding:8px 14px;border:1px solid var(--linha);border-radius:10px;color:inherit;font-weight:700;text-decoration:none';j.append(k)});a.after(j)}
     $('s-aviso').textContent='The download link is valid for 7 days. Save the file on your phone or computer. It also stays in My purchases: just sign in with the email used for the purchase.';
   }else{
     a.removeAttribute('target');$('s-acesso-txt').textContent='Open my content';

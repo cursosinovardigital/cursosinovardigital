@@ -2541,8 +2541,10 @@ const brlF = v => 'R$ ' + fmtBRL(Number(v||0));
                 const a = c.acesso, x = a.anexos || [], pdf = /\.pdf(\?|$)/i.test(a.url), n = x.filter(k => k.tipo === 'aula').length;
                 const pl = x.find(k => k.tipo === 'planilha' && /^https:\/\//.test(k.url));
                 const planilha = pl ? `<a href="${esc(pl.url)}" rel="noopener" aria-label="Baixar a planilha de ${esc(c.nome)}"><i class="fas fa-table"></i> Planilha</a>` : '';
+                const nomes = { folha: ['Folha', 'Baixar a folha para imprimir e o guia dos áudios'], fogos: ['Fogos', 'Baixar o áudio de fogos para treinar'], calmante: ['Calmante', 'Baixar o som calmante'] };
+                const extras = x.filter(k => nomes[k.tipo] && /^https:\/\//.test(k.url)).map(k => `<a href="${esc(k.url)}" rel="noopener" aria-label="${nomes[k.tipo][1]}">${nomes[k.tipo][0]}</a>`).join('');
                 if (n) return `<div class="compra-junto"><a href="${esc(a.url)}" rel="noopener" aria-label="Baixar ${esc(c.nome)}"><i class="fas fa-download"></i> ${pdf ? 'PDF' : 'Arquivo'}</a>${planilha}</div><a class="compra-btn" href="aluno.html?id=${esc(c.produto_id)}&lang=pt"><i class="fas fa-play"></i> ${n === 1 ? 'Assistir à aula' : `Assistir às ${n} aulas`}</a>`;
-                return `<div class="compra-junto">${planilha || `<span>${pdf ? 'Apenas PDF, sem aulas em vídeo' : 'Sem aulas em vídeo'}</span>`}</div><a class="compra-btn" href="${esc(a.url)}" rel="noopener"><i class="fas fa-download"></i> ${pdf ? 'Baixar PDF' : 'Baixar'}</a>`;
+                return `<div class="compra-junto">${planilha + extras || `<span>${pdf ? 'Apenas PDF, sem aulas em vídeo' : 'Sem aulas em vídeo'}</span>`}</div><a class="compra-btn" href="${esc(a.url)}" rel="noopener"><i class="fas fa-download"></i> ${pdf ? 'Baixar PDF' : 'Baixar'}</a>`;
             };
             box.innerHTML = d.compras.map(c => {
                 const a = c.acesso; let btn;

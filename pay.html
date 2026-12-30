@@ -716,6 +716,10 @@ function sucesso(entrega,extras){
     $('s-aviso').textContent='Entre ou crie sua conta com o mesmo e-mail usado na compra'+(ant.email?' ('+ant.email+')':'')+'. Em Minhas compras fica o download do instalador para Windows, sempre disponível quando você precisar.';
   }else if(entrega&&entrega.tipo==='arquivo'){
     $('s-acesso-txt').textContent='Baixar agora';
+    // materiais extras do produto, cada um com o seu botão
+    const EX={folha:'Folha da Noite da Virada e guia dos áudios',fogos:'Áudio de fogos para treinar',calmante:'Som calmante de 30 minutos'},ex=(entrega.anexos||[]).filter(x=>EX[x.tipo]&&/^https:/.test(x.url));
+    if(ex.length&&!$('s-junto')){const j=document.createElement('div');j.id='s-junto';j.style.cssText='margin-top:16px;display:grid;gap:8px;text-align:left';const h=document.createElement('b');h.textContent='O que vem junto';j.append(h);
+      ex.forEach(x=>{const k=document.createElement('a');k.href=x.url;k.target='_blank';k.rel='noopener';k.textContent=EX[x.tipo];k.style.cssText='display:flex;align-items:center;min-height:46px;padding:8px 14px;border:1px solid var(--linha);border-radius:10px;color:inherit;font-weight:700;text-decoration:none';j.append(k)});a.after(j)}
     $('s-aviso').textContent='O link de download vale por 7 dias. Salve o arquivo no seu celular ou computador. Ele também fica salvo em Minhas compras: é só entrar no site com o e-mail usado na compra.';
   }else{
     a.removeAttribute('target');$('s-acesso-txt').textContent='Acessar meu conteúdo';

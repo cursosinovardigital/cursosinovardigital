@@ -68,7 +68,7 @@ InfxLng.junta([
 ["Tentar de novo","Try again","Intentar de nuevo"],
 ["Curso","Course","Curso"],["E-book","E-book","E-book"],["Programa","Software","Programa"],["Aplicativo","App","Aplicación"],["Produto físico","Physical product","Producto físico"],["Mentoria","Mentoring","Mentoría"],["Serviço da agência","Agency service","Servicio de la agencia"],["Produto","Product","Producto"],
 ["Comprado em","Purchased on","Comprado el"],["Acesso grátis desde","Free access since","Acceso gratis desde"],
-["Baixar","Download","Descargar"],["Baixar PDF","Download PDF","Descargar PDF"],["Baixar a planilha","Download the spreadsheet","Descargar la hoja de cálculo"],["Planilha","Spreadsheet","Planilla"],["Assistir às aulas","Watch the lessons","Ver las clases"],["Apenas PDF, sem aulas em vídeo","PDF only, no video lessons","Solo PDF, sin clases en video"],["Sem aulas em vídeo","No video lessons","Sin clases en video"],["Aulas na área do aluno","Lessons in the student area","Clases en el área del alumno"],["Baixar para Windows","Download for Windows","Descargar para Windows"],["Abrir curso","Open course","Abrir curso"],["Acessar","Open","Abrir"],["Enviar briefing","Send the brief","Enviar el briefing"],["Ver briefing","See the brief","Ver el briefing"],
+["Baixar","Download","Descargar"],["Baixar PDF","Download PDF","Descargar PDF"],["Baixar a planilha","Download the spreadsheet","Descargar la hoja de cálculo"],["Planilha","Spreadsheet","Planilla"],["Folha","Checklist","Hoja"],["Fogos","Fireworks","Fuegos"],["Calmante","Calming","Calmante"],["Assistir às aulas","Watch the lessons","Ver las clases"],["Apenas PDF, sem aulas em vídeo","PDF only, no video lessons","Solo PDF, sin clases en video"],["Sem aulas em vídeo","No video lessons","Sin clases en video"],["Aulas na área do aluno","Lessons in the student area","Clases en el área del alumno"],["Baixar para Windows","Download for Windows","Descargar para Windows"],["Abrir curso","Open course","Abrir curso"],["Acessar","Open","Abrir"],["Enviar briefing","Send the brief","Enviar el briefing"],["Ver briefing","See the brief","Ver el briefing"],
 ["Abra o arquivo baixado e siga o instalador. Se o Windows mostrar um aviso, clique em Mais informações e depois em Executar assim mesmo.","Open the downloaded file and follow the installer. If Windows shows a warning, click More info and then Run anyway.","Abre el archivo descargado y sigue el instalador. Si Windows muestra un aviso, haz clic en Más información y luego en Ejecutar de todas formas."],
 ["Entrega em preparação","Delivery being prepared","Entrega en preparación"]
 ]);
@@ -83,6 +83,8 @@ InfxLng.pagina();
   const seguro=u=>{try{const x=new URL(u,location.origin+'/');return x.protocol==='https:'||x.origin===location.origin?x.href:''}catch(e){return ''}};
   const entrar=()=>location.replace(InfxLng.com('login.html?volta='+encodeURIComponent(InfxLng.com('compras.html'))));
   function vazio(h,p,b,href,f){const v=el('div','vz card');v.append(el('h2','',h),el('p','',p));const a=el(href?'a':'button','btn btn-p',b);if(href)a.href=href;else{a.type='button';a.onclick=f}v.append(a);$('lista').replaceChildren(v)}
+  // materiais extras que acompanham o produto (tipo do anexo: nome do botão)
+  const EXTRA={folha:'Folha',fogos:'Fogos',calmante:'Calmante'};
   function cartao(c){
     const a=c.acesso,d=el('article','co'),cp=el('div','cp'),b=el('div','in2'),im=c.capa_url&&seguro(c.capa_url);if(im)cp.style.backgroundImage='url("'+im.replace(/"/g,'%22')+'")';else cp.textContent=c.nome;
     b.append(el('small','',t(TIPO[c.tipo]||'Produto')),el('h2','',c.nome));
@@ -99,7 +101,8 @@ InfxLng.pagina();
         const bt=(url,nome,rot)=>{const k=el('a','',t(nome));k.href=url;k.setAttribute('aria-label',t(rot)+': '+c.nome);j.append(k)};
         if(aulas)bt(u,pdf?'PDF':'Baixar',pdf?'Baixar PDF':'Baixar');
         if(pl)bt(seguro(pl.url),'Planilha','Baixar a planilha');
-        if(!aulas&&!pl)j.append(el('span','',t(a.tipo==='curso'?'Aulas na área do aluno':pdf?'Apenas PDF, sem aulas em vídeo':'Sem aulas em vídeo')));
+        const ex=x.filter(k=>EXTRA[k.tipo]&&seguro(k.url));ex.forEach(k=>bt(seguro(k.url),EXTRA[k.tipo],EXTRA[k.tipo]));
+        if(!aulas&&!pl&&!ex.length)j.append(el('span','',t(a.tipo==='curso'?'Aulas na área do aluno':pdf?'Apenas PDF, sem aulas em vídeo':'Sem aulas em vídeo')));
         b.append(j);if(aulas)u='aluno.html?id='+encodeURIComponent(c.produto_id);
       }
       if((a.tipo==='curso'||aulas)&&InfxLng.pedido)u=InfxLng.com(u);
