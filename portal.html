@@ -18,6 +18,7 @@
     <link rel="stylesheet" href="/assets/alertas.css?v=1">
     <script src="assets/categorias.js?v=2"></script>
     <script src="assets/moeda.js?v=2"></script>
+    <script src="assets/paypal.js?v=1"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
 function fmtBRL(n){return Number(n||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})}
@@ -1516,6 +1517,7 @@ html[data-tema="escuro"] .arena-card[data-tier="1"]{--auraT:#D5DEE8}html[data-te
                     <input type="text" class="search-input" placeholder="Buscar afiliado..." style="padding-left:42px;">
                 </div>
             </div>
+            <div id="ppl-dono"></div>
             <div class="table-container">
                 <table>
                     <thead><tr><th>Afiliado</th><th>Vendas</th><th>Total gerado</th><th>Comissão</th><th>Status</th><th style="text-align:right;">Ações</th></tr></thead>
@@ -1596,6 +1598,7 @@ html[data-tema="escuro"] .arena-card[data-tier="1"]{--auraT:#D5DEE8}html[data-te
                     <div style="font-size:13px;color:var(--text-2);line-height:1.6;">Última transferência realizada para sua conta.</div>
                 </div>
             </div>
+            <div id="ppl-saldo"></div>
             <div class="glass-card" style="padding:24px;margin-bottom:20px;">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:14px;">
                     <div><div class="section-title">Extrato Financeiro</div><div class="section-subtitle">Últimas movimentações da plataforma.</div></div>
@@ -1914,7 +1917,7 @@ const BASE = new URL('./', location.href).href;
 
     // afiliados: mesma conta do servidor (a porcentagem vale sobre o que sobra depois da taxa)
     const ganhoAfi = (p) => { const v = Number(p.preco || 0), t = Math.min(v, Math.round((v * .079 + 1) * 100) / 100); return Math.max(0, Math.round((v - t) * Number(p.comissao_afiliado || 0)) / 100); };
-    const podeAfiliar = (p) => String(p.status || '').toLowerCase() === 'ativo' && Number(p.comissao_afiliado) > 0 && String(p.tipo_produto || '').toLowerCase() !== 'servico' && !Moeda.usd(p) /* a venda em dólar ainda não credita comissão */ && !/^\s*teste\b/i.test(p.nome || '');
+    const podeAfiliar = (p) => String(p.status || '').toLowerCase() === 'ativo' && Number(p.comissao_afiliado) > 0 && String(p.tipo_produto || '').toLowerCase() !== 'servico' && !/^\s*teste\b/i.test(p.nome || '');
     function verProdutos(v) {
         const afi = v === 'afi';
         document.getElementById('ver-prod').hidden = afi; document.getElementById('ver-afi').hidden = !afi; document.getElementById('acoes-produtos').hidden = afi;
@@ -1932,10 +1935,10 @@ const BASE = new URL('./', location.href).href;
         if (f.error || r.error) { el.innerHTML = '<div class="afi-vazio"><p style="margin:0">Não foi possível carregar os produtos agora. Atualize a página em instantes.</p></div>'; return; }
         const ok = (v.data || []).filter(x => ['approved','paga','pago','aprovada','aprovado'].includes(String(x.status || '').toLowerCase()));
         const lista = (r.data || []).filter(podeAfiliar);
-        set('kpi-afi-produtos', lista.length); set('kpi-afi-vendas', v.error ? '-' : ok.length); set('kpi-afi-comissoes', v.error ? '-' : 'R$ ' + fmtBRL(ok.reduce((a, x) => a + Number(x.comissao_afiliado || 0), 0)));
+        set('kpi-afi-produtos', lista.length); set('kpi-afi-vendas', v.error ? '-' : ok.length); document.getElementById('kpi-afi-comissoes').innerHTML = v.error ? '-' : Moeda.soma(ok, 'comissao_afiliado');
         const mercado = `<button class="btn-primary btn-orange" onclick="nav('market', document.querySelector('.nav-item[onclick*=market]'))">Escolher produto no Marketplace</button>`;
         el.innerHTML = lista.length ? lista.map(p => { const n = ok.filter(x => x.produto_id === p.id).length;
-            return `<a class="afi-card" href="/divulgar.html?p=${encodeURIComponent(p.id)}"><img src="${escH(p.capa_url || '/brand/infynix-icon-512.png')}" alt="" loading="lazy"><div><h3>${escH(p.nome)}</h3><p>Você recebe <b>R$ ${fmtBRL(ganhoAfi(p))}</b> por venda</p><p>${n === 1 ? '1 venda' : n + ' vendas'} pelo seu link</p></div><span class="abre">Abrir produto</span></a>`; }).join('') + mercado
+            return `<a class="afi-card" href="/divulgar.html?p=${encodeURIComponent(p.id)}"><img src="${escH(p.capa_url || '/brand/infynix-icon-512.png')}" alt="" loading="lazy"><div><h3>${escH(p.nome)}</h3><p>Você recebe <b>${Moeda.de(p, ganhoAfi(p))}</b> por venda</p><p>${n === 1 ? '1 venda' : n + ' vendas'} pelo seu link</p></div><span class="abre">Abrir produto</span></a>`; }).join('') + mercado
             : `<div class="afi-vazio"><h3>Você ainda não divulga nenhum produto</h3><p>Escolha um produto no Marketplace e clique em "Pegar meu link". Ele passa a aparecer aqui, com a própria página.</p>${mercado}</div>`;
     }
 
@@ -2184,6 +2187,7 @@ const brlF = v => 'R$ ' + fmtBRL(Number(v||0));
             const mov = (vendas || []).filter(v => APR.includes(String(v.status).toLowerCase())).slice(0, 10);
             const extratoBody = document.getElementById('financeiro-extrato-body');
             if (extratoBody) extratoBody.innerHTML = mov.length ? mov.map(v => { const af = !!v.comissao; const val = af ? v.comissao_afiliado : v.valor_liquido; return `<tr><td style="padding:14px;">${af ? 'Comissão' : 'Venda'}</td><td style="padding:14px;">${af ? 'Comissão de afiliado' : 'Venda aprovada'}</td><td style="padding:14px;"><span class="badge badge-success">Aprovada</span></td><td style="padding:14px;">${new Date(v.created_at).toLocaleDateString('pt-BR')}</td><td style="padding:14px;text-align:right;font-weight:700;">${Moeda.de(v, val)}</td></tr>`; }).join('') : `<tr><td colspan="5" style="padding:24px;text-align:center;color:var(--text-3);">Nenhuma venda aprovada ainda.</td></tr>`;
+            InfxPaypal.saldo(document.getElementById('ppl-saldo'), _supabase, uid, false);
             const { data: saques } = await _supabase.from('saques').select('*').eq('user_id', uid).order('created_at', { ascending: false });
             const saquesBody = document.getElementById('financeiro-saques-body');
             if (saquesBody) saquesBody.innerHTML = (saques && saques.length) ? saques.map(q => `<tr><td style="padding:14px;font-weight:700;">${brlF(q.valor)}</td><td style="padding:14px;">${q.chave_pix ? String(q.chave_pix).replace(/</g,'&lt;') : '—'}</td><td style="padding:14px;"><span class="badge ${String(q.status).toLowerCase() === 'pendente' ? 'badge-warning' : 'badge-success'}">${String(q.status || '').replace(/</g,'&lt;')}</span></td><td style="padding:14px;">${new Date(q.created_at).toLocaleDateString('pt-BR')}</td></tr>`).join('') : `<tr><td colspan="4" style="padding:24px;text-align:center;color:var(--text-3);">Nenhum saque encontrado.</td></tr>`;
@@ -2292,10 +2296,10 @@ const brlF = v => 'R$ ' + fmtBRL(Number(v||0));
             setProfilePhoto(fotoUrl || null);
             const grid = document.getElementById('market-full-grid');
             if (!grid) return;
-            const lista = (produtos || []).filter(podeAfiliar).sort((a, b) => ganhoAfi(b) - ganhoAfi(a));
+            const lista = (produtos || []).filter(podeAfiliar).sort((a, b) => Moeda.usd(a) - Moeda.usd(b) || ganhoAfi(b) - ganhoAfi(a));
             grid.innerHTML = lista.map(p => `<a class="market-card glass-card mk-afi" data-nome="${escH(String(p.nome).toLowerCase())}" href="/divulgar.html?p=${encodeURIComponent(p.id)}">
                     <div class="market-thumb"><img src="${escH(p.capa_url || '/brand/infynix-icon-512.png')}" alt="" loading="lazy"></div>
-                    <div class="market-info"><div class="market-title">${escH(p.nome)}</div><div class="market-commission"><span class="commission-label">Você recebe por venda</span><div class="commission-value">R$ ${fmtBRL(ganhoAfi(p))}</div><div class="commission-max">Preço: <strong>R$ ${fmtBRL(Number(p.preco || 0))}</strong></div></div></div>
+                    <div class="market-info"><div class="market-title">${escH(p.nome)}</div><div class="market-commission"><span class="commission-label">Você recebe por venda</span><div class="commission-value">${Moeda.de(p, ganhoAfi(p))}</div><div class="commission-max">Preço: <strong>${Moeda.de(p, Number(p.preco || 0))}</strong></div></div></div>
                 </a>`).join('') || '<p style="color:var(--text-3)">Nenhum produto aberto para afiliados no momento.</p>';
         } catch (e) { console.log("Erro no marketplace:", e); }
     }
@@ -2344,7 +2348,7 @@ const brlF = v => 'R$ ' + fmtBRL(Number(v||0));
         const e = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         let pendTotal = 0;
         const linhas = ids.map(id => {
-            const vs = aprov.filter(v => v.afiliado_id === id), pend = vs.filter(v => !v.comissao_paga);
+            const vs = aprov.filter(v => v.afiliado_id === id), pend = vs.filter(v => !v.comissao_paga && !Moeda.usd(v)); // em dólar, o afiliado pede pelo PayPal
             const devido = pend.reduce((a, v) => a + Number(v.comissao_afiliado || 0), 0);
             pendTotal += devido;
             const pf = (perfis || []).find(p => p.id === id) || {};
@@ -2354,13 +2358,14 @@ const brlF = v => 'R$ ' + fmtBRL(Number(v||0));
         const set = (id, t) => { const el = document.getElementById(id); if (el) el.innerText = t; };
         set('kpi-afiliados-total', ids.length); set('afiliados-ativos-total', ids.length);
         set('kpi-afiliados-vendas', aprov.length); set('kpi-afiliados-comissao', brlF(pendTotal));
-        set('kpi-afiliados-ticket', brlF(aprov.length ? aprov.reduce((a, v) => a + Number(v.comissao_afiliado || 0), 0) / aprov.length : 0));
+        { const el = document.getElementById('kpi-afiliados-ticket'); if (el) el.innerHTML = Moeda.media(aprov, 'comissao_afiliado'); }
+        InfxPaypal.dono(document.getElementById('ppl-dono'), _supabase);
         tbody.innerHTML = linhas || `<tr><td colspan="6" style="text-align:center;padding:40px;color:var(--text-3);">Nenhuma venda por afiliado ainda.</td></tr>`;
     }
 
     async function confirmarPagamento(idAfiliado, valor) {
         if (!confirm(`Confirmar que você já enviou o Pix de ${brlF(valor)} para este afiliado?\n\nAs comissões pendentes dele serão marcadas como pagas.`)) return;
-        const { error } = await _supabase.from('vendas').update({ comissao_paga: true }).eq('afiliado_id', idAfiliado).eq('comissao_paga', false).in('status', ['approved','paga','pago','aprovada','aprovado']);
+        const { error } = await _supabase.from('vendas').update({ comissao_paga: true }).eq('afiliado_id', idAfiliado).eq('comissao_paga', false).not('metodo_pagamento', 'ilike', '%(USD)%').in('status', ['approved','paga','pago','aprovada','aprovado']);
         if (error) { alert('Não foi possível registrar: ' + (error.message || 'erro')); return; }
         alert('Pagamento registrado!');
         await carregarAfiliados();

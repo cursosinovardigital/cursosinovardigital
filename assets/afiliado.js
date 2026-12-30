@@ -7,16 +7,18 @@ const din=(v,m)=>Number(v||0).toLocaleString(PT||G==='es'&&(m||'BRL').toUpperCas
 const ganho=p=>{const v=Number(p.preco||0),t=Math.min(v,Math.round((v*.079+1)*100)/100);return Math.max(0,Math.round((v-t)*Number(p.comissao_afiliado||0))/100)};
 let eu=null,nome=null,meus=new Set(),L=[],MAT={};
 const pag=p=>com('/divulgar.html?p='+encodeURIComponent(p.id));
+const usd=p=>String(p.moeda||'BRL').toUpperCase()==='USD';
 const dono=p=>eu&&p.produtor_id===eu.id;
 function links(p){
   // o link leva o nome do afiliado (?ref=victor); o código só entra se o nome não puder ser carregado
   const r=!eu||dono(p)?'':nome||eu.id;let v;
   try{v=new URL(p.url_pagina||'x:',BASE);if(!p.url_pagina||v.origin!==location.origin)throw 0}catch(e){v=new URL(p.link_nome?'produto?p='+p.link_nome:'produto.html?id='+p.id,BASE)}
   // produtos da casa têm endereço de pagamento com o nome: /checkout/nome-do-produto/
-  const cs=(p.url_pagina||'').match(/^produtos\/([a-z0-9-]+)\/$/),c=new URL(cs?'checkout/'+cs[1]+'/':p.link_nome?'checkout/?p='+p.link_nome:'pay.html?id='+p.id,BASE);const pub=v.href;if(r){v.searchParams.set('ref',r);c.searchParams.set('ref',r)}
+  const cs=(p.url_pagina||'').match(/^produtos\/([a-z0-9-]+)\/$/),c=new URL(cs?'checkout/'+cs[1]+'/':p.link_nome?'checkout/?p='+p.link_nome:'pay.html?id='+p.id,BASE);if(usd(p)&&p.url_pagina){c.href=v.href;c.hash='buy'} // em dólar, o pagamento fica na própria página do produto
+  const pub=v.href;if(r){v.searchParams.set('ref',r);c.searchParams.set('ref',r)}
   return{v:v.href,c:c.href,pub};
 }
-const txt=(x,p,l)=>x.replaceAll('{link}',l.v).replaceAll('{preco}',Number(p.preco||0).toLocaleString('pt-BR',{style:'currency',currency:(p.moeda||'BRL').toUpperCase()}));
+const txt=(x,p,l)=>x.replaceAll('{link}',l.v).replaceAll('{preco}',usd(p)?'$'+Number(p.preco):Number(p.preco||0).toLocaleString('pt-BR',{style:'currency',currency:(p.moeda||'BRL').toUpperCase()}));
 function partes(p){
   const l=links(p),m=MAT[p.id],A=[['post','Post'],['por-dentro','Por dentro'],['story','Story'],['capa','Capa']];
   const wa='https://wa.me/?text='+encodeURIComponent(m?txt(m.wa,p,l):p.nome+'\n'+l.v);
@@ -25,8 +27,8 @@ function partes(p){
   ${nome&&!dono(p)?`<form id="fnome"><h4>Seu nome no link</h4><p>É o que aparece no fim dos seus links. Use letras, números e hífen, de 3 a 30 caracteres. Os links que você já enviou continuam valendo.</p><div class="lk s"><input name="n" value="${esc(nome)}" maxlength="30" autocapitalize="none" autocomplete="off" spellcheck="false" aria-label="Seu nome no link"><button class="bt">Salvar nome</button></div><p class="msg" id="mnome" aria-live="polite" style="margin-top:10px"></p></form>`:''}
   <div><h4>Usar o seu próprio domínio</h4><p>Se quiser, compre um domínio só seu, como seudominio.com.br, e faça ele abrir o seu link. É opcional, e o domínio é pago direto à empresa que vende.</p><ol class="pas"><li>Compre o domínio na empresa que preferir.</li><li>No painel dela, procure por Redirecionamento ou Encaminhamento de domínio.</li><li>Cole como destino o link da página de vendas que está aqui em cima e salve.</li><li>Abra o seu domínio em outro aparelho e veja se o produto aparece. Pode levar algumas horas para começar a funcionar.</li></ol></div>`;
   const material=`${m?`<div><h4>Para quem indicar</h4><p>${esc(m.quem)}</p></div>
-  <div><h4>Imagens</h4><p>No story, coloque a figurinha de link no espaço livre de baixo. As imagens não mostram o preço, porque ele pode mudar.</p><div class="arts">${A.map(a=>`<figure><div class="q"><img src="${m.pasta+a[0]}.jpg" alt="${fr('{a} de {b}',{a:t(a[1]),b:esc(p.nome)})}" loading="lazy"></div><a class="bt" href="${m.pasta+a[0]}.jpg" download="${m.arq}-${a[0]}.jpg">Baixar ${a[1].toLowerCase()}</a></figure>`).join('')}</div></div>
-  <div><h4>Textos</h4><p>Mude com as suas palavras. O aviso de comissão precisa continuar no texto.</p>${PT?'':'<p>O produto é em português, então os textos prontos também são.</p>'}<div class="tx"><div><b>WhatsApp</b><p>${esc(txt(m.wa,p,l))}</p><button class="bt" type="button" data-copia="${esc(txt(m.wa,p,l))}">Copiar texto</button></div><div><b>Legenda para o Instagram</b><p>${esc(txt(m.ig,p,l))}</p><button class="bt" type="button" data-copia="${esc(txt(m.ig,p,l))}">Copiar legenda</button></div><div><b>Sequência de stories</b><ol>${m.st.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><button class="bt" type="button" data-copia="${esc(m.st.join('\n\n'))}">Copiar sequência</button></div><div><b>Não prometa</b><ul class="li">${m.nao.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div></div></div>`:'<div><h4>Material</h4><p>O dono deste produto ainda não enviou imagens nem textos. Use a página de vendas como base.</p></div>'}`;
+  <div><h4>Imagens</h4><p>${m.imgs?'Baixe e use junto com os textos.':'No story, coloque a figurinha de link no espaço livre de baixo. As imagens não mostram o preço, porque ele pode mudar.'}</p><div class="arts">${(m.imgs||A).map(a=>m.imgs?`<figure><div class="q"><img src="${a[0]}" alt="${esc(p.nome)}" loading="lazy"></div><a class="bt" href="${a[0]}" download>${t(a[1])}</a></figure>`:`<figure><div class="q"><img src="${m.pasta+a[0]}.jpg" alt="${fr('{a} de {b}',{a:t(a[1]),b:esc(p.nome)})}" loading="lazy"></div><a class="bt" href="${m.pasta+a[0]}.jpg" download="${m.arq}-${a[0]}.jpg">Baixar ${a[1].toLowerCase()}</a></figure>`).join('')}</div></div>
+  <div><h4>Textos</h4><p>Mude com as suas palavras. O aviso de comissão precisa continuar no texto.</p>${usd(p)?(G==='en'?'':'<p>O produto é em inglês, então os textos prontos também são.</p>'):PT?'':'<p>O produto é em português, então os textos prontos também são.</p>'}<div class="tx"><div><b>WhatsApp</b><p>${esc(txt(m.wa,p,l))}</p><button class="bt" type="button" data-copia="${esc(txt(m.wa,p,l))}">Copiar texto</button></div><div><b>Legenda para o Instagram</b><p>${esc(txt(m.ig,p,l))}</p><button class="bt" type="button" data-copia="${esc(txt(m.ig,p,l))}">Copiar legenda</button></div><div><b>Sequência de stories</b><ol>${m.st.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><button class="bt" type="button" data-copia="${esc(m.st.join('\n\n'))}">Copiar sequência</button></div><div><b>Não prometa</b><ul class="li">${m.nao.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div></div></div>`:'<div><h4>Material</h4><p>O dono deste produto ainda não enviou imagens nem textos. Use a página de vendas como base.</p></div>'}`;
   return{links:links_,material};
 }
 // ferramentas que medem o pagamento e as landing pages quando a pessoa chega pelo link do afiliado
@@ -55,9 +57,9 @@ async function tabela(produto){
   // só data, produto, situação e comissão: o afiliado não recebe dados do comprador
   const q=sb.rpc('minhas_comissoes',produto?{p_produto:produto}:{});
   const v=await q.order('created_at',{ascending:false}).limit(50),l=v.data||[];
-  $('tv').innerHTML=v.error?vz('Não foi possível carregar as vendas agora. Atualize a página em instantes.'):l.length?`<table><thead><tr><th>Data</th>${produto?'':'<th>Produto</th>'}<th>Situação</th><th>Comissão</th></tr></thead><tbody>${l.map(x=>`<tr><td>${new Date(x.created_at).toLocaleDateString(InfxLng.data)}</td>${produto?'':`<td>${esc((L.find(p=>p.id===x.produto_id)||{}).nome||'Produto')}</td>`}<td>${esc(ST[String(x.status||'').toLowerCase()]||x.status||'-')}</td><td>${din(x.comissao_afiliado)}</td></tr>`).join('')}</tbody></table>`:vz('Ainda não há vendas pelo seu link. Quando alguém comprar, a venda aparece aqui.');tr($('tv'));
+  $('tv').innerHTML=v.error?vz('Não foi possível carregar as vendas agora. Atualize a página em instantes.'):l.length?`<table><thead><tr><th>Data</th>${produto?'':'<th>Produto</th>'}<th>Situação</th><th>Comissão</th></tr></thead><tbody>${l.map(x=>`<tr><td>${new Date(x.created_at).toLocaleDateString(InfxLng.data)}</td>${produto?'':`<td>${esc((L.find(p=>p.id===x.produto_id)||{}).nome||'Produto')}</td>`}<td>${esc(ST[String(x.status||'').toLowerCase()]||x.status||'-')}</td><td>${din(x.comissao_afiliado,x.moeda)}</td></tr>`).join('')}</tbody></table>`:vz('Ainda não há vendas pelo seu link. Quando alguém comprar, a venda aparece aqui.');tr($('tv'));
 }
-const CAMPOS='id,nome,preco,moeda,capa_url,url_pagina,comissao_afiliado,produtor_id,tipo_produto,descricao_vitrine,descricao,link_nome',vale=p=>p&&Number(p.comissao_afiliado)>0&&String(p.moeda||'BRL').toUpperCase()==='BRL'/* venda em dólar ainda não credita comissão */&&String(p.tipo_produto||'').toLowerCase()!=='servico'&&!/^\s*teste\b/i.test(p.nome||'');
+const CAMPOS='id,nome,preco,moeda,capa_url,url_pagina,comissao_afiliado,produtor_id,tipo_produto,descricao_vitrine,descricao,link_nome',vale=p=>p&&Number(p.comissao_afiliado)>0&&String(p.tipo_produto||'').toLowerCase()!=='servico'&&!/^\s*teste\b/i.test(p.nome||'');
 // lista: cada produto abre a página dele
 function item(p){
   const tem=meus.has(p.id)||dono(p);
@@ -71,16 +73,16 @@ async function paginaLista(){
   if(!PT){$('aviso').hidden=false;if(!eu)$('bConta').href=com('/login.html?volta='+encodeURIComponent(com('afiliado.html')))}
   const r=await sb.from('produtos').select(CAMPOS).eq('status','Ativo').gt('comissao_afiliado',0);
   if(r.error){$('lista').innerHTML=vz('Não foi possível carregar os produtos agora. Atualize a página em instantes.');return}
-  L=(r.data||[]).filter(vale).sort((a,b)=>ganho(b)-ganho(a));
+  L=(r.data||[]).filter(vale).sort((a,b)=>(usd(a)-usd(b))*(PT?1:-1)||ganho(b)-ganho(a));
   $('lista').innerHTML=L.length?L.map(item).join(''):vz('Nenhum produto aberto para afiliados no momento.');tr($('lista'));
-  if(eu){$('vendas').hidden=false;tabela()}
+  if(eu){$('vendas').hidden=false;tabela();InfxPaypal.saldo($('ppl'),sb,eu.id,true)}
 }
 // página própria de um produto
 async function paginaProduto(){
   const erro=(h,x)=>$('prod').innerHTML=`<h1>${t(h)}</h1><p class="ds">${t(x)}</p>`;
   if(!/^[0-9a-f-]{36}$/i.test(pid))return erro('Produto não encontrado','O link está incompleto. Volte para a lista e escolha um produto.');
   await conta();if(!eu)$('bConta').href=com('/login.html?volta='+encodeURIComponent(com('divulgar.html?p='+pid)));
-  const [r,m,f]=await Promise.all([sb.from('produtos').select(CAMPOS).eq('id',pid).eq('status','Ativo').maybeSingle(),fetch('/afiliados/material.json?v=1').then(x=>x.json()).catch(()=>({})),eu?sb.from('afiliacoes').select('produto_id').eq('user_id',eu.id):{data:[]}]);
+  const [r,m,f]=await Promise.all([sb.from('produtos').select(CAMPOS).eq('id',pid).eq('status','Ativo').maybeSingle(),fetch('/afiliados/material.json?v=2').then(x=>x.json()).catch(()=>({})),eu?sb.from('afiliacoes').select('produto_id').eq('user_id',eu.id):{data:[]}]);
   if(r.error)return erro('Não foi possível abrir','Atualize a página em instantes.');
   const p=r.data;if(!vale(p))return erro('Produto fora do programa','Este produto não está aberto para afiliados no momento. Volte para a lista e escolha outro.');
   L=[p];MAT=m;meus=new Set((f.data||[]).map(x=>x.produto_id));document.title=fr('Divulgar {b} | InfynixHub',{b:p.nome});
@@ -90,7 +92,7 @@ async function paginaProduto(){
   const mostra=async()=>{
     const c=partes(p),A=[['links','Links',c.links],['material','Material',c.material]];
     // landing page e ferramentas ficam no painel, que é em português
-    if(PT)A.push(['landing','Landing page',landing(p,[])],['ferramentas','Ferramentas',ferramentas(p,new Set())]);
+    if(PT&&!usd(p))A.push(['landing','Landing page',landing(p,[])],['ferramentas','Ferramentas',ferramentas(p,new Set())]);
     if(!dono(p))A.push(['vendas','Vendas','<div><h4>Suas vendas deste produto</h4><div id="tv"><p class="vz">Carregando as vendas...</p></div></div>']);
     $('material').hidden=false;
     $('mt').innerHTML=`<div class="abas" role="tablist" aria-label="Partes da página">${A.map(([k,n])=>`<button type="button" role="tab" id="t-${k}" aria-controls="a-${k}">${n}</button>`).join('')}</div>${A.map(([k,n,h])=>`<div class="cor corp" role="tabpanel" id="a-${k}" aria-labelledby="t-${k}">${h}</div>`).join('')}`;
@@ -106,7 +108,7 @@ async function paginaProduto(){
       nome=data.nome;await mostra();avisa('Nome salvo. Seus links já mudaram.');
     };
     if(!dono(p))tabela(p.id);
-    if(!PT)return;
+    if(!PT||usd(p))return;
     const [g,x]=await Promise.all([sb.from('paginas').select('id,slug,titulo,publicada,visitas').eq('user_id',eu.id).eq('produto_id',p.id).order('updated_at',{ascending:false}),sb.from('apps_integracoes').select('app_nome,ativo').eq('user_id',eu.id)]);
     $('a-landing').innerHTML=landing(p,g.data||[]);$('a-ferramentas').innerHTML=ferramentas(p,new Set((x.data||[]).filter(y=>y.ativo).map(y=>y.app_nome)));
   };

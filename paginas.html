@@ -396,7 +396,7 @@ window.addEventListener('beforeunload', (e) => { if (sujo) { e.preventDefault();
   PRODS = data || [];
   // produtos que a pessoa divulga como afiliada
   const { data: af } = await sb.from('afiliacoes').select('produto_id').eq('user_id', user.id), ids = (af || []).map((x) => x.produto_id).filter((x) => !PRODS.some((p) => p.id === x));
-  if (ids.length) { const [r, m] = await Promise.all([sb.from('produtos').select('id,nome,preco,capa_url,descricao,descricao_vitrine,tipo_produto').in('id', ids).eq('status', 'Ativo'), fetch('/afiliados/material.json?v=1').then((x) => x.json()).catch(() => ({}))]); PRODS = PRODS.concat((r.data || []).map((p) => ({ ...p, afi: true, quem: (m[p.id] || {}).quem || '' }))); }
+  if (ids.length) { const [r, m] = await Promise.all([sb.from('produtos').select('id,nome,preco,capa_url,descricao,descricao_vitrine,tipo_produto').in('id', ids).eq('status', 'Ativo').neq('moeda', 'USD'), fetch('/afiliados/material.json?v=2').then((x) => x.json()).catch(() => ({}))]); PRODS = PRODS.concat((r.data || []).map((p) => ({ ...p, afi: true, quem: (m[p.id] || {}).quem || '' }))); }
   const qs = new URLSearchParams(location.search), querNova = qs.get('nova'), querProd = qs.get('produto') || '';
   const ed = new URLSearchParams(location.search).get('editar');
   if (ed) { const { data: p } = await sb.from('paginas').select('*').eq('id', ed).maybeSingle(); if (p) return abrir(p); }
