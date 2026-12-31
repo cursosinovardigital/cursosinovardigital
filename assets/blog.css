@@ -149,3 +149,9 @@ html,body{overflow-x:clip}.nav .logo,.nav .wrap>a:first-child{flex:none}@media(m
   .tabela td:first-child{font-size:17px;padding-top:12px}
   .tabela td:first-child::before{display:none}
 }
+.fontes{margin:34px 0;padding:20px 24px;border:1px solid var(--line);border-radius:16px;font-size:14px}
+.fontes b{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.fontes ul{margin:0;padding-left:18px}
+.fontes li{margin:7px 0}
+.fontes a{color:var(--cor,var(--ac));overflow-wrap:anywhere}
+.tabela td:first-child{overflow-wrap:normal;word-break:normal;hyphens:manual}
