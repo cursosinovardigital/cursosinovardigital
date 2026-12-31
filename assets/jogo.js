@@ -394,7 +394,7 @@
       if (!(await confirmar(w, `Sim, recrutar · ${U[id].custo} 🪙`, 'Não'))) return;
     }
     if (S.ouro < U[id].custo) return toast('Ouro insuficiente.');
-    try { const j = await api('comprar', { id }); S.ouro = j.ouro; S.time = j.time; S.banco = j.banco; if (j.diario) S.perfil.diario = j.diario; S.loja[i] = null; guardarLoja(); S.sel = null; atualizarTudo(); toast(j.fundiu ? `⭐ Três iguais! ${U[id].nome} subiu de estrela.` : `${U[id].nome} entrou no seu banco.`); }
+    try { await salvarAgora(); const j = await api('comprar', { id }); S.ouro = j.ouro; S.time = j.time; S.banco = j.banco; if (j.diario) S.perfil.diario = j.diario; S.loja[i] = null; guardarLoja(); S.sel = null; atualizarTudo(); toast(j.fundiu ? `⭐ Três iguais! ${U[id].nome} subiu de estrela.` : `${U[id].nome} entrou no seu banco.`); }
     catch (e) { toast(e.message); }
   }
   async function rolar() {
@@ -426,6 +426,8 @@
   const celula = (c, r) => ({ x: ox + c * cs, y: r * cs });
   function noTime(c, l) { return S.time.findIndex((u) => u.p && u.p.c === c && u.p.l === l); }
 
+  // o personagem sem a posição, mantendo estrelas e evolução
+  const semLugar = (u) => { const { p, ...r } = u; return r; };
   function clique(ev) {
     if (S.luta) return;
     const b = cv.getBoundingClientRect(), x = ev.clientX - b.left, y = ev.clientY - b.top;
@@ -469,17 +471,17 @@
         u.p = { c: alvo.c, l: alvo.l };
       } else {
         const b2 = S.banco[alvo.i];
-        if (b2) { S.banco[alvo.i] = { id: u.id, e: u.e }; S.time[sel.i] = { id: b2.id, e: b2.e, p: u.p }; }
-        else { if (S.time.length <= 1) { toast('O time precisa de pelo menos 1 guerreiro.'); info(); desenhar(); return; } S.time.splice(sel.i, 1); S.banco.push({ id: u.id, e: u.e }); }
+        if (b2) { S.banco[alvo.i] = semLugar(u); S.time[sel.i] = { ...semLugar(b2), p: u.p }; }
+        else { if (S.time.length <= 1) { toast('O time precisa de pelo menos 1 guerreiro.'); info(); desenhar(); return; } S.time.splice(sel.i, 1); S.banco.push(semLugar(u)); }
       }
     } else {
       const u = S.banco[sel.i];
       if (alvo.tipo === 'tab') {
         const j = noTime(alvo.c, alvo.l);
-        if (j >= 0) { const t = S.time[j]; S.time[j] = { id: u.id, e: u.e, p: t.p }; S.banco[sel.i] = { id: t.id, e: t.e }; }
+        if (j >= 0) { const t = S.time[j]; S.time[j] = { ...semLugar(u), p: t.p }; S.banco[sel.i] = semLugar(t); }
         else {
           if (S.time.length >= S.perfil.limite_time) { toast(`Seu nível permite ${S.perfil.limite_time} guerreiros no tabuleiro. Venda mais para subir de nível.`); info(); desenhar(); return; }
-          S.banco.splice(sel.i, 1); S.time.push({ id: u.id, e: u.e, p: { c: alvo.c, l: alvo.l } });
+          S.banco.splice(sel.i, 1); S.time.push({ ...semLugar(u), p: { c: alvo.c, l: alvo.l } });
         }
       } else if (alvo.i !== sel.i) {
         if (S.banco[alvo.i]) { const t = S.banco[alvo.i]; S.banco[alvo.i] = u; S.banco[sel.i] = t; }
@@ -490,10 +492,17 @@
 
   function salvarDepois() { clearTimeout(S.salvando); S.salvando = setTimeout(salvarAgora, 500); }
   async function salvarAgora() {
-    if (!S.salvando) return;
-    clearTimeout(S.salvando); S.salvando = null;
-    try { const j = await api('posicionar', { time: S.time, banco: S.banco }); S.time = j.time; S.banco = j.banco; }
-    catch (e) { toast(e.message); }
+    if (S.salvando) { clearTimeout(S.salvando); S.salvando = null; S.envio = (S.envio || Promise.resolve()).then(enviarTime); }
+    return S.envio; // um envio por vez, na ordem
+  }
+  async function enviarTime() {
+    const foto = () => JSON.stringify([S.time, S.banco]), antes = foto();
+    try { const j = await api('posicionar', { time: S.time, banco: S.banco }); if (foto() === antes) { S.time = j.time; S.banco = j.banco; } }
+    catch (e) {
+      toast(e.message);
+      // volta ao que está salvo, para um erro não travar os próximos
+      try { const { perfil: q } = await api('sync'); if (foto() === antes) { S.time = (q.time || []).filter(Boolean); S.banco = (q.banco || []).filter(Boolean); S.perfil.inventario = q.inventario; S.sel = null; topo(); cartas(); sinergias(); info(); desenhar(); } } catch (e2) { /* sem conexão: tenta no próximo movimento */ }
+    }
   }
 
   // barras de atributo (relativas ao mais forte do jogo)
