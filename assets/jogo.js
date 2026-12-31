@@ -44,6 +44,22 @@
   U.heroi = { nome: 'Herói', cla: 'Aliança', cl: 'Guerreiro', custo: 0, hp: 600, atk: 50, as: .8, rng: 1, hab: 'golpe' };
   const INIMIGOS = ['Bandidos da Névoa', 'Culto da Lua Rubra', 'Horda do Vale', 'Guarda de Ferro', 'Ladrões da Cidade', 'Harpias do Pico', 'Mortos do Pântano', 'Dragões do Abismo'];
 
+  // itens dos personagens: saem dos baús do chefão e dos baús de venda
+  const ITU = {
+    espada:  { nome: 'Espada de Fogo', d: '+20% de ataque', cor: '#FF7A3A', p: 'M19 3l2 2-9.5 10.5-3-3zM7 12l5 5M8.5 15.5L4 20' },
+    escudo:  { nome: 'Escudo Rúnico', d: '+25 de armadura e +10% de vida', cor: '#8FB8E8', p: 'M12 3l8 3v6c0 4.6-3.4 7.7-8 9-4.6-1.3-8-4.4-8-9V6zM12 8v8M8.5 11h7' },
+    botas:   { nome: 'Botas do Vento', d: '+20% de velocidade de ataque', cor: '#6FE3C4', p: 'M8 3h6v9l6 3v5H6V10zM6 16h14M2 8h3M1 12h4' },
+    cristal: { nome: 'Cristal Arcano', d: '+30% de habilidade e +20 de mana', cor: '#C08AFF', p: 'M12 2l6 7-6 13L6 9zM6 9h12M12 2v20' },
+    presa:   { nome: 'Presa Sombria', d: '+20% de crítico', cor: '#FF5F8A', p: 'M7 3h10c1 8-2 14-5 18-3-4-6-10-5-18zM10 8h4' },
+    amuleto: { nome: 'Amuleto da Vida', d: 'cura 2% da vida por segundo', cor: '#3DDC97', p: 'M12 20s-7-4.5-7-9.5A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.500C19 15.500 12 20 12 20zM9 4l3 3 3-3' },
+  };
+  const icoItem = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ITU[k].p}"/></svg>`;
+  const mochila = () => Object.entries(INV().mochila || {}).filter(([k, n]) => ITU[k] && n > 0);
+  // chefão a cada 5 fases
+  const ehChefe = (f) => f % 5 === 0;
+  const CHEFES = { anao: 'Rei Anão', elfa: 'Rainha Elfa', ladino: 'Mestre das Sombras', orc: 'Gork, o Esmagador', mago: 'Arquimago Sombrio', paladino: 'Paladino Caído', necro: 'Senhor dos Mortos', drago: 'Dragão Ancião' };
+  const nomeFase = (f) => { const c = ehChefe(f) && inimigosDaFase(f)[0]; return c ? 'Chefão: ' + CHEFES[c.id] : INIMIGOS[(f - 1) % INIMIGOS.length]; };
+  const JUROS = (o) => Math.min(3, Math.floor((o || 0) / 10));
   const MISSOES = [
     { tipo: 'produto_criado', ic: '📦', t: 'Crie seu primeiro produto', d: 'Cadastre um produto em Meus Produtos.', xp: '+15 XP · 2 ouro por produto' },
     { tipo: 'produto_imagem', ic: '🖼️', t: 'Coloque uma imagem', d: 'Adicione a capa do produto.', xp: '+10 XP · 1 ouro' },
@@ -176,7 +192,7 @@
             <div class="jg-det-c"><div id="jg-info">Toque num personagem do tabuleiro ou do banco para ver os atributos.</div></div>
             <div class="jg-det-a"><button class="jg-btn jg-evo" id="jg-evoluir" hidden>✦ Evoluir</button><button class="jg-btn sec" id="jg-ver" hidden>Ficha completa</button><button class="jg-btn sec" id="jg-vender" disabled>Vender</button></div>
           </div>
-          <div class="jg-res" id="jg-res"><div><h2 id="jg-res-t">Vitória</h2><p id="jg-res-p"></p><button class="jg-btn" id="jg-res-ok">Continuar</button></div></div>
+          <div class="jg-res" id="jg-res"><div><h2 id="jg-res-t">Vitória</h2><p id="jg-res-p"></p><div id="jg-res-x"></div><button class="jg-btn" id="jg-res-ok">Continuar</button></div></div>
         </div>
         <aside class="jg-side">
           <div class="jg-tabs">${[['loja', 'Loja'], ['time', 'Time'], ['heroi', 'Herói'], ['itens', 'Itens'], ['sin', 'Sinergias']].map(([k, n]) => `<button type="button" data-t="${k}" class="${k === 'loja' ? 'on' : ''}">${ico(k)}<span>${n}</span>${k === 'sin' ? '<i id="jg-sin-n"></i>' : ''}</button>`).join('')}</div>
@@ -203,6 +219,7 @@
     </div>`;
     cv = $('#jg-cv'); ctx = cv.getContext('2d');
     cv.addEventListener('click', clique);
+    ['#jg-info', '#jg-rcard'].forEach((q) => $(q).addEventListener('click', (e) => { const b = e.target.closest('[data-it]'); if (b) usarItem(b.dataset.it); }));
     $('#jg-lutar').onclick = lutar;
     $('#jg-rolar').onclick = rolar;
     $('#jg-subir').onclick = subirLoja;
@@ -252,7 +269,7 @@
       if (S.uid === ADMIN) { $('#jg-aba-adm').hidden = false; $('#jg-aba-admjogo').hidden = false; }
       try { const r = await _supabase.from('jogo_provas').select('missao,status,link').eq('user_id', S.uid); S.provas = r.data || []; } catch (e) { S.provas = []; }
       atualizarTudo();
-      if (!heroiDados()) setTimeout(criarHeroi, 600);
+      if (!heroiDados()) setTimeout(criarHeroi, 600); else if (S.perfil.baus_venda) setTimeout(bauVenda, 700);
     } catch (e) { $('#jg-xptxt').textContent = e.message; toast(e.message); }
   }
   // avisa o painel: a barra do topo, a foto e o cartão da Arena seguem este XP
@@ -272,7 +289,7 @@
     $('#jg-xptxt').textContent = prox ? `${p.xp} XP · faltam ${prox - p.xp} XP para o nível ${p.nivel + 1}` : `${p.xp} XP · nível máximo`;
     $('#jg-ouro').textContent = S.ouro;
     $('#jg-fase').textContent = p.fase; $('#jg-fase2').textContent = p.fase;
-    $('#jg-inimigo').textContent = INIMIGOS[(p.fase - 1) % INIMIGOS.length];
+    $('#jg-inimigo').textContent = nomeFase(p.fase);
     $('#jg-vd').textContent = `${p.vitorias}V · ${p.derrotas}D`;
     $('#jg-lim').textContent = `${S.time.length}/${p.limite_time}`;
     $('#jg-nome').textContent = nomeHeroi();
@@ -394,7 +411,7 @@
       if (!(await confirmar(w, `Sim, recrutar · ${U[id].custo} 🪙`, 'Não'))) return;
     }
     if (S.ouro < U[id].custo) return toast('Ouro insuficiente.');
-    try { await salvarAgora(); const j = await api('comprar', { id }); S.ouro = j.ouro; S.time = j.time; S.banco = j.banco; if (j.diario) S.perfil.diario = j.diario; S.loja[i] = null; guardarLoja(); S.sel = null; atualizarTudo(); toast(j.fundiu ? `⭐ Três iguais! ${U[id].nome} subiu de estrela.` : `${U[id].nome} entrou no seu banco.`); }
+    try { await salvarAgora(); const j = await api('comprar', { id }); S.ouro = j.ouro; S.time = j.time; S.banco = j.banco; if (j.inventario) S.perfil.inventario = j.inventario; if (j.diario) S.perfil.diario = j.diario; S.loja[i] = null; guardarLoja(); S.sel = null; atualizarTudo(); toast(j.fundiu ? `⭐ Três iguais! ${U[id].nome} subiu de estrela.` : `${U[id].nome} entrou no seu banco.`); }
     catch (e) { toast(e.message); }
   }
   async function rolar() {
@@ -414,7 +431,7 @@
     if (!S.sel || S.luta || S.sel.onde === 'heroi') return;
     const lista = S.sel.onde === 'time' ? S.time : S.banco, u = lista[S.sel.i];
     if (!u) return;
-    try { await salvarAgora(); const j = await api('vender', { de: S.sel.onde, i: S.sel.i }); S.ouro = j.ouro; S.time = j.time; S.banco = j.banco; S.sel = null; atualizarTudo(); toast(`${U[u.id].nome} vendido.`); }
+    try { await salvarAgora(); const j = await api('vender', { de: S.sel.onde, i: S.sel.i }); S.ouro = j.ouro; S.time = j.time; S.banco = j.banco; if (j.inventario) S.perfil.inventario = j.inventario; S.sel = null; atualizarTudo(); toast(`${U[u.id].nome} vendido.`); }
     catch (e) { toast(e.message); }
   }
   async function coletar() {
@@ -528,9 +545,9 @@
     const u = rivais()[S.riv]; if (!u) { S.riv = null; return infoBase(); }
     const d = U[u.id]; det.classList.add('on');
     figura(fig, miniatura(u.id, 84), '#ff5a5a');
-    el.innerHTML = `<div class="jg-det-n"><b>${d.nome} <span class="est">${estrelas(u.e)}</span></b><span class="jg-chip" style="--k:#ff5a5a">Rival · nível ${u.e}</span><span class="jg-chip" style="--k:${CLAS[d.cla].cor}">${d.cla}</span><span class="jg-chip" style="--k:${CLASSES[d.cl].cor}">${d.cl}</span></div>
+    el.innerHTML = `<div class="jg-det-n"><b>${u.chefe ? CHEFES[u.id] : d.nome} <span class="est">${estrelas(u.e)}</span></b><span class="jg-chip" style="--k:#ff5a5a">${u.chefe ? 'Chefão' : 'Rival'} · nível ${u.e}</span><span class="jg-chip" style="--k:${CLAS[d.cla].cor}">${d.cla}</span><span class="jg-chip" style="--k:${CLASSES[d.cl].cor}">${d.cl}</span></div>
       <div class="jg-bars">${barra('Vida', u.max, MAXA.hp, u.max, '#3DDC97')}${barra('Ataque', u.atk, MAXA.atk, Math.round(u.atk), '#FF5A3D')}${barra('Velocidade', u.as, MAXA.as, u.as.toFixed(2).replace('.', ',') + '/s', '#7FD8FF')}${barra('Alcance', u.rng, MAXA.rng, u.rng + (u.rng > 1 ? ' casas' : ' casa'), '#FFC93C')}</div>
-      <p class="jg-det-h">✦ ${HAB[d.hab]}</p>`;
+      <p class="jg-det-h">✦ ${HAB[d.hab]}${u.chefe ? '<br>⚠ Golpe em área: marca o chão onde houver mais gente junta. Espalhe o time.' : ''}</p>`;
     vb.disabled = true; vb.textContent = 'Vender'; vf.hidden = true; $('#jg-evoluir').hidden = true; timeLista();
   }
   function infoBase() {
@@ -556,7 +573,7 @@
     figura(fig, miniatura(u.id, 84), CLAS[d.cla].cor);
     el.innerHTML = `<div class="jg-det-n"><b>${d.nome} <span class="est">${estrelas(u.e)}</span></b>${ev ? `<span class="jg-ev" style="--k:${EVCOR[ev]}">+${ev} ${EVN[ev]}</span>` : ''}<span class="jg-chip" style="--k:${CLAS[d.cla].cor}">${d.cla}</span><span class="jg-chip" style="--k:${CLASSES[d.cl].cor}">${d.cl}</span><span class="jg-chip">${S.sel.onde === 'time' ? 'No tabuleiro' : 'No banco'}</span></div>
       <div class="jg-bars">${barra('Vida', hp, MAXA.hp, hp, '#3DDC97')}${barra('Ataque', atk, MAXA.atk, atk, '#FF5A3D')}${barra('Velocidade', d.as, MAXA.as, d.as.toFixed(2).replace('.', ',') + '/s', '#7FD8FF')}${barra('Alcance', d.rng, MAXA.rng, d.rng + (d.rng > 1 ? ' casas' : ' casa'), '#FFC93C')}</div>
-      <p class="jg-det-h">✦ ${HAB[d.hab]}${u.e < 3 ? ` · junte 3 iguais para ${estrelas(u.e + 1)}` : ' · estrela máxima'}</p>`;
+      <p class="jg-det-h">✦ ${HAB[d.hab]}${u.e < 3 ? ` · junte 3 iguais para ${estrelas(u.e + 1)}` : ' · estrela máxima'}</p>${itensHtml(u)}`;
     vf.hidden = false; vf.textContent = 'Ficha completa'; vf.onclick = () => confirmar(fichaGuerreiro(u.id, u.e), 'Fechar', 'Voltar');
     vb.disabled = false; vb.textContent = `Vender · +${d.custo * Math.pow(3, u.e - 1) + Math.floor(gastoEvo(ev, d.custo) / 2)} 🪙`;
     const be = $('#jg-evoluir'); be.hidden = false;
@@ -586,7 +603,7 @@
       const d = U[u.id], m = mult(u.e) * evm(u.ev), r = document.createElement('button'); r.type = 'button';
       r.className = 'jg-tl' + (S.sel && S.sel.onde === onde && S.sel.i === i ? ' on' : '');
       r.appendChild(miniatura(u.id, 44));
-      r.insertAdjacentHTML('beforeend', `<div><b>${d.nome} <span class="est">${estrelas(u.e)}</span>${u.ev ? ` <span class="jg-ev" style="--k:${EVCOR[u.ev]}">+${u.ev}</span>` : ''}</b><small>${d.cla} · ${d.cl}</small></div><span class="jg-tl-s">❤ ${Math.round(d.hp * m)}<br>⚔ ${Math.round(d.atk * m)}</span>`);
+      r.insertAdjacentHTML('beforeend', `<div><b>${d.nome} <span class="est">${estrelas(u.e)}</span>${u.ev ? ` <span class="jg-ev" style="--k:${EVCOR[u.ev]}">+${u.ev}</span>` : ''}</b><small>${d.cla} · ${d.cl}${u.it ? ` · <span style="color:${ITU[u.it].cor}">${ITU[u.it].nome}</span>` : ''}</small></div><span class="jg-tl-s">❤ ${Math.round(d.hp * m)}<br>⚔ ${Math.round(d.atk * m)}</span>`);
       r.onclick = () => { S.sel = { onde, i }; info(); desenhar(); };
       return r;
     };
@@ -606,7 +623,7 @@
     rv.forEach((u, i) => {
       const d = U[u.id], b = document.createElement('button'); b.type = 'button'; b.className = 'jg-tl riv' + (S.riv === i ? ' on' : '');
       b.appendChild(miniatura(u.id, 44));
-      b.insertAdjacentHTML('beforeend', `<div><b>${d.nome} <span class="est">${estrelas(u.e)}</span></b><small>${d.cla} · ${d.cl}</small></div><span class="jg-tl-s">❤ ${u.max}<br>⚔ ${Math.round(u.atk)}</span>`);
+      b.insertAdjacentHTML('beforeend', `<div><b>${u.chefe ? CHEFES[u.id] : d.nome} <span class="est">${estrelas(u.e)}</span></b><small>${d.cla} · ${d.cl}</small></div><span class="jg-tl-s">❤ ${u.max}<br>⚔ ${Math.round(u.atk)}</span>`);
       b.onclick = () => { if (S.luta) return; S.sel = null; S.riv = i; info(); desenhar(); }; box.appendChild(b);
     });
   }
@@ -647,6 +664,12 @@
       usados.add(c + ',' + l);
       lista.push({ id, e, p: { c, l } });
     }
+    if (ehChefe(fase)) {
+      // o mais forte vira chefão e metade dos outros sai: a força deles vai para ele
+      const ch = lista.reduce((m, u) => (U[u.id].custo * mult(u.e) > U[m.id].custo * mult(m.e) ? u : m), lista[0]);
+      const resto = lista.filter((u) => u !== ch && !(u.p.c === 3 && u.p.l === 1)), fica = resto.slice(0, Math.floor(n / 2));
+      return [{ ...ch, e: Math.min(2, ch.e), p: { c: 3, l: 1 }, chefe: Math.min(4, 1.5 + (n - 1 - fica.length) * .45) }, ...fica];
+    }
     return lista;
   }
 
@@ -655,15 +678,16 @@
     const b = bonusSin(lado === 'a' ? contarTime() : contarSinergias(lista));
     const W = lado === 'a' ? bonusArma() : {};
     return lista.map((u) => {
-      const d = U[u.id], m = mult(u.e) * evm(u.ev);
+      const d = U[u.id], it = u.it, vida = (u.chefe || 1) * (it === 'escudo' ? 1.1 : 1), m = mult(u.e) * evm(u.ev);
       const r = lado === 'a' ? 4 + u.p.l : 3 - u.p.l;
       const temCla = (t) => d.cla === t || d.cl === t;
       return {
         id: u.id, e: u.e, ev: u.ev || 0, lado, x: u.p.c + .5, y: r + .5,
-        max: Math.round(d.hp * m * hpMul * (1 + (W.hp || 0))), hp: Math.round(d.hp * m * hpMul * (1 + (W.hp || 0))), atk: d.atk * m * hpMul, as: d.as * (temCla('Atirador') ? b.as : 1) * (1 + (W.as || 0)), rng: d.rng, hab: d.hab,
-        arm: 15 + (temCla('Guerreiro') ? b.arm : 0), crit: (temCla('Ágil') ? b.crit : 0.05) + (W.crit || 0), amp: (temCla('Arcano') ? b.amp : 1) * (1 + (W.amp || 0)),
-        cura: (temCla('Aliança') ? b.cura : 0) + (W.cura || 0), esq: temCla('Sombra') ? b.esq : 0, dano: (temCla('Fúria') ? b.dano : 1) * (1 + (W.dano || 0)),
-        mana: Math.min(90, (temCla('Ancestral') ? b.mana : 0) + (W.mana || 0)), cd: 0.3 + Math.random() * 0.3, vivo: true, alvo: null, flash: 0, lunge: 0, quadro: 0, qt: Math.random(),
+        it, chefe: u.chefe || 0, gt: 5, feito: 0, levou: 0, curou: 0,
+        max: Math.round(d.hp * m * hpMul * (1 + (W.hp || 0)) * vida), hp: Math.round(d.hp * m * hpMul * (1 + (W.hp || 0)) * vida), atk: d.atk * m * hpMul * (u.chefe ? 1.35 : 1) * (it === 'espada' ? 1.2 : 1), as: d.as * (temCla('Atirador') ? b.as : 1) * (1 + (W.as || 0)) * (it === 'botas' ? 1.2 : 1), rng: d.rng, hab: d.hab,
+        arm: 15 + (temCla('Guerreiro') ? b.arm : 0) + (it === 'escudo' ? 25 : 0), crit: (temCla('Ágil') ? b.crit : 0.05) + (W.crit || 0) + (it === 'presa' ? .2 : 0), amp: (temCla('Arcano') ? b.amp : 1) * (1 + (W.amp || 0)) * (it === 'cristal' ? 1.3 : 1),
+        cura: (temCla('Aliança') ? b.cura : 0) + (W.cura || 0) + (it === 'amuleto' ? .02 : 0), esq: temCla('Sombra') ? b.esq : 0, dano: (temCla('Fúria') ? b.dano : 1) * (1 + (W.dano || 0)),
+        mana: Math.min(90, (temCla('Ancestral') ? b.mana : 0) + (W.mana || 0) + (it === 'cristal' ? 20 : 0)), cd: 0.3 + Math.random() * 0.3, vivo: true, alvo: null, flash: 0, lunge: 0, quadro: 0, qt: Math.random(),
       };
     });
   }
@@ -671,7 +695,7 @@
   function heroiNaLuta() {
     const h = heroiFicha(), W = bonusArma(), p = heroiPos(), b = bonusSin(contarTime()), tem = (t) => sinHeroi().includes(t);
     const hp = Math.round(h.hp * (1 + (W.hp || 0)));
-    return { id: 'heroi', e: 1, lado: 'a', x: p.c + .5, y: 4 + p.l + .5, max: hp, hp, atk: h.atk, as: h.as * (tem('Atirador') ? b.as : 1) * (1 + (W.as || 0)), rng: h.rng, hab: h.hab,
+    return { id: 'heroi', e: 1, lado: 'a', feito: 0, levou: 0, curou: 0, x: p.c + .5, y: 4 + p.l + .5, max: hp, hp, atk: h.atk, as: h.as * (tem('Atirador') ? b.as : 1) * (1 + (W.as || 0)), rng: h.rng, hab: h.hab,
       arm: 25 + (tem('Guerreiro') ? b.arm : 0), crit: .1 + (tem('Ágil') ? b.crit - .05 : 0) + (W.crit || 0), amp: (tem('Arcano') ? b.amp : 1) * (1 + (W.amp || 0)), cura: (tem('Aliança') ? b.cura : 0) + (W.cura || 0), esq: 0, dano: (tem('Fúria') ? b.dano : 1) * (1 + (W.dano || 0)), mana: Math.min(90, 10 + (tem('Ancestral') ? b.mana : 0) + (W.mana || 0)),
       cd: 0.3, vivo: true, alvo: null, flash: 0, lunge: 0, quadro: 0, qt: 0 };
   }
@@ -686,10 +710,11 @@
     $('#jg-lutar').disabled = true; topo(); dica();
   }
 
-  function dano(alvo, val, fonte, crit) {
+  function dano(alvo, val, fonte, crit, autor = fonte) {
     if (!alvo.vivo) return;
     if (fonte && Math.random() < alvo.esq) { S.luta.txt.push({ x: alvo.x, y: alvo.y - .4, t: 'esquiva', c: '#B57BFF', v: 0 }); return; }
     const real = Math.round(val * (100 / (100 + alvo.arm)));
+    const tirou = Math.min(real, alvo.hp); alvo.levou += tirou; if (autor) autor.feito += tirou;
     alvo.hp -= real; alvo.flash = .12; alvo.mana = Math.min(100, alvo.mana + 5);
     S.luta.txt.push({ x: alvo.x + (Math.random() - .5) * .3, y: alvo.y - .4, t: String(real), c: crit ? '#FFC93C' : '#fff', v: 0, g: crit });
     faiscas(alvo.x, alvo.y - .1, crit ? 12 : 5, crit ? '#FFC93C' : '#ff9a6a', crit ? 3 : 1.8);
@@ -705,19 +730,37 @@
     const a = u.alvo;
     S.luta.txt.push({ x: u.x, y: u.y - .7, t: '✦', c: CLAS[U[u.id].cla].cor, v: 0 });
     anel(u.x, u.y + .25, .8, CLAS[U[u.id].cla].cor); faiscas(u.x, u.y, 8, CLAS[U[u.id].cla].cor, 1.6, { g: -2 });
-    if (u.hab === 'golpe') dano(a, u.atk * 2.5 * u.amp * u.dano, null, true);
-    else if (u.hab === 'flecha') S.luta.proj.push({ x: u.x, y: u.y, alvo: a, val: u.atk * 3 * u.amp * u.dano, cor: '#FFF2B0', big: true, crit: true });
+    if (u.hab === 'golpe') dano(a, u.atk * 2.5 * u.amp * u.dano, null, true, u);
+    else if (u.hab === 'flecha') S.luta.proj.push({ x: u.x, y: u.y, alvo: a, val: u.atk * 3 * u.amp * u.dano, cor: '#FFF2B0', big: true, crit: true, autor: u });
     else if (u.hab === 'salto') {
       const fundo = inim.slice().sort((p, q) => (u.lado === 'a' ? p.y - q.y : q.y - p.y))[0];
-      if (fundo) { u.x = fundo.x + (Math.random() - .5) * .6; u.y = fundo.y + (u.lado === 'a' ? -.7 : .7); u.alvo = fundo; dano(fundo, u.atk * 2 * u.amp * u.dano, null, true); }
+      if (fundo) { u.x = fundo.x + (Math.random() - .5) * .6; u.y = fundo.y + (u.lado === 'a' ? -.7 : .7); u.alvo = fundo; dano(fundo, u.atk * 2 * u.amp * u.dano, null, true, u); }
     } else if (u.hab === 'orbe') {
-      S.luta.proj.push({ x: u.x, y: u.y, alvo: a, area: 1.4, val: u.atk * 2.2 * u.amp * u.dano, cor: CLAS[U[u.id].cla].cor, big: true, lado: u.lado });
+      S.luta.proj.push({ x: u.x, y: u.y, alvo: a, area: 1.4, val: u.atk * 2.2 * u.amp * u.dano, cor: CLAS[U[u.id].cla].cor, big: true, lado: u.lado, autor: u });
     } else if (u.hab === 'cura') {
       const f = alid.slice().sort((p, q) => p.hp / p.max - q.hp / q.max)[0];
-      if (f) { const v = Math.round(u.atk * 4 * u.amp); f.hp = Math.min(f.max, f.hp + v); S.luta.txt.push({ x: f.x, y: f.y - .4, t: '+' + v, c: '#3DDC97', v: 0 }); for (let i = 0; i < 8; i++) fx({ tipo: 'mais', x: f.x + (Math.random() - .5) * .7, y: f.y + Math.random() * .3, vy: -.9 - Math.random() * .6, c: '#3DDC97', s: .05, max: .6 + Math.random() * .4 }); }
+      if (f) { const v = Math.round(u.atk * 4 * u.amp); u.curou += Math.min(v, f.max - f.hp); f.hp = Math.min(f.max, f.hp + v); S.luta.txt.push({ x: f.x, y: f.y - .4, t: '+' + v, c: '#3DDC97', v: 0 }); for (let i = 0; i < 8; i++) fx({ tipo: 'mais', x: f.x + (Math.random() - .5) * .7, y: f.y + Math.random() * .3, vy: -.9 - Math.random() * .6, c: '#3DDC97', s: .05, max: .6 + Math.random() * .4 }); }
     }
   }
 
+  // chefão: marca o chão, espera e bate em todos que estiverem no círculo; com metade da vida, fica furioso
+  function golpeChefe(u, inim, dt) {
+    if (!u.furia && u.hp < u.max / 2) { u.furia = true; u.as *= 1.3; S.luta.txt.push({ x: u.x, y: u.y - 1.3, t: 'FÚRIA!', c: '#ff5a5a', v: -.6, g: true }); anel(u.x, u.y, 1.8, '#ff3a3a', .7); tremer(1); }
+    if (u.mira) {
+      u.mira.t -= dt; if (u.mira.t > 0) return true;
+      const m = u.mira; u.mira = null; u.gt = u.furia ? 4.5 : 6; u.lunge = 1;
+      anel(m.x, m.y, m.r, '#ff5a2a', .6); faiscas(m.x, m.y, 34, '#ff8a3a', 5); tremer(1.4);
+      inim.filter((o) => o.vivo && Math.hypot(o.x - m.x, o.y - m.y) <= m.r).forEach((o) => dano(o, u.atk * 1.7, null, true, u));
+      return true;
+    }
+    u.gt -= dt;
+    if (u.gt <= 0) {
+      // mira onde há mais gente junta
+      const perto = (p) => inim.filter((o) => Math.hypot(o.x - p.x, o.y - p.y) <= 1.5).length, a = inim.reduce((m, o) => (perto(o) > perto(m) ? o : m), inim[0]);
+      u.mira = { x: a.x, y: a.y, r: 1.5, t: 1.2 }; S.luta.txt.push({ x: u.x, y: u.y - 1.3, t: 'GOLPE!', c: '#FFC93C', v: -.4, g: true }); return true;
+    }
+    return false;
+  }
   function passo(dt) {
     const L = S.luta; if (!L || L.fim) return;
     L.t += dt;
@@ -729,6 +772,7 @@
       if (!inim.length) break;
       if (u.cura) u.hp = Math.min(u.max, u.hp + u.max * u.cura * dt);
       if (!u.alvo || !u.alvo.vivo) u.alvo = inim.reduce((m, v) => (Math.hypot(v.x - u.x, v.y - u.y) < Math.hypot(m.x - u.x, m.y - u.y) ? v : m), inim[0]);
+      if (u.chefe && golpeChefe(u, inim, dt)) continue;
       const a = u.alvo, d = Math.hypot(a.x - u.x, a.y - u.y);
       if (d <= u.rng + 0.15) {
         u.cd -= dt;
@@ -755,15 +799,15 @@
       if (d <= v) {
         p.fim = true;
         if (p.area) { anel(p.alvo.x, p.alvo.y, p.area, p.cor, .5); faiscas(p.alvo.x, p.alvo.y, 22, p.cor, 4); tremer(.8); }
-        if (p.area) L.us.filter((o) => o.vivo && o.lado !== p.lado && Math.hypot(o.x - p.alvo.x, o.y - p.alvo.y) <= p.area).forEach((o) => dano(o, p.val, null, false));
-        else dano(p.alvo, p.val, p.fonte, p.crit);
+        if (p.area) L.us.filter((o) => o.vivo && o.lado !== p.lado && Math.hypot(o.x - p.alvo.x, o.y - p.alvo.y) <= p.area).forEach((o) => dano(o, p.val, null, false, p.autor));
+        else dano(p.alvo, p.val, p.fonte, p.crit, p.autor || p.fonte);
       } else { fx({ x: p.x, y: p.y, c: p.cor, s: p.big ? .12 : .06, max: p.big ? .32 : .18 }); p.x += (dx / d) * v; p.y += (dy / d) * v; }
     }
     L.proj = L.proj.filter((p) => !p.fim);
     for (const t of L.txt) { t.v += dt; t.y -= dt * .8; }
     L.txt = L.txt.filter((t) => t.v < .9);
     const a = L.us.some((u) => u.vivo && u.lado === 'a'), b = L.us.some((u) => u.vivo && u.lado === 'b');
-    if (!a || !b || L.t > 45) terminar(a && !b);
+    if (!a || !b || L.t > (ehChefe(L.fase) ? 75 : 45)) terminar(a && !b);
   }
 
   const chavePerda = (f) => 'jg_perdas_' + (S.uid || 'x') + '_' + f;
@@ -774,21 +818,76 @@
     if (venceu) L.us.filter((u) => u.vivo && u.lado === 'a').forEach((u) => { anel(u.x, u.y, 1.1, '#FFC93C', .8); faiscas(u.x, u.y - .2, 18, '#FFC93C', 3.2, { max: .9 }); });
     try { if (venceu) localStorage.removeItem(chavePerda(L.fase)); else localStorage.setItem(chavePerda(L.fase), String(Math.min(3, perdas(L.fase) + 1))); } catch (e) { /* sem armazenamento */ }
     setTimeout(async () => {
-      let texto = '';
+      let texto = '', extra = '', bau = null;
       try {
         const j = await api('batalha', { fase: L.fase, venceu });
         S.ouro = j.ouro; S.perfil.fase = j.fase; S.perfil.vitorias = j.vitorias; S.perfil.derrotas = j.derrotas; if (j.diario) S.perfil.diario = j.diario;
+        if (j.inventario) S.perfil.inventario = j.inventario;
+        bau = j.bau; if (j.juros) extra = ` +${j.juros} de ouro guardado.`;
         texto = venceu ? `+${j.ganho} ouro. Próxima: fase ${j.fase}.` : `+${j.ganho} ouro de consolo. Reorganize o time e tente de novo.`;
       } catch (e) { texto = e.message; }
       lojaNova();
       $('#jg-res-t').textContent = venceu ? 'Vitória!' : 'Derrota';
       $('#jg-res-t').className = venceu ? 'v' : 'd';
-      $('#jg-res-p').textContent = texto + ' A loja foi renovada de graça.';
-      $('#jg-res').classList.add('on');
+      $('#jg-res-p').textContent = texto + extra + ' A loja foi renovada de graça.';
+      resumoLuta(L, bau);
+      $('#jg-res').classList.add('on'); $('#jg-res>div').scrollIntoView({ block: 'center', behavior: 'smooth' });
       $('#jg-lutar').disabled = false;
-      topo(); cartas(); objetivo(); diarias();
+      topo(); cartas(); objetivo(); diarias(); timeLista();
     }, 900);
   }
+
+  // baú em pixel art, fechado ou aberto
+  function bauCanvas(aberto, tam) {
+    const c = document.createElement('canvas'); c.width = c.height = 18; c.style.width = c.style.height = tam + 'px'; c.className = 'jg-bau' + (aberto ? ' ab' : '');
+    const g = c.getContext('2d'), q = (x, y, w, h, k) => { g.fillStyle = k; g.fillRect(x, y, w, h); };
+    if (aberto) { q(3, 2, 12, 4, '#4a2a14'); q(4, 3, 10, 2, '#8a5226'); q(2, 2, 2, 5, '#d9a441'); q(14, 2, 2, 5, '#d9a441'); q(4, 6, 10, 3, '#FFE27A'); q(5, 5, 2, 2, '#fff6cf'); q(8, 4, 2, 3, '#FFC93C'); q(11, 5, 2, 2, '#fff6cf'); }
+    else { q(2, 4, 14, 5, '#4a2a14'); q(3, 4, 12, 4, '#8a5226'); q(4, 4, 10, 1, '#b87338'); q(2, 4, 2, 5, '#d9a441'); q(14, 4, 2, 5, '#d9a441'); }
+    q(2, 9, 14, 7, '#4a2a14'); q(3, 9, 12, 6, '#7a4420'); q(3, 12, 12, 1, '#5a3016'); q(2, 9, 2, 7, '#d9a441'); q(14, 9, 2, 7, '#d9a441'); q(2, 8 + (aberto ? 1 : 0), 14, 1, '#f0c060'); q(8, 8, 2, 4, '#f0c060'); q(8, 10, 2, 1, '#2a1608');
+    return c;
+  }
+  const premioItem = (b) => `<div class="jg-pr" style="--k:${ITU[b.item].cor}"><i>${icoItem(b.item)}</i><span><b>${ITU[b.item].nome}</b><small>${ITU[b.item].d}</small></span><em>+${b.ouro} 🪙</em></div>`;
+  // quem bateu mais, quem segurou mais e quanto cada um fez
+  function resumoLuta(L, bau) {
+    const box = $('#jg-res-x'), meus = L.us.filter((u) => u.lado === 'a').sort((a, b) => b.feito - a.feito), M = Math.max(1, ...meus.map((u) => u.feito)), T = Math.max(1, ...meus.map((u) => u.levou)); box.innerHTML = '';
+    if (bau) { box.append(bauCanvas(true, 52)); box.insertAdjacentHTML('beforeend', premioItem(bau) + '<small class="jg-pr-d">Guardado na mochila: toque num personagem para equipar.</small>'); }
+    const tq = meus.reduce((m, u) => (u.levou > m.levou ? u : m), meus[0]), t = document.createElement('div'); t.className = 'jg-rs';
+    t.innerHTML = '<p><span>Seu time</span><span>Dano causado</span><span>Dano segurado</span></p>';
+    meus.forEach((u, i) => {
+      const l = document.createElement('div'); l.className = u.vivo ? '' : 'mo'; l.append(u.id === 'heroi' ? heroiCanvas(30, 0) : miniatura(u.id, 30));
+      l.insertAdjacentHTML('beforeend', `<b>${u.id === 'heroi' ? esc(nomeHeroi()) : U[u.id].nome}${i === 0 && u.feito ? ' <em>Destaque</em>' : ''}${u === tq && u.levou ? ' <em class="t">Muralha</em>' : ''}</b><span><i style="width:${Math.round(u.feito / M * 100)}%"></i><u>${Math.round(u.feito)}</u></span><span class="s"><i style="width:${Math.round(u.levou / T * 100)}%"></i><u>${Math.round(u.levou)}</u></span>`);
+      t.append(l);
+    });
+    box.append(t);
+  }
+  // venda de verdade na plataforma: baú com festa na arena
+  async function bauVenda() {
+    const n = S.perfil && S.perfil.baus_venda; if (!n || S.luta) return;
+    const c = document.createElement('div'); c.className = 'jg-bv'; c.append(bauCanvas(false, 120));
+    c.insertAdjacentHTML('beforeend', `<h3>Você fez uma venda!</h3><p>Cada venda aprovada na plataforma vale um baú aqui no jogo.${n > 1 ? ` Você tem <b>${n}</b> para abrir.` : ''}</p>`);
+    if (!(await confirmar(c, 'Abrir o baú', 'Depois'))) return;
+    try {
+      const j = await api('abrir_bau_venda'); S.perfil.baus_venda = j.baus_venda; aplicarInv(j); festa();
+      const d = document.createElement('div'); d.className = 'jg-bv'; d.append(bauCanvas(true, 120)); d.insertAdjacentHTML('beforeend', '<h3>Parabéns!</h3>' + premioItem(j.bau));
+      await confirmar(d, j.baus_venda ? 'Próximo baú' : 'Que venha a próxima venda', 'Fechar').then((sim) => { if (sim && j.baus_venda) bauVenda(); });
+    } catch (e) { toast(e.message); }
+  }
+  function festa() { if (POUCO) return; for (let k = 0; k < 9; k++) setTimeout(() => { const x = .5 + Math.random() * 6, y = .8 + Math.random() * 5, cor = ['#FFC93C', '#FF5A1F', '#7FD8FF', '#3DDC97', '#FF5F8A'][k % 5]; anel(x, y, 1, cor, .6); faiscas(x, y, 26, cor, 4, { max: 1, g: 2.5 }); }, k * 280); }
+  // itens do personagem escolhido
+  function itensHtml(u) {
+    const m = mochila();
+    return `<div class="jg-mo">${u.it ? `<button type="button" class="on" data-it="" style="--k:${ITU[u.it].cor}" title="Guardar na mochila">${icoItem(u.it)}<span>${ITU[u.it].nome}<small>${ITU[u.it].d}</small></span><i>Tirar</i></button>` : ''}${m.map(([k, n]) => `<button type="button" data-it="${k}" style="--k:${ITU[k].cor}" title="${ITU[k].d}">${icoItem(k)}<span>${u.it ? 'Trocar por' : 'Equipar'} ${ITU[k].nome}${n > 1 ? ` ×${n}` : ''}<small>${ITU[k].d}</small></span></button>`).join('')}${!u.it && !m.length ? '<small class="v">Sem itens na mochila. Vença o chefão da fase ${Math.ceil(S.perfil.fase / 5) * 5} para ganhar um baú.</small>' : ''}</div>`;
+  }
+  async function usarItem(it) {
+    if (!S.sel || S.sel.onde === 'heroi' || S.luta) return;
+    const { onde, i } = S.sel;
+    try { await salvarAgora(); const j = await api('item_unidade', { de: onde, i, it }); S.time = j.time; S.banco = j.banco; S.perfil.inventario = j.inventario; S.sel = { onde, i }; info(); objetivo(); desenhar(); toast(it ? `${ITU[it].nome} equipado.` : 'Item guardado na mochila.'); }
+    catch (e) { toast(e.message); }
+  }
+  // selo do item no canto do personagem
+  function selo(x, y, it) { if (!it || !ITU[it]) return; const z = cs * .1; ctx.save(); ctx.translate(x + cs * .32, y - cs * .28); ctx.rotate(Math.PI / 4); ctx.fillStyle = '#0b0a0e'; ctx.fillRect(-z - 2, -z - 2, z * 2 + 4, z * 2 + 4); ctx.fillStyle = ITU[it].cor; ctx.fillRect(-z, -z, z * 2, z * 2); ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fillRect(-z, -z, z, z); ctx.restore(); }
+  // chefão desenhado maior, com os pés no mesmo lugar
+  function maior(x, y, u, f) { if (!u.chefe) return f(); const py = y + cs * .32; ctx.save(); ctx.translate(x, py); ctx.scale(1.75, 1.75); ctx.translate(-x, -py); f(); ctx.restore(); }
 
   // ---------- desenho ----------
   function auraEvo(x, y, ev, tt) {
@@ -923,17 +1022,18 @@
     S.banco.forEach((u, i) => {
       const x = i * cs, y = yBanco();
       if (S.sel && S.sel.onde === 'banco' && S.sel.i === i) { ctx.strokeStyle = '#FF5A1F'; ctx.lineWidth = 3; ctx.strokeRect(x + 3, y + 3, cs - 6, cs - 6); }
-      desenharUnidade(x + cs / 2, y + cs / 2, u.id, u.e, false, 0, null, u.ev);
+      desenharUnidade(x + cs / 2, y + cs / 2, u.id, u.e, false, 0, null, u.ev); selo(x + cs / 2, y + cs / 2, u.it);
     });
     if (S.luta) {
       const L = S.luta;
+      for (const u of L.us) if (u.vivo && u.mira) { const m = u.mira, k = 1 - m.t / 1.2, X = ox + m.x * cs, Y = m.y * cs; ctx.fillStyle = 'rgba(255,60,30,.2)'; ctx.beginPath(); ctx.arc(X, Y, m.r * cs, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(255,90,30,.38)'; ctx.beginPath(); ctx.arc(X, Y, m.r * cs * k, 0, 7); ctx.fill(); ctx.strokeStyle = '#ff6a3a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(X, Y, m.r * cs, 0, 7); ctx.stroke(); }
       for (const u of L.us.slice().sort((p, q) => p.y - q.y)) {
         if (!u.vivo) continue;
         u.hpv = Math.max(u.hp, (u.hpv === undefined ? u.max : u.hpv) - u.max * .012);
         const a = u.alvo, lx = a ? (a.x - u.x) * u.lunge * .18 : 0, ly = a ? (a.y - u.y) * u.lunge * .18 : 0;
         const X = ox + (u.x + lx) * cs, Y = (u.y + ly) * cs;
-        desenharUnidade(X, Y, u.id, u.e, u.lado === 'b', u.quadro, { flash: u.flash > 0 }, u.ev);
-        const bw = cs * .7, bx = X - bw / 2, by = Y - cs * .55;
+        maior(X, Y, u, () => desenharUnidade(X, Y, u.id, u.e, u.lado === 'b', u.quadro, { flash: u.flash > 0 }, u.ev)); selo(X, Y, u.it);
+        const bw = cs * (u.chefe ? 1.7 : .7), bx = X - bw / 2, by = Math.max(3, Y - cs * (u.chefe ? 1.2 : .55));
         ctx.fillStyle = '#0b0a0e'; ctx.fillRect(bx - 1.5, by - 1.5, bw + 3, 10); ctx.fillStyle = '#fff'; ctx.fillRect(bx, by, bw * (u.hpv / u.max), 5);
         ctx.fillStyle = u.lado === 'a' ? '#3DDC97' : '#ff5a5a'; ctx.fillRect(bx, by, bw * (u.hp / u.max), 5);
         ctx.fillStyle = '#5FB8FF'; ctx.fillRect(bx, by + 5, bw * (u.mana / 100), 2);
@@ -947,7 +1047,7 @@
     if (S.perfil) inimigosDaFase(S.perfil.fase).forEach((u, i) => {
       const { x, y } = celula(u.p.c, 3 - u.p.l);
       if (S.riv === i) { ctx.fillStyle = 'rgba(255,90,90,.22)'; ctx.fillRect(x + 2, y + 2, cs - 4, cs - 4); ctx.strokeStyle = '#ff5a5a'; ctx.lineWidth = 3; ctx.strokeRect(x + 3, y + 3, cs - 6, cs - 6); }
-      desenharUnidade(x + cs / 2, y + cs / 2, u.id, 1, true, (Math.floor(performance.now() / 500) + u.p.c) % 2);
+      maior(x + cs / 2, y + cs / 2, u, () => desenharUnidade(x + cs / 2, y + cs / 2, u.id, 1, true, (Math.floor(performance.now() / 500) + u.p.c) % 2));
       // nível do rival em estrelas, aos pés dele
       ctx.font = `800 ${Math.round(cs * .24)}px Inter Tight, sans-serif`; ctx.textAlign = 'center'; ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(0,0,0,.85)'; ctx.strokeText(estrelas(u.e), x + cs / 2, y + cs * .95); ctx.fillStyle = '#FFC93C'; ctx.fillText(estrelas(u.e), x + cs / 2, y + cs * .95);
     });
@@ -958,7 +1058,7 @@
       if (!u.p) return;
       const { x, y } = celula(u.p.c, 4 + u.p.l);
       if (S.sel && S.sel.onde === 'time' && S.sel.i === i) { ctx.strokeStyle = '#FF5A1F'; ctx.lineWidth = 3; ctx.strokeRect(x + 3, y + 3, cs - 6, cs - 6); }
-      desenharUnidade(x + cs / 2, y + cs / 2, u.id, u.e, false, (Math.floor(performance.now() / 420) + i) % 2, null, u.ev);
+      desenharUnidade(x + cs / 2, y + cs / 2, u.id, u.e, false, (Math.floor(performance.now() / 420) + i) % 2, null, u.ev); selo(x + cs / 2, y + cs / 2, u.it);
     });
   }
 
@@ -1310,7 +1410,7 @@
     const d = p.diario || {}, ok = d.ok || [];
     const pend = DIARIAS.filter((m) => !ok.includes(m.id));
     const pronta = pend.find((m) => (d[m.campo] || 0) >= m.meta);
-    el.innerHTML = `<div class="obj-a"><span class="obj-k">🎯 Objetivo</span><b>Vença a Fase ${p.fase}: ${INIMIGOS[(p.fase - 1) % INIMIGOS.length]}</b><small>${tema.n} · ${ini.length} inimigo${ini.length > 1 ? 's' : ''} · prêmio +${premio} 🪙</small><div class="obj-forca"><span>Seu poder <b>${Math.round(meu)}</b></span><span>Inimigos <b>${Math.round(deles)}</b></span><span class="dif" style="--k:${dif[1]}">${dif[0]}</span></div>${perdas(p.fase) ? `<small style="color:#9fe8c4">Inimigos ${perdas(p.fase) * 10}% mais fracos por causa das derrotas nesta fase.</small>` : ''}</div>
+    el.innerHTML = `<div class="obj-a"><span class="obj-k">🎯 Objetivo</span><b>Vença a Fase ${p.fase}: ${nomeFase(p.fase)}</b><small>${tema.n} · ${ini.length} inimigo${ini.length > 1 ? 's' : ''} · prêmio +${premio} 🪙${ehChefe(p.fase) ? ' e um baú' : ` · chefão na fase ${Math.ceil(p.fase / 5) * 5}`}</small><small title="A cada 10 de ouro guardado você ganha +1 por luta, até +3">💰 Ouro guardado rende +${JUROS(S.ouro)} por luta (máximo +3 com 30)</small><div class="obj-forca"><span>Seu poder <b>${Math.round(meu)}</b></span><span>Inimigos <b>${Math.round(deles)}</b></span><span class="dif" style="--k:${dif[1]}">${dif[0]}</span></div>${perdas(p.fase) ? `<small style="color:#9fe8c4">Inimigos ${perdas(p.fase) * 10}% mais fracos por causa das derrotas nesta fase.</small>` : ''}</div>
       <div class="obj-b">${pronta ? `<button class="jg-btn obj-pegar" data-d="${pronta.id}">🎁 Pegar +${pronta.ouro} 🪙 · ${pronta.t}</button>` : pend.length ? `<span class="obj-k">📅 Missão do dia</span><b>${pend[0].ic} ${pend[0].t}</b><small>${Math.min(d[pend[0].campo] || 0, pend[0].meta)}/${pend[0].meta} · +${pend[0].ouro} 🪙</small>` : '<span class="obj-k">📅 Missões do dia</span><b>Todas feitas hoje ✓</b><small>Novas amanhã</small>'}</div>
       <div class="obj-c">${prox.length ? `<span class="obj-k">🔓 Nível ${p.nivel + 1} libera</span><b>${prox.slice(0, 2).join(' · ')}</b><small>Venda para subir de nível</small>` : '<span class="obj-k">🔓 Desbloqueios</span><b>Tudo liberado no seu nível</b><small>Confira a loja de itens</small>'}</div>`;
     const b = el.querySelector('.obj-pegar'); if (b) b.onclick = () => pegarDiaria(b.dataset.d);
