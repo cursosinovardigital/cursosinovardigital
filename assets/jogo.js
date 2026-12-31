@@ -448,15 +448,15 @@
     S.riv = null;
     if (!alvo) {
       const c = Math.floor((x - ox) / cs), l = 3 - Math.floor(y / cs), k = S.perfil ? naFrente().findIndex((u) => u.p.c === c && u.p.l === l) : -1;
-      S.sel = null; S.riv = k >= 0 ? k : null; info(); desenhar(); return;
+      S.sel = null; S.riv = k >= 0 ? k : null; info(); desenhar(); if (k >= 0) balaoPers(); return;
     }
 
     const hp = heroiPos(), ehHeroi = (a) => a.tipo === 'tab' && a.c === hp.c && a.l === hp.l;
     if (!S.sel) {
-      if (ehHeroi(alvo)) { S.sel = { onde: 'heroi' }; info(); desenhar(); return; }
+      if (ehHeroi(alvo)) { S.sel = { onde: 'heroi' }; info(); desenhar(); balaoPers(); return; }
       if (alvo.tipo === 'tab') { const i = noTime(alvo.c, alvo.l); if (i >= 0) S.sel = { onde: 'time', i }; }
       else if (S.banco[alvo.i]) S.sel = { onde: 'banco', i: alvo.i };
-      info(); desenhar(); return;
+      info(); desenhar(); if (S.sel) balaoPers(); return;
     }
     const sel = S.sel; S.sel = null;
     if (sel.onde === 'heroi') {
@@ -692,7 +692,7 @@
     const hp = Math.round(h.hp * (1 + (W.hp || 0)));
     return { id: 'heroi', e: 1, lado: 'a', feito: 0, levou: 0, curou: 0, x: p.c + .5, y: 4 + p.l + .5, max: hp, hp, atk: h.atk, as: h.as * (tem('Atirador') ? b.as : 1) * (1 + (W.as || 0)), rng: h.rng, hab: h.hab,
       arm: 25 + (tem('Guerreiro') ? b.arm : 0), crit: .1 + (tem('Ágil') ? b.crit - .05 : 0) + (W.crit || 0), amp: (tem('Arcano') ? b.amp : 1) * (1 + (W.amp || 0)), cura: (tem('Aliança') ? b.cura : 0) + (W.cura || 0), esq: 0, dano: (tem('Fúria') ? b.dano : 1) * (1 + (W.dano || 0)), mana: Math.min(90, 10 + (tem('Ancestral') ? b.mana : 0) + (W.mana || 0)),
-      cd: 0.3, vivo: true, alvo: null, flash: 0, lunge: 0, quadro: 0, qt: 0 };
+      pd: poderAtivo(), pt: 4, cd: 0.3, vivo: true, alvo: null, flash: 0, lunge: 0, quadro: 0, qt: 0 };
   }
   function lutar() {
     if (S.luta || !S.perfil) return;
@@ -757,6 +757,24 @@
     }
     return false;
   }
+  // poder de raça do Herói: carrega sozinho e vale igual para os dois lados (sem sorteio, para a sala ao vivo bater)
+  function poderHeroi(u, inim, alid, dt) {
+    const p = PODERES[u.pd.id], i = u.pd.nv - 1;
+    const bate = (l) => l.filter((o) => o.vivo).forEach((o) => { dano(o, u.atk * p.bate[i] * u.dano, null, true, u); if (p.para && o.vivo) { o.para = Math.max(o.para || 0, p.para[i]); S.luta.txt.push({ x: o.x, y: o.y - .8, t: 'atordoado', c: p.c, v: 0 }); } });
+    if (u.mira) {
+      u.mira.t -= dt; if (u.mira.t > 0) return; const m = u.mira; u.mira = null;
+      anel(m.x, m.y, m.r, p.c, .6); faiscas(m.x, m.y, 34, p.c, 5); tremer(1.2); bate(inim.filter((o) => hyp(o.x - m.x, o.y - m.y) <= m.r)); return;
+    }
+    u.pt -= dt; if (u.pt > 0) return; u.pt = 9;
+    S.luta.txt.push({ x: u.x, y: u.y - 1.1, t: p.n.toUpperCase() + '!', c: p.c, v: -.6, g: true }); anel(u.x, u.y, 1.3, p.c, .6);
+    if (p.tipo === 'area') { const perto = (q) => inim.filter((o) => hyp(o.x - q.x, o.y - q.y) <= p.r).length, a = inim.reduce((m, o) => (perto(o) > perto(m) ? o : m), inim[0]); u.mira = { x: a.x, y: a.y, r: p.r, t: .8, T: .8, c: p.c }; return; }
+    if (p.tipo === 'todos') { tremer(1.6); inim.forEach((o) => anel(o.x, o.y + .2, .8, p.c, .5)); bate(inim); return; }
+    (p.tipo === 'eu' ? [u] : alid).forEach((o) => {
+      if (p.cura) { const v = Math.min(o.max - o.hp, Math.round(o.max * p.cura[i])); if (v > 0) { o.hp += v; u.curou += v; S.luta.txt.push({ x: o.x, y: o.y - .4, t: '+' + v, c: '#3DDC97', v: 0 }); } }
+      if (p.dur) { const b = { t: p.dur, c: p.c, dano: p.dano ? 1 + p.dano[i] : 1, as: p.as ? 1 + p.as[i] : 1, arm: p.arm ? p.arm[i] : 0 }; o.dano *= b.dano; o.as *= b.as; o.arm += b.arm; (o.bufs = o.bufs || []).push(b); }
+      anel(o.x, o.y + .25, .7, p.c, .5); faiscas(o.x, o.y, 8, p.c, 1.6, { g: -2 });
+    });
+  }
   function passo(dt) {
     const L = S.luta; if (!L || L.fim) return;
     SORTE = L.sorte || Math.random;
@@ -768,8 +786,11 @@
       const inim = vivos.filter((v) => v.vivo && v.lado !== u.lado), alid = vivos.filter((v) => v.vivo && v.lado === u.lado);
       if (!inim.length) break;
       if (u.cura) u.hp = Math.min(u.max, u.hp + u.max * u.cura * dt);
+      if (u.bufs && u.bufs.length) u.bufs = u.bufs.filter((b) => { b.t -= dt; if (b.t > 0) return true; u.dano /= b.dano; u.as /= b.as; u.arm -= b.arm; return false; });
+      if (u.para > 0) { u.para -= dt; continue; }
       if (!u.alvo || !u.alvo.vivo) u.alvo = inim.reduce((m, v) => (hyp(v.x - u.x, v.y - u.y) < hyp(m.x - u.x, m.y - u.y) ? v : m), inim[0]);
       if (u.chefe && golpeChefe(u, inim, dt)) continue;
+      if (u.pd) poderHeroi(u, inim, alid, dt);
       const a = u.alvo, d = hyp(a.x - u.x, a.y - u.y);
       if (d <= u.rng + 0.15) {
         u.cd -= dt;
@@ -825,8 +846,8 @@
       try {
         const j = await api('batalha', { fase: L.fase, venceu });
         S.ouro = j.ouro; S.perfil.fase = j.fase; S.perfil.vitorias = j.vitorias; S.perfil.derrotas = j.derrotas; if (j.diario) S.perfil.diario = j.diario;
-        if (j.inventario) S.perfil.inventario = j.inventario;
-        bau = j.bau; if (j.juros) extra = ` +${j.juros} de ouro guardado.`;
+        const mAntes = maestria(); if (j.inventario) S.perfil.inventario = j.inventario; if (j.hxp) { extra = ` +${j.hxp} XP do Herói.`; avisaMaestria(mAntes, j.novos); heroiPainel(); }
+        bau = j.bau; if (j.juros) extra += ` +${j.juros} de ouro guardado.`;
         texto = venceu ? `+${j.ganho} ouro. Próxima: fase ${j.fase}.` : `+${j.ganho} ouro de consolo. Reorganize o time e tente de novo.`;
       } catch (e) { texto = e.message; }
       $('#jg-res-t').textContent = venceu ? 'Vitória!' : 'Derrota';
@@ -914,7 +935,7 @@
       setTimeout(async () => { for (let t = 0; t < 4; t++) { try { const v = await apiPvp('sala_resultado', { codigo: s.codigo, rodada: s.rodada, quem }); if (S.luta === L) S.luta = null; S.ultLuta = L; toast(L.empate ? 'Rodada empatada!' : venceu ? 'Você venceu a rodada!' : 'O adversário venceu a rodada.'); receberSala(v); return; } catch (e) { await new Promise((q) => setTimeout(q, 1500)); } } if (S.luta === L) S.luta = null; }, 1200); return;
     }
     setTimeout(async () => {
-      let tx; try { const j = await apiPvp('resultado', { tok: L.pvp.tok, venceu }), antes = liga(j.trofeus - j.mudou)[0], hoje = liga(j.trofeus)[0]; S.ouro = j.ouro; tx = venceu ? `+${j.mudou} troféus e +${j.ganho} de ouro.${antes !== hoje ? ` Você subiu para a Liga ${hoje}!` : ''}` : `${j.mudou ? `−${-j.mudou} troféus. ` : ''}Você não perdeu ouro nem personagem.`; } catch (e) { tx = e.message; }
+      let tx; try { const j = await apiPvp('resultado', { tok: L.pvp.tok, venceu }), antes = liga(j.trofeus - j.mudou)[0], hoje = liga(j.trofeus)[0]; S.ouro = j.ouro; tx = venceu ? `+${j.mudou} troféus e +${j.ganho} de ouro.${antes !== hoje ? ` Você subiu para a Liga ${hoje}!` : ''}` : `${j.mudou ? `−${-j.mudou} troféus. ` : ''}Você não perdeu ouro nem personagem.`; if (j.hxp) { const m = maestria(); S.perfil.inventario = { ...INV(), hxp: (INV().hxp || 0) + j.hxp }; tx += ` +${j.hxp} XP do Herói.`; avisaMaestria(m); heroiPainel(); } } catch (e) { tx = e.message; }
       mostrarFim(venceu, venceu ? 'Vitória!' : 'Derrota', tx, L); topo();
     }, 900);
   }
@@ -1148,7 +1169,7 @@
     });
     if (S.luta) {
       const L = S.luta;
-      for (const u of L.us) if (u.vivo && u.mira) { const m = u.mira, k = 1 - m.t / 1.2, X = ox + m.x * cs, Y = m.y * cs; ctx.fillStyle = 'rgba(255,60,30,.2)'; ctx.beginPath(); ctx.arc(X, Y, m.r * cs, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(255,90,30,.38)'; ctx.beginPath(); ctx.arc(X, Y, m.r * cs * k, 0, 7); ctx.fill(); ctx.strokeStyle = '#ff6a3a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(X, Y, m.r * cs, 0, 7); ctx.stroke(); }
+      for (const u of L.us) if (u.vivo && u.mira) { const m = u.mira, k = 1 - m.t / (m.T || 1.2), X = ox + m.x * cs, Y = m.y * cs; ctx.fillStyle = m.c ? m.c + '2e' : 'rgba(255,60,30,.2)'; ctx.beginPath(); ctx.arc(X, Y, m.r * cs, 0, 7); ctx.fill(); ctx.fillStyle = m.c ? m.c + '55' : 'rgba(255,90,30,.38)'; ctx.beginPath(); ctx.arc(X, Y, m.r * cs * k, 0, 7); ctx.fill(); ctx.strokeStyle = m.c || '#ff6a3a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(X, Y, m.r * cs, 0, 7); ctx.stroke(); }
       for (const u of L.us.slice().sort((p, q) => p.y - q.y)) {
         if (!u.vivo) continue;
         u.hpv = Math.max(u.hp, (u.hpv === undefined ? u.max : u.hpv) - u.max * .012);
@@ -1328,6 +1349,52 @@
     if (c === 'lendario') Object.assign(p, { G: '#fff0a0', g: '#f2c23a', j: '#c08a1c', J: '#7a5410' });
     return p;
   }
+  // ---------- Maestria (XP de batalha) e poderes de raça. Os números são os mesmos do servidor ----------
+  const MAESTRIA = [0, 40, 100, 180, 290, 430, 600, 800, 1050, 1350], PODER_REQ = [1, 4, 7], PODER_CUSTO = [[25, 30, 50], [70, 60, 100], [160, 120, 200]];
+  const maestria = () => { const x = INV().hxp || 0; let n = 1; MAESTRIA.forEach((v, i) => { if (x >= v) n = i + 1; }); return n; };
+  const pct = (v) => Math.round(v * 100) + '%';
+  // tipo: area (marca o chão), todos (inimigos), time ou eu. Cada lista tem o valor dos graus 1, 2 e 3
+  const PODERES = {
+    humano1: { n: 'Grito de Guerra', ic: '📣', c: '#FFC93C', tipo: 'time', dur: 5, dano: [.2, .3, .4], d: (i, p) => `Time com +${pct(p.dano[i])} de dano por 5 s` },
+    humano2: { n: 'Estandarte Real', ic: '🚩', c: '#3DDC97', tipo: 'time', cura: [.12, .18, .24], d: (i, p) => `Cura ${pct(p.cura[i])} da vida do time` },
+    humano3: { n: 'Muralha de Escudos', ic: '🛡️', c: '#8FB8E8', tipo: 'time', dur: 6, arm: [40, 60, 80], d: (i, p) => `Time com +${p.arm[i]} de armadura por 6 s` },
+    elfo1: { n: 'Chuva de Flechas', ic: '🏹', c: '#7CF5B5', tipo: 'area', r: 1.6, bate: [1.5, 2, 2.5], d: (i, p) => `Área: ${pct(p.bate[i])} do ataque em quem estiver no círculo` },
+    elfo2: { n: 'Vento Veloz', ic: '🌪️', c: '#6FE3C4', tipo: 'time', dur: 5, as: [.25, .35, .45], d: (i, p) => `Time com +${pct(p.as[i])} de velocidade de ataque por 5 s` },
+    elfo3: { n: 'Raízes Ancestrais', ic: '🌿', c: '#58D68D', tipo: 'area', r: 2, bate: [1.2, 1.6, 2], para: [1.5, 2, 2.5], d: (i, p) => `Área: ${pct(p.bate[i])} do ataque e prende por ${String(p.para[i]).replace('.', ',')} s` },
+    anao1: { n: 'Martelo Sísmico', ic: '🔨', c: '#FFB45A', tipo: 'area', r: 1.4, bate: [1.4, 1.8, 2.3], para: [.6, .8, 1], d: (i, p) => `Área: ${pct(p.bate[i])} do ataque e atordoa por ${String(p.para[i]).replace('.', ',')} s` },
+    anao2: { n: 'Pele de Pedra', ic: '🪨', c: '#C9B8A0', tipo: 'eu', dur: 6, arm: [80, 120, 160], cura: [.15, .2, .25], d: (i, p) => `Herói com +${p.arm[i]} de armadura por 6 s e cura de ${pct(p.cura[i])}` },
+    anao3: { n: 'Terremoto', ic: '🌋', c: '#FF7A3A', tipo: 'todos', bate: [1, 1.3, 1.6], para: [.8, 1, 1.2], d: (i, p) => `Todos os inimigos: ${pct(p.bate[i])} do ataque e atordoa por ${String(p.para[i]).replace('.', ',')} s` },
+    orc1: { n: 'Fúria Orc', ic: '😡', c: '#FF5A5A', tipo: 'eu', dur: 6, dano: [.35, .5, .65], as: [.3, .4, .5], d: (i, p) => `Herói com +${pct(p.dano[i])} de dano e +${pct(p.as[i])} de velocidade por 6 s` },
+    orc2: { n: 'Pancada Brutal', ic: '👊', c: '#FF8A3A', tipo: 'area', r: 1.5, bate: [1.8, 2.3, 2.9], d: (i, p) => `Área: ${pct(p.bate[i])} do ataque, igual ao golpe dos chefões` },
+    orc3: { n: 'Horda Sangrenta', ic: '🩸', c: '#FF4A4A', tipo: 'time', dur: 6, dano: [.2, .28, .36], as: [.15, .2, .25], d: (i, p) => `Time com +${pct(p.dano[i])} de dano e +${pct(p.as[i])} de velocidade por 6 s` },
+  };
+  const poderAtivo = () => { const I = INV(), h = I.heroi, nv = Math.min(3, (I.poderes || {})[I.poder] || 0); return h && nv && PODERES[I.poder] && I.poder.startsWith(h.raca) ? { id: I.poder, nv } : null; };
+  function xpHtml() {
+    const x = INV().hxp || 0, m = maestria(), a = MAESTRIA[m - 1], b = MAESTRIA[m];
+    return `<div class="jg-xp"><div><b>Maestria ${m}</b><span>${b ? `${x - a}/${b - a} XP` : 'Máxima'}</span></div><i><s style="width:${b ? Math.round((x - a) / (b - a) * 100) : 100}%"></s></i><small>+${(m - 1) * 2}% de vida e ataque do Herói. Lute para ganhar XP.</small></div>`;
+  }
+  function poderesHtml() {
+    const I = INV(), h = heroiDados(); if (!h) return ''; const m = maestria();
+    return `<div class="jg-pd">${[0, 1, 2].map((i) => {
+      const id = h.raca + (i + 1), p = PODERES[id], nv = (I.poderes || {})[id] || 0, on = I.poder === id && nv, custo = PODER_CUSTO[i][nv], req = PODER_REQ[i] + nv;
+      const bt = nv >= 3 ? '<span class="jg-tag ok">Grau máximo</span>' : nv && m < req ? `<span class="jg-tag">🔒 Grau ${nv + 1} na Maestria ${req}</span>` : `<button type="button" class="jg-btn mini${nv ? ' sec' : ''}" data-pc="${id}">${nv ? `Grau ${nv + 1}` : 'Comprar já'} · ${custo} 🪙</button>`;
+      return `<div class="jg-pd-c${on ? ' on' : ''}${nv ? '' : ' off'}" style="--k:${p.c}"><span class="ic">${p.ic}</span><div><b>${p.n}</b> <em>${nv ? 'Grau ' + nv : `Grátis na Maestria ${PODER_REQ[i]}`}</em><small>${p.d(Math.max(0, nv - 1), p)}</small>${nv && nv < 3 ? `<small class="px">Grau ${nv + 1}: ${p.d(nv, p)}</small>` : ''}</div><div class="bt">${on ? '<span class="jg-tag ok">Em uso</span>' : nv ? `<button type="button" class="jg-btn mini" data-pu="${id}">Usar</button>` : ''}${bt}</div></div>`;
+    }).join('')}</div>`;
+  }
+  function ligaPoderes(el, depois) {
+    const faz = async (acao, id, msg) => { try { aplicarInv(await api(acao, { id })); toast(msg); if (depois) depois(); } catch (e) { toast(e.message); } };
+    el.querySelectorAll('[data-pu]').forEach((b) => b.onclick = () => faz('poder_usar', b.dataset.pu, `${PODERES[b.dataset.pu].n} pronto para a luta!`));
+    el.querySelectorAll('[data-pc]').forEach((b) => b.onclick = async () => {
+      const id = b.dataset.pc, p = PODERES[id], i = Number(id.slice(-1)) - 1, nv = (INV().poderes || {})[id] || 0, c = PODER_CUSTO[i][nv];
+      if (S.ouro < c) return toast(`Ouro insuficiente: precisa de ${c} 🪙.`);
+      if (await confirmar(`<div class="jg-q"><h3>${p.ic} ${p.n}</h3><p>${nv ? `Grau ${nv} → <b>Grau ${nv + 1}</b><br>` : ''}${p.d(nv, p)}.</p>${nv ? '' : `<p>Você também ganha este poder de graça na Maestria ${PODER_REQ[i]}.</p>`}<p class="custo">Custa ${c} 🪙 · você tem ${S.ouro} 🪙</p></div>`, `Comprar · ${c} 🪙`, 'Agora não')) faz('poder_comprar', id, `${p.n} no grau ${nv + 1}!`);
+    });
+  }
+  // aviso quando o Herói sobe de Maestria ou ganha um poder
+  function avisaMaestria(antes, novos) {
+    const m = maestria(); if (novos && novos.length) toast(`Novo poder: ${novos.map((i) => PODERES[i].n).join(' e ')}!`); else if (m > antes) toast(`Seu Herói chegou na Maestria ${m}!`);
+    if (m > antes) festa();
+  }
   const heroiDados = () => { const h = INV().heroi; return h && HRACAS[h.raca] && HCLASSES[h.classe] ? h : null; };
   const ARMA_PADRAO = { guerreiro: 'espada_treino', mago: 'cetro_aprendiz', arqueiro: 'arco_curto', ladino: 'adaga_curta' };
   function heroiSprite(quadro, troca) {
@@ -1391,10 +1458,11 @@
     const nv = (S.perfil && S.perfil.nivel) || 1, hd = heroiDados() || { raca: 'humano', classe: 'guerreiro' }, e = INV().equip;
     const base = { guerreiro: { hp: 640, dhp: 75, atk: 44, datk: 6, as: .8, rng: 1, hab: 'golpe' }, mago: { hp: 520, dhp: 60, atk: 48, datk: 7, as: .75, rng: 3, hab: 'orbe' },
       arqueiro: { hp: 500, dhp: 60, atk: 46, datk: 7, as: .9, rng: 4, hab: 'flecha' }, ladino: { hp: 540, dhp: 65, atk: 50, datk: 7, as: 1, rng: 1, hab: 'salto' } }[hd.classe];
+    const mm = 1 + .02 * (maestria() - 1);
     let hv = 0; ['elmo', 'peitoral', 'ombreiras', 'capa', 'botas'].forEach((sl) => { const it = ITENS[e[sl]]; if (it && it.tipo === sl) hv += it.hv || 0; });
     const rc = { humano: { hp: .08 }, elfo: { as: .10 }, anao: { hp: .15 }, orc: { atk: .12 } }[hd.raca] || {};
     const hab = hd.classe === 'mago' && e.arma === 'cetro_lotus' ? 'cura' : base.hab;
-    return { nome: nomeHeroi(), hp: Math.round((base.hp + base.dhp * nv) * (1 + hv + (rc.hp || 0))), atk: Math.round((base.atk + base.datk * nv) * (1 + (rc.atk || 0))), as: base.as * (1 + (rc.as || 0)), rng: base.rng, hab, classe: hd.classe, raca: hd.raca };
+    return { nome: nomeHeroi(), hp: Math.round((base.hp + base.dhp * nv) * (1 + hv + (rc.hp || 0)) * mm), atk: Math.round((base.atk + base.datk * nv) * (1 + (rc.atk || 0)) * mm), as: base.as * (1 + (rc.as || 0)), rng: base.rng, hab, classe: hd.classe, raca: hd.raca };
   }
   const auraCores = () => { const a = INV().equip.aura; return a && ITENS[a] ? [ITENS[a].a, ITENS[a].a2, ITENS[a].est || 'anel'] : null; };
   const tituloHeroi = () => { const t = INV().equip.titulo; return t && ITENS[t] ? ITENS[t].nome : ''; };
@@ -1581,11 +1649,13 @@
         <h3 id="jg-hnome">${esc(nomeHeroi())}</h3>${tituloHeroi() ? `<p class="jg-titulo">« ${esc(tituloHeroi())} »</p>` : ''}
         <p class="jg-hp-rc">${HRACAS[hd.raca].n} · ${HCLASSES[hd.classe].ic} ${HCLASSES[hd.classe].n}</p>
         <div class="jg-hp-st"><span>❤ ${h.hp}</span><span>⚔ ${h.atk}</span><span>🎯 ${h.rng}</span></div>
+        ${xpHtml()}
         <div class="jg-hp-bt"><button class="jg-btn sec mini" id="jg-htrocar">🔁 Raça e classe</button><button class="jg-btn sec mini" id="jg-hrenomear">✏️ Nome</button></div></div>
-      <div class="jg-slots">${['arma', 'elmo', 'peitoral', 'ombreiras', 'capa', 'botas', 'aura', 'titulo'].map(slot).join('')}</div>
+      <h4 class="jg-tp-sub">Poderes de ${HRACAS[hd.raca].n}</h4><p class="jg-pd-n">O poder em uso dispara sozinho na luta, depois de 4 segundos e a cada 9.</p>${poderesHtml()}
+      <h4 class="jg-tp-sub">Equipamento</h4><div class="jg-slots">${['arma', 'elmo', 'peitoral', 'ombreiras', 'capa', 'botas', 'aura', 'titulo'].map(slot).join('')}</div>
       <div id="jg-slot-lista"></div></div>`;
     $('#jg-heroi-fig').appendChild(heroiCanvas(150));
-    $('#jg-hrenomear').onclick = renomearHeroi; $('#jg-htrocar').onclick = criarHeroi;
+    ligaPoderes(box); $('#jg-hrenomear').onclick = renomearHeroi; $('#jg-htrocar').onclick = criarHeroi;
     box.querySelectorAll('[data-slot]').forEach((b) => b.onclick = () => {
       if (!S.semBalao && e[b.dataset.slot] && ITENS[e[b.dataset.slot]]) balao(e[b.dataset.slot], b);
       const sl = b.dataset.slot, lista = $('#jg-slot-lista'), ids = meus(sl);
@@ -1666,7 +1736,7 @@
   // ---------- balão com os atributos do item ----------
   const ATR = { dano: ['Dano', '#FF6A5A', 1], as: ['Velocidade de ataque', '#FFC93C', 1], amp: ['Força das habilidades', '#B57BFF', 1], hp: ['Vida', '#3DDC97', 1], crit: ['Chance de crítico', '#FF8A3A', 1], mana: ['Mana inicial', '#4FA8FF', 60], cura: ['Cura por segundo', '#7CF5B5', .06] };
   let BAL = null;
-  function fecharBalao() { if (BAL) { BAL.el.remove(); BAL = null; } }
+  function fecharBalao() { if (BAL) { BAL.el.remove(); BAL = null; document.body.classList.remove('jg-com-balao'); } }
   function balao(id, alvo) {
     const r0 = alvo.getBoundingClientRect ? alvo.getBoundingClientRect() : alvo; fecharBalao();
     const it = ITENS[id], r = RAR[it.rar], I = INV(), tem = !!I.itens[id], arma = it.tipo === 'arma', nv = arma ? nvArma(id) : 1, eq = I.equip[it.tipo] === id, el = document.createElement('div');
@@ -1692,6 +1762,47 @@
     const w = el.offsetWidth, h = el.offsetHeight, m = 10, W = document.documentElement.clientWidth, H = innerHeight;
     let x = r0.left - w - m; if (x < m) x = r0.right + m + w < W ? r0.right + m : (W - w) / 2;
     const fora = x + w < r0.left || x > r0.right; let y = fora ? r0.top + r0.height / 2 - h / 2 : r0.bottom + m; if (!fora && y + h > H - m) y = r0.top - h - m;
+    el.style.left = Math.max(m, Math.min(W - w - m, x)) + 'px'; el.style.top = Math.max(m, Math.min(H - h - m, y)) + 'px';
+  }
+  // ---------- balão do personagem: atributos, itens equipados, XP e poder ----------
+  function balaoPers() {
+    const riv = S.riv != null ? S.riv : null, sel = S.sel; if (S.luta || (riv == null && !sel)) return fecharBalao();
+    const adv = riv != null, u = adv ? rivais()[riv] : sel.onde === 'heroi' ? null : (sel.onde === 'time' ? S.time : S.banco)[sel.i];
+    if (adv && !u || !adv && !u && sel.onde !== 'heroi') return fecharBalao();
+    const her = adv ? u.id === 'heroi' : sel.onde === 'heroi', ver = (f) => (adv && her ? como(S.pvp.adv, f) : f());
+    // casa clicada, para o balão abrir perto sem cobrir o seu lado do tabuleiro
+    const q = cv.getBoundingClientRect(), p = adv ? { x: ox + Math.floor(u.x) * cs, y: Math.floor(u.y) * cs } : her ? { x: ox + heroiPos().c * cs, y: (4 + heroiPos().l) * cs } : sel.onde === 'time' ? { x: ox + u.p.c * cs, y: (4 + u.p.l) * cs } : { x: sel.i * cs, y: yBanco() };
+    const r0 = { left: q.left + p.x, top: q.top + p.y, width: cs, height: cs, right: q.left + p.x + cs, bottom: q.top + p.y + cs };
+    fecharBalao(); const el = document.createElement('div'), d = her ? null : U[u.id], cor = adv ? '#ff5a5a' : her ? '#FFC93C' : CLAS[d.cla].cor;
+    let hp, atk, as, rng;
+    if (adv) ({ max: hp, atk, as, rng } = u); else if (her) { const h = heroiFicha(), W = bonusArma(); hp = h.hp * (1 + (W.hp || 0)); atk = h.atk * (1 + (W.dano || 0)); as = h.as * (1 + (W.as || 0)); rng = h.rng; }
+    else { const m = mult(u.e) * evm(u.ev); hp = d.hp * m * (u.it === 'escudo' ? 1.1 : 1); atk = d.atk * m * (u.it === 'espada' ? 1.2 : 1); as = d.as * (u.it === 'botas' ? 1.2 : 1); rng = d.rng; }
+    const li = (n, v, x, t, k) => `<li style="--k:${k}"><span>${n}</span><b>${t}</b><i><s style="width:${Math.max(6, Math.min(100, v / x * 100))}%"></s></i></li>`;
+    const nome = her ? esc(adv ? S.pvp.adv.nome : nomeHeroi()) : adv && u.chefe ? CHEFES[u.id] : d.nome;
+    const hd = her ? ver(heroiDados) || { raca: 'humano', classe: 'guerreiro' } : null, pa = her ? ver(poderAtivo) : null;
+    const sub = her ? `${HRACAS[hd.raca].n} · ${HCLASSES[hd.classe].n}` : `${estrelas(u.e)} · ${d.cla} · ${d.cl}${u.ev ? ` · <b style="color:${EVCOR[u.ev]}">+${u.ev} ${EVN[u.ev]}</b>` : ''}`;
+    const slots = her ? ver(() => { const e = INV().equip; return ['arma', 'elmo', 'peitoral', 'ombreiras', 'capa', 'botas', 'aura', 'titulo'].map((s) => { const it = ITENS[e[s]]; return it && it.tipo === s ? { s, id: e[s], n: s === 'arma' ? nomeArma(e[s]) : it.nome, c: RAR[it.rar].c } : { s }; }); }) : [];
+    const itens = her ? `<div class="eqs">${slots.map((s) => `<${adv || !s.id ? 'span' : 'button type="button"'} ${s.id ? `data-eqi="${s.id}"` : 'class="v"'} style="--k:${s.c || 'rgba(255,255,255,.14)'}"><small>${SLOT_N[s.s]}</small><b>${s.id ? esc(s.n) : 'Vazio'}</b></${adv || !s.id ? 'span' : 'button'}>`).join('')}</div>`
+      : adv ? (u.it ? `<div class="jg-mo"><button type="button" class="on" disabled style="--k:${ITU[u.it].cor}">${icoItem(u.it)}<span>${ITU[u.it].nome}<small>${ITU[u.it].d}</small></span></button></div>` : '<p class="nota">Sem item equipado.</p>') : itensHtml(u);
+    el.className = 'jg-balao pers'; el.style.setProperty('--k', cor); el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', her ? 'Herói' : nome);
+    el.innerHTML = `<button type="button" class="x" aria-label="Fechar">×</button><div class="topo"><div><h3>${nome}</h3><p>${sub}</p>${adv ? '<small>Do time rival</small>' : ''}</div></div>
+      ${her && !adv ? xpHtml() : her ? `<p class="nota">Maestria ${ver(maestria)}</p>` : ''}
+      <ul class="dois">${li('Vida', hp, MAXA.hp, Math.round(hp), '#3DDC97')}${li('Ataque', atk, MAXA.atk, Math.round(atk), '#FF5A3D')}${li('Velocidade', as, MAXA.as, as.toFixed(2).replace('.', ',') + '/s', '#7FD8FF')}${li('Alcance', rng, MAXA.rng, rng + (rng > 1 ? ' casas' : ' casa'), '#FFC93C')}</ul>
+      <h4>${her ? 'Itens equipados' : 'Item equipado'}</h4>${itens}
+      ${her ? `<h4>Poder de ${HRACAS[hd.raca].n}</h4>${adv ? `<p class="nota">${pa ? `${PODERES[pa.id].ic} <b>${PODERES[pa.id].n}</b>, grau ${pa.nv}. ${PODERES[pa.id].d(pa.nv - 1, PODERES[pa.id])}.` : 'Ainda sem poder.'}</p>` : poderesHtml()}` : `<p class="nota">✦ ${HAB[adv ? u.hab : d.hab]}${adv && u.chefe ? '<br>⚠ Golpe em área: espalhe o time.' : ''}</p>`}<div class="bts"></div>`;
+    el.querySelector('.topo').prepend(her ? ver(() => heroiCanvas(64, 0)) : miniatura(u.id, 64));
+    const de = () => { if (BAL && BAL.el === el) balaoPers(); };
+    if (!adv && her) { ligaPoderes(el, de); el.querySelectorAll('[data-eqi]').forEach((b) => b.onclick = () => balao(b.dataset.eqi, b)); }
+    if (!adv && !her) {
+      el.querySelectorAll('[data-it]').forEach((b) => b.onclick = async () => { await usarItem(b.dataset.it); de(); });
+      const ev = u.ev || 0; if (ev < EVO_MAX) { const c = custoEvo(ev, d.custo), b = document.createElement('button'); b.type = 'button'; b.className = 'jg-btn mini'; b.textContent = `✦ Evoluir +${ev + 1} · ${c} 🪙`; b.onclick = async () => { await evoluir(c, ev); de(); }; el.querySelector('.bts').append(b); }
+    }
+    document.body.append(el); BAL = { el, r0 }; el.querySelector('.x').onclick = fecharBalao; document.body.classList.add('jg-com-balao');
+    // ao lado do tabuleiro quando cabe; senão, em cima do seu personagem ou embaixo do rival
+    const w = el.offsetWidth, W = document.documentElement.clientWidth, H = innerHeight, m = 10, a0 = q.left + ox, a1 = a0 + cs * COLS;
+    let x, y, h = el.offsetHeight;
+    if (W - a1 > w + m * 2) { x = a1 + m; y = r0.top + cs / 2 - h / 2; } else if (a0 > w + m * 2) { x = a0 - w - m; y = r0.top + cs / 2 - h / 2; }
+    else { x = r0.left + cs / 2 - w / 2; const vao = Math.max(220, adv ? H - r0.bottom - m * 2 : r0.top - m * 2); el.style.maxHeight = Math.min(vao, H - m * 2) + 'px'; h = el.offsetHeight; y = adv ? r0.bottom + m : r0.top - h - m; }
     el.style.left = Math.max(m, Math.min(W - w - m, x)) + 'px'; el.style.top = Math.max(m, Math.min(H - h - m, y)) + 'px';
   }
   document.addEventListener('pointerdown', (e) => { if (BAL && !BAL.el.contains(e.target) && !e.target.closest('.jg-modal')) fecharBalao(); });
