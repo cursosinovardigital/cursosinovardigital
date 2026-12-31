@@ -170,7 +170,7 @@
           <div class="jg-palco-h"><div><h3>Fase <em id="jg-fase2">1</em> · <span id="jg-inimigo">Bandidos da Névoa</span></h3><p><span id="jg-tema">Cenário</span></p></div><button class="jg-btn jg-lutar" id="jg-lutar">Lutar</button></div>
           <ol class="jg-dica" id="jg-dica"></ol>
           <div class="jg-sinf" id="jg-sinf"></div>
-          <div class="jg-arena" id="jg-arena"><canvas id="jg-fora" aria-hidden="true"></canvas><canvas id="jg-cv"></canvas></div>
+          <div class="jg-arena" id="jg-arena"><canvas id="jg-fora" aria-hidden="true"></canvas><canvas id="jg-cv"></canvas><div class="jg-rcard" id="jg-rcard" hidden></div></div>
           <div class="jg-det" id="jg-det">
             <div class="jg-det-fig" id="jg-det-fig"></div>
             <div class="jg-det-c"><div id="jg-info">Toque num personagem do tabuleiro ou do banco para ver os atributos.</div></div>
@@ -226,9 +226,9 @@
 
   function medir() {
     if (!cv) return;
-    // cabe na largura E na altura da tela: tabuleiro + banco + loja visíveis sem rolar
-    const w = Math.min(cv.parentElement.clientWidth - 4, 600);
-    const livreH = Math.max(260, (innerHeight || 800) - 330);
+    // o tabuleiro e o banco ocupam quase toda a altura da tela, sem passar da largura
+    const w = Math.min(cv.parentElement.clientWidth - 4, 760);
+    const livreH = Math.max(430, (innerHeight || 800) - 130);
     cs = Math.max(28, Math.floor(Math.min(w / 9, livreH / (ROWS + 1.5))));
     ox = cs;
     const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -432,7 +432,11 @@
     let alvo = null;
     if (y >= yBanco() && y < yBanco() + cs) { const i = Math.floor(x / cs); if (i >= 0 && i < BANCO) alvo = { tipo: 'banco', i }; }
     else { const c = Math.floor((x - ox) / cs), r = Math.floor(y / cs); if (c >= 0 && c < COLS && r >= 4 && r < 8) alvo = { tipo: 'tab', c, l: r - 4 }; }
-    if (!alvo) { S.sel = null; info(); desenhar(); return; }
+    S.riv = null;
+    if (!alvo) {
+      const c = Math.floor((x - ox) / cs), l = 3 - Math.floor(y / cs), k = S.perfil ? inimigosDaFase(S.perfil.fase).findIndex((u) => u.p.c === c && u.p.l === l) : -1;
+      S.sel = null; S.riv = k >= 0 ? k : null; info(); desenhar(); return;
+    }
 
     const hp = heroiPos(), ehHeroi = (a) => a.tipo === 'tab' && a.c === hp.c && a.l === hp.l;
     if (!S.sel) {
@@ -496,11 +500,36 @@
   const MAXA = { hp: 1550 * 3.24, atk: 125 * 3.24, as: 1.2, rng: 4 };
   function barra(rot, val, max, txt, cor) { const p = Math.max(6, Math.min(100, Math.round((val / max) * 100))); return `<div class="jg-bar"><small>${rot}</small><i><b style="width:${p}%;background:${cor}"></b></i><em>${txt}</em></div>`; }
   function figura(el, canvas, cor) { el.innerHTML = ''; el.style.setProperty('--k', cor || '#FF5A1F'); el.appendChild(canvas); }
+  // rivais da fase com os números reais da luta (já com o ajuste de dificuldade)
+  function rivais() {
+    const f = S.perfil.fase;
+    return criarLado(inimigosDaFase(f), 'b', (1 + Math.max(0, f - 8) * 0.05) * fraqueza(f));
+  }
   function info() {
+    if (S.sel || S.luta) S.riv = null;
+    infoBase();
+    // mesma ficha ao lado do tabuleiro, quando sobra espaço
+    const k = $('#jg-rcard'); if (!k) return;
+    const vago = (cv.parentElement.clientWidth - cs * 9) / 2;
+    k.hidden = S.luta || vago < 150 || (!S.sel && S.riv == null); k.style.width = Math.min(230, vago - 20) + 'px';
+    k.classList.toggle('riv', S.riv != null);
+    k.innerHTML = k.hidden ? '' : $('#jg-info').innerHTML;
+  }
+  function infoRival(el, fig, det, vb, vf) {
+    const u = rivais()[S.riv]; if (!u) { S.riv = null; return infoBase(); }
+    const d = U[u.id]; det.classList.add('on');
+    figura(fig, miniatura(u.id, 84), '#ff5a5a');
+    el.innerHTML = `<div class="jg-det-n"><b>${d.nome} <span class="est">${estrelas(u.e)}</span></b><span class="jg-chip" style="--k:#ff5a5a">Rival · nível ${u.e}</span><span class="jg-chip" style="--k:${CLAS[d.cla].cor}">${d.cla}</span><span class="jg-chip" style="--k:${CLASSES[d.cl].cor}">${d.cl}</span></div>
+      <div class="jg-bars">${barra('Vida', u.max, MAXA.hp, u.max, '#3DDC97')}${barra('Ataque', u.atk, MAXA.atk, Math.round(u.atk), '#FF5A3D')}${barra('Velocidade', u.as, MAXA.as, u.as.toFixed(2).replace('.', ',') + '/s', '#7FD8FF')}${barra('Alcance', u.rng, MAXA.rng, u.rng + (u.rng > 1 ? ' casas' : ' casa'), '#FFC93C')}</div>
+      <p class="jg-det-h">✦ ${HAB[d.hab]}</p>`;
+    vb.disabled = true; vb.textContent = 'Vender'; vf.hidden = true; $('#jg-evoluir').hidden = true; timeLista();
+  }
+  function infoBase() {
     dica();
     const el = $('#jg-info'), vb = $('#jg-vender'), vf = $('#jg-ver'), fig = $('#jg-det-fig'), det = $('#jg-det');
+    if (!S.sel && S.riv != null && S.perfil) return infoRival(el, fig, det, vb, vf);
     if (!S.sel) {
-      el.innerHTML = '<span class="jg-det-vazio">Toque num personagem do tabuleiro ou do banco para ver os atributos.</span>';
+      el.innerHTML = '<span class="jg-det-vazio">Toque num personagem seu ou do rival para ver o nível e os atributos.</span>';
       fig.innerHTML = ''; det.classList.remove('on'); vb.disabled = true; vb.textContent = 'Vender'; vf.hidden = true; $('#jg-evoluir').hidden = true; timeLista(); return;
     }
     det.classList.add('on');
@@ -513,7 +542,7 @@
         <p class="jg-det-h">✦ ${HAB[h.hab]} · a arma dá bônus ao time todo</p>`;
       vb.disabled = true; vb.textContent = 'Vender'; $('#jg-evoluir').hidden = true; vf.hidden = false; vf.textContent = 'Equipar'; vf.onclick = () => abaLado('heroi'); timeLista(); return;
     }
-    const u = (S.sel.onde === 'time' ? S.time : S.banco)[S.sel.i]; if (!u) { S.sel = null; return info(); }
+    const u = (S.sel.onde === 'time' ? S.time : S.banco)[S.sel.i]; if (!u) { S.sel = null; return infoBase(); }
     const d = U[u.id], ev = u.ev || 0, m = mult(u.e) * evm(ev), hp = Math.round(d.hp * m), atk = Math.round(d.atk * m);
     figura(fig, miniatura(u.id, 84), CLAS[d.cla].cor);
     el.innerHTML = `<div class="jg-det-n"><b>${d.nome} <span class="est">${estrelas(u.e)}</span></b>${ev ? `<span class="jg-ev" style="--k:${EVCOR[ev]}">+${ev} ${EVN[ev]}</span>` : ''}<span class="jg-chip" style="--k:${CLAS[d.cla].cor}">${d.cla}</span><span class="jg-chip" style="--k:${CLASSES[d.cl].cor}">${d.cl}</span><span class="jg-chip">${S.sel.onde === 'time' ? 'No tabuleiro' : 'No banco'}</span></div>
@@ -562,6 +591,15 @@
     sec('Banco');
     if (!S.banco.length) box.insertAdjacentHTML('beforeend', '<p class="jg-vazio">Banco vazio. Recrute na Loja.</p>');
     S.banco.forEach((u, i) => box.appendChild(linha(u, 'banco', i)));
+    const rv = rivais(), ns = contarSinergias(rv), at = Object.keys(ns).filter((t) => nivelSin(ns[t]));
+    sec('Time rival');
+    box.insertAdjacentHTML('beforeend', `<p class="jg-vazio">${at.length ? 'Sinergias: ' + at.map((t) => `${t} ${ns[t]}/4`).join(' · ') : 'Sem sinergia ativa.'}</p>`);
+    rv.forEach((u, i) => {
+      const d = U[u.id], b = document.createElement('button'); b.type = 'button'; b.className = 'jg-tl riv' + (S.riv === i ? ' on' : '');
+      b.appendChild(miniatura(u.id, 44));
+      b.insertAdjacentHTML('beforeend', `<div><b>${d.nome} <span class="est">${estrelas(u.e)}</span></b><small>${d.cla} · ${d.cl}</small></div><span class="jg-tl-s">❤ ${u.max}<br>⚔ ${Math.round(u.atk)}</span>`);
+      b.onclick = () => { if (S.luta) return; S.sel = null; S.riv = i; info(); desenhar(); }; box.appendChild(b);
+    });
   }
   // banner do jogo com o elenco em pixel art
   function banner() {
@@ -634,7 +672,7 @@
     salvarAgora();
     const fase = S.perfil.fase;
     const hpMul = 1 + Math.max(0, fase - 8) * 0.05;
-    S.sel = null; info();
+    S.sel = null; S.riv = null; info();
     S.luta = { t: 0, fase, us: [heroiNaLuta(), ...criarLado(S.time, 'a', 1), ...criarLado(inimigosDaFase(fase), 'b', hpMul * fraqueza(fase))], proj: [], txt: [], fim: null };
     $('#jg-lutar').disabled = true; topo(); dica();
   }
@@ -897,7 +935,13 @@
       return;
     }
     // prévia dos inimigos
-    if (S.perfil) for (const u of inimigosDaFase(S.perfil.fase)) { const { x, y } = celula(u.p.c, 3 - u.p.l); desenharUnidade(x + cs / 2, y + cs / 2, u.id, u.e, true, (Math.floor(performance.now() / 500) + u.p.c) % 2); }
+    if (S.perfil) inimigosDaFase(S.perfil.fase).forEach((u, i) => {
+      const { x, y } = celula(u.p.c, 3 - u.p.l);
+      if (S.riv === i) { ctx.fillStyle = 'rgba(255,90,90,.22)'; ctx.fillRect(x + 2, y + 2, cs - 4, cs - 4); ctx.strokeStyle = '#ff5a5a'; ctx.lineWidth = 3; ctx.strokeRect(x + 3, y + 3, cs - 6, cs - 6); }
+      desenharUnidade(x + cs / 2, y + cs / 2, u.id, 1, true, (Math.floor(performance.now() / 500) + u.p.c) % 2);
+      // nível do rival em estrelas, aos pés dele
+      ctx.font = `800 ${Math.round(cs * .24)}px Inter Tight, sans-serif`; ctx.textAlign = 'center'; ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(0,0,0,.85)'; ctx.strokeText(estrelas(u.e), x + cs / 2, y + cs * .95); ctx.fillStyle = '#FFC93C'; ctx.fillText(estrelas(u.e), x + cs / 2, y + cs * .95);
+    });
     // Herói no tabuleiro
     if (S.perfil) { const hp = heroiPos(), { x, y } = celula(hp.c, 4 + hp.l); if (S.sel && S.sel.onde === 'heroi') { ctx.strokeStyle = '#FFC93C'; ctx.lineWidth = 3; ctx.strokeRect(x + 3, y + 3, cs - 6, cs - 6); } desenharUnidade(x + cs / 2, y + cs / 2, 'heroi', 1, false, Math.floor(performance.now() / 420) % 2); }
     // meu time
