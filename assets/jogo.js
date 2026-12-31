@@ -80,7 +80,9 @@
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const rnd = (seed) => () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-  const mult = (e) => Math.pow(1.8, e - 1);
+  const mult = (e) => [0, 1, 1.8, 3.24][e];
+  let SORTE = Math.random; // na sala ao vivo os dois jogadores usam o mesmo sorteio
+  const hyp = (a, b) => Math.sqrt(a * a + b * b), grade = (v) => Math.round(v * 1048576) / 1048576;
   // evolução paga (+1 a +5): +12% de força por nível e aura que muda de cor
   const EVO_MAX = 5, custoEvo = (ev, custo) => [4, 8, 14, 22, 35][ev] + custo * 2, evm = (ev) => 1 + 0.12 * (ev || 0);
   const gastoEvo = (ev, custo) => { let t = 0; for (let i = 0; i < (ev || 0); i++) t += custoEvo(i, custo); return t; };
@@ -145,6 +147,7 @@
   }
   const ICO = {
     loja: 'M4 8h16l-1.2 11.5H5.2zM8 8a4 4 0 0 1 8 0', time: 'M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 6.3M18 14.5a6.5 6.5 0 0 1 3.5 5.5',
+    pvp: 'M4 4l11 11M15 4h5v5L9 20M4 4v4M4 4h4M4 15l5 5M3 21l3-3M20 20l-4-4M20 15v5h-5',
     heroi: 'M12 3l8 3v6c0 4.6-3.4 7.7-8 9-4.6-1.3-8-4.4-8-9V6z', itens: 'M14.5 4H20v5.5L10 19l-5-5zM4 20l3.5-3.5M8.5 11.5l4 4', sin: 'M12 3v5M12 16v5M3 12h5M16 12h5M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',
   };
   const ico = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICO[k]}"/></svg>`;
@@ -183,7 +186,7 @@
       <div class="jg-obj" id="jg-obj"></div>
       <div class="jg-grid">
         <div class="jg-palco">
-          <div class="jg-palco-h"><div><h3>Fase <em id="jg-fase2">1</em> · <span id="jg-inimigo">Bandidos da Névoa</span></h3><p><span id="jg-tema">Cenário</span></p></div><button class="jg-btn jg-lutar" id="jg-lutar">Lutar</button></div>
+          <div class="jg-palco-h"><div class="jg-duelo" id="jg-duelo" hidden></div><div class="jg-fasebox"><h3>Fase <em id="jg-fase2">1</em> · <span id="jg-inimigo">Bandidos da Névoa</span></h3><p><span id="jg-tema">Cenário</span></p></div><button class="jg-btn jg-lutar" id="jg-lutar">Lutar</button></div>
           <ol class="jg-dica" id="jg-dica"></ol>
           <div class="jg-sinf" id="jg-sinf"></div>
           <div class="jg-arena" id="jg-arena"><canvas id="jg-fora" aria-hidden="true"></canvas><canvas id="jg-cv"></canvas><div class="jg-rcard" id="jg-rcard" hidden></div></div>
@@ -195,7 +198,7 @@
           <div class="jg-res" id="jg-res"><div><h2 id="jg-res-t">Vitória</h2><p id="jg-res-p"></p><div id="jg-res-x"></div><button class="jg-btn" id="jg-res-ok">Continuar</button></div></div>
         </div>
         <aside class="jg-side">
-          <div class="jg-tabs">${[['loja', 'Loja'], ['time', 'Time'], ['heroi', 'Herói'], ['itens', 'Itens'], ['sin', 'Sinergias']].map(([k, n]) => `<button type="button" data-t="${k}" class="${k === 'loja' ? 'on' : ''}">${ico(k)}<span>${n}</span>${k === 'sin' ? '<i id="jg-sin-n"></i>' : ''}</button>`).join('')}</div>
+          <div class="jg-tabs">${[['loja', 'Loja'], ['time', 'Time'], ['heroi', 'Herói'], ['itens', 'Itens'], ['sin', 'Sinergias'], ['pvp', 'Duelos']].map(([k, n]) => `<button type="button" data-t="${k}" class="${k === 'loja' ? 'on' : ''}">${ico(k)}<span>${n}</span>${k === 'sin' ? '<i id="jg-sin-n"></i>' : ''}</button>`).join('')}</div>
           <div class="jg-tp on" id="jg-t-loja">
             <div class="jg-tp-h"><b>Recrutar</b><span id="jg-ouro2"></span></div>
             <div class="jg-cartas" id="jg-cartas"></div>
@@ -205,6 +208,7 @@
           <div class="jg-tp" id="jg-t-time"><div class="jg-tp-h"><b>Seu time</b><span id="jg-lim2"></span></div><div id="jg-timelista"></div></div>
           <div class="jg-tp" id="jg-t-heroi"><div id="jg-heroi-p"></div></div>
           <div class="jg-tp" id="jg-t-itens"><div id="jg-itens-p"></div></div>
+          <div class="jg-tp" id="jg-t-pvp"><div id="jg-pvp"></div></div>
           <div class="jg-tp" id="jg-t-sin"><div id="jg-sin"></div>
             <h4 class="jg-tp-sub">Como funciona</h4><ul class="jg-como"><li><b>Para jogar:</b> recrute na loja, toque no personagem do banco, toque numa casa sua e aperte Lutar.</li><li><b>Loja:</b> “Nova loja” troca os 5 personagens. Para aparecerem os mais fortes (2 a 5 🪙), suba o <b>nível da loja</b>.</li><li><b>3 iguais</b> viram 1 com mais estrelas (bem mais forte).</li><li><b>Herói:</b> luta junto e não ocupa vaga. A arma dele dá bônus ao time todo.</li><li><b>Vagas no tabuleiro</b> sobem com o seu nível de vendas.</li><li>Perdeu? Os inimigos daquela fase ficam 10% mais fracos a cada derrota (até 30%).</li></ul>
             <button class="jg-btn sec" id="jg-coletar" style="width:100%;margin-top:12px">🪙 Coletar ouro das tarefas</button></div>
@@ -220,12 +224,12 @@
     cv = $('#jg-cv'); ctx = cv.getContext('2d');
     cv.addEventListener('click', clique);
     ['#jg-info', '#jg-rcard'].forEach((q) => $(q).addEventListener('click', (e) => { const b = e.target.closest('[data-it]'); if (b) usarItem(b.dataset.it); }));
-    $('#jg-lutar').onclick = lutar;
+    $('#jg-lutar').onclick = () => lutar();
     $('#jg-rolar').onclick = rolar;
     $('#jg-subir').onclick = subirLoja;
     $('#jg-vender').onclick = vender;
     $('#jg-coletar').onclick = coletar;
-    $('#jg-res-ok').onclick = () => { $('#jg-res').classList.remove('on'); S.luta = null; dica(); desenhar(); };
+    $('#jg-res-ok').onclick = () => { $('#jg-res').classList.remove('on'); S.luta = null; const d = S.pvp || S.sala; if (d) { S.pvp = null; S.sala = null; barraDuelo(); painelPvp(); atualizarTudo(); } dica(); desenhar(); };
     raiz.querySelectorAll('.jg-abas button').forEach((b) => b.onclick = () => {
       raiz.querySelectorAll('.jg-abas button').forEach((x) => x.classList.toggle('on', x === b));
       raiz.querySelectorAll('.jg-painel').forEach((p) => p.classList.toggle('on', p.id === 'jg-p-' + b.dataset.p));
@@ -269,7 +273,8 @@
       if (S.uid === ADMIN) { $('#jg-aba-adm').hidden = false; $('#jg-aba-admjogo').hidden = false; }
       try { const r = await _supabase.from('jogo_provas').select('missao,status,link').eq('user_id', S.uid); S.provas = r.data || []; } catch (e) { S.provas = []; }
       atualizarTudo();
-      if (!heroiDados()) setTimeout(criarHeroi, 600); else if (S.perfil.baus_venda) setTimeout(bauVenda, 700);
+      if (!heroiDados()) setTimeout(criarHeroi, 600); else if (S.perfil.baus_venda && !CONVITE) setTimeout(bauVenda, 700);
+      if (CONVITE && heroiDados()) { const c = CONVITE; CONVITE = ''; abaLado('pvp'); entrarSala(c); }
     } catch (e) { $('#jg-xptxt').textContent = e.message; toast(e.message); }
   }
   // avisa o painel: a barra do topo, a foto e o cartão da Arena seguem este XP
@@ -346,7 +351,7 @@
   function dica() {
     const el = $('#jg-dica'), p = S.perfil; if (!el || !p) return;
     const vaga = p.limite_time - S.time.length, barato = Math.min(...S.loja.filter(Boolean).map((id) => U[id].custo));
-    const k = S.luta || vaga <= 0 ? 3 : S.sel || S.banco.length ? 2 : S.ouro >= barato ? 1 : 3;
+    const k = S.luta || S.pvp || vaga <= 0 ? 3 : S.sel || S.banco.length ? 2 : S.ouro >= barato ? 1 : 3;
     const txt = S.luta ? 'Luta em andamento' : S.sel ? 'Agora toque na casa verde para onde ele vai' : k === 1 ? `Você tem ${vaga} vaga${vaga > 1 ? 's' : ''}: escolha alguém na loja` : k === 2 ? 'Toque em alguém do banco e depois numa casa sua' : 'Time pronto: aperte Lutar';
     el.innerHTML = ['Recrutar', 'Posicionar', 'Lutar'].map((t, i) => `<li class="${i + 1 === k ? 'on' : i + 1 < k ? 'ok' : ''}"${i + 1 === k ? ' aria-current="step"' : ''}><button type="button"><i>${i + 1}</i><span><b>${t}</b>${i + 1 === k ? `<small>${txt}</small>` : ''}</span></button></li>`).join('');
     const ir = (q) => { const e = $(q), y = e.getBoundingClientRect(); if (y.top < 0 || y.top > innerHeight * .6) e.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
@@ -453,7 +458,7 @@
     else { const c = Math.floor((x - ox) / cs), r = Math.floor(y / cs); if (c >= 0 && c < COLS && r >= 4 && r < 8) alvo = { tipo: 'tab', c, l: r - 4 }; }
     S.riv = null;
     if (!alvo) {
-      const c = Math.floor((x - ox) / cs), l = 3 - Math.floor(y / cs), k = S.perfil ? inimigosDaFase(S.perfil.fase).findIndex((u) => u.p.c === c && u.p.l === l) : -1;
+      const c = Math.floor((x - ox) / cs), l = 3 - Math.floor(y / cs), k = S.perfil ? naFrente().findIndex((u) => u.p.c === c && u.p.l === l) : -1;
       S.sel = null; S.riv = k >= 0 ? k : null; info(); desenhar(); return;
     }
 
@@ -528,6 +533,7 @@
   function figura(el, canvas, cor) { el.innerHTML = ''; el.style.setProperty('--k', cor || '#FF5A1F'); el.appendChild(canvas); }
   // rivais da fase com os números reais da luta (já com o ajuste de dificuldade)
   function rivais() {
+    if (S.pvp) return ladoDe(S.pvp.adv, 'b');
     const f = S.perfil.fase;
     return criarLado(inimigosDaFase(f), 'b', (1 + Math.max(0, f - 8) * 0.05) * fraqueza(f));
   }
@@ -543,11 +549,11 @@
   }
   function infoRival(el, fig, det, vb, vf) {
     const u = rivais()[S.riv]; if (!u) { S.riv = null; return infoBase(); }
-    const d = U[u.id]; det.classList.add('on');
-    figura(fig, miniatura(u.id, 84), '#ff5a5a');
-    el.innerHTML = `<div class="jg-det-n"><b>${u.chefe ? CHEFES[u.id] : d.nome} <span class="est">${estrelas(u.e)}</span></b><span class="jg-chip" style="--k:#ff5a5a">${u.chefe ? 'Chefão' : 'Rival'} · nível ${u.e}</span><span class="jg-chip" style="--k:${CLAS[d.cla].cor}">${d.cla}</span><span class="jg-chip" style="--k:${CLASSES[d.cl].cor}">${d.cl}</span></div>
+    const d = U[u.id], her = u.id === 'heroi'; det.classList.add('on');
+    figura(fig, her ? como(S.pvp.adv, () => heroiCanvas(84, 0)) : miniatura(u.id, 84), '#ff5a5a');
+    el.innerHTML = `<div class="jg-det-n"><b>${her ? '★ ' + esc(S.pvp.adv.nome) : (u.chefe ? CHEFES[u.id] : d.nome) + ` <span class="est">${estrelas(u.e)}</span>`}</b><span class="jg-chip" style="--k:#ff5a5a">${her ? 'Herói rival' : `${u.chefe ? 'Chefão' : 'Rival'} · nível ${u.e}`}</span>${u.ev ? `<span class="jg-ev" style="--k:${EVCOR[u.ev]}">+${u.ev}</span>` : ''}${u.it ? `<span class="jg-chip" style="--k:${ITU[u.it].cor}">${ITU[u.it].nome}</span>` : ''}${her ? '' : `<span class="jg-chip" style="--k:${CLAS[d.cla].cor}">${d.cla}</span><span class="jg-chip" style="--k:${CLASSES[d.cl].cor}">${d.cl}</span>`}</div>
       <div class="jg-bars">${barra('Vida', u.max, MAXA.hp, u.max, '#3DDC97')}${barra('Ataque', u.atk, MAXA.atk, Math.round(u.atk), '#FF5A3D')}${barra('Velocidade', u.as, MAXA.as, u.as.toFixed(2).replace('.', ',') + '/s', '#7FD8FF')}${barra('Alcance', u.rng, MAXA.rng, u.rng + (u.rng > 1 ? ' casas' : ' casa'), '#FFC93C')}</div>
-      <p class="jg-det-h">✦ ${HAB[d.hab]}${u.chefe ? '<br>⚠ Golpe em área: marca o chão onde houver mais gente junta. Espalhe o time.' : ''}</p>`;
+      <p class="jg-det-h">✦ ${HAB[u.hab]}${u.chefe ? '<br>⚠ Golpe em área: marca o chão onde houver mais gente junta. Espalhe o time.' : ''}</p>`;
     vb.disabled = true; vb.textContent = 'Vender'; vf.hidden = true; $('#jg-evoluir').hidden = true; timeLista();
   }
   function infoBase() {
@@ -593,7 +599,7 @@
   function abaLado(t) {
     raiz.querySelectorAll('.jg-tabs button').forEach((x) => x.classList.toggle('on', x.dataset.t === t));
     raiz.querySelectorAll('.jg-tp').forEach((p) => p.classList.toggle('on', p.id === 'jg-t-' + t));
-    if (t === 'heroi') heroiPainel(); if (t === 'itens') lojaItens(); if (t === 'time') timeLista();
+    if (t === 'heroi') heroiPainel(); if (t === 'itens') lojaItens(); if (t === 'time') timeLista(); if (t === 'pvp') painelPvp();
   }
   function timeLista() {
     const box = $('#jg-timelista'); if (!box || !S.perfil) return;
@@ -617,13 +623,13 @@
     sec('Banco');
     if (!S.banco.length) box.insertAdjacentHTML('beforeend', '<p class="jg-vazio">Banco vazio. Recrute na Loja.</p>');
     S.banco.forEach((u, i) => box.appendChild(linha(u, 'banco', i)));
-    const rv = rivais(), ns = contarSinergias(rv), at = Object.keys(ns).filter((t) => nivelSin(ns[t]));
+    const rv = rivais(), ns = S.pvp ? como(S.pvp.adv, contarTime) : contarSinergias(rv), at = Object.keys(ns).filter((t) => nivelSin(ns[t]));
     sec('Time rival');
     box.insertAdjacentHTML('beforeend', `<p class="jg-vazio">${at.length ? 'Sinergias: ' + at.map((t) => `${t} ${ns[t]}/4`).join(' · ') : 'Sem sinergia ativa.'}</p>`);
     rv.forEach((u, i) => {
       const d = U[u.id], b = document.createElement('button'); b.type = 'button'; b.className = 'jg-tl riv' + (S.riv === i ? ' on' : '');
-      b.appendChild(miniatura(u.id, 44));
-      b.insertAdjacentHTML('beforeend', `<div><b>${u.chefe ? CHEFES[u.id] : d.nome} <span class="est">${estrelas(u.e)}</span></b><small>${d.cla} · ${d.cl}</small></div><span class="jg-tl-s">❤ ${u.max}<br>⚔ ${Math.round(u.atk)}</span>`);
+      const her = u.id === 'heroi'; b.appendChild(her ? como(S.pvp.adv, () => heroiCanvas(44, 0)) : miniatura(u.id, 44));
+      b.insertAdjacentHTML('beforeend', `<div><b>${her ? '★ ' + esc(S.pvp.adv.nome) : (u.chefe ? CHEFES[u.id] : d.nome) + ` <span class="est">${estrelas(u.e)}</span>`}${u.ev ? ` <span class="jg-ev" style="--k:${EVCOR[u.ev]}">+${u.ev}</span>` : ''}</b><small>${her ? 'Herói rival' : `${d.cla} · ${d.cl}${u.it ? ` · ${ITU[u.it].nome}` : ''}`}</small></div><span class="jg-tl-s">❤ ${u.max}<br>⚔ ${Math.round(u.atk)}</span>`);
       b.onclick = () => { if (S.luta) return; S.sel = null; S.riv = i; info(); desenhar(); }; box.appendChild(b);
     });
   }
@@ -687,7 +693,7 @@
         max: Math.round(d.hp * m * hpMul * (1 + (W.hp || 0)) * vida), hp: Math.round(d.hp * m * hpMul * (1 + (W.hp || 0)) * vida), atk: d.atk * m * hpMul * (u.chefe ? 1.35 : 1) * (it === 'espada' ? 1.2 : 1), as: d.as * (temCla('Atirador') ? b.as : 1) * (1 + (W.as || 0)) * (it === 'botas' ? 1.2 : 1), rng: d.rng, hab: d.hab,
         arm: 15 + (temCla('Guerreiro') ? b.arm : 0) + (it === 'escudo' ? 25 : 0), crit: (temCla('Ágil') ? b.crit : 0.05) + (W.crit || 0) + (it === 'presa' ? .2 : 0), amp: (temCla('Arcano') ? b.amp : 1) * (1 + (W.amp || 0)) * (it === 'cristal' ? 1.3 : 1),
         cura: (temCla('Aliança') ? b.cura : 0) + (W.cura || 0) + (it === 'amuleto' ? .02 : 0), esq: temCla('Sombra') ? b.esq : 0, dano: (temCla('Fúria') ? b.dano : 1) * (1 + (W.dano || 0)),
-        mana: Math.min(90, (temCla('Ancestral') ? b.mana : 0) + (W.mana || 0) + (it === 'cristal' ? 20 : 0)), cd: 0.3 + Math.random() * 0.3, vivo: true, alvo: null, flash: 0, lunge: 0, quadro: 0, qt: Math.random(),
+        mana: Math.min(90, (temCla('Ancestral') ? b.mana : 0) + (W.mana || 0) + (it === 'cristal' ? 20 : 0)), cd: 0.3 + SORTE() * 0.3, vivo: true, alvo: null, flash: 0, lunge: 0, quadro: 0, qt: Math.random(),
       };
     });
   }
@@ -701,6 +707,7 @@
   }
   function lutar() {
     if (S.luta || !S.perfil) return;
+    if (S.pvp) return lutarDuelo();
     if (!S.time.length) return toast('Coloque pelo menos 1 guerreiro no tabuleiro.');
     salvarAgora();
     const fase = S.perfil.fase;
@@ -712,7 +719,7 @@
 
   function dano(alvo, val, fonte, crit, autor = fonte) {
     if (!alvo.vivo) return;
-    if (fonte && Math.random() < alvo.esq) { S.luta.txt.push({ x: alvo.x, y: alvo.y - .4, t: 'esquiva', c: '#B57BFF', v: 0 }); return; }
+    if (fonte && SORTE() < alvo.esq) { S.luta.txt.push({ x: alvo.x, y: alvo.y - .4, t: 'esquiva', c: '#B57BFF', v: 0 }); return; }
     const real = Math.round(val * (100 / (100 + alvo.arm)));
     const tirou = Math.min(real, alvo.hp); alvo.levou += tirou; if (autor) autor.feito += tirou;
     alvo.hp -= real; alvo.flash = .12; alvo.mana = Math.min(100, alvo.mana + 5);
@@ -734,7 +741,7 @@
     else if (u.hab === 'flecha') S.luta.proj.push({ x: u.x, y: u.y, alvo: a, val: u.atk * 3 * u.amp * u.dano, cor: '#FFF2B0', big: true, crit: true, autor: u });
     else if (u.hab === 'salto') {
       const fundo = inim.slice().sort((p, q) => (u.lado === 'a' ? p.y - q.y : q.y - p.y))[0];
-      if (fundo) { u.x = fundo.x + (Math.random() - .5) * .6; u.y = fundo.y + (u.lado === 'a' ? -.7 : .7); u.alvo = fundo; dano(fundo, u.atk * 2 * u.amp * u.dano, null, true, u); }
+      if (fundo) { u.x = fundo.x + (SORTE() - .5) * .6; u.y = fundo.y + (u.lado === 'a' ? -.7 : .7); u.alvo = fundo; dano(fundo, u.atk * 2 * u.amp * u.dano, null, true, u); }
     } else if (u.hab === 'orbe') {
       S.luta.proj.push({ x: u.x, y: u.y, alvo: a, area: 1.4, val: u.atk * 2.2 * u.amp * u.dano, cor: CLAS[U[u.id].cla].cor, big: true, lado: u.lado, autor: u });
     } else if (u.hab === 'cura') {
@@ -750,19 +757,20 @@
       u.mira.t -= dt; if (u.mira.t > 0) return true;
       const m = u.mira; u.mira = null; u.gt = u.furia ? 4.5 : 6; u.lunge = 1;
       anel(m.x, m.y, m.r, '#ff5a2a', .6); faiscas(m.x, m.y, 34, '#ff8a3a', 5); tremer(1.4);
-      inim.filter((o) => o.vivo && Math.hypot(o.x - m.x, o.y - m.y) <= m.r).forEach((o) => dano(o, u.atk * 1.7, null, true, u));
+      inim.filter((o) => o.vivo && hyp(o.x - m.x, o.y - m.y) <= m.r).forEach((o) => dano(o, u.atk * 1.7, null, true, u));
       return true;
     }
     u.gt -= dt;
     if (u.gt <= 0) {
       // mira onde há mais gente junta
-      const perto = (p) => inim.filter((o) => Math.hypot(o.x - p.x, o.y - p.y) <= 1.5).length, a = inim.reduce((m, o) => (perto(o) > perto(m) ? o : m), inim[0]);
+      const perto = (p) => inim.filter((o) => hyp(o.x - p.x, o.y - p.y) <= 1.5).length, a = inim.reduce((m, o) => (perto(o) > perto(m) ? o : m), inim[0]);
       u.mira = { x: a.x, y: a.y, r: 1.5, t: 1.2 }; S.luta.txt.push({ x: u.x, y: u.y - 1.3, t: 'GOLPE!', c: '#FFC93C', v: -.4, g: true }); return true;
     }
     return false;
   }
   function passo(dt) {
     const L = S.luta; if (!L || L.fim) return;
+    SORTE = L.sorte || Math.random;
     L.t += dt;
     const vivos = L.us.filter((u) => u.vivo);
     for (const u of vivos) {
@@ -771,16 +779,16 @@
       const inim = vivos.filter((v) => v.vivo && v.lado !== u.lado), alid = vivos.filter((v) => v.vivo && v.lado === u.lado);
       if (!inim.length) break;
       if (u.cura) u.hp = Math.min(u.max, u.hp + u.max * u.cura * dt);
-      if (!u.alvo || !u.alvo.vivo) u.alvo = inim.reduce((m, v) => (Math.hypot(v.x - u.x, v.y - u.y) < Math.hypot(m.x - u.x, m.y - u.y) ? v : m), inim[0]);
+      if (!u.alvo || !u.alvo.vivo) u.alvo = inim.reduce((m, v) => (hyp(v.x - u.x, v.y - u.y) < hyp(m.x - u.x, m.y - u.y) ? v : m), inim[0]);
       if (u.chefe && golpeChefe(u, inim, dt)) continue;
-      const a = u.alvo, d = Math.hypot(a.x - u.x, a.y - u.y);
+      const a = u.alvo, d = hyp(a.x - u.x, a.y - u.y);
       if (d <= u.rng + 0.15) {
         u.cd -= dt;
         if (u.cd <= 0) {
           u.cd = 1 / u.as; u.lunge = 1;
           if (u.mana >= 100) { u.mana = 0; habilidade(u, inim, alid); }
           else {
-            const crit = Math.random() < u.crit, val = u.atk * u.dano * (crit ? 1.8 : 1);
+            const crit = SORTE() < u.crit, val = u.atk * u.dano * (crit ? 1.8 : 1);
             if (u.rng > 1) L.proj.push({ x: u.x, y: u.y, alvo: a, val, cor: u.lado === 'a' ? CLAS[U[u.id].cla].cor : '#ff5a5a', crit, fonte: u });
             else dano(a, val, u, crit);
             u.mana = Math.min(100, u.mana + 12);
@@ -791,30 +799,36 @@
         u.x += ((a.x - u.x) / d) * vel; u.y += ((a.y - u.y) / d) * vel;
       }
       // não deixa dois guerreiros em cima um do outro
-      for (const o of alid) if (o !== u) { const dx = u.x - o.x, dy = u.y - o.y, dd = Math.hypot(dx, dy); if (dd < .6 && dd > 0.001) { const f = (.6 - dd) * .5; u.x += (dx / dd) * f; u.y += (dy / dd) * f; } }
-      u.x = Math.max(.3, Math.min(COLS - .3, u.x)); u.y = Math.max(.3, Math.min(ROWS - .3, u.y));
+      for (const o of alid) if (o !== u) { const dx = u.x - o.x, dy = u.y - o.y, dd = hyp(dx, dy); if (dd < .6 && dd > 0.001) { const f = (.6 - dd) * .5; u.x += (dx / dd) * f; u.y += (dy / dd) * f; } }
+      u.x = Math.max(.3, Math.min(COLS - .3, u.x)); u.y = Math.max(.3, Math.min(ROWS - .3, u.y)); u.x = grade(u.x); u.y = grade(u.y);
     }
     for (const p of L.proj) {
-      const dx = p.alvo.x - p.x, dy = p.alvo.y - p.y, d = Math.hypot(dx, dy), v = 9 * dt;
+      const dx = p.alvo.x - p.x, dy = p.alvo.y - p.y, d = hyp(dx, dy), v = 9 * dt;
       if (d <= v) {
         p.fim = true;
         if (p.area) { anel(p.alvo.x, p.alvo.y, p.area, p.cor, .5); faiscas(p.alvo.x, p.alvo.y, 22, p.cor, 4); tremer(.8); }
-        if (p.area) L.us.filter((o) => o.vivo && o.lado !== p.lado && Math.hypot(o.x - p.alvo.x, o.y - p.alvo.y) <= p.area).forEach((o) => dano(o, p.val, null, false, p.autor));
+        if (p.area) L.us.filter((o) => o.vivo && o.lado !== p.lado && hyp(o.x - p.alvo.x, o.y - p.alvo.y) <= p.area).forEach((o) => dano(o, p.val, null, false, p.autor));
         else dano(p.alvo, p.val, p.fonte, p.crit, p.autor || p.fonte);
-      } else { fx({ x: p.x, y: p.y, c: p.cor, s: p.big ? .12 : .06, max: p.big ? .32 : .18 }); p.x += (dx / d) * v; p.y += (dy / d) * v; }
+      } else { fx({ x: p.x, y: p.y, c: p.cor, s: p.big ? .12 : .06, max: p.big ? .32 : .18 }); p.x = grade(p.x + (dx / d) * v); p.y = grade(p.y + (dy / d) * v); }
     }
     L.proj = L.proj.filter((p) => !p.fim);
     for (const t of L.txt) { t.v += dt; t.y -= dt * .8; }
     L.txt = L.txt.filter((t) => t.v < .9);
     const a = L.us.some((u) => u.vivo && u.lado === 'a'), b = L.us.some((u) => u.vivo && u.lado === 'b');
-    if (!a || !b || L.t > (ehChefe(L.fase) ? 75 : 45)) terminar(a && !b);
+    if (!a || !b || L.t > (!L.pvp && ehChefe(L.fase) ? 75 : 45)) {
+      // nos duelos, se o tempo acaba, vence quem tem mais vida sobrando
+      const v = (l) => { const q = L.us.filter((u) => u.lado === l); return Math.round(1e4 * q.reduce((t, u) => t + Math.max(0, u.hp), 0) / q.reduce((t, u) => t + u.max, 0)); };
+      L.empate = L.pvp && (a === b) && v('a') === v('b');
+      terminar(L.pvp && a && b ? v('a') > v('b') : a && !b);
+    }
+    SORTE = Math.random;
   }
 
   const chavePerda = (f) => 'jg_perdas_' + (S.uid || 'x') + '_' + f;
   function perdas(f) { try { return Number(localStorage.getItem(chavePerda(f)) || 0); } catch (e) { return 0; } }
   const fraqueza = (f) => Math.max(0.7, 1 - 0.1 * perdas(f));
   async function terminar(venceu) {
-    const L = S.luta; L.fim = venceu ? 'v' : 'd';
+    const L = S.luta; L.fim = venceu ? 'v' : 'd'; if (L.pvp) return fimDuelo(L, venceu);
     if (venceu) L.us.filter((u) => u.vivo && u.lado === 'a').forEach((u) => { anel(u.x, u.y, 1.1, '#FFC93C', .8); faiscas(u.x, u.y - .2, 18, '#FFC93C', 3.2, { max: .9 }); });
     try { if (venceu) localStorage.removeItem(chavePerda(L.fase)); else localStorage.setItem(chavePerda(L.fase), String(Math.min(3, perdas(L.fase) + 1))); } catch (e) { /* sem armazenamento */ }
     setTimeout(async () => {
@@ -836,6 +850,126 @@
       topo(); cartas(); objetivo(); diarias(); timeLista();
     }, 900);
   }
+
+  // ---------- duelos (PvP) ----------
+  let CONVITE = (new URLSearchParams(location.search).get('sala') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5);
+  const LIGAS = [['Infynix', 1000, '#FF5A1F'], ['Diamante', 500, '#7FD8FF'], ['Ouro', 250, '#FFC93C'], ['Prata', 100, '#C0C7D1'], ['Bronze', 0, '#C98A5A']];
+  const liga = (t) => LIGAS.find((l) => t >= l[1]);
+  // faz uma conta ou um desenho como se fosse o outro jogador (time, Herói e arma dele)
+  function como(adv, f) {
+    const p = S.perfil, t = S.time; S.perfil = { ...p, nivel: adv.nivel, inventario: { itens: {}, equip: {}, ...adv.inventario, heroi_nome: adv.nome } }; S.time = adv.time;
+    try { return f(); } finally { S.perfil = p; S.time = t; }
+  }
+  const naFrente = () => (S.pvp ? [{ id: 'heroi', e: 1, p: S.pvp.adv.inventario.heroi_pos || { c: 0, l: 3 } }, ...S.pvp.adv.time] : inimigosDaFase(S.perfil.fase));
+  function ladoDe(adv, lado) { return como(adv, () => [heroiNaLuta(), ...criarLado(S.time, 'a', 1)]).map((u) => { u.lado = lado; if (lado === 'b') u.y = ROWS - u.y; return u; }); }
+  function marcaRival(x, y) { ctx.strokeStyle = '#ff5a5a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.ellipse(x, y + cs * .32, cs * .34, cs * .12, 0, 0, 7); ctx.stroke(); }
+  async function apiPvp(acao, extra = {}) {
+    const { data } = await _supabase.auth.getSession(), tok = data && data.session && data.session.access_token;
+    if (!tok) throw new Error('Entre na sua conta para jogar.');
+    const q = await fetch(SUPABASE_URL + '/functions/v1/jogo-pvp', { method: 'POST', headers: { Authorization: 'Bearer ' + tok, apikey: SUPABASE_KEY, 'Content-Type': 'application/json' }, body: JSON.stringify({ acao, ...extra }) }), j = await q.json().catch(() => ({}));
+    if (!q.ok || j.error) throw new Error(j.error || 'Não foi possível falar com o servidor dos duelos.');
+    return j;
+  }
+  async function painelPvp(novo) {
+    const box = $('#jg-pvp'); if (!box || !S.perfil) return;
+    if (S.sala) return painelSala();
+    if (!box.innerHTML) box.innerHTML = '<p class="jg-vazio">Procurando adversários…</p>';
+    let j; try { await salvarAgora(); j = await apiPvp('painel', { novo: !!novo }); } catch (e) { box.innerHTML = `<p class="jg-vazio">${esc(e.message)}</p>`; return; }
+    if (S.sala) return painelSala();
+    S.painelPvp = j; const [ln, , lc] = liga(j.trofeus), prox = LIGAS.slice().reverse().find((l) => l[1] > j.trofeus);
+    if (j.premio) { S.ouro = j.ouro; topo(); toast(`🏆 Você ficou em ${j.premio.pos}º na semana passada: +${j.premio.ouro} de ouro!`); }
+    box.innerHTML = `<div class="jg-pv-t" style="--k:${lc}"><b>Liga ${ln}</b><span>🏆 ${j.trofeus} troféus${prox ? ` · faltam ${prox[1] - j.trofeus} para ${prox[0]}` : ''}</span><small>${j.vitorias} vitórias · ${j.derrotas} derrotas · ${j.restam} duelos restantes hoje</small></div>
+      <h4 class="jg-tp-sub">Sala ao vivo com um amigo</h4>
+      <div class="jg-pv-s"><p>Melhor de 3, os dois assistindo à mesma luta. Quem vence ganha 5 🪙 (até 3 vezes por dia).</p><button type="button" class="jg-btn" data-a="criar">Criar sala</button><form><input maxlength="5" placeholder="Código" aria-label="Código da sala" autocomplete="off" autocapitalize="characters"><button class="jg-btn sec">Entrar</button></form></div>
+      <h4 class="jg-tp-sub">Desafiar um time salvo</h4><div class="jg-pv-o"></div><button type="button" class="jg-btn sec jg-pv-n" data-a="novo">Trocar adversários</button>
+      <h4 class="jg-tp-sub">Ranking da semana</h4>${j.ranking.length ? `<ol class="jg-pv-r">${j.ranking.map((x, i) => `<li class="${x.eu ? 'eu' : ''}"><i>${i + 1}</i><b>${esc(x.nome)}${x.eu ? ' (você)' : ''}</b><span>${x.pontos} pts</span></li>`).join('')}</ol>` : '<p class="jg-vazio">Ninguém duelou nesta semana ainda. Seja o primeiro!</p>'}<p class="jg-vazio">Prêmio toda segunda: 30, 20 e 15 🪙 para os três primeiros e 5 🪙 para quem fez pelo menos 3 duelos. Quem é desafiado não perde nada.</p>`;
+    const l = box.querySelector('.jg-pv-o');
+    j.ops.forEach((o, i) => {
+      const d = document.createElement('div'); d.className = 'jg-pv-c'; d.append(como(o, () => heroiCanvas(46, 0)));
+      const f = o.forca, dif = f <= 90 ? ['Mais fraco', '#3DDC97'] : f <= 106 ? ['Parecido', '#FFC93C'] : ['Mais forte', '#FF8A3A'];
+      d.insertAdjacentHTML('beforeend', `<div><b>${esc(o.nome)}</b>${o.treino ? ' <em>Treino</em>' : ''}<small>Nível ${o.nivel} · 🏆 ${o.trofeus} · <span style="color:${dif[1]}">${dif[0]}</span></small><span class="tm"></span></div><button type="button" class="jg-btn" ${j.restam ? '' : 'disabled'}>Desafiar<small>+${o.ganha} / −${Math.min(o.perde, j.trofeus)}</small></button>`);
+      const tm = d.querySelector('.tm'); o.time.forEach((u) => tm.append(miniatura(u.id, 22)));
+      d.querySelector('button').onclick = () => { if (S.luta) return; S.pvp = { adv: o, i, tok: j.tok }; S.sel = null; S.riv = null; barraDuelo(); info(); desenhar(); $('#jg-arena').scrollIntoView({ block: 'center', behavior: 'smooth' }); };
+      l.append(d);
+    });
+    box.querySelector('[data-a="novo"]').onclick = () => painelPvp(true);
+    box.querySelector('[data-a="criar"]').onclick = async () => { if (S.luta || S.sala) return; try { await salvarAgora(); S.pvp = null; receberSala(await apiPvp('sala_criar')); } catch (e) { toast(e.message); } };
+    box.querySelector('form').onsubmit = (e) => { e.preventDefault(); entrarSala(e.target.querySelector('input').value); };
+  }
+  // barra em cima do tabuleiro durante um duelo ou sala
+  function barraDuelo() {
+    const b = $('#jg-duelo'), s = S.sala, on = !!(S.pvp || s); b.hidden = !on; $('.jg-palco').classList.toggle('em-duelo', on);
+    const bt = $('#jg-lutar'); if (!on) { bt.textContent = 'Lutar'; bt.disabled = !!S.luta; return; }
+    if (s) {
+      const eu = s.eu === 'host' ? 0 : 1, seg = s.falta == null ? null : Math.max(0, Math.ceil((s.ate - performance.now()) / 1000));
+      b.innerHTML = `<h3>${s.fase === 'esperando' ? `Sala ${s.codigo}` : `Rodada ${s.rodada} · <em>${s.placar[eu]} x ${s.placar[1 - eu]}</em>`}</h3><p>${s.fase === 'esperando' ? 'Esperando seu amigo entrar…' : s.fase === 'preparo' ? `${s.adv ? `Contra <b>${esc(s.adv.nome)}</b> · ` : ''}arrume o time: ${seg}s${s.pronto.ele ? ' · ele já está pronto' : ''}` : 'Luta ao vivo'}</p>`;
+      bt.textContent = s.fase === 'preparo' && s.pronto.eu ? 'Esperando…' : 'Estou pronto'; bt.disabled = !!S.luta || s.fase !== 'preparo' || s.pronto.eu; return;
+    }
+    b.innerHTML = `<h3>Duelo · <em>${esc(S.pvp.adv.nome)}</em></h3><p>${S.pvp.adv.treino ? 'Time de treino · ' : ''}Toque nos rivais, arrume seu time e lute. <button type="button">Sair do duelo</button></p>`; bt.textContent = 'Lutar'; bt.disabled = !!S.luta;
+    b.querySelector('button').onclick = () => { if (S.luta) return; S.pvp = null; S.riv = null; barraDuelo(); info(); desenhar(); };
+  }
+  async function lutarDuelo() {
+    if (S.sala) { if (S.sala.fase !== 'preparo' || S.sala.pronto.eu) return; try { S.sel = null; await salvarAgora(); receberSala(await apiPvp('sala_pronto', { codigo: S.sala.codigo })); } catch (e) { toast(e.message); } return; }
+    if (!S.time.length || S.abrindo) return; const d = S.pvp; S.abrindo = true;
+    try { await salvarAgora(); await apiPvp('lutar', { i: d.i, tok: d.tok }); } catch (e) { toast(e.message); return; } finally { S.abrindo = false; }
+    S.sel = null; S.riv = null; info();
+    S.luta = { t: 0, fase: S.perfil.fase, pvp: d, adv: d.adv, us: [heroiNaLuta(), ...criarLado(S.time, 'a', 1), ...ladoDe(d.adv, 'b')], proj: [], txt: [], fim: null };
+    barraDuelo(); dica();
+  }
+  function mostrarFim(venceu, titulo, texto, L) {
+    $('#jg-res-t').textContent = titulo; $('#jg-res-t').className = venceu ? 'v' : 'd'; $('#jg-res-p').textContent = texto; if (L) resumoLuta(L, null); else $('#jg-res-x').innerHTML = '';
+    $('#jg-res').classList.add('on'); $('#jg-res>div').scrollIntoView({ block: 'center', behavior: 'smooth' }); if (venceu) festa();
+  }
+  function fimDuelo(L, venceu) {
+    if (L.vivo) {
+      const s = L.vivo, outro = s.eu === 'host' ? 'guest' : 'host', quem = L.empate ? 'emp' : venceu ? s.eu : outro;
+      setTimeout(async () => { for (let t = 0; t < 4; t++) { try { const v = await apiPvp('sala_resultado', { codigo: s.codigo, rodada: s.rodada, quem }); if (S.luta === L) S.luta = null; S.ultLuta = L; toast(L.empate ? 'Rodada empatada!' : venceu ? 'Você venceu a rodada!' : 'O adversário venceu a rodada.'); receberSala(v); return; } catch (e) { await new Promise((q) => setTimeout(q, 1500)); } } if (S.luta === L) S.luta = null; }, 1200); return;
+    }
+    setTimeout(async () => {
+      let tx; try { const j = await apiPvp('resultado', { tok: L.pvp.tok, venceu }), antes = liga(j.trofeus - j.mudou)[0], hoje = liga(j.trofeus)[0]; S.ouro = j.ouro; tx = venceu ? `+${j.mudou} troféus e +${j.ganho} de ouro.${antes !== hoje ? ` Você subiu para a Liga ${hoje}!` : ''}` : `${j.mudou ? `−${-j.mudou} troféus. ` : ''}Você não perdeu ouro nem personagem.`; } catch (e) { tx = e.message; }
+      mostrarFim(venceu, venceu ? 'Vitória!' : 'Derrota', tx, L); topo();
+    }, 900);
+  }
+  // ---------- sala ao vivo ----------
+  async function entrarSala(c) {
+    c = String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); if (c.length !== 5) return toast('O código da sala tem 5 letras ou números.');
+    if (S.luta || S.sala) return; try { await salvarAgora(); S.pvp = null; receberSala(await apiPvp('sala_entrar', { codigo: c })); $('#jg-arena').scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) { toast(e.message); }
+  }
+  function receberSala(v) {
+    const a = S.sala; if (v.ouro != null) S.ouro = v.ouro;
+    v.ate = performance.now() + (v.falta || 0); S.sala = v; if (a && !v.adv) v.adv = a.adv;
+    if (v.fase === 'preparo' && v.adv) { if (!a || a.fase !== 'preparo' || a.rodada !== v.rodada || JSON.stringify(a.adv) !== JSON.stringify(v.adv)) { S.pvp = { adv: v.adv, sala: true }; S.riv = null; info(); } }
+    if (v.fase === 'luta' && v.luta && !v.enviado && !S.luta && S.salaLutou !== v.codigo + v.rodada) {
+      S.salaLutou = v.codigo + v.rodada; S.sel = null; S.riv = null;
+      const h = v.eu === 'host', sorte = rnd(v.luta.semente), adv = h ? v.luta.guest : v.luta.host; SORTE = sorte;
+      const us = [...ladoDe(v.luta.host, h ? 'a' : 'b'), ...ladoDe(v.luta.guest, h ? 'b' : 'a')]; SORTE = Math.random;
+      S.pvp = { adv, sala: true }; S.luta = { t: 0, fase: S.perfil.fase, pvp: S.pvp, adv, vivo: v, sorte, ini: performance.now(), n: 0, us, proj: [], txt: [], fim: null }; info();
+    }
+    if (v.fase === 'fim' && !S.luta) {
+      const eu = v.eu === 'host' ? 0 : 1, g = v.venceu === v.eu; topo();
+      if (!v.venceu) { S.sala = null; S.pvp = null; painelPvp(); }
+      else mostrarFim(g, v.venceu === 'emp' ? 'Empate' : g ? 'Você venceu!' : 'Fim de jogo', v.saiu && v.saiu !== v.eu ? 'O adversário saiu da sala.' : `Placar final: ${v.placar[eu]} x ${v.placar[1 - eu]}.${g && !v.saiu ? ' Até 3 vitórias ao vivo por dia valem 5 de ouro.' : ''}`, v.saiu ? null : S.ultLuta);
+    }
+    barraDuelo(); if (!a || a.fase !== v.fase || a.rodada !== v.rodada) painelSala(); desenhar();
+  }
+  function painelSala() {
+    const box = $('#jg-pvp'), s = S.sala; if (!box || !s) return;
+    const link = `${location.origin}/portal.html?aba=jogo&sala=${s.codigo}`;
+    box.innerHTML = `<div class="jg-pv-t" style="--k:#FF5A1F"><b>Sala ao vivo</b><span class="cod">${s.codigo}</span><small>${s.fase === 'esperando' ? 'Mande o código ou o link para o seu amigo. Ele precisa ter conta na InfynixHub.' : 'Melhor de 3. Entre as rodadas, mude o time de lugar para responder ao que ele fez.'}</small></div>${s.fase === 'esperando' ? '<button type="button" class="jg-btn jg-pv-n" data-a="link">Copiar link do convite</button>' : ''}<button type="button" class="jg-btn sec jg-pv-n" data-a="sair">Sair da sala</button>`;
+    const l = box.querySelector('[data-a="link"]'); if (l) l.onclick = async () => { try { await navigator.clipboard.writeText(link); toast('Link copiado! Agora é só mandar.'); } catch (e) { pedirTexto('Copie o link', link, 200); } };
+    box.querySelector('[data-a="sair"]').onclick = async () => {
+      if (s.fase !== 'esperando' && s.fase !== 'fim' && !(await confirmar('<div class="jg-q"><h3>Sair da sala?</h3><p>O adversário fica com a vitória.</p></div>', 'Sair', 'Ficar'))) return;
+      try { await apiPvp('sala_sair', { codigo: s.codigo }); } catch (e) { /* a sala expira sozinha */ } S.sala = null; S.pvp = null; if (S.luta && S.luta.vivo) S.luta = null; barraDuelo(); info(); desenhar(); painelPvp();
+    };
+  }
+  // pergunta ao servidor o que mudou na sala; para quando ela termina
+  setInterval(async () => {
+    const s = S.sala; if (!s || s.fase === 'fim' || S.olhando) return; if (s.fase === 'preparo') barraDuelo();
+    if (S.luta && !S.luta.fim) return; const n = Date.now(); if (n - (S.olhei || 0) < 1400) return; S.olhei = n; S.olhando = true;
+    try { const v = await apiPvp('sala_ver', { codigo: s.codigo }); if (S.sala && S.sala.codigo === v.codigo && !(S.luta && S.luta.fim)) receberSala(v); } catch (e) { if (S.sala === s && /não encontrada/.test(e.message)) { S.sala = null; S.pvp = null; barraDuelo(); painelPvp(); toast('A sala foi encerrada.'); } } finally { S.olhando = false; }
+  }, 500);
+  // passos sempre do mesmo tamanho e no relógio real: os dois veem a mesma luta
+  function passoVivo() { const L = S.luta, alvo = (performance.now() - L.ini) / 1000; for (let n = 0; n < 240 && !L.fim && L.n / 40 < alvo; n++) { L.n++; passo(.025); } }
 
   // baú em pixel art, fechado ou aberto
   function bauCanvas(aberto, tam) {
@@ -1032,7 +1166,7 @@
         u.hpv = Math.max(u.hp, (u.hpv === undefined ? u.max : u.hpv) - u.max * .012);
         const a = u.alvo, lx = a ? (a.x - u.x) * u.lunge * .18 : 0, ly = a ? (a.y - u.y) * u.lunge * .18 : 0;
         const X = ox + (u.x + lx) * cs, Y = (u.y + ly) * cs;
-        maior(X, Y, u, () => desenharUnidade(X, Y, u.id, u.e, u.lado === 'b', u.quadro, { flash: u.flash > 0 }, u.ev)); selo(X, Y, u.it);
+        if (u.id === 'heroi' && u.lado === 'b') como(L.adv, () => { marcaRival(X, Y); desenharUnidade(X, Y, 'heroi', 1, true, u.quadro, { flash: u.flash > 0 }); }); else maior(X, Y, u, () => desenharUnidade(X, Y, u.id, u.e, u.lado === 'b', u.quadro, { flash: u.flash > 0 }, u.ev)); selo(X, Y, u.it);
         const bw = cs * (u.chefe ? 1.7 : .7), bx = X - bw / 2, by = Math.max(3, Y - cs * (u.chefe ? 1.2 : .55));
         ctx.fillStyle = '#0b0a0e'; ctx.fillRect(bx - 1.5, by - 1.5, bw + 3, 10); ctx.fillStyle = '#fff'; ctx.fillRect(bx, by, bw * (u.hpv / u.max), 5);
         ctx.fillStyle = u.lado === 'a' ? '#3DDC97' : '#ff5a5a'; ctx.fillRect(bx, by, bw * (u.hp / u.max), 5);
@@ -1044,10 +1178,10 @@
       return;
     }
     // prévia dos inimigos
-    if (S.perfil) inimigosDaFase(S.perfil.fase).forEach((u, i) => {
+    if (S.perfil) naFrente().forEach((u, i) => {
       const { x, y } = celula(u.p.c, 3 - u.p.l);
       if (S.riv === i) { ctx.fillStyle = 'rgba(255,90,90,.22)'; ctx.fillRect(x + 2, y + 2, cs - 4, cs - 4); ctx.strokeStyle = '#ff5a5a'; ctx.lineWidth = 3; ctx.strokeRect(x + 3, y + 3, cs - 6, cs - 6); }
-      maior(x + cs / 2, y + cs / 2, u, () => desenharUnidade(x + cs / 2, y + cs / 2, u.id, 1, true, (Math.floor(performance.now() / 500) + u.p.c) % 2));
+      { const q = (Math.floor(performance.now() / 500) + u.p.c) % 2; if (u.id === 'heroi') como(S.pvp.adv, () => { marcaRival(x + cs / 2, y + cs / 2); desenharUnidade(x + cs / 2, y + cs / 2, 'heroi', 1, true, q); }); else maior(x + cs / 2, y + cs / 2, u, () => desenharUnidade(x + cs / 2, y + cs / 2, u.id, 1, true, q, null, u.ev)); selo(x + cs / 2, y + cs / 2, u.it); }
       // nível do rival em estrelas, aos pés dele
       ctx.font = `800 ${Math.round(cs * .24)}px Inter Tight, sans-serif`; ctx.textAlign = 'center'; ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(0,0,0,.85)'; ctx.strokeText(estrelas(u.e), x + cs / 2, y + cs * .95); ctx.fillStyle = '#FFC93C'; ctx.fillText(estrelas(u.e), x + cs / 2, y + cs * .95);
     });
@@ -1065,13 +1199,21 @@
   let ult = 0;
   function laco(t) {
     const dt = Math.min(.05, (t - ult) / 1000 || 0); ult = t;
-    if (raiz && raiz.offsetParent !== null) { if (S.luta) passo(dt); if (FX.length || S.luta) passoFx(dt); desenhar(); }
+    if (raiz && raiz.offsetParent !== null) { if (S.luta) { if (S.luta.vivo) passoVivo(); else passo(dt); } if (FX.length || S.luta) passoFx(dt); desenhar(); }
     requestAnimationFrame(laco);
   }
 
   // ---------- HERÓI: armas, visuais e auras ----------
-  const RAR = { comum: { n: 'Comum', c: '#B9BFCC' }, raro: { n: 'Raro', c: '#4FA8FF' }, epico: { n: 'Épico', c: '#B57BFF' }, lendario: { n: 'Lendário', c: '#FFB23C' }, mitico: { n: 'Mítico', c: '#FF4F7B' } };
+  const RAR = { comum: { n: 'Comum', c: '#B9BFCC' }, raro: { n: 'Raro', c: '#4FA8FF' }, epico: { n: 'Épico', c: '#B57BFF' }, lendario: { n: 'Lendário', c: '#FFB23C' }, mitico: { n: 'Mítico', c: '#FF4F7B' }, reliquia: { n: 'Relíquia', c: '#3DF0D0' } };
   const ITENS = {
+    rel_guerreiro_1: { tipo: 'arma', rel: true, nome: 'Espada do Fundador', cl: 'guerreiro', req: 1, preco: 150, vendas: 5, rar: 'reliquia', forma: 'espada', cor: '#7FD8FF', cores: ['#7FD8FF', '#3DF0D0', '#5B8CFF', '#B57BFF', '#FF5A1F'], b: { dano: 0.18, hp: 0.12 } },
+    rel_guerreiro_2: { tipo: 'arma', rel: true, nome: 'Quebra-Céus', cl: 'guerreiro', req: 1, preco: 400, vendas: 25, rar: 'reliquia', forma: 'espada', cor: '#FFD447', cores: ['#FFD447', '#FF9A2F', '#FF4F4F', '#FF4FC8', '#FF5A1F'], b: { dano: 0.26, hp: 0.16, crit: 0.1 } },
+    rel_mago_1: { tipo: 'arma', rel: true, nome: 'Cajado da Aurora', cl: 'mago', req: 1, preco: 150, vendas: 5, rar: 'reliquia', forma: 'cajado', cor: '#8CFFC8', cores: ['#8CFFC8', '#3DF0D0', '#5FA0FF', '#C08AFF', '#FF5A1F'], b: { amp: 0.26, mana: 12 } },
+    rel_mago_2: { tipo: 'arma', rel: true, nome: 'Cetro do Infinito', cl: 'mago', req: 1, preco: 400, vendas: 25, rar: 'reliquia', forma: 'cajado', cor: '#FFB3E6', cores: ['#FFB3E6', '#FF6AD5', '#A05BFF', '#5F7BFF', '#FF5A1F'], b: { amp: 0.36, cura: 0.01, hp: 0.12 } },
+    rel_arqueiro_1: { tipo: 'arma', rel: true, nome: 'Arco do Horizonte', cl: 'arqueiro', req: 1, preco: 150, vendas: 5, rar: 'reliquia', forma: 'arco', cor: '#BFF58A', cores: ['#BFF58A', '#5FE39A', '#3DD0F0', '#5B8CFF', '#FF5A1F'], b: { as: 0.22, dano: 0.08 } },
+    rel_arqueiro_2: { tipo: 'arma', rel: true, nome: 'Arco Infynix', cl: 'arqueiro', req: 1, preco: 400, vendas: 25, rar: 'reliquia', forma: 'arco', cor: '#FFE08A', cores: ['#FFE08A', '#FFB23C', '#FF7A2F', '#FF4F7B', '#FF5A1F'], b: { as: 0.3, crit: 0.12, dano: 0.14 } },
+    rel_ladino_1: { tipo: 'arma', rel: true, nome: 'Adagas do Crepúsculo', cl: 'ladino', req: 1, preco: 150, vendas: 5, rar: 'reliquia', forma: 'adagas', cor: '#C9A8FF', cores: ['#C9A8FF', '#A05BFF', '#FF5FB8', '#FF4F7B', '#FF5A1F'], b: { crit: 0.14, dano: 0.12 } },
+    rel_ladino_2: { tipo: 'arma', rel: true, nome: 'Presas do Infinito', cl: 'ladino', req: 1, preco: 400, vendas: 25, rar: 'reliquia', forma: 'adagas', cor: '#9BFF8A', cores: ['#9BFF8A', '#3DF0D0', '#4FA8FF', '#8A5BFF', '#FF5A1F'], b: { crit: 0.2, dano: 0.2, as: 0.12 } },
     espada_treino: { tipo: 'arma', nome: 'Espada de Treino', cl: 'guerreiro', req: 1, preco: 3, rar: 'comum', forma: 'espada', cor: '#C9D1DC', b: { dano: 0.06 }, d: '+6% de dano' },
     lanca_ferro: { tipo: 'arma', nome: 'Lança de Ferro', cl: 'guerreiro', req: 3, preco: 8, rar: 'raro', forma: 'lanca', cor: '#AEB6C2', b: { hp: 0.1 }, d: '+10% de vida' },
     katana_lua: { tipo: 'arma', nome: 'Espada Lunar', cl: 'guerreiro', req: 4, preco: 10, rar: 'raro', forma: 'espada', cor: '#9FD0FF', b: { dano: 0.1, crit: 0.05 }, d: '+10% de dano, +5% de crítico' },
@@ -1144,16 +1286,23 @@
   const ARMA_NV_MAX = 60;
   const custoMelhoria = (nv) => 2 + Math.floor(nv * 0.6);
   const escala = (nv) => 1 + (Math.max(1, nv) - 1) * 0.03;
+  // relíquias evoluem em 5 formas, em vez de subir nível
+  const REL_K = [1, 1.35, 1.75, 2.2, 2.7], REL_CUSTO = [60, 120, 200, 320], REL_FORMAS = ['Adormecida', 'Desperta', 'Radiante', 'Suprema', 'Infynix'];
+  const nvArma = (id) => (INV().itens[id] || {}).nv || 1, nvMax = (id) => (ITENS[id].rel ? 5 : ARMA_NV_MAX);
+  const forcaArma = (id, nv) => (ITENS[id].rel ? REL_K[Math.min(5, nv) - 1] : escala(nv)), custoArma = (id, nv) => (ITENS[id].rel ? REL_CUSTO[nv - 1] : custoMelhoria(nv));
+  const nvTexto = (id, nv) => (ITENS[id].rel ? `Forma ${nv}/5 · ${REL_FORMAS[nv - 1]}` : `Nível ${nv}/${ARMA_NV_MAX}`);
+  const vendasTotal = () => ((S.perfil && S.perfil.baus_venda) || 0) + Number(INV().baus_abertos || 0);
+  const apiItem = (acao, id) => (ITENS[id].rel ? apiPvp('reliquia_' + { equipar: 'equipar', melhorar: 'evoluir', comprar_item: 'comprar' }[acao], { id }) : api(acao, acao === 'equipar' ? { slot: ITENS[id].tipo, id } : { id }));
   const INV = () => (S.perfil && S.perfil.inventario) || { itens: { aco: { nv: 1 } }, equip: { skin: 'aco' } };
   const nomeArma = (id) => { const i = INV().itens[id]; return (i && i.nome) || ITENS[id].nome; };
   function bonusArma() {
     const id = INV().equip.arma; if (!id || !ITENS[id]) return {};
-    const k = escala((INV().itens[id] || {}).nv || 1), b = ITENS[id].b, o = {};
+    const k = forcaArma(id, nvArma(id)), b = ITENS[id].b, o = {};
     for (const x in b) o[x] = x === 'mana' ? Math.round(b[x] * k) : b[x] * k;
     return o;
   }
   function textoBonus(id, nv) {
-    const b = ITENS[id].b, k = escala(nv), p = (v) => Math.round(v * k * 100) + '%';
+    const b = ITENS[id].b, k = forcaArma(id, nv), p = (v) => Math.round(v * k * 100) + '%';
     const t = [];
     if (b.dano) t.push(`+${p(b.dano)} de dano`); if (b.as) t.push(`+${p(b.as)} vel. de ataque`); if (b.amp) t.push(`+${p(b.amp)} nas habilidades`);
     if (b.hp) t.push(`+${p(b.hp)} de vida`); if (b.crit) t.push(`+${p(b.crit)} de crítico`); if (b.mana) t.push(`+${Math.round(b.mana * k)} de mana inicial`);
@@ -1197,13 +1346,14 @@
     const hd = heroiDados() || { raca: 'humano', classe: 'guerreiro' }, raca = (troca && troca.raca) || hd.raca, classe = (troca && troca.classe) || hd.classe;
     const eq = Object.assign({}, INV().equip, troca && troca.equip);
     let aid = eq.arma && ITENS[eq.arma] && ITENS[eq.arma].cl === classe ? eq.arma : ARMA_PADRAO[classe];
-    const k = [raca, classe, aid, eq.elmo, eq.peitoral, eq.ombreiras, eq.capa, eq.botas].join('|'); if (HCACHE[k]) return HCACHE[k];
+    const fm = ITENS[aid].rel ? Math.min(5, (troca && troca.forma) || nvArma(aid)) : 0;
+    const k = [raca, classe, aid + fm, eq.elmo, eq.peitoral, eq.ombreiras, eq.capa, eq.botas].join('|'); if (HCACHE[k]) return HCACHE[k];
     const W = 42, H = 38, OX = 5, OY = 1, R = HRACAS[raca], base = Object.assign({}, HFIXO);
     'SszZ'.split('').forEach((ch, i) => base[ch] = R.pele[i]); 'Hhk'.split('').forEach((ch, i) => base[ch] = R.cab[i]);
     const cv2 = document.createElement('canvas'); cv2.width = W; cv2.height = H; const g = cv2.getContext('2d');
     const img = g.createImageData(W, H), dd = img.data;
     const put = (nome, pal) => { (HARTE[nome] || []).forEach(([y, x, t]) => { for (let i = 0; i < t.length; i++) { const ch = t[i]; if (ch === ' ' || ch === '.') continue; const c = (pal && pal[ch]) || base[ch]; if (!c) continue; const X = x + i + OX, Y = y + OY; if (X < 0 || X >= W || Y < 0 || Y >= H) continue; const o = (Y * W + X) * 4; dd[o] = parseInt(c.slice(1, 3), 16); dd[o + 1] = parseInt(c.slice(3, 5), 16); dd[o + 2] = parseInt(c.slice(5, 7), 16); dd[o + 3] = 255; } }); };
-    const A = ITENS[aid], tier = TIER[A.rar] || 1, ra = rampa(A.cor), pa = { 1: ra[0], 2: ra[1], 3: ra[2], 4: ra[3], C: tier >= 3 ? ra[0] : '#ffffff', G: '#fff0a0', g: '#f2c23a', j: '#c08a1c', J: '#7a5410' };
+    const A = fm ? { ...ITENS[aid], cor: ITENS[aid].cores[fm - 1] } : ITENS[aid], tier = fm ? [4, 4, 5, 5, 6][fm - 1] : TIER[A.rar] || 1, ra = rampa(A.cor), pa = { 1: ra[0], 2: ra[1], 3: ra[2], 4: ra[3], C: tier >= 3 ? ra[0] : '#ffffff', G: '#fff0a0', g: '#f2c23a', j: '#c08a1c', J: '#7a5410' };
     const conj = (slot) => eq[slot] && ITENS[eq[slot]] && ITENS[eq[slot]].tipo === slot ? ITENS[eq[slot]].conj : null;
     const cCapa = conj('capa'), cBota = conj('botas'), cPeito = conj('peitoral'), cOmb = conj('ombreiras'), cElmo = conj('elmo');
     if (cCapa) put('capa', palConj(cCapa));
@@ -1231,7 +1381,7 @@
     g.save(); g.globalCompositeOperation = 'lighter';
     const grd = g.createRadialGradient(cx, cy, 0, cx, cy, rr * 1.6); grd.addColorStop(0, a.cor + (a.tier >= 4 ? '66' : '40')); grd.addColorStop(1, a.cor + '00');
     g.fillStyle = grd; g.beginPath(); g.arc(cx, cy, rr * 1.6, 0, 7); g.fill();
-    const n = a.tier >= 5 ? 9 : a.tier >= 4 ? 7 : a.tier >= 3 ? 5 : 3;
+    const n = a.tier >= 6 ? 14 : a.tier >= 5 ? 9 : a.tier >= 4 ? 7 : a.tier >= 3 ? 5 : 3;
     for (let i = 0; i < n; i++) {
       const ang = t * (1.6 + a.tier * .3) + (i / n) * Math.PI * 2, px = cx + Math.cos(ang) * rr * .7, py = cy + Math.sin(ang) * rr * 1.25, s = Math.max(1.2, f * (a.tier >= 4 ? 1.3 : 1));
       g.fillStyle = a.tier >= 5 ? `hsl(${(t * 120 + i * 40) % 360},100%,65%)` : (i % 2 ? '#ffffff' : a.cor);
@@ -1378,15 +1528,15 @@
     const fig = document.createElement('div'); fig.className = 'jg-ficha-fig'; fig.style.setProperty('--k', r.c);
     fig.appendChild(previaItem(id, 96)); box.appendChild(fig);
     const nv = (INV().itens[id] || {}).nv || 1;
-    const efeito = it.tipo === 'arma' ? textoBonus(id, nv) + ` · arma de ${HCLASSES[it.cl].n}` : SLOTS_ARM.includes(it.tipo) ? `+${Math.round(it.hv * 100)}% de vida do Herói · aparece no visual` : it.tipo === 'skin' ? 'Novo visual para o seu Herói (só aparência)' : it.tipo === 'titulo' ? 'Título exibido embaixo do nome do Herói e no painel (só aparência)' : 'Aura em volta do seu Herói' + (it.premium ? ', com efeito especial' : '') + ' (só aparência)';
-    box.insertAdjacentHTML('beforeend', `<div class="jg-ficha-t"><h3>${esc(it.tipo === 'arma' ? nomeArma(id) : it.nome)}</h3><p class="tags"><span style="--k:${r.c}">${r.n}</span><span>${({ arma: 'Arma', skin: 'Visual', aura: 'Aura', titulo: 'Título', elmo: 'Elmo', peitoral: 'Peitoral', ombreiras: 'Ombreiras', capa: 'Capa', botas: 'Botas' })[it.tipo]}</span><span>Nível ${it.req}+</span></p><p class="hab">${efeito}</p>${it.tipo === 'arma' ? `<p class="sin">Armas sobem até o nível ${ARMA_NV_MAX}: cada nível deixa o efeito 3% mais forte. Armas raras ou melhores ganham nome próprio no nível 50.</p>` : ''}</div>`);
+    const efeito = it.tipo === 'arma' ? (it.rel ? nvTexto(id, nv) + ' · ' : '') + textoBonus(id, nv) + ` · arma de ${HCLASSES[it.cl].n}` : SLOTS_ARM.includes(it.tipo) ? `+${Math.round(it.hv * 100)}% de vida do Herói · aparece no visual` : it.tipo === 'skin' ? 'Novo visual para o seu Herói (só aparência)' : it.tipo === 'titulo' ? 'Título exibido embaixo do nome do Herói e no painel (só aparência)' : 'Aura em volta do seu Herói' + (it.premium ? ', com efeito especial' : '') + ' (só aparência)';
+    box.insertAdjacentHTML('beforeend', `<div class="jg-ficha-t"><h3>${esc(it.tipo === 'arma' ? nomeArma(id) : it.nome)}</h3><p class="tags"><span style="--k:${r.c}">${r.n}</span><span>${({ arma: 'Arma', skin: 'Visual', aura: 'Aura', titulo: 'Título', elmo: 'Elmo', peitoral: 'Peitoral', ombreiras: 'Ombreiras', capa: 'Capa', botas: 'Botas' })[it.tipo]}</span><span>Nível ${it.req}+</span></p><p class="hab">${efeito}</p>${it.rel ? '<p class="sin">Relíquias evoluem em 5 formas. Cada forma muda a cor, o brilho e a força da arma, e o efeito vale para o time todo.</p>' : it.tipo === 'arma' ? `<p class="sin">Armas sobem até o nível ${ARMA_NV_MAX}: cada nível deixa o efeito 3% mais forte. Armas raras ou melhores ganham nome próprio no nível 50.</p>` : ''}</div>`);
     return box;
   }
-  function previaItem(id, tam) {
+  function previaItem(id, tam, forma) {
     const it = ITENS[id], w = document.createElement('div'); w.className = 'jg-prev'; w.style.width = w.style.height = tam + 'px';
     if (it.tipo === 'aura') { w.classList.add('com-aura', 'est-' + (it.est || 'anel')); w.style.setProperty('--a', it.a); w.style.setProperty('--a2', it.a2); }
     const limpo = { elmo: undefined, peitoral: undefined, ombreiras: undefined, capa: undefined, botas: undefined };
-    const troca = it.tipo === 'arma' ? { classe: it.cl, equip: { arma: id } } : SLOTS_ARM.includes(it.tipo) ? { equip: Object.assign(limpo, { [it.tipo]: id }) } : null;
+    const troca = it.tipo === 'arma' ? { classe: it.cl, equip: { arma: id }, forma } : SLOTS_ARM.includes(it.tipo) ? { equip: Object.assign(limpo, { [it.tipo]: id }) } : null;
     w.appendChild(heroiCanvas(tam, 0, troca)); return w;
   }
 
@@ -1431,7 +1581,7 @@
 
   // ---------- painel do Herói (vestiário) ----------
   const avisarPainel = () => { try { dispatchEvent(new CustomEvent('infynix-heroi')); } catch (e) { /* ok */ } };
-  function aplicarInv(j) { setTimeout(avisarPainel, 0); if (j.inventario) S.perfil.inventario = j.inventario; if (j.ouro != null) { S.ouro = j.ouro; S.perfil.ouro = j.ouro; } if (j.diario) S.perfil.diario = j.diario; Object.keys(HCACHE).forEach((k) => delete HCACHE[k]); topo(); cartas(); sinergias(); heroiPainel(); lojaItens(); objetivo(); diarias(); }
+  function aplicarInv(j) { setTimeout(avisarPainel, 0); if (j.inventario) S.perfil.inventario = j.inventario; if (j.ouro != null) { S.ouro = j.ouro; S.perfil.ouro = j.ouro; } if (j.diario) S.perfil.diario = j.diario; Object.keys(HCACHE).forEach((k) => delete HCACHE[k]); topo(); cartas(); sinergias(); heroiPainel(); lojaItens(); objetivo(); diarias(); if (!S.luta) { info(); desenhar(); } }
   function heroiPainel() {
     const box = $('#jg-heroi-p'); if (!box || !S.perfil) return;
     const I = INV(), e = I.equip, hd = heroiDados(), h = heroiFicha(), cores = auraCores();
@@ -1449,16 +1599,18 @@
     $('#jg-heroi-fig').appendChild(heroiCanvas(150));
     $('#jg-hrenomear').onclick = renomearHeroi; $('#jg-htrocar').onclick = criarHeroi;
     box.querySelectorAll('[data-slot]').forEach((b) => b.onclick = () => {
+      if (!S.semBalao && e[b.dataset.slot] && ITENS[e[b.dataset.slot]]) balao(e[b.dataset.slot], b);
       const sl = b.dataset.slot, lista = $('#jg-slot-lista'), ids = meus(sl);
       box.querySelectorAll('[data-slot]').forEach((x) => x.classList.toggle('on', x === b));
       lista.innerHTML = `<h4 class="jg-tp-sub">${SLOT_N[sl]} · seus itens</h4><div class="jg-inv">${ids.map((id) => cartaoInv(id, e[sl] === id)).join('') || '<p class="vazio">Nenhum item aqui ainda. Compre na aba Itens.</p>'}</div>${e[sl] && sl !== 'arma' ? `<button class="jg-btn sec mini" data-tirar="${sl}" style="margin-top:8px">Tirar</button>` : ''}`;
       lista.querySelectorAll('.jg-inv-c').forEach((c) => { if (ITENS[c.dataset.id].tipo !== 'titulo') c.insertBefore(previaItem(c.dataset.id, 56), c.firstChild); else c.insertAdjacentHTML('afterbegin', '<span class="jg-tit-ic">🏷️</span>'); });
-      lista.querySelectorAll('[data-eq]').forEach((x) => x.onclick = async () => { try { aplicarInv(await api('equipar', { slot: ITENS[x.dataset.eq].tipo, id: x.dataset.eq })); toast('Equipado!'); } catch (z) { toast(z.message); } });
+      lista.querySelectorAll('.jg-inv-c').forEach((c) => c.addEventListener('click', (ev) => { if (!ev.target.closest('button')) balao(c.dataset.id, c); }));
+      lista.querySelectorAll('[data-eq]').forEach((x) => x.onclick = async () => { try { aplicarInv(await apiItem('equipar', x.dataset.eq)); toast('Equipado!'); } catch (z) { toast(z.message); } });
       lista.querySelectorAll('[data-tirar]').forEach((x) => x.onclick = async () => { try { aplicarInv(await api('equipar', { slot: x.dataset.tirar, id: null })); } catch (z) { toast(z.message); } });
       lista.querySelectorAll('[data-up]').forEach((x) => x.onclick = () => melhorar(x.dataset.up));
       lista.querySelectorAll('[data-nome]').forEach((x) => x.onclick = () => renomearArma(x.dataset.nome));
     });
-    const prim = box.querySelector('[data-slot="arma"]'); if (prim) prim.click();
+    const prim = box.querySelector('[data-slot="arma"]'); if (prim) { S.semBalao = true; prim.click(); S.semBalao = false; }
   }
   // escolher raça e classe (primeira vez ou troca, de graça)
   async function criarHeroi() {
@@ -1475,21 +1627,21 @@
     };
     pinta();
     if (!(await confirmar(w, 'Pronto, é esse!', 'Depois'))) return;
-    try { aplicarInv(await api('heroi_criar', { raca, classe })); S.sel = null; info(); desenhar(); toast(`${HRACAS[raca].n} ${HCLASSES[classe].n} pronto para lutar!`); } catch (e) { toast(e.message); }
+    try { const at = ITENS[INV().equip.arma]; if (at && at.rel && at.cl !== classe) await api('equipar', { slot: 'arma', id: null }); aplicarInv(await api('heroi_criar', { raca, classe })); S.sel = null; info(); desenhar(); toast(`${HRACAS[raca].n} ${HCLASSES[classe].n} pronto para lutar!`); } catch (e) { toast(e.message); }
   }
   function cartaoInv(id, eq) {
-    const it = ITENS[id], r = RAR[it.rar], nv = (INV().itens[id] || {}).nv || 1;
-    const extra = it.tipo === 'arma' ? `<small>Nv ${nv}/${ARMA_NV_MAX} · ${textoBonus(id, nv)}</small>
-      ${nv < ARMA_NV_MAX ? `<button class="jg-btn sec mini" data-up="${id}">🔨 Melhorar · ${custoMelhoria(nv)} 🪙</button>` : ''}
+    const it = ITENS[id], r = RAR[it.rar], nv = nvArma(id);
+    const extra = it.tipo === 'arma' ? `<small>${nvTexto(id, nv)} · ${textoBonus(id, nv)}</small>
+      ${nv < nvMax(id) ? `<button class="jg-btn sec mini" data-up="${id}">${it.rel ? '✨ Evoluir' : '🔨 Melhorar'} · ${custoArma(id, nv)} 🪙</button>` : ''}
       ${nv >= 50 && it.rar !== 'comum' ? `<button class="jg-btn sec mini" data-nome="${id}">✏️ Dar nome</button>` : ''}` : '';
     return `<div class="jg-inv-c${eq ? ' eq' : ''}" data-id="${id}" style="--k:${r.c}"><b>${esc(it.tipo === 'arma' ? nomeArma(id) : it.nome)}</b><span class="rar">${r.n}</span>${extra}${eq ? '<span class="jg-tag ok">Equipado</span>' : `<button class="jg-btn mini" data-eq="${id}">Equipar</button>`}</div>`;
   }
   async function melhorar(id) {
-    const nv = (INV().itens[id] || {}).nv || 1, custo = custoMelhoria(nv);
+    const nv = nvArma(id), custo = custoArma(id, nv), rel = ITENS[id].rel;
     if (S.ouro < custo) return toast('Ouro insuficiente.');
-    const ok = await confirmar(`<div class="jg-q"><h3>Melhorar ${esc(nomeArma(id))}?</h3><p>Nv ${nv} → <b>Nv ${nv + 1}</b></p><p>${textoBonus(id, nv)}<br>→ <b>${textoBonus(id, nv + 1)}</b></p><p class="custo">Custa ${custo} 🪙 · você tem ${S.ouro} 🪙</p></div>`, `Melhorar · ${custo} 🪙`, 'Cancelar');
+    const ok = await confirmar(`<div class="jg-q"><h3>${rel ? 'Evoluir' : 'Melhorar'} ${esc(nomeArma(id))}?</h3><p>${nvTexto(id, nv)} → <b>${nvTexto(id, nv + 1)}</b></p><p>${textoBonus(id, nv)}<br>→ <b>${textoBonus(id, nv + 1)}</b></p><p class="custo">Custa ${custo} 🪙 · você tem ${S.ouro} 🪙</p></div>`, `${rel ? 'Evoluir' : 'Melhorar'} · ${custo} 🪙`, 'Cancelar');
     if (!ok) return;
-    try { aplicarInv(await api('melhorar', { id })); toast('Arma melhorada!'); } catch (e) { toast(e.message); }
+    try { aplicarInv(await apiItem('melhorar', id)); toast(rel ? `${nomeArma(id)} evoluiu para a forma ${REL_FORMAS[nv]}!` : 'Arma melhorada!'); if (rel) festa(); } catch (e) { toast(e.message); }
   }
   async function pedirTexto(titulo, atual, max) {
     const w = document.createElement('div'); w.className = 'jg-q';
@@ -1505,27 +1657,65 @@
     const box = $('#jg-itens-p'); if (!box || !S.perfil) return;
     const I = INV(), nv = S.perfil.nivel, hd = heroiDados() || { classe: 'guerreiro' };
     const cat = S.catItens || 'arma';
-    const filtro = { arma: (it) => it.tipo === 'arma' && it.cl === hd.classe, armadura: (it) => SLOTS_ARM.includes(it.tipo), aura: (it) => it.tipo === 'aura', titulo: (it) => it.tipo === 'titulo' }[cat];
+    const filtro = { arma: (it) => it.tipo === 'arma' && !it.rel && it.cl === hd.classe, reliquia: (it) => it.rel && it.cl === hd.classe, armadura: (it) => SLOTS_ARM.includes(it.tipo), aura: (it) => it.tipo === 'aura', titulo: (it) => it.tipo === 'titulo' }[cat];
     const ids = Object.keys(ITENS).filter((id) => filtro(ITENS[id]) && ITENS[id].preco > 0).sort((a, b) => ITENS[a].req - ITENS[b].req || ITENS[a].preco - ITENS[b].preco);
     box.innerHTML = `<div class="jg-tp-h"><b>Itens</b><span>🪙 ${S.ouro} · Nv ${nv}</span></div>
-      <div class="jg-cat">${[['arma', '⚔️ Armas'], ['armadura', '🛡️ Armaduras'], ['aura', '✨ Auras'], ['titulo', '🏷️ Títulos']].map(([k, n]) => `<button type="button" data-cat="${k}" class="${k === cat ? 'on' : ''}">${n}</button>`).join('')}</div>
-      ${cat === 'arma' ? `<p class="jg-li-i">Armas de <b>${HCLASSES[hd.classe].n}</b>. Quanto mais rara, mais forte a aura em volta dela.</p>` : cat === 'armadura' ? '<p class="jg-li-i">Cada peça aparece no seu herói e dá vida extra a ele.</p>' : ''}
+      <div class="jg-cat">${[['arma', '⚔️ Armas'], ['reliquia', '💠 Relíquias'], ['armadura', '🛡️ Armaduras'], ['aura', '✨ Auras'], ['titulo', '🏷️ Títulos']].map(([k, n]) => `<button type="button" data-cat="${k}" class="${k === cat ? 'on' : ''}">${n}</button>`).join('')}</div>
+      ${cat === 'reliquia' ? `<p class="jg-li-i">As armas mais fortes do jogo. Ganhe de graça vendendo na InfynixHub ou compre com ouro. Cada meta de vendas dá direito a uma. Você tem <b>${vendasTotal()} venda${vendasTotal() === 1 ? '' : 's'}</b>.</p>` : cat === 'arma' ? `<p class="jg-li-i">Armas de <b>${HCLASSES[hd.classe].n}</b>. Quanto mais rara, mais forte a aura em volta dela.</p>` : cat === 'armadura' ? '<p class="jg-li-i">Cada peça aparece no seu herói e dá vida extra a ele.</p>' : ''}
       <div class="jg-li">${ids.map((id) => {
         const it = ITENS[id], r = RAR[it.rar], tem = !!I.itens[id], trava = nv < it.req;
-        const sub = it.tipo === 'arma' ? it.d : SLOTS_ARM.includes(it.tipo) ? `${SLOT_N[it.tipo]} · +${Math.round(it.hv * 100)}% vida` : it.tipo === 'titulo' ? '« ' + it.nome + ' »' : 'Aura em volta do herói';
-        return `<div class="jg-li-c${tem ? ' tem' : ''}${trava ? ' trava' : ''}" data-id="${id}" style="--k:${r.c}"><b>${it.nome}</b><span class="rar">${r.n}</span><small>${sub}</small>${tem ? '<span class="jg-tag ok">Você tem</span>' : trava ? `<span class="jg-tag">🔒 Nível ${it.req}</span>` : `<button class="jg-btn mini" data-buy="${id}">Comprar · ${it.preco} 🪙</button>`}</div>`;
+        const vt = vendasTotal(), usou = it.rel && (I.rel_vendas || []).includes(it.vendas), livre = relLivre(id);
+        const sub = it.rel ? `${textoBonus(id, nvArma(id))}${tem || usou ? '' : `<span class="jg-rel-p"><i style="width:${Math.min(100, vt / it.vendas * 100)}%"></i></span>${Math.min(vt, it.vendas)} de ${it.vendas} vendas para ganhar`}` : it.tipo === 'arma' ? it.d : SLOTS_ARM.includes(it.tipo) ? `${SLOT_N[it.tipo]} · +${Math.round(it.hv * 100)}% vida` : it.tipo === 'titulo' ? '« ' + it.nome + ' »' : 'Aura em volta do herói';
+        return `<div class="jg-li-c${tem ? ' tem' : ''}${trava ? ' trava' : ''}" data-id="${id}" style="--k:${r.c}"><b>${it.nome}</b><span class="rar">${r.n}</span><small>${sub}</small>${tem ? '<span class="jg-tag ok">Você tem</span>' : trava ? `<span class="jg-tag">🔒 Nível ${it.req}</span>`  : livre ? `<button class="jg-btn mini" data-ganhar="${id}">🎁 Resgatar grátis</button>` : `<button class="jg-btn mini" data-buy="${id}">Comprar · ${it.preco} 🪙</button>`}</div>`;
       }).join('')}</div>`;
     box.querySelectorAll('[data-cat]').forEach((b) => b.onclick = () => { S.catItens = b.dataset.cat; lojaItens(); });
-    box.querySelectorAll('.jg-li-c').forEach((c) => { const it0 = ITENS[c.dataset.id]; if (it0.premium) c.classList.add('premium'); if (it0.tipo === 'titulo') c.insertAdjacentHTML('afterbegin', '<span class="jg-tit-ic">🏷️</span>'); else c.insertBefore(previaItem(c.dataset.id, 56), c.firstChild); c.addEventListener('click', (ev) => { if (!ev.target.closest('button')) verItem(c.dataset.id); }); });
+    box.querySelectorAll('.jg-li-c').forEach((c) => { const it0 = ITENS[c.dataset.id]; if (it0.premium) c.classList.add('premium'); if (it0.tipo === 'titulo') c.insertAdjacentHTML('afterbegin', '<span class="jg-tit-ic">🏷️</span>'); else c.insertBefore(previaItem(c.dataset.id, 56), c.firstChild); c.addEventListener('click', (ev) => { if (!ev.target.closest('button')) balao(c.dataset.id, c); }); });
+    box.querySelectorAll('[data-ganhar]').forEach((b) => b.onclick = () => ganharRel(b.dataset.ganhar));
     box.querySelectorAll('[data-buy]').forEach((b) => b.onclick = () => comprarItem(b.dataset.buy));
   }
-  function verItem(id) { confirmar(fichaItem(id), 'Fechar', 'Voltar'); }
+  const relLivre = (id) => { const it = ITENS[id], I = INV(); return !!it.rel && !I.itens[id] && !(I.rel_vendas || []).includes(it.vendas) && vendasTotal() >= it.vendas; };
+  async function ganharRel(id) { try { aplicarInv(await apiPvp('reliquia_ganhar', { id })); toast(`Você ganhou: ${ITENS[id].nome}!`); festa(); } catch (e) { toast(e.message); } }
+  // ---------- balão com os atributos do item ----------
+  const ATR = { dano: ['Dano', '#FF6A5A', 1], as: ['Velocidade de ataque', '#FFC93C', 1], amp: ['Força das habilidades', '#B57BFF', 1], hp: ['Vida', '#3DDC97', 1], crit: ['Chance de crítico', '#FF8A3A', 1], mana: ['Mana inicial', '#4FA8FF', 60], cura: ['Cura por segundo', '#7CF5B5', .06] };
+  let BAL = null;
+  function fecharBalao() { if (BAL) { BAL.el.remove(); BAL = null; } }
+  function balao(id, alvo) {
+    const r0 = alvo.getBoundingClientRect ? alvo.getBoundingClientRect() : alvo; fecharBalao();
+    const it = ITENS[id], r = RAR[it.rar], I = INV(), tem = !!I.itens[id], arma = it.tipo === 'arma', nv = arma ? nvArma(id) : 1, eq = I.equip[it.tipo] === id, el = document.createElement('div');
+    const at = arma && I.equip.arma && I.equip.arma !== id && ITENS[I.equip.arma] ? I.equip.arma : null, prox = arma && tem && nv < nvMax(id);
+    const val = (k, x, n) => (ITENS[x].b[k] || 0) * forcaArma(x, n), num = (k, v) => (k === 'mana' ? '+' + Math.round(v) : (k === 'cura' ? '' : '+') + (Math.round(v * (k === 'cura' ? 1e4 : 1e3)) / (k === 'cura' ? 100 : 10)).toString().replace('.', ',') + '%');
+    const linhas = arma ? Object.keys(ATR).filter((k) => it.b[k] || (at && ITENS[at].b[k])).map((k) => { const v = val(k, id, nv), o = at ? val(k, at, nvArma(at)) : v, dif = at ? num(k, Math.abs(v - o)).replace('+', '') : '', m = ATR[k][2];
+      return `<li style="--k:${ATR[k][1]}"><span>${ATR[k][0]}</span><b>${it.b[k] ? num(k, v) : '0'}${prox && it.b[k] ? ` <em>→ ${num(k, val(k, id, nv + 1))}</em>` : ''}${at && Math.abs(v - o) > .001 ? ` <u class="${v > o ? 'mais' : 'menos'}">${v > o ? '▲' : '▼'} ${dif}</u>` : ''}</b><i><s style="width:${Math.min(100, v / m * 100)}%"></s></i></li>`; }).join('')
+      : it.hv ? `<li style="--k:#3DDC97"><span>Vida do Herói</span><b>+${Math.round(it.hv * 100)}%</b><i><s style="width:${Math.min(100, it.hv * 400)}%"></s></i></li>` : '';
+    el.className = 'jg-balao'; el.style.setProperty('--k', r.c); el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', it.nome);
+    el.innerHTML = `<button type="button" class="x" aria-label="Fechar">×</button><div class="topo"><div><h3>${esc(arma ? nomeArma(id) : it.nome)}</h3><p><b>${r.n}</b>${arma ? ` · ${HCLASSES[it.cl].n}` : ''}${eq ? ' · Equipada'.replace('Equipada', arma ? 'Equipada' : 'Equipado') : ''}</p>${arma ? `<small>${nvTexto(id, nv)}</small>` : ''}</div></div>
+      ${linhas ? `<ul>${linhas}</ul>` : `<p class="nota">${it.tipo === 'aura' ? 'Efeito visual em volta do seu Herói. Não muda a força.' : 'Só aparência. Não muda a força.'}</p>`}
+      ${it.rel ? `<div class="formas">${REL_FORMAS.map((n, i) => `<span class="${i + 1 === nv && tem ? 'on' : ''}" title="${n}"><small>${n}</small></span>`).join('')}</div>` : ''}
+      ${arma ? `<p class="nota">Vale para o time todo.${at ? ` Setas comparam com ${esc(nomeArma(at))}.` : ''}${prox ? ` O valor depois da seta → é ${it.rel ? 'na próxima forma' : 'no próximo nível'}.` : ''}</p>` : ''}<div class="bts"></div>`;
+    el.querySelector('.topo').prepend(it.tipo === 'titulo' ? Object.assign(document.createElement('span'), { className: 'jg-tit-ic', textContent: '🏷️' }) : previaItem(id, 64));
+    if (it.rel) el.querySelectorAll('.formas span').forEach((s, i) => s.prepend(previaItem(id, 40, i + 1)));
+    const bts = el.querySelector('.bts'), bt = (t, f, sec) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'jg-btn mini' + (sec ? ' sec' : ''); b.textContent = t; b.onclick = async () => { await f(); if (BAL && BAL.el === el) balao(id, BAL.r0); }; bts.append(b); };
+    const serve = !arma || it.cl === (heroiDados() || {}).classe;
+    if (tem && !eq && serve) bt('Equipar', async () => { try { aplicarInv(await apiItem('equipar', id)); toast('Equipado!'); } catch (e) { toast(e.message); } });
+    if (prox) bt(`${it.rel ? 'Evoluir' : 'Melhorar'} · ${custoArma(id, nv)} 🪙`, () => melhorar(id), !eq);
+    if (!tem && serve) { if (S.perfil.nivel < it.req) bts.innerHTML = `<span class="jg-tag">🔒 Libera no nível ${it.req}</span>`; else if (relLivre(id)) bt('🎁 Resgatar grátis', () => ganharRel(id)); else bt(`Comprar · ${it.preco} 🪙`, () => comprarItem(id)); }
+    document.body.append(el); BAL = { el, r0 }; el.querySelector('.x').onclick = fecharBalao;
+    // fica ao lado do item e nunca sai da tela
+    const w = el.offsetWidth, h = el.offsetHeight, m = 10, W = document.documentElement.clientWidth, H = innerHeight;
+    let x = r0.left - w - m; if (x < m) x = r0.right + m + w < W ? r0.right + m : (W - w) / 2;
+    const fora = x + w < r0.left || x > r0.right; let y = fora ? r0.top + r0.height / 2 - h / 2 : r0.bottom + m; if (!fora && y + h > H - m) y = r0.top - h - m;
+    el.style.left = Math.max(m, Math.min(W - w - m, x)) + 'px'; el.style.top = Math.max(m, Math.min(H - h - m, y)) + 'px';
+  }
+  document.addEventListener('pointerdown', (e) => { if (BAL && !BAL.el.contains(e.target) && !e.target.closest('.jg-modal')) fecharBalao(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') fecharBalao(); });
+  addEventListener('scroll', (e) => { if (BAL && !(e.target.nodeType === 1 && BAL.el.contains(e.target))) fecharBalao(); }, true);
+  addEventListener('resize', fecharBalao);
   async function comprarItem(id) {
     const it = ITENS[id];
     if (S.ouro < it.preco) return toast(`Ouro insuficiente: precisa de ${it.preco} 🪙.`);
     const w = fichaItem(id); w.insertAdjacentHTML('beforeend', `<p class="jg-q-p">Comprar <b>${it.nome}</b> por <b>${it.preco} 🪙</b>? Você tem ${S.ouro} 🪙.</p>`);
     if (!(await confirmar(w, `Sim, comprar · ${it.preco} 🪙`, 'Não'))) return;
-    try { aplicarInv(await api('comprar_item', { id })); toast(`${it.nome} comprado e equipado!`); } catch (e) { toast(e.message); }
+    try { aplicarInv(await apiItem('comprar_item', id)); toast(`${it.nome} comprado e equipado!`); } catch (e) { toast(e.message); }
   }
 
   // ---------- painel de administrador do jogo (só aparece para a conta ADMIN; o servidor também confere) ----------
@@ -1537,7 +1727,7 @@
   function painelAdmin() {
     const box = $('#jg-admjogo'); if (!box || S.uid !== ADMIN || !S.perfil) return;
     const p = S.perfil;
-    const opcoes = Object.keys(ITENS).map((id) => `<option value="${id}">${({ arma: '⚔️', skin: '🎽', aura: '✨', titulo: '🏷️', elmo: '⛑️', peitoral: '🛡️', ombreiras: '🦾', capa: '🧣', botas: '🥾' })[ITENS[id].tipo]} ${esc(ITENS[id].nome)} (${RAR[ITENS[id].rar].n})</option>`).join('');
+    const opcoes = Object.keys(ITENS).filter((id) => !ITENS[id].rel).map((id) => `<option value="${id}">${({ arma: '⚔️', skin: '🎽', aura: '✨', titulo: '🏷️', elmo: '⛑️', peitoral: '🛡️', ombreiras: '🦾', capa: '🧣', botas: '🥾' })[ITENS[id].tipo]} ${esc(ITENS[id].nome)} (${RAR[ITENS[id].rar].n})</option>`).join('');
     box.innerHTML = `<h4>⚙️ Admin do jogo <small style="font-weight:600;color:#9a9aa6;text-transform:none;letter-spacing:0">só você vê esta aba · mexe apenas na sua conta</small></h4>
       <div class="jg-admg">
         <div class="jg-admc"><b>Estado atual</b><p>Nível ${p.nivel} · ${p.xp} XP · Fase ${p.fase} · ${S.ouro} 🪙 · Loja Nv ${lojaNv()} · ${p.vitorias}V/${p.derrotas}D</p>
