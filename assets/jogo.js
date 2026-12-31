@@ -37,8 +37,8 @@
     drago:    { nome: 'Dragonato',      cla: 'Fúria',     cl: 'Guerreiro', custo: 5, hp: 1550, atk: 125, as: .8, rng: 1, hab: 'golpe' },
   };
   const IDS = Object.keys(U);
-  // nível da loja: chances de cada custo aparecer
-  const CHANCES = { 1: [1, 0, 0, 0, 0], 2: [.7, .3, 0, 0, 0], 3: [.5, .35, .15, 0, 0], 4: [.35, .33, .22, .1, 0], 5: [.25, .3, .25, .13, .07] };
+  // a loja mostra todos os personagens com custo até o nível dela; subir só acrescenta
+  const naLoja = (n) => IDS.filter((i) => U[i].custo <= n), novosNv = (n) => IDS.filter((i) => U[i].custo === n);
   const CUSTO_LOJA = [0, 4, 8, 14, 20];
   const lojaNv = () => (S.perfil && S.perfil.loja_nivel) || 1;
   U.heroi = { nome: 'Herói', cla: 'Aliança', cl: 'Guerreiro', custo: 0, hp: 600, atk: 50, as: .8, rng: 1, hab: 'golpe' };
@@ -154,18 +154,9 @@
   const nivelSin = (c) => (c >= 4 ? 2 : c >= 2 ? 1 : 0);
 
   // ---------- estado ----------
-  const S = { perfil: null, time: [], banco: [], ouro: 0, loja: [], sel: null, luta: null, provas: [], tipos: [], hist: [], uid: null, salvando: null };
+  const S = { perfil: null, time: [], banco: [], ouro: 0, sel: null, luta: null, provas: [], tipos: [], hist: [], uid: null, salvando: null };
   let raiz, cv, ctx, cs = 60, ox = 0;
 
-  function lojaNova() {
-    const pesos = CHANCES[lojaNv()] || CHANCES[1];
-    const r = Math.random;
-    S.loja = Array.from({ length: 5 }, () => { let x = r(), custo = 1; for (let k = 0; k < 5; k++) { if (x < pesos[k]) { custo = k + 1; break; } x -= pesos[k]; } const op = IDS.filter((i) => U[i].custo === custo); return op[Math.floor(r() * op.length)]; });
-    guardarLoja();
-  }
-  const chaveLoja = () => 'infx_loja_' + (S.uid || 'x');
-  function guardarLoja() { try { localStorage.setItem(chaveLoja(), JSON.stringify(S.loja)); } catch (e) { /* sem armazenamento */ } }
-  function lerLoja() { try { const l = JSON.parse(localStorage.getItem(chaveLoja()) || 'null'); if (Array.isArray(l) && l.some((id) => id && (!U[id] || U[id].custo > lojaNv()))) return false; if (Array.isArray(l) && l.length === 5 && l.every((x) => x === null || U[x])) { S.loja = l; return true; } } catch (e) { /* ignora */ } return false; }
 
   // ---------- montagem da tela ----------
   function montar() {
@@ -202,7 +193,7 @@
           <div class="jg-tp on" id="jg-t-loja">
             <div class="jg-tp-h"><b>Recrutar</b><span id="jg-ouro2"></span></div>
             <div class="jg-cartas" id="jg-cartas"></div>
-            <div class="jg-acoes"><button class="jg-btn sec" id="jg-rolar">🔄 Nova loja · 2 🪙</button><button class="jg-btn sec" id="jg-subir">⬆ Loja Nv 1</button></div>
+            <div class="jg-acoes"><button class="jg-btn sec" id="jg-subir">⬆ Loja Nv 1</button></div>
             <div class="jg-chances" id="jg-chances"></div>
           </div>
           <div class="jg-tp" id="jg-t-time"><div class="jg-tp-h"><b>Seu time</b><span id="jg-lim2"></span></div><div id="jg-timelista"></div></div>
@@ -210,7 +201,7 @@
           <div class="jg-tp" id="jg-t-itens"><div id="jg-itens-p"></div></div>
           <div class="jg-tp" id="jg-t-pvp"><div id="jg-pvp"></div></div>
           <div class="jg-tp" id="jg-t-sin"><div id="jg-sin"></div>
-            <h4 class="jg-tp-sub">Como funciona</h4><ul class="jg-como"><li><b>Para jogar:</b> recrute na loja, toque no personagem do banco, toque numa casa sua e aperte Lutar.</li><li><b>Loja:</b> “Nova loja” troca os 5 personagens. Para aparecerem os mais fortes (2 a 5 🪙), suba o <b>nível da loja</b>.</li><li><b>3 iguais</b> viram 1 com mais estrelas (bem mais forte).</li><li><b>Herói:</b> luta junto e não ocupa vaga. A arma dele dá bônus ao time todo.</li><li><b>Vagas no tabuleiro</b> sobem com o seu nível de vendas.</li><li>Perdeu? Os inimigos daquela fase ficam 10% mais fracos a cada derrota (até 30%).</li></ul>
+            <h4 class="jg-tp-sub">Como funciona</h4><ul class="jg-como"><li><b>Para jogar:</b> recrute na loja, toque no personagem do banco, toque numa casa sua e aperte Lutar.</li><li><b>Loja:</b> os personagens liberados ficam sempre à venda. Subir o <b>nível da loja</b> acrescenta os mais fortes, sem tirar nenhum.</li><li><b>3 iguais</b> viram 1 com mais estrelas (bem mais forte).</li><li><b>Herói:</b> luta junto e não ocupa vaga. A arma dele dá bônus ao time todo.</li><li><b>Vagas no tabuleiro</b> sobem com o seu nível de vendas.</li><li>Perdeu? Os inimigos daquela fase ficam 10% mais fracos a cada derrota (até 30%).</li></ul>
             <button class="jg-btn sec" id="jg-coletar" style="width:100%;margin-top:12px">🪙 Coletar ouro das tarefas</button></div>
         </aside>
       </div>
@@ -225,7 +216,6 @@
     cv.addEventListener('click', clique);
     ['#jg-info', '#jg-rcard'].forEach((q) => $(q).addEventListener('click', (e) => { const b = e.target.closest('[data-it]'); if (b) usarItem(b.dataset.it); }));
     $('#jg-lutar').onclick = () => lutar();
-    $('#jg-rolar').onclick = rolar;
     $('#jg-subir').onclick = subirLoja;
     $('#jg-vender').onclick = vender;
     $('#jg-coletar').onclick = coletar;
@@ -269,7 +259,6 @@
       const j = await api('sync');
       aplicarPerfil(j.perfil); setTimeout(avisarPainel, 0);
       S.hist = j.historico || []; S.tipos = j.missoes || [];
-      if (!lerLoja()) lojaNova();
       if (S.uid === ADMIN) { $('#jg-aba-adm').hidden = false; $('#jg-aba-admjogo').hidden = false; }
       try { const r = await _supabase.from('jogo_provas').select('missao,status,link').eq('user_id', S.uid); S.provas = r.data || []; } catch (e) { S.provas = []; }
       atualizarTudo();
@@ -299,26 +288,30 @@
     $('#jg-lim').textContent = `${S.time.length}/${p.limite_time}`;
     $('#jg-nome').textContent = nomeHeroi();
     const tm = $('#jg-tema'); if (tm) tm.textContent = temaDaFase(p.fase).n;
-    $('#jg-rolar').disabled = S.ouro < 2 || !!S.luta;
     const o2 = $('#jg-ouro2'); if (o2) o2.textContent = `🪙 ${S.ouro} ouro`;
   }
 
   function cartas() {
     const nSin = contarTime();
     const box = $('#jg-cartas'); box.innerHTML = '';
-    const ln = lojaNv(), ch = CHANCES[ln], sb = $('#jg-subir');
-    if (sb) { sb.textContent = ln >= 5 ? '⬆ Loja no máximo' : `⬆ Loja Nv ${ln} → ${ln + 1} · ${CUSTO_LOJA[ln]} 🪙`; sb.disabled = ln >= 5; }
-    const chx = $('#jg-chances'); if (chx) chx.innerHTML = `<b>Loja Nv ${ln}</b> · chance de aparecer: ` + ch.map((v, k) => v ? `<span class="c${k + 1}">${k + 1}🪙 ${Math.round(v * 100)}%</span>` : '').join('') + (ln < 5 ? ` <em>· no Nv ${ln + 1}: ${CHANCES[ln + 1].map((v, k) => v ? (k + 1) + '🪙 ' + Math.round(v * 100) + '%' : '').filter(Boolean).join(' · ')}</em>` : '');
-    S.loja.forEach((id, i) => {
-      const d = document.createElement('div');
-      if (!id) { d.className = 'jg-carta vazia'; d.innerHTML = '<b>—</b>'; box.appendChild(d); return; }
-      const u = U[id];
+    const ln = lojaNv(), sb = $('#jg-subir'), todos = [...S.time, ...S.banco];
+    if (sb) { sb.textContent = ln >= 5 ? '⬆ Loja no máximo' : `⬆ Subir loja para o Nv ${ln + 1} · ${CUSTO_LOJA[ln]} 🪙`; sb.disabled = ln >= 5; }
+    const chx = $('#jg-chances'); if (chx) chx.innerHTML = `<b>Loja Nv ${ln}</b> · ${naLoja(ln).length} de ${IDS.length} personagens liberados` + (ln < 5 ? ` <em>· o Nv ${ln + 1} acrescenta ${novosNv(ln + 1).map((i) => U[i].nome).join(' e ')}</em>` : '');
+    [...IDS].sort((a, b) => U[a].custo - U[b].custo).forEach((id) => {
+      const d = document.createElement('div'), u = U[id];
+      if (u.custo > ln) {
+        d.className = 'jg-carta trava'; d.title = `${u.nome} · ${HAB[u.hab]}`; d.appendChild(miniatura(id, 48));
+        d.insertAdjacentHTML('beforeend', `<span class="custo">🔒 Nv ${u.custo}</span><b>${u.nome}</b><small>${u.cla} · ${u.cl}</small>`);
+        d.onclick = () => toast(`${u.nome} é liberado quando a loja chegar ao Nv ${u.custo}.`); box.appendChild(d); return;
+      }
+      const tem = todos.filter((x) => x && x.id === id && x.e === 1).length;
       const ativa = [u.cla, u.cl].filter((t) => [1, 3].includes(nSin[t] || 0)).map((t) => (nSin[t] === 3 ? 'Dobra ' : 'Ativa ') + t).join(' · ');
       d.className = 'jg-carta c' + u.custo;
       d.title = `${u.nome} · ${u.cla} / ${u.cl} · ${HAB[u.hab]}`;
       d.appendChild(miniatura(id, 48));
-      d.insertAdjacentHTML('beforeend', `<span class="custo">${u.custo} 🪙</span><b>${u.nome}</b><small>${u.cla} · ${u.cl}</small>${ativa ? `<small class="ativa">${ativa}</small>` : ''}`);
-      d.onclick = () => comprar(i, true);
+      d.insertAdjacentHTML('beforeend', `<span class="custo">${u.custo} 🪙</span><b>${u.nome}</b><small>${u.cla} · ${u.cl}</small>${ativa || tem ? `<small class="ativa">${[tem ? `<i>Você tem ${tem}${tem === 2 ? ' · falta 1 para ★★' : ''}</i>` : '', ativa].filter(Boolean).join(' · ')}</small>` : ''}`);
+      if (S.ouro < u.custo) d.classList.add('caro');
+      d.onclick = () => comprar(id, true);
       box.appendChild(d);
     });
   }
@@ -350,7 +343,7 @@
   // trilha dos 3 passos, com o passo de agora aceso
   function dica() {
     const el = $('#jg-dica'), p = S.perfil; if (!el || !p) return;
-    const vaga = p.limite_time - S.time.length, barato = Math.min(...S.loja.filter(Boolean).map((id) => U[id].custo));
+    const vaga = p.limite_time - S.time.length, barato = 1;
     const k = S.luta || S.pvp || vaga <= 0 ? 3 : S.sel || S.banco.length ? 2 : S.ouro >= barato ? 1 : 3;
     const txt = S.luta ? 'Luta em andamento' : S.sel ? 'Agora toque na casa verde para onde ele vai' : k === 1 ? `Você tem ${vaga} vaga${vaga > 1 ? 's' : ''}: escolha alguém na loja` : k === 2 ? 'Toque em alguém do banco e depois numa casa sua' : 'Time pronto: aperte Lutar';
     el.innerHTML = ['Recrutar', 'Posicionar', 'Lutar'].map((t, i) => `<li class="${i + 1 === k ? 'on' : i + 1 < k ? 'ok' : ''}"${i + 1 === k ? ' aria-current="step"' : ''}><button type="button"><i>${i + 1}</i><span><b>${t}</b>${i + 1 === k ? `<small>${txt}</small>` : ''}</span></button></li>`).join('');
@@ -407,28 +400,24 @@
   }
 
   // ---------- ações da loja ----------
-  async function comprar(i, perguntar) {
+  async function comprar(id, perguntar) {
     if (S.luta) return;
-    const id = S.loja[i]; if (!id) return;
+    if (!U[id] || U[id].custo > lojaNv()) return;
     if (perguntar) {
       const w = fichaGuerreiro(id, 1);
       w.insertAdjacentHTML('beforeend', `<p class="jg-q-p">Recrutar <b>${U[id].nome}</b> por <b>${U[id].custo} 🪙</b>? Você tem ${S.ouro} 🪙.${S.ouro < U[id].custo ? ' <b style="color:#ff6a6a">Ouro insuficiente.</b>' : ''}</p>`);
       if (!(await confirmar(w, `Sim, recrutar · ${U[id].custo} 🪙`, 'Não'))) return;
     }
     if (S.ouro < U[id].custo) return toast('Ouro insuficiente.');
-    try { await salvarAgora(); const j = await api('comprar', { id }); S.ouro = j.ouro; S.time = j.time; S.banco = j.banco; if (j.inventario) S.perfil.inventario = j.inventario; if (j.diario) S.perfil.diario = j.diario; S.loja[i] = null; guardarLoja(); S.sel = null; atualizarTudo(); toast(j.fundiu ? `⭐ Três iguais! ${U[id].nome} subiu de estrela.` : `${U[id].nome} entrou no seu banco.`); }
+    try { await salvarAgora(); const j = await api('comprar', { id }); S.ouro = j.ouro; S.time = j.time; S.banco = j.banco; if (j.inventario) S.perfil.inventario = j.inventario; if (j.diario) S.perfil.diario = j.diario; S.sel = null; atualizarTudo(); toast(j.fundiu ? `⭐ Três iguais! ${U[id].nome} subiu de estrela.` : `${U[id].nome} entrou no seu banco.`); }
     catch (e) { toast(e.message); }
-  }
-  async function rolar() {
-    if (S.luta || S.ouro < 2) return;
-    try { const j = await api('rolar'); S.ouro = j.ouro; lojaNova(); topo(); cartas(); dica(); } catch (e) { toast(e.message); }
   }
   async function subirLoja() {
     const ln = lojaNv(); if (ln >= 5) return;
     const custo = CUSTO_LOJA[ln];
-    const ok = await confirmar(`<div class="jg-q"><h3>Subir a loja para o Nv ${ln + 1}?</h3><p>Guerreiros mais fortes passam a aparecer:</p><p>${CHANCES[ln + 1].map((v, k) => v ? `${k + 1}🪙 <b>${Math.round(v * 100)}%</b>` : '').filter(Boolean).join(' · ')}</p><p class="custo">Custa ${custo} 🪙 · você tem ${S.ouro} 🪙</p></div>`, `Sim, subir · ${custo} 🪙`, 'Não');
+    const ok = await confirmar(`<div class="jg-q"><h3>Subir a loja para o Nv ${ln + 1}?</h3><p>Entra na loja: <b>${novosNv(ln + 1).map((i) => `${U[i].nome} (${U[i].custo} 🪙)`).join(' e ')}</b>.</p><p>Os personagens que você já compra continuam lá.</p><p class="custo">Custa ${custo} 🪙 · você tem ${S.ouro} 🪙</p></div>`, `Sim, subir · ${custo} 🪙`, 'Não');
     if (!ok) return;
-    try { const j = await api('subir_loja'); S.ouro = j.ouro; S.perfil.ouro = j.ouro; S.perfil.inventario = j.inventario; S.perfil.loja_nivel = j.loja_nivel; lojaNova(); topo(); cartas(); objetivo(); toast(`Loja no nível ${j.loja_nivel}! Loja renovada.`); }
+    try { const j = await api('subir_loja'); S.ouro = j.ouro; S.perfil.ouro = j.ouro; S.perfil.inventario = j.inventario; S.perfil.loja_nivel = j.loja_nivel; topo(); cartas(); objetivo(); toast(`Loja no nível ${j.loja_nivel}! Chegou: ${novosNv(j.loja_nivel).map((i) => U[i].nome).join(' e ')}.`); }
     catch (e) { toast(e.message); }
   }
   async function vender() {
@@ -840,10 +829,9 @@
         bau = j.bau; if (j.juros) extra = ` +${j.juros} de ouro guardado.`;
         texto = venceu ? `+${j.ganho} ouro. Próxima: fase ${j.fase}.` : `+${j.ganho} ouro de consolo. Reorganize o time e tente de novo.`;
       } catch (e) { texto = e.message; }
-      lojaNova();
       $('#jg-res-t').textContent = venceu ? 'Vitória!' : 'Derrota';
       $('#jg-res-t').className = venceu ? 'v' : 'd';
-      $('#jg-res-p').textContent = texto + extra + ' A loja foi renovada de graça.';
+      $('#jg-res-p').textContent = texto + extra;
       resumoLuta(L, bau);
       $('#jg-res').classList.add('on'); $('#jg-res>div').scrollIntoView({ block: 'center', behavior: 'smooth' });
       $('#jg-lutar').disabled = false;
@@ -1720,7 +1708,7 @@
 
   // ---------- painel de administrador do jogo (só aparece para a conta ADMIN; o servidor também confere) ----------
   async function recarregarJogo(msg) {
-    try { const j = await api('sync'); aplicarPerfil(j.perfil); S.hist = j.historico || []; S.tipos = j.missoes || []; lojaNova(); atualizarTudo(); painelAdmin(); avisarPainel(); if (msg) toast(msg); }
+    try { const j = await api('sync'); aplicarPerfil(j.perfil); S.hist = j.historico || []; S.tipos = j.missoes || []; atualizarTudo(); painelAdmin(); avisarPainel(); if (msg) toast(msg); }
     catch (e) { toast(e.message); }
   }
   async function adm(acao, extra, msg) { try { await api(acao, extra || {}); await recarregarJogo(msg); } catch (e) { toast(e.message); } }
@@ -1740,7 +1728,7 @@
       </div>`;
     box.querySelector('[data-a="reset"]').onclick = async () => {
       if (!(await confirmar('<div class="jg-q"><h3>Resetar seu jogo?</h3><p>Volta para a fase 1 com o ouro inicial, sem itens, e libera de novo o ouro das tarefas. O nível que vem das vendas continua.</p><p class="custo">Não dá para desfazer.</p></div>', 'Sim, resetar', 'Cancelar'))) return;
-      try { localStorage.removeItem(chaveLoja()); Object.keys(localStorage).filter((k) => k.startsWith('jg_perdas_' + S.uid)).forEach((k) => localStorage.removeItem(k)); } catch (e) { /* ok */ }
+      try { Object.keys(localStorage).filter((k) => k.startsWith('jg_perdas_' + S.uid)).forEach((k) => localStorage.removeItem(k)); } catch (e) { /* ok */ }
       adm('adm_reset', {}, 'Jogo resetado. Bem-vindo de volta à fase 1!');
     };
     box.querySelectorAll('[data-ouro]').forEach((b) => b.onclick = () => adm('adm_ouro', { qtd: Number(b.dataset.ouro) }, 'Ouro atualizado.'));

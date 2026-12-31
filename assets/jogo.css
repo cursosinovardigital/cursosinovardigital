@@ -421,3 +421,8 @@ button.jg-heroi:hover{border-color:var(--jg-ac);transform:translateY(-2px)}
 .jg-balao .nota{margin:10px 0 0;font-size:12px;line-height:1.45;color:#c4c4ce}.jg-balao .bts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.jg-balao .bts:empty{display:none}.jg-balao .bts .jg-btn{flex:1;min-height:40px}
 .jg-balao .formas{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:12px}.jg-balao .formas span{display:grid;justify-items:center;gap:2px;padding:5px 0;border-radius:9px;border:1px solid transparent;opacity:.75}.jg-balao .formas .on{opacity:1;border-color:var(--k);background:rgba(255,255,255,.07)}.jg-balao .formas small{font-size:9.5px;color:#d5d5dd}
 .jg-inv-c{cursor:pointer}.jg-rel-p{display:block;height:5px;margin:6px 0 3px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}.jg-rel-p i{display:block;height:100%;background:#3DF0D0}
+/* loja completa: liberados sempre à venda, bloqueados apagados com cadeado */
+.jg-carta.trava{opacity:.5;border-style:dashed;background:#101015}.jg-carta.trava canvas{filter:grayscale(1) brightness(.75)}.jg-carta.trava .custo{color:#b9b9c3!important;background:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.14)!important;font-size:12px!important}
+.jg-carta.caro .custo{opacity:.55}
+.jg-side .jg-carta small.ativa i{font-style:normal;color:#FFC93C}
+.jg-side .jg-acoes{grid-template-columns:1fr}
